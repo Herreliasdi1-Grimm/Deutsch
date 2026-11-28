@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Akkusativ – A1 | Herr Elias</title>
+<style>
+
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Akkusativ · A1</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Der Akkusativ</h1>
+<p class="big"><i>„Wen oder was?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Wen? / Was?</h3>Der Akkusativ antwortet auf die Fragen <b>Wen?</b> (Person) und <b>Was?</b> (Sache).</div>
+<div class="card mu"><h3>🔹 der → den</h3>Nur maskulin ändert sich: der → den, ein → einen, kein → keinen.</div>
+<div class="card w"><h3>🔹 er → ihn</h3>Auch Pronomen ändern sich: ich → mich, du → dich, er → ihn …</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>mit <b>Wen?</b> und <b>Was?</b> nach dem Akkusativ fragen.</li><li>Artikel im Akkusativ richtig benutzen (den, einen, keinen).</li><li>Personalpronomen im Akkusativ benutzen (mich, dich, ihn …).</li><li>über Essen, Trinken und Einkaufen sprechen: Ich kaufe einen Apfel.</li></ul>
+<h2>Einstiegsfrage: Was kaufst du heute im Supermarkt?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich kaufe einen Apfel.</div><div class="rv">Ich kaufe eine Banane.</div><div class="rv">Ich kaufe ein Brot.</div><div class="rv">Ich kaufe keinen Käse.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zuerst die Frage stellen, die Lernenden antworten frei. Die Antworten an der Tafel sammeln und dann die Beispiele aufdecken. Fragen: „Was ist anders: der Apfel – einen Apfel?“ Die Lernenden sollen selbst sehen: Nur bei maskulinen Nomen ändert sich der Artikel. Typischer Fehler: „Ich kaufe ein Apfel.“ Übergang: „Warum heißt es <i>einen</i> Apfel? Das sehen wir jetzt.“</div></details></section>
+
+<section class="s"><h2>Was ist der Akkusativ?</h2>
+<p>Viele Verben brauchen eine Ergänzung: <b>Wen?</b> oder <b>Was?</b> Diese Ergänzung steht im <b>Akkusativ</b>.</p>
+<div class="g">
+<div class="card">Ich esse.<br><small>Der Satz ist korrekt, aber wir wissen nicht: Was isst du?</small></div>
+<div class="card k">Ich esse <span class="m">einen</span> <span class="v">Apfel</span>.<br><small>Was? → einen Apfel (Sache im Akkusativ)</small></div>
+<div class="card mu">Ich frage <span class="m">den</span> <span class="v">Lehrer</span>.<br><small>Wen? → den Lehrer (Person im Akkusativ)</small></div>
+<div class="card w">Ich sehe <span class="m">ihn</span>.<br><small>Wen? → ihn (Pronomen im Akkusativ)</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Subjekt (Wer? / Was?)</th><th>Verb</th><th>Akkusativ (Wen? / Was?)</th></tr><tr><td>Nominativ</td><td class="d">Position 2</td><td class="d">Akkusativ-Ergänzung</td></tr><tr><td>Ich</td><td class="d">kaufe</td><td class="d">einen Apfel.</td></tr><tr><td>Maria</td><td class="d">besucht</td><td class="d">den Opa.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich habe ein Bruder.</span> → <span class="good">Ich habe einen Bruder.</span><br>„Bruder“ ist maskulin (der Bruder). Nach „haben“ steht der Akkusativ: ein → einen.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Mit „Ich esse.“ beginnen und fragen: „Was isst du?“ So wird klar: Das Verb öffnet eine Frage, die Antwort ist der Akkusativ. Die Farben zeigen: gelb = Artikel/Pronomen im Akkusativ, blau = Nomen. Fragen an die Lernenden: „Wer kauft? – Ich (Subjekt). Was kaufe ich? – einen Apfel (Akkusativ).“ Hinweis: Nicht alle Verben haben einen Akkusativ (z. B. „sein“). Transitive Verben, Passiv und doppelter Akkusativ (lehren, nennen) sind nicht A1 und werden hier nicht behandelt.</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Genus</th><th>Nominativ</th><th>Akkusativ</th></tr>
+<tr><td>maskulin</td><td>der / ein / kein Tisch</td><td class="d">den / einen / keinen Tisch</td></tr>
+<tr><td>feminin</td><td>die / eine / keine Lampe</td><td>die / eine / keine Lampe</td></tr>
+<tr><td>neutral</td><td>das / ein / kein Buch</td><td>das / ein / kein Buch</td></tr>
+<tr><td>Plural</td><td>die / – / keine Bücher</td><td>die / – / keine Bücher</td></tr></table>
+<ul><li>Nur <b>maskulin</b> ändert sich: der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b>.</li><li>Feminin, neutral und Plural: Akkusativ = Nominativ.</li><li>Plural hat keinen unbestimmten Artikel: Ich kaufe Äpfel.</li></ul>
+<h3>Wähle ein Genus</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die gelbe Zeile ist die einzige neue Form. Merkhilfe: „Der Mann wird zu <b>den</b> Mann – nur er ist anders.“ Die Tabs nacheinander zeigen und die Lernenden die Sätze laut lesen lassen. Fragen: „Warum ändert sich ‚die Suppe‘ nicht?“ Typischer Fehler: Die Lernenden schreiben auch bei feminin „einen“ (*Ich nehme einen Suppe*). Vor der Übung das Genus der Nomen wiederholen: Ohne Genus kein richtiger Akkusativ.</div></details></section>
+
+<section class="s"><h2>Wen? oder Was?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich frage den Lehrer.</li><li class="hl">Wir besuchen die Oma.</li><li class="hl">Er sucht das Handy.</li><li class="hl">Sie kauft einen Rock.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Person im Akkusativ → <b>Wen?</b> (Wen fragst du? – Den Lehrer.)<br>Sache im Akkusativ → <b>Was?</b> (Was sucht er? – Das Handy.)<br>Das Subjekt fragt man mit <b>Wer?</b> (Wer kauft einen Rock? – Sie.)</p></div></div>
+<h3>Sprechen: Wen besuchst du gern? Was kaufst du oft?</h3><p>Ich besuche gern … | Ich kaufe oft … | Ich frage oft …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Kontrast <b>Wer? – Wen?</b> deutlich machen: Wer = Subjekt (Nominativ), Wen = Person im Akkusativ. Spiel: Die Lehrkraft sagt einen Satz („Ich besuche meinen Freund.“), die Lernenden rufen die passende Frage („Wen besuchst du?“). Typischer Fehler: „Wer fragst du?“ statt „Wen fragst du?“. Tiere vermeiden, weil man hier „Wen?“ und „Was?“ hören kann.</div></details></section>
+
+<section class="s"><h2>Personalpronomen im Akkusativ</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Kennst du mich?</li><li class="hl">Ich liebe dich.</li><li class="hl">Der Salat ist lecker. Ich nehme ihn.</li><li class="hl">Wo ist die Milch? Ich brauche sie.</li><li class="hl">Wir besuchen euch.</li></ul></div>
+<div class="card"><h3>Merke</h3><table><tr><th>Nominativ</th><th>Akkusativ</th></tr><tr><td>ich</td><td class="d">mich</td></tr><tr><td>du</td><td class="d">dich</td></tr><tr><td>er</td><td class="d">ihn</td></tr><tr><td>sie / es</td><td>sie / es</td></tr><tr><td>wir</td><td class="d">uns</td></tr><tr><td>ihr</td><td class="d">euch</td></tr><tr><td>sie / Sie</td><td>sie / Sie</td></tr></table></div></div>
+<h3>Sprechen: Der Kaffee, die Pizza, das Eis – magst du sie?</h3><p>Der Kaffee? Ich trinke ihn … | Die Pizza? Ich esse sie … | Das Eis? Ich esse es …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Wichtig: Das Pronomen hat das Genus des Nomens – auch bei Sachen: der Salat → ihn, die Milch → sie, das Brot → es. Viele Lernende sagen bei Sachen immer „es“. Übung mit Gegenständen im Raum: „Siehst du den Stift? – Ja, ich sehe ihn.“ Typischer Fehler: „Ich sehe er.“ / „Ich liebe du.“</div></details></section>
+
+<section class="s"><h2>Verben mit Akkusativ</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe einen Bruder.</li><li class="hl">Wir brauchen einen Tisch.</li><li class="hl">Hier gibt es einen Markt.</li><li class="hl">Ich möchte ein Eis.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Diese Verben haben oft einen Akkusativ: <b>haben, brauchen, kaufen, möchten, essen, trinken, nehmen, sehen, suchen, finden, besuchen, fragen, lieben, kennen, es gibt</b>.<br>Aber: <b>sein</b> hat keinen Akkusativ! Das ist <b>ein</b> Apfel. (Nominativ)</p></div></div>
+<h3>Sprechen: Was brauchst du für dein Zimmer?</h3><p>Ich brauche einen … | Ich habe schon eine … | Ich möchte ein …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Verbliste mit Gesten einführen (essen, trinken, suchen …). Den Kontrast „sein“ – „haben“ betonen: „Das ist ein Tisch.“ – „Ich habe einen Tisch.“ Das ist einer der häufigsten Fehler auf A1. „Es gibt“ als feste Wendung lernen: Es gibt + Akkusativ. Mini-Kettenspiel: „Ich gehe einkaufen und ich kaufe einen Apfel.“ – nächste Person wiederholt und ergänzt.</div></details></section>
+
+<section class="s"><h2>Nominativ oder Akkusativ?</h2>
+<table><tr><th>Form</th><th>Bedeutung</th><th>Beispielsatz</th></tr><tr><td>der Mann (Nominativ)</td><td>Subjekt – Wer?</td><td>Der Mann kauft Brot.</td></tr><tr><td>den Mann (Akkusativ)</td><td>Person – Wen?</td><td>Ich sehe den Mann.</td></tr><tr><td>der Tisch (Nominativ)</td><td>Subjekt – Was ist neu?</td><td>Der Tisch ist neu.</td></tr><tr><td>den Tisch (Akkusativ)</td><td>Sache – Was?</td><td>Ich kaufe den Tisch.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Der Mann sieht <span class="m">den</span> <span class="v">Hund</span>.<br><small>Wer sieht? Der Mann. Wen sieht er? Den Hund.</small></div><div class="card mu"><span class="m">Den</span> <span class="v">Hund</span> sieht der Mann.<br><small>Gleiche Bedeutung! Der Artikel zeigt den Akkusativ, nicht die Position.</small></div><div class="card w">Der Hund sieht <span class="m">den</span> <span class="v">Mann</span>.<br><small>Andere Bedeutung: Jetzt sieht der Hund.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die drei Karten sind der Kern der Folie: Im Deutschen zeigt der <b>Artikel</b> die Rolle im Satz, nicht nur die Position. Mit zwei Lernenden vorspielen (Mann und Hund). Bei femininen und neutralen Nomen sieht man den Unterschied nicht – dann zählt die normale Reihenfolge. Auf A1 nur erkennen lassen, nicht aktiv trainieren.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>Das Verb steht auf Position 2. Der Akkusativ steht meistens am Ende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>Ich</td><td class="d">kaufe</td><td>heute</td><td class="d">einen Apfel.</td></tr><tr><td>Heute</td><td class="d">kaufe</td><td>ich</td><td class="d">einen Apfel.</td></tr><tr><td>Was</td><td class="d">kaufst</td><td>du</td><td class="d">heute?</td></tr><tr><td>–</td><td class="d">Kaufst</td><td>du</td><td class="d">einen Apfel?</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Verbposition 2 aus den vorherigen Kapiteln wiederholen. Zeigen: Wenn „Heute“ auf Position 1 steht, kommt das Subjekt nach dem Verb. Ja/Nein-Fragen: Verb auf Position 1. Bei „Finde den Fehler“ sollen die Lernenden zuerst sagen, <i>was</i> falsch ist (Artikel, Pronomen, Verbposition), dann korrigieren.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle den richtigen Artikel</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze den Artikel im Akkusativ</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Im Supermarkt – ergänze die Lücken</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze neu</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Reihenfolge von leicht nach schwer: A (Auswahl) → B (Formen schreiben) → C (Satzbau) → D (Kontext) → E (Umformen). Übung C: Auch Sätze mit dem Akkusativ auf Position 1 werden als richtig gezählt. Übung E hat einen Button „Lösungen anzeigen“. Gut für Partnerarbeit in Breakout-Räumen: eine Person liest, die andere kontrolliert.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was isst du zum Frühstück?</b><div class="rv">Ich esse ein Brötchen und einen Joghurt.</div></div>
+<div class="card"><b>2. Was trinkst du gern?</b><div class="rv">Ich trinke gern Tee. Kaffee trinke ich nicht.</div></div>
+<div class="card"><b>3. Was kaufst du im Supermarkt?</b><div class="rv">Ich kaufe Brot, einen Käse und eine Gurke.</div></div>
+<div class="card"><b>4. Hast du ein Auto?</b><div class="rv">Nein, ich habe kein Auto. Ich habe ein Fahrrad.</div></div>
+<div class="card"><b>5. Wen besuchst du am Wochenende?</b><div class="rv">Ich besuche einen Freund in Kairo.</div></div>
+<div class="card"><b>6. Was brauchst du für eine Party?</b><div class="rv">Ich brauche einen Kuchen, eine Pizza und Saft.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich habe einen / eine / ein …</li><li>Ich brauche …</li><li>Ich habe keinen / keine / kein …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zuerst ohne Beispiele sprechen lassen, dann die Musterantworten aufdecken und vergleichen. Gesprächskarten: Eine Person zieht eine Karte und fragt, die andere antwortet in einem ganzen Satz. Fehler nur beim Akkusativ korrigieren (Fokus!). Zum Schluss stellen zwei oder drei Lernende ihren Partner vor: „Ahmed hat keinen Bruder. Er trinkt gern Tee.“</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Den Test allein machen lassen (5–8 Minuten). Danach die Punkte im Chat sammeln. Fragen mit vielen Fehlern gemeinsam besprechen. Der Test prüft: Artikel (bestimmt, unbestimmt, Negativartikel), Wen/Was, Pronomen, sein vs. Akkusativ und „es gibt“.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Fragen: <b>Wen?</b> (Person) und <b>Was?</b> (Sache)</div><div class="card mu">Artikel: der → <b>den</b>, ein → <b>einen</b>, kein → <b>keinen</b></div><div class="card w">Pronomen: mich, dich, <b>ihn</b>, sie, es, uns, euch, sie/Sie</div></div>
+<p class="big"><b>Nur maskulin ändert sich – und „sein“ hat keinen Akkusativ.</b></p>
+<ul class="big"><li class="hl">Ich kaufe einen Apfel.</li><li class="hl">Wir brauchen keine Milch.</li><li class="hl">Der Tee ist lecker. Ich nehme ihn.</li></ul>
+<h3>Was hast du? Was brauchst du? Was möchtest du?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden schreiben drei Sätze in den Chat (je ein Satz mit haben, brauchen, möchten). Gemeinsam kurz prüfen: Ist das Nomen maskulin? Dann den/einen/keinen. Hausaufgabe: Einkaufsliste für ein Abendessen schreiben – zehn Sätze mit „Ich kaufe …“ / „Ich brauche …“.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">© Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+
+const MV=["den","die","das","einen","eine","ein","keinen","keine","kein","mich","dich","ihn","sie","es","uns","euch"];
+const names=["Einstieg und Lernziele","Was ist der Akkusativ?","Formen: der → den","Wen? oder Was?","Personalpronomen","Verben mit Akkusativ","Nominativ oder Akkusativ?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["bestimmter Artikel","unbestimmter Artikel","Negativartikel","Frage"];
+const PX={"der (maskulin)":["Ich kaufe den Käse.","Ich möchte einen Kaffee.","Ich habe keinen Hunger.","Brauchst du einen Löffel?"],
+"die (feminin)":["Ich nehme die Suppe.","Er kauft eine Banane.","Wir haben keine Milch.","Möchtest du eine Orange?"],
+"das (neutral)":["Ich esse das Brötchen.","Sie bestellt ein Wasser.","Er trinkt kein Bier.","Hast du ein Messer?"],
+"die (Plural)":["Ich kaufe die Tomaten.","Wir brauchen Eier.","Ich habe keine Kartoffeln.","Hast du die Äpfel?"]};
+const GK=["Was isst du gern?","Was trinkst du am Morgen?","Hast du einen Bruder oder eine Schwester?","Was kaufst du heute?","Wen besuchst du oft?","Was brauchst du für die Schule?","Hast du ein Fahrrad?","Was möchtest du jetzt essen?","Wen fragst du bei Problemen?","Was gibt es in deiner Straße?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich kaufe ___ Tisch. (der Tisch)",["der","den","das"],"den","Maskulin im Akkusativ: der → den."),
+    C("Er nimmt ___ Tasse. (eine Tasse)",["eine","einen","ein"],"eine","Feminin ändert sich nicht: eine bleibt eine."),
+    C("Wir brauchen ___ Sofa. (ein Sofa)",["einen","ein","eine"],"ein","Neutral ändert sich nicht: ein bleibt ein."),
+    T("Ich habe ___ Auto. (kein Auto)","kein","Neutral: kein bleibt kein."),
+    T("Sie möchte ___ Kuchen. (ein Kuchen)","einen","Maskulin im Akkusativ: ein → einen."),
+    T("Kaufst du ___ Bananen? (die Bananen)","die","Plural ändert sich nicht: die bleibt die.")],
+ S1:[C("___ fragst du? – Ich frage den Lehrer.",["Wen","Was","Wer"],"Wen","Der Lehrer ist eine Person im Akkusativ → Wen?"),
+     C("___ isst du? – Ich esse einen Apfel.",["Wen","Was","Wer"],"Was","Der Apfel ist eine Sache → Was?"),
+     C("___ kauft das Brot? – Maria kauft das Brot.",["Wer","Wen","Was"],"Wer","Maria ist das Subjekt (Nominativ) → Wer?"),
+     C("___ besucht ihr? – Wir besuchen die Oma.",["Was","Wer","Wen"],"Wen","Die Oma ist eine Person im Akkusativ → Wen?"),
+     T("___ suchst du? – Ich suche den Schlüssel.","Was","Der Schlüssel ist eine Sache → Was?")],
+ S2:[T("Der Tee ist heiß. Ich trinke ___ später. (er)","ihn","er → ihn (der Tee = maskulin)."),
+     T("Hallo Anna! Ich sehe ___ morgen. (du)","dich","du → dich."),
+     T("Wo ist die Butter? Ich finde ___ nicht. (sie)","sie","sie → sie (die Butter = feminin)."),
+     T("Das Brot ist frisch. Ich kaufe ___. (es)","es","es → es (das Brot = neutral)."),
+     T("Besucht ihr ___ am Sonntag? (wir)","uns","wir → uns."),
+     C("Kannst du ___ hören? – Ja, ich höre dich.",["mich","dich","ihn"],"mich","Die Antwort ist „ich höre dich“, also fragt die Person: Hörst du mich?")],
+ S3:[C("Das ist ___ Tisch.",["ein","einen"],"ein","Nach „sein“ steht der Nominativ: ein Tisch."),
+     C("Ich brauche ___ Tisch.",["ein","einen"],"einen","„brauchen“ + Akkusativ: einen Tisch."),
+     T("Hier gibt es ___ Supermarkt. (ein)","einen","„es gibt“ + Akkusativ: einen Supermarkt."),
+     T("Ich habe ___ Hund. (kein)","keinen","„haben“ + Akkusativ, maskulin: keinen Hund."),
+     C("Der Mann ist ___ Lehrer.",["ein","einen"],"ein","Nach „sein“ steht der Nominativ: ein Lehrer.")],
+ V:[C("Du bist im Café und möchtest Kaffee.",["Ich möchte ein Kaffee.","Ich möchte einen Kaffee.","Ich möchte eine Kaffee."],"Ich möchte einen Kaffee.","der Kaffee → einen Kaffee."),
+    C("Du zeigst auf einen Stuhl und erklärst das Wort.",["Das ist ein Stuhl.","Das ist einen Stuhl.","Das ist eine Stuhl."],"Das ist ein Stuhl.","Nach „sein“ steht der Nominativ."),
+    C("Dein Freund fragt: „Wo ist der Salat?“",["Ich esse er.","Ich esse ihn.","Ich esse es."],"Ich esse ihn.","der Salat → ihn."),
+    C("Im Supermarkt: Du hast keine Eier mehr zu Hause.",["Ich brauche Eier.","Ich brauche einen Eier.","Ich brauche ein Eier."],"Ich brauche Eier.","Plural hat keinen unbestimmten Artikel."),
+    C("Wer sieht wen? Der Hund sieht die Katze.",["Der Hund sieht.","Die Katze sieht.","Beide sehen nicht."],"Der Hund sieht.","„Der Hund“ ist Nominativ (Subjekt), „die Katze“ ist Akkusativ.")],
+ F:[T("Ich kaufe ein Salat.","Ich kaufe einen Salat","der Salat ist maskulin: ein → einen."),
+    T("Heute ich trinke einen Tee.","Heute trinke ich einen Tee|Ich trinke heute einen Tee","Das Verb steht auf Position 2."),
+    T("Das ist einen Löffel.","Das ist ein Löffel","Nach „sein“ steht der Nominativ."),
+    T("Ich sehe er.","Ich sehe ihn","er → ihn im Akkusativ."),
+    T("Wir haben keinen Zeit.","Wir haben keine Zeit","die Zeit ist feminin: keine bleibt keine."),
+    T("Wer fragst du?","Wen fragst du","Nach der Person im Akkusativ fragt man mit „Wen?“.")],
+ A:[C("Ich kaufe ___ Käse. (der Käse)",["der","den","dem"],"den","Maskulin: der → den."),
+    C("Wir essen ___ Pizza. (die Pizza)",["die","den","das"],"die","Feminin bleibt gleich."),
+    C("Möchtest du ___ Brötchen? (das Brötchen)",["ein","einen","eine"],"ein","Neutral bleibt gleich."),
+    C("Er hat ___ Bruder. (der Bruder)",["ein","einen","eine"],"einen","Maskulin: ein → einen."),
+    C("Ich trinke ___ Kaffee, ich trinke Tee. (der Kaffee)",["kein","keinen","keine"],"keinen","Maskulin: kein → keinen."),
+    C("Sie braucht ___ Eier. (die Eier)",["keinen","keine","kein"],"keine","Plural: keine.")],
+ B:[T("Ich nehme ___ Salat. (ein)","einen","der Salat → einen Salat."),
+    T("Wir kaufen ___ Milch. (die)","die","die Milch bleibt die Milch."),
+    T("Hast du ___ Messer? (ein)","ein","das Messer → ein Messer."),
+    T("Ich sehe ___ Supermarkt nicht. (der)","den","der Supermarkt → den Supermarkt."),
+    T("Er isst ___ Fleisch. (kein)","kein","das Fleisch → kein Fleisch."),
+    T("Kennst du ___ Mann? (der)","den","der Mann → den Mann."),
+    T("Ich brauche ___ Tomaten. (kein)","keine","Plural → keine Tomaten.")],
+ C:[T("einen Tee / ich / trinke","Ich trinke einen Tee|Einen Tee trinke ich","Verb auf Position 2."),
+    T("möchte / ein Wasser / ich","Ich möchte ein Wasser|Ein Wasser möchte ich","Verb auf Position 2."),
+    T("du / einen Löffel / brauchst / ?","Brauchst du einen Löffel","Ja/Nein-Frage: Verb auf Position 1."),
+    T("kaufst / was / du / ?","Was kaufst du","W-Frage: Fragewort, dann Verb."),
+    T("siehst / wen / du / ?","Wen siehst du","W-Frage mit „Wen?“ für Personen."),
+    T("haben / keine Zeit / wir","Wir haben keine Zeit|Keine Zeit haben wir","Verb auf Position 2.")],
+ D:[T("Verkäufer: Guten Tag! Was möchten Sie? – Kundin: Ich möchte ___ Kilo Tomaten. (ein)","ein","das Kilo → ein Kilo."),
+    T("Kundin: Haben Sie auch Äpfel? – Verkäufer: Nein, leider haben wir heute ___ Äpfel. (kein)","keine","Plural → keine Äpfel."),
+    T("Kundin: Ich brauche noch ___ Flasche Wasser. (eine)","eine","die Flasche → eine Flasche."),
+    T("Verkäufer: Der Käse ist sehr gut. Nehmen Sie ___? (er)","ihn","der Käse → ihn."),
+    T("Kundin: Gut. Und ich nehme ___ Brot da. (das)","das","das Brot bleibt das Brot."),
+    T("Verkäufer: Möchten Sie auch ___ Kaffee? Er ist heute billig. (ein)","einen","der Kaffee → einen Kaffee.")],
+ E:[T("Ersetze das Nomen durch ein Pronomen: Ich kaufe den Rock.","Ich kaufe ihn","den Rock → ihn."),
+    T("Ersetze das Nomen durch ein Pronomen: Wir besuchen die Oma.","Wir besuchen sie","die Oma → sie."),
+    T("Verneine den Satz: Ich habe einen Hund.","Ich habe keinen Hund","einen → keinen."),
+    T("Verneine den Satz: Er möchte ein Ei.","Er möchte kein Ei","ein → kein."),
+    T("Frage nach dem Akkusativ: Anna sucht den Schlüssel.","Was sucht Anna","Sache → Was?"),
+    T("Frage nach dem Akkusativ: Tom liebt Lisa.","Wen liebt Tom","Person → Wen?")],
+ T:[C("Ich habe ___ Schwester.",["ein","eine","einen"],"eine","die Schwester → eine Schwester."),
+    C("___ besuchst du am Wochenende? – Meine Oma.",["Was","Wen","Wer"],"Wen","Person im Akkusativ → Wen?"),
+    T("Wir kaufen ___ Kühlschrank. (ein)","einen","der Kühlschrank → einen Kühlschrank."),
+    C("Das ist ___ Apfel.",["einen","ein","eine"],"ein","Nach „sein“ steht der Nominativ."),
+    T("Der Saft ist kalt. Ich trinke ___ gern. (er)","ihn","der Saft → ihn."),
+    C("Möchten Sie ___ Suppe? – Nein, danke.",["einen","ein","eine"],"eine","die Suppe → eine Suppe."),
+    T("Ich esse ___ Fleisch. Ich bin Vegetarier. (kein)","kein","das Fleisch → kein Fleisch."),
+    C("Welcher Satz ist richtig?",["Den Tee trinkt der Mann.","Der Tee trinkt den Mann.","Den Tee trinkt den Mann."],"Den Tee trinkt der Mann.","Der Mann trinkt (Nominativ), den Tee (Akkusativ)."),
+    T("Kennst du ___? Ich bin Max. (ich)","mich","ich → mich."),
+    T("Hier gibt es ___ Bäckerei. (kein)","keine","„es gibt“ + Akkusativ, feminin: keine Bäckerei.")]
+};
+const TEST_FEEDBACK="Du kannst den Akkusativ sicher benutzen."; // wird bei 9–10 Punkten gezeigt
+
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
