@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Modalverben im Überblick – Herr Elias</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🧩%3C/text%3E%3C/svg%3E">
+<style>
+:root{--bg:#f6f8fb;--sf:#fff;--ink:#1a2433;--mu:#5b677a;--ln:#d5deea;--navy:#1f3a5f;--teal:#2a9d8f;--coral:#e76f51;
+--k:#1d8f84;--m:#d4553a;--w:#3b5bb5;--o:#b7791f;--d:#2f8f4e;--s:#8a4fb0;--g:#6b7a90;--ok:#1d8f4e;--bad:#c0392b;
+color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161f;--sf:#18212d;--ink:#e8edf4;--mu:#9aa7b9;--ln:#2b3748;--navy:#9db8e0;--teal:#4cc5b6;--coral:#ff8a6b;
+--k:#4cc5b6;--m:#ff8a6b;--w:#8aa6ee;--o:#e6b45a;--d:#6fd18f;--s:#c598e6;--g:#9aa7b9;--ok:#6fd18f;--bad:#ff7b6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161f;--sf:#18212d;--ink:#e8edf4;--mu:#9aa7b9;--ln:#2b3748;--navy:#9db8e0;--teal:#4cc5b6;--coral:#ff8a6b;
+--k:#4cc5b6;--m:#ff8a6b;--w:#8aa6ee;--o:#e6b45a;--d:#6fd18f;--s:#c598e6;--g:#9aa7b9;--ok:#6fd18f;--bad:#ff7b6b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;margin:14px 0 6px;color:var(--navy);letter-spacing:-.5px}
+h2{font-size:22px;margin:40px 0 6px;color:var(--navy)}
+h3{font-size:16px;margin:0 0 4px}
+p{margin:6px 0}.lead{color:var(--mu);max-width:60ch}
+section>p.lead{margin-bottom:14px}
+.card{background:var(--sf);border:1px solid var(--ln);border-radius:10px;padding:14px 16px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.k{--c:var(--k)}.m{--c:var(--m)}.w{--c:var(--w)}.o{--c:var(--o)}.d{--c:var(--d)}.s{--c:var(--s)}.g{--c:var(--g)}
+.vc{border-left:5px solid var(--c)}
+.vc h3{color:var(--c)}
+.v{color:var(--c);font-weight:700}
+.ex{color:var(--ink);margin:3px 0}
+.tag{display:inline-block;font-size:12px;border:1px solid var(--ln);border-radius:20px;padding:0 8px;color:var(--mu);margin-left:6px}
+.hero{padding:18px 16px 16px}
+.sent{font-size:clamp(24px,5.5vw,36px);font-weight:700;margin:6px 0 10px;min-height:1.5em}
+.sent .v{border-bottom:3px solid var(--c);padding:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.chip{border:2px solid var(--c);background:transparent;color:var(--c);border-radius:8px;padding:6px 14px;font-weight:700}
+.chip[aria-pressed="true"]{background:var(--c);color:var(--sf)}
+:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+.tog{display:flex;align-items:center;gap:8px;margin:8px 0;color:var(--mu)}
+.mean{border-left:5px solid var(--c);padding:6px 12px;background:var(--bg);border-radius:0 8px 8px 0;min-height:3.2em}
+.tw{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--sf)}
+table{border-collapse:collapse;width:100%;min-width:560px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left}
+tr:last-child td{border-bottom:0}
+thead th{background:var(--navy);color:var(--sf);font-weight:700}
+td.i{font-weight:700;color:var(--c)}
+td.p{color:var(--mu)}
+.bk{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px}
+.bk span{padding:3px 10px;border-radius:6px;border:1px solid var(--ln);background:var(--sf)}
+.bk .M{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:700}
+.bk .V{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+html[data-theme] .bk .M,html[data-theme] .bk .V{color:#10161f}
+.row{display:grid;grid-template-columns:130px 1fr;gap:6px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.row:last-child{border-bottom:0}.row b{color:var(--mu);font-weight:600}
+.no{color:var(--bad);font-weight:700}.yes{color:var(--ok);font-weight:700}
+.pair{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:8px}
+.pair>div{border:1px solid var(--ln);border-radius:8px;padding:8px 12px;background:var(--bg)}
+.note{border-left:4px solid var(--coral);background:var(--sf);padding:8px 12px;border-radius:0 8px 8px 0;margin:10px 0;border-top:1px solid var(--ln);border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+ol.flow{padding-left:20px;margin:6px 0}
+ol.flow li{margin:4px 0}
+.q{display:grid;grid-template-columns:1.6em 1fr;gap:4px 8px;padding:9px 0;border-bottom:1px solid var(--ln);align-items:start}
+.q:last-child{border-bottom:0}
+.q .n{color:var(--mu);font-weight:700}
+input[type=text]{font:inherit;border:2px solid var(--ln);border-radius:6px;padding:3px 8px;width:7.5em;background:var(--sf);color:var(--ink)}
+input.ok,.chip.ok{border-color:var(--ok)}input.bad{border-color:var(--bad)}
+.fb{font-size:14px;min-height:1.2em;grid-column:2}
+.mini{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.mini button{border:2px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:6px;padding:3px 10px}
+.mini button.sel{border-color:var(--navy);background:var(--navy);color:var(--sf)}
+.mini button.good{border-color:var(--ok)}.mini button.wrong{border-color:var(--bad)}
+.act{display:flex;gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.btn{background:var(--navy);color:var(--sf);border:0;border-radius:8px;padding:8px 18px;font-weight:700}
+.btn.sec{background:transparent;color:var(--navy);border:2px solid var(--navy)}
+.score{font-weight:700}
+.theme{float:right;margin-top:6px;font-size:14px;border:1px solid var(--ln);background:var(--sf);color:var(--mu);border-radius:20px;padding:3px 12px}
+@media (max-width:520px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:no-preference){.chip,.mini button{transition:background .15s}}
+</style>
+</head>
+<body>
+<main>
+<button class="theme" id="th" aria-label="Hell oder dunkel wechseln">Hell / Dunkel</button>
+<h1>Die sechs Modalverben</h1>
+<p class="lead">können, müssen, wollen, möchten, dürfen, sollen und mögen: Hier siehst du, was jedes Verb bedeutet, wie es konjugiert wird und wie du die Verben unterscheidest. Zuerst: ein Satz, sieben Bedeutungen.</p>
+
+<section class="card hero" id="hero" aria-labelledby="h0">
+<h3 id="h0">Ein Satz – wähle das Modalverb</h3>
+<div class="sent" id="sent" aria-live="polite"></div>
+<div class="chips" id="chips" role="group" aria-label="Modalverb wählen"></div>
+<label class="tog"><input type="checkbox" id="neg"> mit <b>nicht</b></label>
+<div class="mean" id="mean" aria-live="polite"></div>
+</section>
+
+<section>
+<h2>1 Konjugation (Präsens)</h2>
+<p class="lead">Bei <b>ich</b> und <b>er/sie/es</b> ist die Form gleich und hat keine Endung. Im Singular verändert sich der Stamm.</p>
+<div class="tw"><table>
+<thead><tr><th></th><th>können</th><th>müssen</th><th>wollen</th><th>möchten</th><th>dürfen</th><th>sollen</th><th>mögen</th></tr></thead>
+<tbody>
+<tr><td class="p">ich</td><td class="i k">kann</td><td class="i m">muss</td><td class="i w">will</td><td class="i o">möchte</td><td class="i d">darf</td><td class="i s">soll</td><td class="i g">mag</td></tr>
+<tr><td class="p">du</td><td>kannst</td><td>musst</td><td>willst</td><td>möchtest</td><td>darfst</td><td>sollst</td><td>magst</td></tr>
+<tr><td class="p">er/sie/es</td><td class="i k">kann</td><td class="i m">muss</td><td class="i w">will</td><td class="i o">möchte</td><td class="i d">darf</td><td class="i s">soll</td><td class="i g">mag</td></tr>
+<tr><td class="p">wir</td><td>können</td><td>müssen</td><td>wollen</td><td>möchten</td><td>dürfen</td><td>sollen</td><td>mögen</td></tr>
+<tr><td class="p">ihr</td><td>könnt</td><td>müsst</td><td>wollt</td><td>möchtet</td><td>dürft</td><td>sollt</td><td>mögt</td></tr>
+<tr><td class="p">sie/Sie</td><td>können</td><td>müssen</td><td>wollen</td><td>möchten</td><td>dürfen</td><td>sollen</td><td>mögen</td></tr>
+</tbody></table></div>
+<div class="note"><b>Merke:</b> Die farbigen Formen (<span class="v" style="--c:var(--k)">kann</span>, <span class="v" style="--c:var(--m)">muss</span>, <span class="v" style="--c:var(--w)">will</span> …) haben bei ich und er/sie/es <b>keine Endung</b>. Bei können, müssen, dürfen und mögen fällt der Umlaut im Singular weg (ich <i>kann</i>, wir <i>können</i>). <b>möchten</b> ist die höfliche Form von <i>mögen</i> und wird wie ein Modalverb gelernt.</div>
+<h3 style="margin-top:16px">Präteritum (Zusatz)</h3>
+<div class="tw"><table>
+<thead><tr><th>Infinitiv</th><th>ich / er/sie/es</th><th>wir / sie/Sie</th><th>Beispiel</th></tr></thead>
+<tbody>
+<tr><td>können</td><td>konnte</td><td>konnten</td><td>Gestern konnte ich nicht kommen.</td></tr>
+<tr><td>müssen</td><td>musste</td><td>mussten</td><td>Ich musste arbeiten.</td></tr>
+<tr><td>wollen</td><td>wollte</td><td>wollten</td><td>Wir wollten ins Kino gehen.</td></tr>
+<tr><td>dürfen</td><td>durfte</td><td>durften</td><td>Er durfte lange schlafen.</td></tr>
+<tr><td>sollen</td><td>sollte</td><td>sollten</td><td>Ich sollte um 9 Uhr da sein.</td></tr>
+<tr><td>mögen</td><td>mochte</td><td>mochten</td><td>Ich mochte keinen Fisch.</td></tr>
+</tbody></table></div>
+<p class="lead" style="font-size:14px">Für <b>möchten</b> gibt es kein eigenes Präteritum. Man benutzt <i>wollte</i>.</p>
+</section>
+
+<section>
+<h2>2 Bedeutung: Was sagt jedes Verb?</h2>
+<p class="lead">A1-Bedeutungen stehen zuerst. Mit <span class="tag" style="margin:0">Zusatz</span> sind spätere Bedeutungen markiert (A2/B1).</p>
+<div class="grid">
+<div class="card vc k"><h3>können</h3>
+<p class="ex"><b>Fähigkeit:</b> Ich kann gut schwimmen.</p>
+<p class="ex"><b>Möglichkeit:</b> Wir können uns am Montag treffen.</p>
+<p class="ex"><b>Bitte / Erlaubnis (locker):</b> Kannst du mir helfen? · Du kannst gehen.</p>
+<p class="ex"><b>mit nicht:</b> Ich kann nicht kommen. = unmöglich</p>
+<p class="ex">Allein: Ich kann Deutsch.</p>
+<p class="ex"><span class="tag" style="margin:0">Zusatz</span> Vermutung: Er könnte zu Hause sein.</p></div>
+<div class="card vc m"><h3>müssen</h3>
+<p class="ex"><b>Notwendigkeit, Pflicht:</b> Ich muss um 8 Uhr arbeiten.</p>
+<p class="ex"><b>Regel / Gesetz:</b> Man muss an der Ampel warten.</p>
+<p class="ex"><b>mit nicht:</b> Du musst nicht kommen. = nicht nötig</p>
+<p class="ex">Allein: Ich muss nach Hause.</p>
+<p class="ex"><span class="tag" style="margin:0">Zusatz</span> Schluss: Er ist müde. Er muss krank sein.</p></div>
+<div class="card vc w"><h3>wollen</h3>
+<p class="ex"><b>Plan, starker Wille:</b> Ich will Arzt werden.</p>
+<p class="ex"><b>Absicht:</b> Wir wollen im Sommer nach Wien fahren.</p>
+<p class="ex"><b>mit nicht:</b> Er will nicht kommen. = Ablehnung</p>
+<p class="ex">Allein: Der Arbeiter will mehr Geld.</p>
+<p class="ex"><b>Achtung:</b> In Bitten klingt wollen oft unhöflich.</p></div>
+<div class="card vc o"><h3>möchten</h3>
+<p class="ex"><b>Höflicher Wunsch:</b> Ich möchte einen Kaffee.</p>
+<p class="ex"><b>Termin, Bestellung:</b> Ich möchte einen Termin vereinbaren.</p>
+<p class="ex"><b>Frage:</b> Möchten Sie Tee oder Kaffee?</p>
+<p class="ex"><b>mit nicht:</b> Ich möchte nicht kommen. = höfliche Absage</p>
+<p class="ex">Formen: ich möchte, du möchtest, wir möchten</p></div>
+<div class="card vc d"><h3>dürfen</h3>
+<p class="ex"><b>Erlaubnis:</b> Darf ich hier sitzen?</p>
+<p class="ex"><b>Erlaubnis:</b> Am Sonntag darf ich lange schlafen.</p>
+<p class="ex"><b>mit nicht:</b> Hier darf man nicht rauchen. = verboten</p>
+<p class="ex">Ohne Erlaubnis gibt es kein <i>dürfen</i>: Jemand entscheidet (Eltern, Chef, Regel).</p></div>
+<div class="card vc s"><h3>sollen</h3>
+<p class="ex"><b>Auftrag von jemand anderem:</b> Ich soll um 9 Uhr kommen.</p>
+<p class="ex"><b>Rat:</b> Der Arzt sagt: Du sollst mehr Wasser trinken.</p>
+<p class="ex"><b>Regel / Gebot:</b> Man soll nicht lügen.</p>
+<p class="ex"><span class="tag" style="margin:0">Zusatz</span> Gerücht: Er soll sehr reich sein.</p></div>
+<div class="card vc g"><h3>mögen</h3>
+<p class="ex"><b>Gefallen:</b> Ich mag Pizza. Ich mag keinen Fisch.</p>
+<p class="ex">Meist <b>ohne</b> zweites Verb: Ich mag Musik.</p>
+<p class="ex"><b>Konjunktiv II → möchten:</b> Ich möchte eine Pizza.</p></div>
+</div>
+</section>
+
+<section>
+<h2>3 Unterschiede, die oft verwechselt werden</h2>
+<div class="card">
+<h3 style="color:var(--w)">wollen ↔ möchten</h3>
+<div class="pair"><div><span class="no">Unhöflich:</span> „Ich will einen Kaffee!“</div><div><span class="yes">Höflich:</span> „Ich möchte einen Kaffee, bitte.“</div></div>
+<p class="lead"><b>wollen</b> = fester Plan oder Wille (Ich will Teamleiter werden). <b>möchten</b> = freundlicher Wunsch.</p>
+<h3 style="margin-top:14px;color:var(--m)">nicht müssen ≠ nicht dürfen</h3>
+<div class="pair"><div><b>Du musst nicht kommen.</b><br>Es ist nicht nötig. Du kannst kommen, aber du musst nicht.</div><div><b>Du darfst nicht kommen.</b><br>Es ist verboten. Du kommst nicht.</div></div>
+<h3 style="margin-top:14px;color:var(--s)">müssen ↔ sollen</h3>
+<div class="pair"><div><b>Ich muss</b> Deutsch lernen.<br>Es ist notwendig (für mich, für die Situation).</div><div><b>Ich soll</b> Deutsch lernen.<br>Jemand sagt es: der Chef, der Arzt, die Lehrerin.</div></div>
+<h3 style="margin-top:14px;color:var(--d)">dürfen ↔ können</h3>
+<div class="pair"><div><b>Darf ich fragen?</b><br>Ich bitte um Erlaubnis (neutral, höflich).</div><div><b>Kann ich fragen?</b><br>Ist es möglich? (Im Alltag oft ähnlich, aber <i>dürfen</i> ist formeller.)</div></div>
+<h3 style="margin-top:14px;color:var(--o)">möchten ↔ mögen</h3>
+<div class="pair"><div><b>Ich mag Pizza.</b><br>Ich finde Pizza gut (immer).</div><div><b>Ich möchte eine Pizza.</b><br>Ich bestelle jetzt eine Pizza (Wunsch).</div></div>
+</div>
+<h3 style="margin-top:18px">Welches Verb? Frage dich:</h3>
+<div class="card"><ol class="flow">
+<li>Ist es <b>nötig</b> oder Pflicht? → <span class="v" style="--c:var(--m)">müssen</span></li>
+<li>Sagt <b>jemand anderes</b>, dass ich es tun soll? → <span class="v" style="--c:var(--s)">sollen</span></li>
+<li>Erlaubt oder verbietet <b>jemand</b> es? → <span class="v" style="--c:var(--d)">dürfen</span></li>
+<li>Habe ich einen <b>Plan</b> oder einen starken Willen? → <span class="v" style="--c:var(--w)">wollen</span></li>
+<li>Möchte ich <b>höflich</b> etwas haben oder tun? → <span class="v" style="--c:var(--o)">möchten</span></li>
+<li>Ist es <b>möglich</b>, oder habe ich die <b>Fähigkeit</b>? → <span class="v" style="--c:var(--k)">können</span></li></ol></div>
+</section>
+
+<section>
+<h2>4 Satzbau: die Satzklammer</h2>
+<p class="lead">Das Modalverb ist konjugiert. Das zweite Verb steht im <b>Infinitiv am Satzende</b>.</p>
+<div class="card">
+<div class="row"><b>Aussage</b><div class="bk"><span>Wir</span><span class="M">können</span><span>heute</span><span class="V">kommen.</span></div></div>
+<div class="row"><b>W-Frage</b><div class="bk"><span>Wann</span><span class="M">können</span><span>wir uns</span><span class="V">treffen?</span></div></div>
+<div class="row"><b>Ja/Nein-Frage</b><div class="bk"><span class="M">Kannst</span><span>du</span><span>Fahrrad</span><span class="V">fahren?</span></div></div>
+<div class="row"><b>Negation</b><div class="bk"><span>Ich</span><span class="M">kann</span><span>heute <b>nicht</b></span><span class="V">kommen.</span></div></div>
+<div class="row"><b>Mit Zeitangabe vorn</b><div class="bk"><span>Am Sonntag</span><span class="M">dürfen</span><span>die Kinder lange</span><span class="V">schlafen.</span></div></div>
+<div class="row"><b>Trennbares Verb</b><div class="bk"><span>Ich</span><span class="M">muss</span><span>den Termin</span><span class="V">absagen.</span></div></div>
+<div class="row"><b>Ohne zweites Verb</b><div class="bk"><span>Ich</span><span class="M">kann</span><span>Deutsch.</span></div></div>
+</div>
+<div class="note"><b>Merke:</b> <b>nicht</b> steht meistens vor dem Infinitiv (Ich kann heute nicht kommen). <b>kein</b> verneint ein Nomen (Ich habe keine Zeit).</div>
+</section>
+
+<section>
+<h2>5 Übungen</h2>
+<h3>Übung 1: Konjugieren</h3>
+<div class="card" id="e1"></div>
+<h3 style="margin-top:20px">Übung 2: Welches Modalverb passt?</h3>
+<div class="card" id="e2"></div>
+<h3 style="margin-top:20px">Übung 3: Sätze bauen</h3>
+<div class="card" id="e3"></div>
+</section>
+</main>
+<script>
+const V=[{id:'k',inf:'können',f:'kann',m:'Es ist möglich. Ich habe Zeit oder die Fähigkeit.',n:'Es ist nicht möglich. Ich habe keine Zeit.'},
+{id:'m',inf:'müssen',f:'muss',m:'Es ist notwendig. Ich habe keine Wahl.',n:'Es ist nicht nötig. Ich kann kommen, aber ich muss nicht.'},
+{id:'w',inf:'wollen',f:'will',m:'Ich habe den Plan. Ich will es unbedingt.',n:'Ich lehne ab. Ich will nicht.'},
+{id:'o',inf:'möchten',f:'möchte',m:'Ich wünsche es mir. Höflich und freundlich.',n:'Ich wünsche es nicht. (höfliche Absage)'},
+{id:'d',inf:'dürfen',f:'darf',m:'Jemand erlaubt es mir.',n:'Es ist verboten. Jemand erlaubt es nicht.'},
+{id:'s',inf:'sollen',f:'soll',m:'Jemand anderes sagt: „Komm!“ (Auftrag)',n:'Jemand anderes sagt: „Komm nicht!“'}];
+const $=s=>document.querySelector(s);
+let cur=0;
+function hero(){const v=V[cur],neg=$('#neg').checked,h=$('#hero');
+h.className='card hero '+v.id;
+$('#sent').innerHTML='Ich <span class="v">'+v.f+'</span> heute '+(neg?'nicht ':'')+'kommen.';
+$('#mean').textContent=neg?v.n:v.m;
+document.querySelectorAll('#chips .chip').forEach((b,i)=>b.setAttribute('aria-pressed',i===cur))}
+V.forEach((v,i)=>{const b=document.createElement('button');b.className='chip '+v.id;b.textContent=v.inf;b.setAttribute('aria-pressed','false');
+b.onclick=()=>{cur=i;hero()};$('#chips').appendChild(b)});
+$('#neg').onchange=hero;hero();
+$('#th').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme==='dark';r.setAttribute('data-theme',d?'light':'dark')};
+const norm=s=>s.trim().toLowerCase();
+function wrap(el,items,build,check){
+ el.innerHTML='';const qs=items.map((it,i)=>{const q=document.createElement('div');q.className='q';
+  q.innerHTML='<span class="n">'+(i+1)+'</span><div></div><div class="fb"></div>';build(q.children[1],it);el.appendChild(q);return q});
+ const a=document.createElement('div');a.className='act';a.innerHTML='<button class="btn">Prüfen</button><button class="btn sec">Neu starten</button><span class="score"></span>';
+ el.appendChild(a);
+ a.children[0].onclick=()=>{let ok=0;items.forEach((it,i)=>{if(check(qs[i],it))ok++});a.children[2].textContent=ok+' von '+items.length+' richtig'};
+ a.children[1].onclick=()=>wrap(el,items,build,check)}
+const E1=[['Ich ___ (können) gut schwimmen.','kann'],['Du ___ (müssen) heute lernen.','musst'],['Er ___ (wollen) Arzt werden.','will'],
+['Wir ___ (dürfen) hier parken.','dürfen'],['Ihr ___ (sollen) leise sein.','sollt'],['Ich ___ (möchten) einen Tee, bitte.','möchte'],
+['Sie ___ (können) sehr gut Spanisch. (sie = Singular)','kann'],['Ihr ___ (müssen) pünktlich sein.','müsst']];
+wrap($('#e1'),E1,(d,it)=>{const p=it[0].split('___');d.innerHTML=p[0]+'<input type="text" autocomplete="off" aria-label="Lösung">'+p[1]},
+(q,it)=>{const i=q.querySelector('input'),f=q.querySelector('.fb'),ok=norm(i.value)===it[1];i.className=ok?'ok':'bad';
+ f.textContent=ok?'Richtig.':'Richtig ist: '+it[1];f.style.color=ok?'var(--ok)':'var(--bad)';return ok});
+const E2=[['Der Chef sagt: „Du ___ um 8 Uhr da sein.“','sollen','Jemand anderes gibt den Auftrag.'],
+['Für die Reise ___ ich einen Pass haben. Das ist Pflicht.','müssen','Pflicht = müssen.'],
+['„___ ich hier sitzen?“ fragt Lara höflich.','dürfen','Sie fragt nach der Erlaubnis.'],
+['Im Café sage ich: „Ich ___ einen Kaffee, bitte.“','möchten','Höflicher Wunsch.'],
+['Mein Bruder ___ sehr gut Schach spielen. Er hat viel geübt.','können','Fähigkeit.'],
+['Ich habe einen Plan: Ich ___ nächstes Jahr in Berlin studieren.','wollen','Plan und Wille.'],
+['Im Museum ___ man nicht fotografieren. Das ist verboten.','dürfen','nicht dürfen = verboten.'],
+['Es ist nicht nötig. Du ___ nicht kommen.','müssen','nicht müssen = nicht nötig.']];
+wrap($('#e2'),E2,(d,it)=>{d.innerHTML=it[0].replace('___','<b>___</b>')+'<div class="mini"></div>';const m=d.querySelector('.mini');
+ V.forEach(v=>{const b=document.createElement('button');b.textContent=v.inf;b.onclick=()=>{m.querySelectorAll('button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');d.dataset.a=v.inf};m.appendChild(b)})},
+(q,it)=>{const d=q.children[1],f=q.querySelector('.fb'),ok=d.dataset.a===it[1];
+ d.querySelectorAll('button').forEach(b=>{b.classList.remove('good','wrong');if(b.textContent===it[1])b.classList.add('good');else if(b.classList.contains('sel'))b.classList.add('wrong')});
+ f.textContent=ok?'Richtig. '+it[2]:(d.dataset.a?'Nicht ganz. ':'Wähle ein Verb. ')+'Richtig ist: '+it[1]+'. '+it[2];f.style.color=ok?'var(--ok)':'var(--bad)';return ok});
+const E3=[['Wann','können','wir','uns','treffen?'],['Ich','muss','heute','arbeiten.'],['Kannst','du','Fahrrad','fahren?'],['Am Sonntag','dürfen','die Kinder','lange','schlafen.']];
+const sh=a=>{const b=a.slice();do{b.sort(()=>Math.random()-.5)}while(b.join()===a.join());return b};
+wrap($('#e3'),E3,(d,it)=>{d.innerHTML='<div class="mini pool"></div><div class="bk out" style="min-height:2em"></div>';
+ const pool=d.querySelector('.pool'),out=d.querySelector('.out');d._pick=[];
+ sh(it).forEach(w=>{const b=document.createElement('button');b.textContent=w;b.onclick=()=>{b.disabled=true;d._pick.push(w);const s=document.createElement('span');s.textContent=w;out.appendChild(s)};pool.appendChild(b)});
+ const r=document.createElement('button');r.textContent='Zurücksetzen';r.className='btn sec';r.style.padding='2px 10px';r.onclick=()=>{d._pick=[];out.innerHTML='';pool.querySelectorAll('button').forEach(x=>x.disabled=false)};d.appendChild(r)},
+(q,it)=>{const d=q.children[1],f=q.querySelector('.fb'),ok=d._pick.join(' ')===it.join(' ');
+ f.textContent=ok?'Richtig.':'Richtig ist: '+it.join(' ');f.style.color=ok?'var(--ok)':'var(--bad)';return ok});
+</script>
+</body>
+</html>

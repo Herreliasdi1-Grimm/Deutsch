@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Die Zahlen auf Deutsch – A1 | Herr Elias</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F8FC;--card:#fff;--ink:#16243A;--mute:#5B6B82;--acc:#2457D6;--hi:#FFC93C;--ok:#1F8A5B;--bad:#C0392B;--line:#D9E1EE;--c:#C77700;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1726;--card:#18233A;--ink:#EEF3FB;--mute:#9DB0CC;--acc:#7DA2FF;--ok:#52D39A;--bad:#FF8A7A;--line:#2B3A57;--c:#FFB84D}}
+:root[data-theme="dark"]{--bg:#0F1726;--card:#18233A;--ink:#EEF3FB;--mute:#9DB0CC;--acc:#7DA2FF;--ok:#52D39A;--bad:#FF8A7A;--line:#2B3A57;--c:#FFB84D}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Nunito",system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{height:6px;background:var(--line)}.bar i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+main{flex:1;position:relative;min-height:0}
+.slide{position:absolute;inset:0;display:none;padding:3vh 6vw;overflow-y:auto;flex-direction:column}
+.slide.on{display:flex}.slide>:first-child{margin-top:auto}.slide>:last-child{margin-bottom:auto}
+h1{font-size:clamp(2.2rem,7vw,5rem);margin:0 0 .3em;font-weight:900;line-height:1.05}
+h2{font-size:clamp(1.5rem,4vw,2.7rem);margin:0 0 .4em;font-weight:900}
+p,li{font-size:clamp(1.05rem,2.2vw,1.6rem);line-height:1.5;margin:.3em 0}
+.mute{color:var(--mute)}
+.tag{display:inline-block;background:var(--hi);color:#16243A;font-weight:900;padding:.15em .7em;border-radius:99px;font-size:clamp(.95rem,1.8vw,1.3rem);margin-bottom:.8em;align-self:flex-start}
+.tag.ex{background:var(--acc);color:var(--bg)}
+.grid{display:grid;gap:clamp(8px,1.2vw,14px);grid-template-columns:repeat(auto-fill,minmax(clamp(120px,15vw,190px),1fr))}
+.n{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.45em .5em;text-align:center;cursor:pointer}
+.n b{display:block;font-size:clamp(1.7rem,4vw,3rem);color:var(--acc);line-height:1}
+.n span{font-size:clamp(.95rem,2vw,1.5rem);font-weight:700}
+.n.w{border-color:var(--hi);border-width:3px}
+.build{display:flex;flex-wrap:wrap;gap:.35em;align-items:center;font-size:clamp(1.15rem,3.2vw,2.3rem);font-weight:900;margin:.3em 0}
+.a{color:var(--acc)}.b{color:var(--ok)}.c{color:var(--c)}
+.row{display:flex;gap:1em;flex-wrap:wrap}
+.box{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:.6em 1em;flex:1 1 260px}
+.box p{margin:.25em 0}
+.bad{text-decoration:line-through;color:var(--mute)}.good{color:var(--ok);font-weight:900}
+.seg{display:flex;gap:8px;flex-wrap:wrap;margin:.2em 0 .6em}
+button{font:inherit;cursor:pointer}
+.seg button,.act button,.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:10px;padding:.3em .9em;font-weight:700;font-size:clamp(.95rem,1.8vw,1.2rem)}
+.seg button.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.q{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.4em .8em;margin:.35em 0;display:flex;align-items:center;gap:.8em;flex-wrap:wrap}
+.q .p{font-size:clamp(1.05rem,2.3vw,1.7rem);font-weight:700;min-width:6.5em}
+.q input{font:inherit;font-size:clamp(1rem,2vw,1.4rem);flex:1 1 180px;min-width:0;padding:.25em .6em;border:2px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.q .r{font-weight:900;font-size:clamp(1rem,2vw,1.35rem)}
+.q.ok{border-color:var(--ok)}.q.no{border-color:var(--bad)}.q.ok .r{color:var(--ok)}.q.no .r{color:var(--bad)}
+.act{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:.6em}
+.act .go{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.sc{font-weight:900;font-size:clamp(1.1rem,2.2vw,1.6rem)}
+.mc{background:var(--card);border:2px solid var(--line);border-radius:12px;padding:.4em .8em;margin:.35em 0}
+.mc .p{font-weight:700;font-size:clamp(1.05rem,2.2vw,1.5rem);margin:0 0 .3em}
+.mc .opts{display:flex;gap:8px;flex-wrap:wrap}
+.opt.ok{border-color:var(--ok);color:var(--ok)}.opt.no{border-color:var(--bad);color:var(--bad)}
+.mc .fb{font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--mute);margin:.2em 0 0;min-height:1.2em}
+nav{display:flex;justify-content:space-between;align-items:center;padding:10px 4vw;padding-bottom:max(10px,env(safe-area-inset-bottom,0px));gap:12px}
+nav button{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:.5em 1.2em;font-weight:700;font-size:1.1rem}
+nav button:disabled{opacity:.35;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+#cnt{color:var(--mute);font-weight:700}
+</style>
+</head>
+<body>
+<div class="bar"><i id="pg"></i></div>
+<main>
+
+<section class="slide on">
+  <span class="tag">A1</span>
+  <h1>Die Zahlen auf Deutsch</h1>
+  <p class="mute">Zählen, schreiben, hören, rechnen – von 0 bis 999 und ein bisschen mehr.</p>
+  <div class="row">
+    <div class="box"><p><b>Du lernst:</b></p><p>Zahlen 0–100 sicher sagen</p><p>Zahlen bis 999 bilden</p><p>Zahlen schreiben (Punkt und Komma)</p></div>
+    <div class="box"><p><b>Du übst:</b></p><p>Zahl → Wort, Wort → Zahl</p><p>Hören und Rechnen</p><p>Alter, Telefon, Preise</p></div>
+  </div>
+  <p class="mute">Tipp: Klicke auf eine Zahlenkarte – du hörst die Aussprache.</p>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Die Zahlen von 0 bis 10</h2>
+  <div class="grid">
+    <div class="n"><b>0</b><span>null</span></div><div class="n"><b>1</b><span>eins</span></div>
+    <div class="n"><b>2</b><span>zwei</span></div><div class="n"><b>3</b><span>drei</span></div>
+    <div class="n"><b>4</b><span>vier</span></div><div class="n"><b>5</b><span>fünf</span></div>
+    <div class="n"><b>6</b><span>sechs</span></div><div class="n"><b>7</b><span>sieben</span></div>
+    <div class="n"><b>8</b><span>acht</span></div><div class="n"><b>9</b><span>neun</span></div>
+    <div class="n"><b>10</b><span>zehn</span></div>
+  </div>
+  <p class="mute">Achtung: „zwei“ und „drei“ – nicht verwechseln. „sechs“ und „sieben“ beginnen beide mit s.</p>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Übung 1</span><h2>Zahl → Wort (0–10 und mehr)</h2>
+  <p class="mute">Schreibe die Zahl als Wort. ä = ae, ö = oe, ü = ue, ß = ss ist erlaubt.</p>
+  <div class="ex" data-t="w"></div>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Die Zahlen von 11 bis 20</h2>
+  <div class="grid">
+    <div class="n w"><b>11</b><span>elf</span></div><div class="n w"><b>12</b><span>zwölf</span></div>
+    <div class="n"><b>13</b><span>dreizehn</span></div><div class="n"><b>14</b><span>vierzehn</span></div>
+    <div class="n"><b>15</b><span>fünfzehn</span></div><div class="n"><b>16</b><span>sechzehn</span></div>
+    <div class="n"><b>17</b><span>siebzehn</span></div><div class="n"><b>18</b><span>achtzehn</span></div>
+    <div class="n"><b>19</b><span>neunzehn</span></div><div class="n"><b>20</b><span>zwanzig</span></div>
+  </div>
+  <div class="row" style="margin-top:.8em">
+    <div class="box"><p><b>Regel:</b> 13–19 = Einer + <span class="c">zehn</span></p><p>Gelb = Sonderformen (elf, zwölf)</p></div>
+    <div class="box"><p><b>Achtung:</b></p><p>6 → 16: <span class="bad">sechszehn</span> <span class="good">sechzehn</span></p><p>7 → 17: <span class="bad">siebenzehn</span> <span class="good">siebzehn</span></p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Von 21 bis 99: erst die Eins, dann die Zehn</h2>
+  <p>Wir sagen die Zahlen „rückwärts“ – in einem Wort:</p>
+  <div class="build"><span class="a">ein</span>+<span class="b">und</span>+<span class="c">zwanzig</span>= 21</div>
+  <div class="build"><span class="a">vier</span>+<span class="b">und</span>+<span class="c">dreißig</span>= 34</div>
+  <div class="build"><span class="a">sieben</span>+<span class="b">und</span>+<span class="c">fünfzig</span>= 57</div>
+  <div class="build"><span class="a">acht</span>+<span class="b">und</span>+<span class="c">sechzig</span>= 68</div>
+  <div class="build"><span class="a">neun</span>+<span class="b">und</span>+<span class="c">neunzig</span>= 99</div>
+  <p class="mute">Bei 21, 31, 41 … heißt es „ein“, nicht „eins“: einundzwanzig.</p>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Die Zehnerzahlen</h2>
+  <div class="grid">
+    <div class="n"><b>20</b><span>zwanzig</span></div><div class="n w"><b>30</b><span>dreißig</span></div>
+    <div class="n"><b>40</b><span>vierzig</span></div><div class="n"><b>50</b><span>fünfzig</span></div>
+    <div class="n w"><b>60</b><span>sechzig</span></div><div class="n w"><b>70</b><span>siebzig</span></div>
+    <div class="n"><b>80</b><span>achtzig</span></div><div class="n"><b>90</b><span>neunzig</span></div>
+    <div class="n"><b>100</b><span>hundert</span></div>
+  </div>
+  <div class="row" style="margin-top:.8em">
+    <div class="box"><span class="bad">dreizig</span> → <span class="good">dreißig</span></div>
+    <div class="box"><span class="bad">sechszig</span> → <span class="good">sechzig</span></div>
+    <div class="box"><span class="bad">siebenzig</span> → <span class="good">siebzig</span></div>
+  </div>
+  <p class="mute">Aussprache: -zig am Ende klingt wie „-zich“ (zwanzig, vierzig).</p>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Übung 2</span><h2>Wort → Zahl</h2>
+  <p class="mute">Schreibe die Zahl mit Ziffern.</p>
+  <div class="ex" data-t="z"></div>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Übung 3</span><h2>Welche Schreibweise ist richtig?</h2>
+  <div id="mc"></div>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Von 100 bis 999</h2>
+  <div class="build"><span class="a">ein</span><span class="b">hundert</span>= 100</div>
+  <div class="build"><span class="a">drei</span><span class="b">hundert</span><span class="c">vierzig</span>= 340</div>
+  <div class="build"><span class="a">ein</span><span class="b">hundert</span><span class="a">fünf</span>und<span class="c">zwanzig</span>= 125</div>
+  <div class="build"><span class="a">neun</span><span class="b">hundert</span><span class="a">neun</span>und<span class="c">neunzig</span>= 999</div>
+  <div class="row">
+    <div class="box"><p><b>Regel:</b> Hunderter + hundert + (Rest)</p><p>Alles in einem Wort.</p></div>
+    <div class="box"><p><b>Achtung:</b> kein „und“ nach hundert</p><p><span class="bad">dreihundertundvierzig</span></p><p><span class="good">dreihundertvierzig</span></p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Tausend, Jahreszahlen, Punkt und Komma</h2>
+  <div class="row">
+    <div class="box"><p>1.000 = tausend</p><p>2.000 = zweitausend</p><p>10.000 = zehntausend</p><p>100.000 = hunderttausend</p></div>
+    <div class="box"><p><b>Jahre:</b></p><p>1990 = neunzehnhundertneunzig</p><p>2026 = zweitausendsechsundzwanzig</p></div>
+    <div class="box"><p><b>Schreibweise (D):</b></p><p>1.000 → Punkt = Tausender</p><p>2,5 → Komma = Dezimal</p><p class="mute">In England ist es umgekehrt.</p></div>
+  </div>
+  <p class="mute">1 bis 10 schreiben wir im Text oft als Wort, ab 11 meistens mit Ziffern.</p>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Übung 4</span><h2>Hören und schreiben</h2>
+  <p class="mute">Klicke auf 🔊, höre die Zahl und schreibe sie mit Ziffern.</p>
+  <div class="ex" data-t="h"></div>
+</section>
+
+<section class="slide">
+  <span class="tag">Erklärung</span><h2>Rechnen auf Deutsch</h2>
+  <div class="row">
+    <div class="box"><p>+ = <b>plus</b></p><p>− = <b>minus</b></p><p>= = <b>ist</b> / <b>gleich</b></p></div>
+    <div class="box"><p>Was ist drei plus zwei?</p><p class="good">Drei plus zwei ist fünf.</p><p>Was ist neun minus vier?</p><p class="good">Neun minus vier ist gleich fünf.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Übung 5</span><h2>Rechnen – antworte mit einem Wort</h2>
+  <div class="ex" data-t="m"></div>
+</section>
+
+<section class="slide">
+  <span class="tag">Alltag</span><h2>Zahlen im Alltag</h2>
+  <div class="row">
+    <div class="box"><p><b>Alter</b></p><p>Wie alt bist du?</p><p class="good">Ich bin fünfundzwanzig Jahre alt.</p></div>
+    <div class="box"><p><b>Telefonnummer</b></p><p>0151 2345 678</p><p class="good">null – eins – fünf – eins – zwei – drei – vier – fünf …</p><p class="mute">Telefonnummern sagen wir Ziffer für Ziffer.</p></div>
+    <div class="box"><p><b>Preis</b></p><p>12,50 €</p><p class="good">zwölf Euro fünfzig</p></div>
+    <div class="box"><p><b>Adresse</b></p><p>Hauptstraße 47</p><p class="good">Hauptstraße siebenundvierzig</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Sprechen</span><h2>Partnerarbeit</h2>
+  <div class="box"><p><b>1.</b> Zählt abwechselnd von 0 bis 20. Dann: 10, 20, 30 … bis 100.</p>
+  <p><b>2.</b> A fragt: „Wie alt bist du?“ B antwortet mit einem ganzen Satz. Dann tauschen.</p>
+  <p><b>3.</b> A diktiert eine Telefonnummer, B schreibt sie auf. Dann kontrollieren.</p>
+  <p><b>4.</b> A: „Wie viel kostet das?“ B nennt einen Preis (z. B. 8,90 €). A sagt ihn nach.</p>
+  <p><b>5.</b> Zahlen-Diktat: A sagt fünf Zahlen zwischen 21 und 99. B schreibt mit Ziffern.</p>
+  <p><b>6.</b> Rechenduell: A stellt eine Aufgabe (plus/minus), B antwortet im Satz.</p></div>
+</section>
+
+<section class="slide">
+  <span class="tag ex">Abschlusstest</span><h2>10 gemischte Aufgaben</h2>
+  <p class="mute">Zahl → Wort, Wort → Zahl und Rechnen. Zahlen bis 999.</p>
+  <div class="ex" data-t="q"></div>
+</section>
+
+</main>
+<nav>
+  <button id="prev" type="button">Zurück</button>
+  <span id="cnt"></span>
+  <button id="next" type="button">Weiter</button>
+</nav>
+<script>
+(function(){
+var O=["null","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf","dreizehn","vierzehn","fünfzehn","sechzehn","siebzehn","achtzehn","neunzehn"];
+var T=["","","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+function w100(n){if(n<20)return O[n];var u=n%10,t=Math.floor(n/10);return u?(u==1?"ein":O[u])+"und"+T[t]:T[t]}
+function w(n){var h=Math.floor(n/100),r=n%100;if(!h)return w100(n);return (h==1?"ein":O[h])+"hundert"+(r?(r==1?"eins":w100(r)):"")}
+function nm(s){return s.toLowerCase().replace(/ß/g,"ss").replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/[^a-z0-9]/g,"")}
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+var LV={w:{"0–20":[0,20],"21–99":[21,99],"100–999":[100,999]},z:{"0–20":[0,20],"21–99":[21,99],"100–999":[100,999]},h:{"0–20":[0,20],"21–99":[21,99],"100–999":[100,999]},m:{"bis 10":10,"bis 20":20,"bis 100":100},q:{"0–999":[0,999]}};
+function acc(n){var a=[nm(w(n))];if(n>=100&&n<200)a.push(nm(w(n).replace(/^einhundert/,"hundert")));return a}
+function item(t,lv){
+ var r=LV[t][lv],n,a,b,x;
+ if(t=="q")t=["w","z","m"][R(0,2)],r=t=="m"?100:[0,999];
+ if(t=="m"){x=R(0,1);if(x){a=R(1,r);b=R(0,a)}else{a=R(0,r);b=R(0,r-a)}n=x?a-b:a+b;
+  return{p:"Was ist "+a+(x?" − ":" + ")+b+"?",a:acc(n),s:w(n)}}
+ n=R(r[0],r[1]);
+ if(t=="w")return{p:String(n),a:acc(n),s:w(n)};
+ if(t=="z")return{p:w(n),a:[String(n)],s:String(n)};
+ return{p:"🔊",a:[String(n)],s:String(n),say:String(n)};
+}
+[].forEach.call(document.querySelectorAll(".ex"),function(el){
+ var t=el.dataset.t,keys=Object.keys(LV[t]),lv=keys[0],N=t=="q"?10:6,rows=[];
+ var seg=document.createElement("div");seg.className="seg";
+ var box=document.createElement("div"),act=document.createElement("div");act.className="act";
+ var go=document.createElement("button");go.className="go";go.textContent="Prüfen";
+ var nw=document.createElement("button");nw.textContent="Neue Aufgaben";
+ var sc=document.createElement("span");sc.className="sc";
+ act.appendChild(go);act.appendChild(nw);act.appendChild(sc);
+ if(keys.length>1)keys.forEach(function(k){var b=document.createElement("button");b.textContent=k;b.type="button";if(k==lv)b.className="on";b.onclick=function(){lv=k;[].forEach.call(seg.children,function(c){c.className=c==b?"on":""});make()};seg.appendChild(b)});
+ function make(){box.innerHTML="";sc.textContent="";rows=[];
+  for(var i=0;i<N;i++){(function(it){
+   var d=document.createElement("div");d.className="q";
+   var p=document.createElement("span");p.className="p";
+   if(it.say){var sb=document.createElement("button");sb.type="button";sb.textContent="🔊 Anhören";sb.className="opt";sb.onclick=function(){say(it.say)};p.appendChild(sb)}else p.textContent=it.p;
+   var inp=document.createElement("input");inp.type="text";inp.autocomplete="off";inp.autocapitalize="off";inp.spellcheck=false;
+   inp.addEventListener("keydown",function(e){if(e.key=="Enter"){e.preventDefault();check()}e.stopPropagation()});
+   var r=document.createElement("b");r.className="r";
+   d.appendChild(p);d.appendChild(inp);d.appendChild(r);box.appendChild(d);rows.push({it:it,d:d,i:inp,r:r});
+  })(item(t,lv))}}
+ function check(){var ok=0;rows.forEach(function(o){var v=nm(o.i.value),good=o.it.a.indexOf(v)>-1;if(good)ok++;
+  o.d.className="q "+(good?"ok":"no");o.r.textContent=good?"✓":"✗ "+o.it.s});
+  sc.textContent=ok+" / "+N+(ok==N?" – super! 🎉":"")}
+ go.onclick=check;nw.onclick=make;
+ if(keys.length>1)el.appendChild(seg);el.appendChild(box);el.appendChild(act);make();
+});
+var MC=[["30","dreizig","dreißig","dreisig",1,"dreißig – mit ß"],["60","sechszig","sechzig","sechsig",1,"sechzig – ohne s"],["70","siebenzig","siebzig","siebtzig",1,"siebzig – ohne -en"],["16","sechszehn","sechzehn","sechtzehn",1,"sechzehn – ohne s"],["17","siebenzehn","siebzehn","sibzehn",1,"siebzehn – ohne -en"],["21","einundzwanzig","zwanzigein","einzwanzig",0,"ein + und + zwanzig"],["12","zwölf","zweizehn","zwölve",0,"zwölf ist eine Sonderform"],["99","neunneunzig","neunundneunzig","neunzigneun",1,"neun + und + neunzig"],["340","dreihundertundvierzig","dreihundertvierzig","dreihundert vierzig",1,"kein „und“ nach hundert, ein Wort"],["1.000 in Deutschland","1,000","1.000","1 000",1,"Punkt = Tausender in Deutschland"]];
+var mc=document.getElementById("mc");
+MC.forEach(function(q){var d=document.createElement("div");d.className="mc";
+ var p=document.createElement("p");p.className="p";p.textContent=q[0]+" = ?";
+ var os=document.createElement("div");os.className="opts";var fb=document.createElement("p");fb.className="fb";
+ [1,2,3].forEach(function(k,j){var b=document.createElement("button");b.type="button";b.className="opt";b.textContent=q[k];
+  b.onclick=function(){var good=j==q[4];b.className="opt "+(good?"ok":"no");fb.textContent=good?"✓ "+q[5]:"✗ Versuche es noch einmal."};os.appendChild(b)});
+ d.appendChild(p);d.appendChild(os);d.appendChild(fb);mc.appendChild(d)});
+[].forEach.call(document.querySelectorAll(".n"),function(c){c.onclick=function(){say(c.querySelector("span").textContent)}});
+var s=[].slice.call(document.querySelectorAll(".slide")),i=0;
+var pg=document.getElementById("pg"),cnt=document.getElementById("cnt"),p=document.getElementById("prev"),n=document.getElementById("next");
+function go(k){i=Math.max(0,Math.min(s.length-1,k));
+ s.forEach(function(e,j){e.classList.toggle("on",j===i)});
+ pg.style.width=((i+1)/s.length*100)+"%";cnt.textContent=(i+1)+" / "+s.length;
+ p.disabled=i===0;n.disabled=i===s.length-1;
+ try{history.replaceState(null,"","#s"+(i+1))}catch(e){}}
+p.onclick=function(){go(i-1)};n.onclick=function(){go(i+1)};
+document.addEventListener("keydown",function(e){
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(i+1)}
+ if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(i-1)}});
+var m=/^#s(\d+)$/.exec(location.hash);go(m?parseInt(m[1],10)-1:0);
+})();
+</script>
+</body>
+</html>

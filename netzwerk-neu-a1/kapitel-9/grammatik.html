@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kapitel 9 Grammatik | Herr Elias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1826);--ink:light-dark(#16243a,#e9eef5);--soft:light-dark(#5a6b82,#9fb0c6);--navy:#1F3A5F;--turk:#1BA3A8;--kor:#F2715A;--panel:light-dark(#eef7f8,#16263b);--line:light-dark(#d5e0ea,#2a3d57);--ok:light-dark(#e3f5ea,#163a28);--bad:light-dark(#fde8e3,#4a2219);--wall:light-dark(#e8f4f5,#1a2c44);--floor:light-dark(#d9c3a3,#5b4632)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.4vw,46px);font-weight:700}
+h2{font-size:clamp(26px,3vw,34px);font-weight:700;color:var(--navy)}
+:root[data-theme=dark] h2{color:#8fd3d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h2{color:#8fd3d6}}
+h3{font-size:19px;margin:22px 0 8px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#fff}
+.top p{color:#cfe0ef;margin:8px 0 0;max-width:60ch}
+.stage{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);margin-top:22px;align-items:stretch}
+.room{background:var(--wall);border-radius:16px;overflow:hidden;min-height:300px;position:relative}
+.room svg{display:block;width:100%;height:100%}
+.ctrl{background:#fff1;border:1px solid #ffffff2a;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px}
+.lbl{font-size:14px;color:#cfe0ef}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid #ffffff55;background:transparent;color:#fff;cursor:pointer}
+.chip:hover{background:#ffffff1a}
+.chip[aria-pressed=true]{background:var(--turk);border-color:var(--turk)}
+.chip:disabled{opacity:.35;cursor:not-allowed}
+.chip:focus-visible,.opt:focus-visible,.btn:focus-visible,.tile:focus-visible{outline:3px solid var(--kor);outline-offset:2px}
+.say{background:#fff;color:#16243a;border-radius:12px;padding:14px 16px}
+.say .q{font-size:14px;color:#5a6b82}
+.say .s{font-size:clamp(19px,2.2vw,24px);font-weight:600;line-height:1.3}
+.c{color:var(--kor);font-weight:700}
+.rule{font-size:14px;color:#cfe0ef}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg)}
+nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:999px;font-size:15px;border:1px solid var(--line)}
+nav.scroll a:hover{border-color:var(--turk)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+section{border-bottom:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:16px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{background:var(--navy);color:#fff;text-align:left;font-weight:600}
+th,td{padding:8px 10px;border:1px solid var(--line);vertical-align:top}
+.box{background:var(--panel);border-left:5px solid var(--turk);border-radius:8px;padding:12px 16px;margin:14px 0}
+.box.warn{border-color:var(--kor)}
+.box b:first-child{display:block;margin-bottom:4px}
+.ex{background:var(--panel);border-radius:14px;padding:18px;margin-top:8px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-weight:700;color:var(--turk);white-space:nowrap}
+.item{padding:12px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.sent{margin-bottom:8px}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2px solid var(--soft);text-align:center;font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{font:inherit;font-size:15px;min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--turk)}
+.opt.ok{background:var(--ok);border-color:#2e9b5b}
+.opt.no{background:var(--bad);border-color:var(--kor)}
+.opt:disabled{cursor:default}
+.why{font-size:14px;color:var(--soft);margin-top:6px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:10px;border:0;background:var(--navy);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.tile{font:inherit;font-size:15px;min-height:44px;padding:6px 14px;border-radius:8px;border:1px solid var(--turk);background:var(--bg);color:var(--ink);cursor:pointer}
+.tile:disabled{opacity:.3}
+.built{min-height:48px;border:2px dashed var(--line);border-radius:10px;padding:10px 12px;font-weight:600}
+.built.ok{border-color:#2e9b5b;background:var(--ok)}.built.no{border-color:var(--kor);background:var(--bad)}
+.total{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.bar{flex:1 1 200px;height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--turk);transition:width .4s}
+footer{padding:24px max(5vw,16px);color:var(--soft);font-size:14px}
+@keyframes drop{0%{transform:translateY(-26px)}60%{transform:translateY(3px)}100%{transform:none}}
+.ball{animation:drop .45s ease-out}
+@media(prefers-reduced-motion:reduce){.ball{animation:none}.bar i{transition:none}}
+@media(max-width:820px){.stage,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.room{min-height:220px}}
+</style>
+</head>
+<body>
+<header class="top band">
+  <div class="wrap">
+    <h1>Kapitel 9 · Meine Wohnung: Grammatik</h1>
+    <p>Netzwerk neu A1 · sein + Adjektiv · in + Akkusativ · Wechselpräpositionen mit Dativ</p>
+    <div class="stage">
+      <div class="room"><svg id="scene" viewBox="0 0 800 420" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Zimmer mit Ball"></svg></div>
+      <div class="ctrl">
+        <div><div class="lbl">1. Frage</div><div class="row" id="mode"></div></div>
+        <div><div class="lbl">2. Möbelstück</div><div class="row" id="objs"></div></div>
+        <div><div class="lbl">3. Präposition</div><div class="row" id="preps"></div></div>
+        <div class="say" aria-live="polite"><div class="q" id="q"></div><div class="s" id="s"></div></div>
+        <div class="rule" id="rule"></div>
+      </div>
+    </div>
+  </div>
+</header>
+<nav class="scroll" aria-label="Abschnitte">
+  <a href="#sein">1 · sein + Adjektiv</a><a href="#akk">2 · in + Akkusativ</a><a href="#dativ">3 · Wechselpräpositionen + Dativ</a><a href="#wowohin">4 · Wo oder Wohin?</a><a href="#test">Abschlusstest</a>
+</nav>
+
+<section id="sein" class="band"><div class="wrap">
+  <h2>1 · Eine Wohnung beschreiben: sein + Adjektiv</h2>
+  <div class="two">
+    <div>
+      <p>Ein <b>Adjektiv</b> beschreibt etwas: <i>groß, hell, alt …</i> Mit <b>sein</b> steht das Adjektiv am Ende. Es hat <b>keine Endung</b>.</p>
+      <div class="scroll"><table>
+        <tr><th>Subjekt</th><th>sein</th><th>(sehr / zu / nicht)</th><th>Adjektiv</th></tr>
+        <tr><td>Die Küche</td><td>ist</td><td>sehr</td><td class="c">hell.</td></tr>
+        <tr><td>Das Bad</td><td>ist</td><td>zu</td><td class="c">klein.</td></tr>
+        <tr><td>Der Flur</td><td>ist</td><td>nicht</td><td class="c">dunkel.</td></tr>
+        <tr><td>Die Möbel</td><td>sind</td><td></td><td class="c">neu.</td></tr>
+      </table></div>
+      <div class="box"><b>Merke</b>Die Wohnung ist <span class="c">groß</span>. Nicht: <s>große</s>. Adjektive schreibt man klein.</div>
+      <div class="box warn"><b>Achtung: zu</b><i>Die Wohnung ist <b>sehr</b> groß.</i> (gut) – <i>Die Wohnung ist <b>zu</b> klein.</i> (ein Problem!)</div>
+      <h3>Gegenteile</h3>
+      <p>groß ↔ klein · alt ↔ neu · hell ↔ dunkel · billig ↔ teuer · schön ↔ hässlich · gemütlich ↔ ungemütlich</p>
+    </div>
+    <div>
+      <div class="ex" id="ex-sein"></div>
+      <div class="ex" id="ex-build"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="akk" class="band"><div class="wrap">
+  <h2>2 · Die Einrichtung planen: in + Akkusativ</h2>
+  <div class="two">
+    <div>
+      <p>Frage <b>Wohin?</b> = Bewegung zu einem Ziel → <b>in + Akkusativ</b>.<br><i>Carla will den Computer <span class="c">in die</span> Küche stellen.</i></p>
+      <div class="scroll"><table>
+        <tr><th>Nominativ</th><th>Wohin? (bestimmt)</th><th>Wohin? (unbestimmt)</th></tr>
+        <tr><td>der Flur</td><td>in <span class="c">den</span> Flur</td><td>in <span class="c">einen</span> Flur</td></tr>
+        <tr><td>die Küche</td><td>in <span class="c">die</span> Küche</td><td>in <span class="c">eine</span> Küche</td></tr>
+        <tr><td>das Bad</td><td>in das = <span class="c">ins</span> Bad</td><td>in <span class="c">ein</span> Bad</td></tr>
+        <tr><td>die Zimmer (Pl.)</td><td>in <span class="c">die</span> Zimmer</td><td>–</td></tr>
+      </table></div>
+      <div class="box"><b>Merke</b>Nur maskulin ändert sich: der → <span class="c">den</span>. Und: in + das = <span class="c">ins</span>.</div>
+      <h3>Verben mit Wohin?</h3>
+      <p><b>stellen</b> · <b>legen</b> · <b>hängen</b> · <b>gehen</b> · <b>(um)ziehen</b> · <b>kommen</b><br><i>Der Schreibtisch kommt ins Arbeitszimmer. Wir ziehen in eine neue Wohnung.</i></p>
+    </div>
+    <div><div class="ex" id="ex-akk"></div></div>
+  </div>
+</div></section>
+
+<section id="dativ" class="band"><div class="wrap">
+  <h2>3 · Wo ist das? Wechselpräpositionen + Dativ</h2>
+  <div class="two">
+    <div>
+      <p><b>an · auf · hinter · in · neben · über · unter · vor · zwischen</b><br>Frage <b>Wo?</b> = Position, keine Bewegung → <b>Dativ</b>. Probiere es oben im Zimmer aus.</p>
+      <div class="scroll"><table>
+        <tr><th>Nominativ</th><th>Wo? (bestimmt)</th><th>Wo? (unbestimmt)</th></tr>
+        <tr><td>der Tisch</td><td>auf <span class="c">dem</span> Tisch</td><td>auf <span class="c">einem</span> Tisch</td></tr>
+        <tr><td>die Wand</td><td>an <span class="c">der</span> Wand</td><td>an <span class="c">einer</span> Wand</td></tr>
+        <tr><td>das Sofa</td><td>neben <span class="c">dem</span> Sofa</td><td>neben <span class="c">einem</span> Sofa</td></tr>
+        <tr><td>die Regale (Pl.)</td><td>in <span class="c">den</span> Regale<span class="c">n</span></td><td>in Regale<span class="c">n</span></td></tr>
+      </table></div>
+      <div class="box"><b>Merke</b>der → dem · die → der · das → dem · Plural → den + n<br>Kurzformen: in + dem = <span class="c">im</span> · an + dem = <span class="c">am</span></div>
+      <h3>Verben mit Wo?</h3>
+      <p><b>stehen</b> (Schrank, Lampe) · <b>liegen</b> (Teppich, Buch) · <b>hängen</b> (Bild) · <b>sitzen</b> · <b>sein</b><br><i>Das Bild hängt über dem Fernseher. Der Teppich liegt vor dem Sofa.</i></p>
+    </div>
+    <div><div class="ex" id="ex-dat"></div></div>
+  </div>
+</div></section>
+
+<section id="wowohin" class="band"><div class="wrap">
+  <h2>4 · Wo oder Wohin?</h2>
+  <div class="two">
+    <div>
+      <div class="scroll"><table>
+        <tr><th>Wo? → Dativ</th><th>Wohin? → Akkusativ</th></tr>
+        <tr><td>Ich bin <b>in der</b> Küche.</td><td>Ich gehe <b>in die</b> Küche.</td></tr>
+        <tr><td>Das Sofa <b>steht im</b> Wohnzimmer.</td><td>Wir <b>stellen</b> das Sofa <b>ins</b> Wohnzimmer.</td></tr>
+        <tr><td>Die Kleidung <b>hängt im</b> Schrank.</td><td>Ich <b>hänge</b> die Kleidung <b>in den</b> Schrank.</td></tr>
+      </table></div>
+      <div class="box"><b>Tipp</b><b>stehen</b> (Wo?) ↔ <b>stellen</b> (Wohin?) · <b>liegen</b> (Wo?) ↔ <b>legen</b> (Wohin?)</div>
+      <div class="box warn"><b>zu Hause – nach Hause</b>Ich bin <b>zu Hause</b>. (Wo?) · Ich gehe <b>nach Hause</b>. (Wohin?)</div>
+    </div>
+    <div><div class="ex" id="ex-wo"></div></div>
+  </div>
+</div></section>
+
+<section id="test" class="band"><div class="wrap">
+  <h2>Abschlusstest</h2>
+  <p>10 gemischte Aufgaben. Wie viele schaffst du?</p>
+  <div class="ex" id="ex-test"></div>
+</div></section>
+<footer><div class="wrap">Herr Elias · Lernmaterial zu Netzwerk neu A1, Kapitel 9 „Meine Wohnung“</div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const OBJ={schrank:{n:"Schrank",g:"m",top:130},regal:{n:"Regal",g:"n",top:140},wanne:{n:"Badewanne",g:"f",top:200}};
+const PREPS=["an","auf","hinter","in","neben","über","unter","vor","zwischen"];
+const st={o:"schrank",p:"auf",m:"wo"};
+const FLOOR=360,R=22;
+const art=(g,c)=>c==="dat"?{m:"dem",f:"der",n:"dem"}[g]:{m:"den",f:"die",n:"das"}[g];
+function phrase(){
+  const o=OBJ[st.o];
+  if(st.m==="wohin"){const a=art(o.g,"akk");return a==="das"?`<span class="c">ins</span> ${o.n}`:`in <span class="c">${a}</span> ${o.n}`}
+  const a=art(o.g,"dat");
+  if(st.p==="in"&&a==="dem")return `<span class="c">im</span> ${o.n}`;
+  if(st.p==="an"&&a==="dem")return `<span class="c">am</span> ${o.n}`;
+  if(st.p==="zwischen")return `zwischen <span class="c">${a}</span> ${o.n} und <span class="c">der</span> Lampe`;
+  return `${st.p} <span class="c">${a}</span> ${o.n}`;
+}
+function ballPos(){
+  const t=OBJ[st.o].top;
+  if(st.m==="wohin")return {x:400,y:st.o==="schrank"?268:st.o==="regal"?208:205,back:st.o==="wanne"};
+  return ({auf:{x:400,y:t-R},unter:{x:400,y:FLOOR-R},über:{x:400,y:t-95},neben:{x:230,y:FLOOR-R},an:{x:500+R,y:(t+290)/2},vor:{x:400,y:388,r:30},hinter:{x:445,y:t-8,back:1,pale:1},zwischen:{x:557,y:FLOOR-R},
+    in:{x:400,y:st.o==="schrank"?268:st.o==="regal"?208:205,back:st.o==="wanne"}})[st.p];
+}
+function objSvg(){
+  const wood="#c4955f",dark="#8a6239";
+  const legs=(y)=>[310,482].map(x=>`<rect x="${x}" y="${y}" width="10" height="${FLOOR-y}" fill="${dark}"/>`).join("");
+  if(st.o==="schrank")return legs(290)+`<rect x="300" y="130" width="200" height="160" rx="6" fill="${wood}" stroke="${dark}" stroke-width="4"/><rect x="316" y="146" width="168" height="128" fill="#5e4027"/><line x1="316" y1="210" x2="484" y2="210" stroke="${dark}" stroke-width="4"/>`;
+  if(st.o==="regal")return legs(290)+`<rect x="300" y="140" width="200" height="150" fill="#6d4c2f"/>`+[140,230,290].map(y=>`<rect x="300" y="${y-6}" width="200" height="10" fill="${wood}"/>`).join("")+`<rect x="300" y="140" width="10" height="150" fill="${wood}"/><rect x="490" y="140" width="10" height="150" fill="${wood}"/><rect x="330" y="190" width="14" height="40" fill="#1BA3A8"/><rect x="348" y="196" width="12" height="34" fill="#F2715A"/><rect x="452" y="250" width="16" height="34" fill="#1F3A5F"/>`;
+  return `<path d="M318 290 l-8 70 h18 l4 -70 z M482 290 l8 70 h-18 l-4 -70 z" fill="#9aa7b4"/><path d="M290 200 h220 v20 q0 70 -60 70 h-100 q-60 0 -60 -70 z" fill="#f4f7fa" stroke="#9aa7b4" stroke-width="4"/><rect x="284" y="194" width="232" height="12" rx="6" fill="#dfe6ee" stroke="#9aa7b4" stroke-width="3"/>`;
+}
+function ball(p){const r=p.r||R;return `<g class="ball"><ellipse cx="${p.x}" cy="${p.y+r}" rx="${r*.8}" ry="5" fill="#0002"/><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${p.pale?"#f6b3a5":"#F2715A"}" stroke="#b54a33" stroke-width="3"/><path d="M${p.x-r+5} ${p.y-4} q${r-5} 12 ${2*r-10} 0" stroke="#fff8" stroke-width="3" fill="none"/></g>`}
+function draw(){
+  const p=ballPos();
+  const lamp=`<rect x="616" y="170" width="8" height="186" fill="#1F3A5F"/><ellipse cx="620" cy="358" rx="30" ry="7" fill="#1F3A5F"/><path d="M586 170 h68 l-12 -50 h-44 z" fill="#FDD835" stroke="#c9a400" stroke-width="3"/>`;
+  const scene=`<rect width="800" height="${FLOOR}" fill="var(--wall)"/><rect y="${FLOOR}" width="800" height="${420-FLOOR}" fill="var(--floor)"/><rect x="150" y="70" width="100" height="80" fill="#fff" stroke="#1F3A5F" stroke-width="5"/><line x1="200" y1="70" x2="200" y2="150" stroke="#1F3A5F" stroke-width="4"/>`;
+  $("scene").innerHTML=scene+lamp+(p.back?ball(p):"")+objSvg()+(p.back?"":ball(p));
+  const o=OBJ[st.o];
+  $("q").textContent=st.m==="wo"?"Wo ist der Ball?":"Wohin lege ich den Ball?";
+  $("s").innerHTML=st.m==="wo"?`Der Ball ist ${phrase()}.`:`Ich lege den Ball ${phrase()}.`;
+  $("rule").textContent=st.m==="wo"?`Wo? → Dativ: ${{m:"der → dem",f:"die → der",n:"das → dem"}[o.g]} (${o.g==="m"?"der":o.g==="f"?"die":"das"} ${o.n})`:`Wohin? → Akkusativ: ${{m:"der → den",f:"die → die",n:"in + das → ins"}[o.g]}. In Kapitel 9 lernst du Wohin? nur mit „in“.`;
+  renderCtrl();
+}
+function chips(id,list,key){
+  $(id).innerHTML=list.map(([v,t,dis])=>`<button class="chip" data-k="${key}" data-v="${v}" aria-pressed="${st[key]===v}" ${dis?"disabled":""}>${t}</button>`).join("");
+}
+function renderCtrl(){
+  chips("mode",[["wo","Wo? (Dativ)"],["wohin","Wohin? (Akkusativ)"]],"m");
+  chips("objs",Object.entries(OBJ).map(([k,o])=>[k,`${o.g==="m"?"der":o.g==="f"?"die":"das"} ${o.n}`]),"o");
+  chips("preps",PREPS.map(p=>[p,p,st.m==="wohin"&&p!=="in"]),"p");
+}
+document.querySelector(".ctrl").addEventListener("click",e=>{const b=e.target.closest(".chip");if(!b||b.disabled)return;st[b.dataset.k]=b.dataset.v;if(st.m==="wohin")st.p="in";draw()});
+draw();
+
+const score={};
+function updateTotal(){const ids=Object.keys(score);const ok=ids.reduce((a,k)=>a+score[k].ok,0),n=ids.reduce((a,k)=>a+score[k].n,0);const t=score["ex-test"];if(t){$("tbar").style.width=(t.ok/t.n*100)+"%";$("tsc").textContent=`${t.ok} / ${t.n} richtig`}}
+function choiceEx(id,title,intro,items){
+  score[id]={ok:0,n:items.length,done:0};
+  const el=$(id);
+  el.innerHTML=`<div class="exhead"><h3 style="margin:0">${title}</h3><span class="score" id="${id}-sc">0 / ${items.length}</span></div><p class="why" style="margin:4px 0 6px">${intro}</p>`+
+   (id==="ex-test"?`<div class="total"><div class="bar"><i id="tbar"></i></div><b id="tsc">0 / ${items.length} richtig</b></div>`:"")+
+   items.map((it,i)=>`<div class="item" data-i="${i}"><div class="sent">${i+1}. ${it.s.replace("___",'<span class="gap">?</span>')}</div><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div><div class="why" hidden></div></div>`).join("")+
+   `<p style="margin:14px 0 0"><button class="btn ghost" data-reset>Nochmal von vorn</button></p>`;
+  el.addEventListener("click",e=>{
+    if(e.target.matches("[data-reset]")){choiceEx(id,title,intro,items);updateTotal();return}
+    const b=e.target.closest(".opt");if(!b||b.disabled)return;
+    const row=b.closest(".item"),it=items[+row.dataset.i],j=+b.dataset.j,good=j===it.a;
+    row.querySelectorAll(".opt").forEach((x,k)=>{x.disabled=true;if(k===it.a)x.classList.add("ok")});
+    if(!good)b.classList.add("no");
+    row.querySelector(".gap").textContent=it.o[it.a];
+    const w=row.querySelector(".why");w.hidden=false;w.textContent=(good?"✓ Richtig. ":"✗ Richtig ist: "+it.o[it.a]+". ")+(it.w||"");
+    if(good)score[id].ok++;
+    $(id+"-sc").textContent=`${score[id].ok} / ${items.length}`;updateTotal();
+  });
+}
+choiceEx("ex-sein","Übung 1 · Welche Form ist richtig?","Klicke auf die richtige Antwort.",[
+ {s:"Das Wohnzimmer ist ___.",o:["groß","große","großes"],a:0,w:"Nach sein: keine Endung."},
+ {s:"Die Möbel ___ sehr alt.",o:["ist","sind","bin"],a:1,w:"die Möbel = Plural → sind."},
+ {s:"Wir sind fünf Personen. Die Wohnung ist ___ klein.",o:["sehr","zu","nicht"],a:1,w:"zu = ein Problem."},
+ {s:"Der Flur ist nicht hell. Er ist ___.",o:["dunkel","teuer","neu"],a:0,w:"hell ↔ dunkel."},
+ {s:"Die Küche ist ___.",o:["Gemütlich","gemütlich","gemütliche"],a:1,w:"Adjektive klein und ohne Endung."},
+ {s:"Wie ___ ist die Wohnung? – 80 Quadratmeter.",o:["groß","viel","teuer"],a:0,w:"Wie groß …? fragt nach der Größe."},
+]);
+{
+ const S=[["Die","Küche","ist","sehr","hell."],["Das","Bad","ist","zu","klein."],["Ist","die","Miete","teuer?"],["Der","Balkon","ist","nicht","groß."]];
+ let k=0,used=[],picked=[];
+ const el=$("ex-build");
+ function shuf(a){return a.map((w,i)=>[w,i]).sort((x,y)=>((x[1]*7+k*3)%5)-((y[1]*7+k*3)%5)||x[1]-y[1])}
+ function r(){const sh=shuf(S[k]);el.innerHTML=`<div class="exhead"><h3 style="margin:0">Übung 2 · Sätze bauen</h3><span class="score">${k+1} / ${S.length}</span></div><p class="why" style="margin:4px 0 6px">Klicke die Wörter in der richtigen Reihenfolge.</p><div class="built" id="bl" aria-live="polite">${picked.join(" ")||"&nbsp;"}</div><div class="tiles">${sh.map(([w,i])=>`<button class="tile" data-i="${i}" ${used.includes(i)?"disabled":""}>${w}</button>`).join("")}</div><div class="row"><button class="btn ghost" data-a="undo">Zurück</button><button class="btn" data-a="next" ${picked.length<S[k].length?"disabled":""}>${k<S.length-1?"Nächster Satz":"Von vorn"}</button></div>`;
+  if(picked.length===S[k].length){const ok=picked.join(" ")===S[k].join(" ");const b=$("bl");b.classList.add(ok?"ok":"no");if(!ok)b.insertAdjacentHTML("beforeend",`<div class="why">Richtig: ${S[k].join(" ")}</div>`)}}
+ el.addEventListener("click",e=>{const t=e.target.closest(".tile");if(t){used.push(+t.dataset.i);picked.push(S[k][+t.dataset.i]);r();return}
+  const a=e.target.closest("[data-a]");if(!a)return;if(a.dataset.a==="undo"){used.pop();picked.pop()}else{k=(k+1)%S.length;used=[];picked=[]}r()});
+ r();
+}
+choiceEx("ex-akk","Übung 3 · in den, in die oder ins?","Wohin kommen die Möbel?",[
+ {s:"Ich stelle das Sofa ___ Wohnzimmer.",o:["in den","in die","ins"],a:2,w:"das Wohnzimmer → ins"},
+ {s:"Wir stellen den Herd ___ Küche.",o:["in den","in die","ins"],a:1,w:"die Küche → in die"},
+ {s:"Die Schuhe kommen ___ Flur.",o:["in den","in die","ins"],a:0,w:"der Flur → in den"},
+ {s:"Ich hänge die Jacke ___ Schrank.",o:["in den","in die","ins"],a:0,w:"der Schrank → in den"},
+ {s:"Der Schreibtisch kommt ___ Arbeitszimmer.",o:["in den","in die","ins"],a:2,w:"das Arbeitszimmer → ins"},
+ {s:"Lena zieht ___ neue Wohnung.",o:["in einen","in eine","in ein"],a:1,w:"die Wohnung → in eine"},
+ {s:"Wir tragen die Waschmaschine ___ Bad.",o:["in den","in die","ins"],a:2,w:"das Bad → ins"},
+ {s:"Die Kinder laufen ___ Garten.",o:["in den","in die","ins"],a:0,w:"der Garten → in den"},
+]);
+choiceEx("ex-dat","Übung 4 · dem, der oder den?","Wo ist das? Ergänze den Dativ.",[
+ {s:"Die Lampe steht neben ___ Sessel.",o:["dem","der","den"],a:0,w:"der Sessel → dem"},
+ {s:"Das Regal steht an ___ Wand.",o:["dem","der","den"],a:1,w:"die Wand → der"},
+ {s:"Die Katze schläft unter ___ Bett.",o:["dem","der","den"],a:0,w:"das Bett → dem"},
+ {s:"Das Bild hängt über ___ Sofa.",o:["dem","der","den"],a:0,w:"das Sofa → dem"},
+ {s:"Die Bücher liegen in ___ Regalen.",o:["dem","der","den"],a:2,w:"Plural → den + n"},
+ {s:"Die Pflanze steht vor ___ Tür.",o:["dem","der","den"],a:1,w:"die Tür → der"},
+ {s:"Der Teppich liegt zwischen ___ Sofa und dem Tisch.",o:["dem","der","den"],a:0,w:"das Sofa → dem"},
+ {s:"Die Milch ist ___ Kühlschrank.",o:["im","in der","in den"],a:0,w:"der Kühlschrank: in + dem = im"},
+ {s:"Die Kinder sitzen ___ Tisch.",o:["am","an der","an den"],a:0,w:"der Tisch: an + dem = am"},
+ {s:"Das Fahrrad steht hinter ___ Haus.",o:["dem","der","den"],a:0,w:"das Haus → dem"},
+]);
+choiceEx("ex-wo","Übung 5 · Wo oder Wohin?","Erst fragen: Wo? (Dativ) oder Wohin? (Akkusativ)",[
+ {s:"Ich bin ___ Küche.",o:["in der","in die"],a:0,w:"sein = Wo? → Dativ"},
+ {s:"Ich gehe ___ Küche.",o:["in der","in die"],a:1,w:"gehen = Wohin? → Akkusativ"},
+ {s:"Der Fernseher steht ___ Wohnzimmer.",o:["im","ins"],a:0,w:"stehen = Wo?"},
+ {s:"Wir stellen den Fernseher ___ Wohnzimmer.",o:["im","ins"],a:1,w:"stellen = Wohin?"},
+ {s:"Ich lege das Handy ___ Schrank.",o:["im","in den"],a:1,w:"legen = Wohin?"},
+ {s:"Das Handy liegt ___ Schrank.",o:["im","in den"],a:0,w:"liegen = Wo?"},
+ {s:"Nach dem Kurs gehe ich ___.",o:["zu Hause","nach Hause"],a:1,w:"Wohin? → nach Hause"},
+ {s:"Am Sonntag bin ich ___.",o:["zu Hause","nach Hause"],a:0,w:"Wo? → zu Hause"},
+]);
+choiceEx("ex-test","Gemischter Test","Alle Themen aus Kapitel 9.",[
+ {s:"Die Wohnung ist hell und ___.",o:["gemütlich","gemütliche","Gemütlich"],a:0,w:"Nach sein: keine Endung."},
+ {s:"Das Bild hängt ___ dem Fernseher.",o:["über","unter","in"],a:0,w:"Das Bild ist oben → über."},
+ {s:"Wir stellen den Kühlschrank ___ Küche.",o:["in der","in die","im"],a:1,w:"stellen = Wohin? → in die"},
+ {s:"Der Kühlschrank steht ___ Küche.",o:["in der","in die","ins"],a:0,w:"stehen = Wo? → in der"},
+ {s:"Die Lampe steht neben ___ Sofa.",o:["das","dem","den"],a:1,w:"Wo? → Dativ: das → dem"},
+ {s:"Die Möbel ___ neu.",o:["ist","sind"],a:1,w:"Plural → sind"},
+ {s:"Der Teppich liegt ___ dem Sofa.",o:["vor","nach","zu"],a:0,w:"vor ist eine Wechselpräposition."},
+ {s:"Der Computer kommt ___ Arbeitszimmer.",o:["im","ins","in den"],a:1,w:"Wohin? das Arbeitszimmer → ins"},
+ {s:"Wir sind 4 Personen. 30 m² sind ___ klein.",o:["sehr","zu"],a:1,w:"zu = ein Problem"},
+ {s:"Die Kleidung hängt ___ Schrank.",o:["im","ins"],a:0,w:"hängen hier = Wo? → im"},
+]);
+updateTotal();
+}
+</script>
+</body>
+</html>

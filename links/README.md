@@ -2,11 +2,25 @@
 
 ## Netzwerk neu A1
 
+### Allgemein (für alle Kapitel)
+
+| Seite | Link | Für wen |
+|---|---|---|
+| Modalverben im Überblick | https://herreliasdi1-grimm.github.io/Deutsch/netzwerk-neu-a1/allgemein/modalverben.html | Lernende + Unterricht |
+| Die deutschen Zahlen (0–100.000) | https://herreliasdi1-grimm.github.io/Deutsch/netzwerk-neu-a1/allgemein/zahlen.html | Lernende + Unterricht |
+| Die Zahlen auf Deutsch (A1, 0–999) | https://herreliasdi1-grimm.github.io/Deutsch/netzwerk-neu-a1/allgemein/zahlen-a1.html | Lernende + Unterricht |
+
 ### Kapitel 4 – Guten Appetit!
 
 | Seite | Link | Für wen |
 |---|---|---|
 | Der Akkusativ | https://herreliasdi1-grimm.github.io/Deutsch/netzwerk-neu-a1/kapitel-4/akkusativ.html | Lernende + Unterricht |
+
+### Kapitel 9 – Meine Wohnung
+
+| Seite | Link | Für wen |
+|---|---|---|
+| Grammatik | https://herreliasdi1-grimm.github.io/Deutsch/netzwerk-neu-a1/kapitel-9/grammatik.html | Lernende + Unterricht |
 
 ## Netzwerk neu A2
 
