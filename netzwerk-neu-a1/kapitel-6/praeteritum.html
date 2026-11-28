@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Präteritum | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Präteritum</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Das Präteritum</h1>
+<p class="big"><i>„Was war früher anders?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 regelmäßig</h3>Ich lernte Deutsch. (Stamm + -te)</div>
+<div class="card mu"><h3>🔹 unregelmäßig</h3>Er ging nach Hause. (neuer Stamm)</div>
+<div class="card w"><h3>🔹 Modalverben</h3>Wir konnten nicht kommen. (konnte, musste, wollte …)</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>erklären, wann man das Präteritum benutzt.</li><li>das Präteritum regelmäßiger Verben bilden (lernte, arbeitete).</li><li>wichtige unregelmäßige Verben und die Modalverben im Präteritum nennen.</li><li>Sätze im Präteritum richtig bauen.</li></ul>
+<h2>Einstiegsfrage: Wo warst du gestern?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich war gestern zu Hause.</div><div class="rv">Ich war gestern im Park.</div><div class="rv">Ich war gestern bei Freunden.</div><div class="rv">Ich war gestern in der Schule.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Stelle die Frage zuerst mündlich. Die Lernenden kennen „war“ schon aus dem Alltag. Frage nach: „Und du? Wo warst du gestern?“ Typischer Fehler: „Ich bin gestern zu Hause“ (Präsens) oder „Ich habe gestern zu Hause gewesen“. Notiere „war“ an der Tafel. Übergang: „Heute lernen wir die Vergangenheit mit nur einem Wort: dem Präteritum.“</div></details></section>
+
+<section class="s"><h2>Was ist das Präteritum?</h2>
+<p>Das Präteritum (auch Imperfekt) und das Perfekt sprechen über die Vergangenheit. Das Perfekt benutzt man meistens beim Sprechen. Das Präteritum steht oft in Texten: Zeitung, Nachrichten, Geschichten, Märchen.</p>
+<div class="g">
+<div class="card">Heute lerne ich Deutsch.<br><small>Präsens: jetzt</small></div>
+<div class="card k">Damals <span class="m">lernte</span> ich in Berlin <span class="v">Deutsch</span>.<br><small>Präteritum: Vergangenheit, oft in Texten</small></div>
+<div class="card mu">Gestern habe ich Deutsch gelernt.<br><small>Perfekt: Vergangenheit, oft beim Sprechen</small></div>
+<div class="card w">Es <span class="m">war</span> einmal ein <span class="v">König</span>.<br><small>Geschichten und Märchen: Präteritum</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Damals</th><th>lernte</th><th>ich in Berlin Deutsch.</th></tr><tr><td>Zeitangabe</td><td class="d">Verb im Präteritum (Position 2)</td><td class="d">Subjekt und Ergänzung</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich lernete Deutsch.</span> → <span class="good">Ich lernte Deutsch.</span><br>Regelmäßige Verben: Stamm + -te, ohne zusätzliches -e-.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Zeige die vier Karten nebeneinander und frage: „Welche Zeit ist das? Wann benutzt man sie?“ Wichtig: Perfekt und Präteritum erzählen dasselbe, nur der Gebrauch ist anders. Die Verben „sein“, „haben“ und die Modalverben benutzt man auch beim Sprechen im Präteritum. „du“ und „ihr“ kommen im Präteritum selten vor, weil man dann meist das Perfekt sagt. Typische Fehler: „lernete“, „ich habe war“. Übergang: „Wie sehen die Formen aus?“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>lernen</th><th>arbeiten</th></tr>
+<tr><td>ich</td><td>lernte</td><td class="d">arbeitete</td></tr><tr><td>du</td><td>lerntest</td><td class="d">arbeitetest</td></tr><tr><td>er/sie/es</td><td>lernte</td><td class="d">arbeitete</td></tr>
+<tr><td>wir</td><td>lernten</td><td class="d">arbeiteten</td></tr><tr><td>ihr</td><td>lerntet</td><td class="d">arbeitetet</td></tr><tr><td>sie/Sie</td><td>lernten</td><td class="d">arbeiteten</td></tr></table>
+<ul><li>Regelmäßige Verben: Verbstamm + -te, -test, -te, -ten, -tet, -ten.</li><li>Endet der Stamm auf -t oder -d (arbeiten, warten, reden), steht ein -e- vor der Endung.</li><li>ich und er/sie/es haben immer dieselbe Form (bei allen Verben).</li><li>du und ihr benutzt man im Präteritum selten. Beim Sprechen sagt man dann meist das Perfekt.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Tabelle im Chor sprechen. Frage: „Welche Formen sind gleich?“ (ich/er) Typische Fehler: „lernete“ (falsches -e-), „arbeitte“ (fehlendes -e-), „ich lernten“. Die Tabs zeigen vier Verbtypen: regelmäßig, mit -e-, unregelmäßig und Modalverb. Hinweis: „du“ und „ihr“ sind formal richtig, aber im Alltag selten. Übergang: „Jetzt schauen wir jede Gruppe genauer an.“</div></details></section>
+
+<section class="s"><h2>Regelmäßige Verben</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Damals lernte ich in Berlin Deutsch.</li><li class="hl">Der Junge lernte auf der Schule Französisch.</li><li class="hl">Damals arbeitete ich in Berlin.</li><li class="hl">Die Frauen antworteten ihnen nicht.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Verbstamm + -te. Endet der Stamm auf -t oder -d (auch atmen, rechnen), steht ein -e- dazwischen: arbeitete, atmete, rechnete.</p></div></div>
+<h3>Sprechen: Was machtest du früher?</h3><p>Als Kind spielte ich … | Früher wohnte ich … | Gestern arbeitete ich …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Schreibe an die Tafel: lernen → lern- + -te. arbeiten → arbeit- + -e- + -te. Frage: „Warum steht bei ‚arbeiten‘ ein -e-?“ (Sonst kann man es schlecht sprechen.) Die Regel gilt auch für Verben mit Stamm auf -m oder -n nach Konsonant (atmen, rechnen). Ausnahme: Verben auf -ln und -rn (zittern, klingeln) bekommen kein -e-. Das genügt für A2. Typischer Fehler: „lernete“. Übergang: „Jetzt kommen die unregelmäßigen Verben.“</div></details></section>
+
+<section class="s"><h2>Unregelmäßige Verben</h2>
+<div class="g"><div class="card mu"><ul><li class="hl">Wir waren gestern im Kino.</li><li class="hl">Ich hatte gestern keine Zeit.</li><li class="hl">Er ging nach Hause.</li><li class="hl">Der Zug fuhr pünktlich ab.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Unregelmäßige Verben haben oft einen neuen Stamm: gehen → ging. Die Endung -te fehlt. Diese Verben muss man lernen.</p></div></div>
+<table><tr><th>Infinitiv</th><th>ich / er, sie, es</th><th>du</th><th>wir / sie, Sie</th><th>ihr</th></tr>
+<tr><td>sein</td><td class="d">war</td><td>warst</td><td>waren</td><td>wart</td></tr><tr><td>haben</td><td class="d">hatte</td><td>hattest</td><td>hatten</td><td>hattet</td></tr><tr><td>werden</td><td class="d">wurde</td><td>wurdest</td><td>wurden</td><td>wurdet</td></tr>
+<tr><td>wissen</td><td class="d">wusste</td><td>wusstest</td><td>wussten</td><td>wusstet</td></tr><tr><td>denken</td><td class="d">dachte</td><td>dachtest</td><td>dachten</td><td>dachtet</td></tr><tr><td>gehen</td><td class="d">ging</td><td>gingst</td><td>gingen</td><td>gingt</td></tr>
+<tr><td>fahren</td><td class="d">fuhr</td><td>fuhrst</td><td>fuhren</td><td>fuhrt</td></tr><tr><td>bringen</td><td class="d">brachte</td><td>brachtest</td><td>brachten</td><td>brachtet</td></tr><tr><td>lassen</td><td class="d">ließ</td><td>ließest</td><td>ließen</td><td>ließt</td></tr></table>
+<h3>Sprechen: Wo warst du? Was hattest du?</h3><p>Gestern war ich … | Gestern hatte ich … | Letztes Jahr fuhr ich …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. „sein“, „haben“ und „werden“ sind die wichtigsten Formen, weil man sie auch beim Sprechen im Präteritum benutzt. Lass die Lernenden die Tabelle zuerst abdecken und die Formen aus dem Gedächtnis nennen. Hinweis: Bei „lassen“ lautet die du-Form „ließest“ (in manchen Listen steht auch „ließt“). „gehen“ und „fahren“ kennen die Lernenden aus dem Perfekt. Trennbare Verben: „Der Zug fuhr ab.“ Das Präfix steht am Ende. Typische Fehler: „gehte“, „fahrte“, „bringte“. Übergang: „Die Modalverben sind ganz ähnlich.“</div></details></section>
+
+<section class="s"><h2>Modalverben im Präteritum</h2>
+<div class="g"><div class="card w"><ul><li class="hl">Die Kinder durften gestern ins Kino gehen.</li><li class="hl">Die Arbeiter konnten wegen des Wetters nicht arbeiten.</li><li class="hl">Viele Schüler wollten keine Hausaufgaben machen.</li><li class="hl">Peter wollte nie zur Schule gehen.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Modalverb im Präteritum: Stamm ohne Umlaut + -te (dürfen → durfte). Das zweite Verb steht im Infinitiv am Ende. „möchten“ wird im Präteritum zu „wollten“.</p></div></div>
+<table><tr><th>Infinitiv</th><th>ich / er, sie, es</th><th>du</th><th>wir / sie, Sie</th><th>ihr</th></tr>
+<tr><td>dürfen</td><td class="d">durfte</td><td>durftest</td><td>durften</td><td>durftet</td></tr><tr><td>können</td><td class="d">konnte</td><td>konntest</td><td>konnten</td><td>konntet</td></tr><tr><td>mögen</td><td class="d">mochte</td><td>mochtest</td><td>mochten</td><td>mochtet</td></tr>
+<tr><td>möchten</td><td class="d">wollte</td><td>wolltest</td><td>wollten</td><td>wolltet</td></tr><tr><td>müssen</td><td class="d">musste</td><td>musstest</td><td>mussten</td><td>musstet</td></tr><tr><td>sollen</td><td class="d">sollte</td><td>solltest</td><td>sollten</td><td>solltet</td></tr><tr><td>wollen</td><td class="d">wollte</td><td>wolltest</td><td>wollten</td><td>wolltet</td></tr></table>
+<h3>Sprechen: Was musstest du, wolltest du, konntest du?</h3><p>Als Kind wollte ich … | Gestern musste ich … | Früher konnte ich nicht …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Zeige: dürfen → durfte, können → konnte, müssen → musste (der Umlaut fällt weg). Das Perfekt der Modalverben ist kompliziert. Deshalb sagt man auch beim Sprechen oft das Präteritum. „möchten“ hat kein eigenes Präteritum: Man benutzt „wollte“. Typische Fehler: „dürfte“, „könnte“, „müsste“ (das ist Konjunktiv II), „ich wollten“. Übergang: „Wir vergleichen alle Formen.“</div></details></section>
+
+<section class="s"><h2>Die Varianten im Vergleich</h2>
+<table><tr><th>Form</th><th>Bedeutung</th><th>Beispielsatz</th></tr>
+<tr><td>regelmäßig</td><td>Stamm + -te</td><td>Wir lernten viel.</td></tr><tr><td>mit -e-</td><td>Stamm auf -t/-d: -ete</td><td>Er arbeitete lange.</td></tr><tr><td>unregelmäßig</td><td>neuer Stamm</td><td>Er ging nach Hause.</td></tr><tr><td>Modalverben</td><td>ohne Umlaut + -te</td><td>Sie konnte nicht kommen.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Gestern habe ich Deutsch gelernt.<br><small>Perfekt: oft beim Sprechen</small></div><div class="card mu">Damals lernte ich in Berlin Deutsch.<br><small>Präteritum: oft in Texten und Nachrichten</small></div><div class="card w">Gestern war ich im Kino.<br><small>war, hatte und Modalverben: Präteritum auch beim Sprechen</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Lass die Lernenden bei jedem Satz erst die Gruppe nennen (regelmäßig, unregelmäßig, Modalverb) und dann die Form bilden. Frage: „Welche Verben benutzt man auch beim Sprechen im Präteritum?“ Antwort: sein, haben und die Modalverben. Übergang: „Jetzt schauen wir auf den Satzbau.“</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>Das Verb im Präteritum steht auf Position 2. Bei Modalverben steht das zweite Verb im Infinitiv am Ende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Die Kinder</td><td class="d">durften</td><td>gestern Abend mit ihren Freunden ins Kino</td><td class="d">gehen.</td></tr>
+<tr><td>Die Arbeiter</td><td class="d">konnten</td><td>wegen des schlechten Wetters nicht</td><td class="d">arbeiten.</td></tr>
+<tr><td>Peter</td><td class="d">wollte</td><td>als kleiner Junge nie zur Schule</td><td class="d">gehen.</td></tr>
+<tr><td>Der Zug</td><td class="d">fuhr</td><td>pünktlich</td><td class="d">ab.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Sätze mit Wortkarten legen. Frage: „Welches Wort steht auf Position 2? Welches Wort steht am Ende?“ Typische Fehler: Verb auf Position 3 („Gestern ich lernte“), falsche Verbform („gehte“), Infinitiv nicht am Ende, Präsens statt Präteritum. Die Zeile „Der Zug fuhr pünktlich ab“ wiederholt die trennbaren Verben. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle die richtige Form</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Formen ergänzen</h3><p>Schreibe das Verb im Präteritum.</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Kontextlücken</h3><p>Lies den Kontext und schreibe das Verb im Präteritum.</p><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Sätze umformen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten (Auswahl). Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Bei Übung C und E gibt es mehrere richtige Lösungen (z. B. Zeitangabe am Anfang). Typische Fehler: falsche Endung bei „du“ und „ihr“, fehlendes -e- bei arbeiten/warten, Umlaut bei Modalverben. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wo warst du gestern Abend?</b><div class="rv">Ich war gestern Abend bei Freunden.</div></div>
+<div class="card"><b>2. Hattest du gestern Zeit?</b><div class="rv">Nein, ich hatte keine Zeit.</div></div>
+<div class="card"><b>3. Was wolltest du als Kind werden?</b><div class="rv">Ich wollte Arzt werden.</div></div>
+<div class="card"><b>4. Was musstest du gestern machen?</b><div class="rv">Ich musste arbeiten.</div></div>
+<div class="card"><b>5. Was konntest du als Kind schon gut?</b><div class="rv">Ich konnte schon gut schwimmen.</div></div>
+<div class="card"><b>6. Was durftest du als Kind nicht?</b><div class="rv">Ich durfte nicht lange fernsehen.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Als Kind wollte ich …</li><li>Gestern musste ich …</li><li>Früher konnte ich … nicht.</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten, Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf die Formen „war“, „hatte“ und die Modalverben. Lass die Lernenden danach berichten: „Mein Partner war gestern … Er musste …“ Schnelle Paare bearbeiten die Gesprächskarten.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien zu den Formen und zu den unregelmäßigen Verben.</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen oder lasse eine der drei Erklärfolien (Folien 4–6) als Hausaufgabe lesen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>regelmäßig</b> = Stamm + -te (lernte, arbeitete)</div><div class="card mu"><b>unregelmäßig</b> = neuer Stamm (war, hatte, ging, fuhr)</div><div class="card w"><b>Modalverben</b> = ohne Umlaut + -te (durfte, konnte, musste)</div></div>
+<p class="big"><b>ich und er/sie/es haben im Präteritum immer dieselbe Form.</b></p>
+<ul class="big"><li class="hl">Ich lernte Deutsch.</li><li class="hl">Er ging nach Hause.</li><li class="hl">Wir konnten nicht kommen.</li></ul>
+<h3>Was war früher anders als heute?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: Schreibe einen kurzen Text (5 Sätze) über deine Kindheit im Präteritum.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV="lernte lerntest lernten lerntet arbeitete arbeitetest arbeiteten arbeitetet antworteten wartetet war warst waren wart hatte hattest hatten hattet wurde wurdest wurden wurdet wusste wusstest wussten wusstet dachte dachtest dachten dachtet ging gingst gingen gingt fuhr fuhrst fuhren fuhrt brachte brachtest brachten brachtet ließ ließest ließen ließt durfte durftest durften durftet konnte konntest konnten konntet mochte mochtest mochten mochtet musste musstest mussten musstet sollte solltest sollten solltet wollte wolltest wollten wolltet".split(" ");
+const names=["Einstieg und Lernziele","Was ist das Präteritum?","Formen","Regelmäßige Verben","Unregelmäßige Verben","Modalverben","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+const PLAN=[["Einstieg und Lernziele",5,0],["Einführung",5,1],["Formen",10,2],["Erklärung: regelmäßig, unregelmäßig, Modalverben",15,3],["Satzstellung und Übungen",10,7],["Sprechtraining",10,9],["Abschlusstest und Zusammenfassung",5,10]];
+const LB=["regelmäßig: lernen","mit -e-: arbeiten","unregelmäßig: gehen","Modalverb: können"];
+const PX={"ich":["Ich lernte damals in Berlin.","Ich arbeitete früher in einer Bank.","Ich ging gestern ins Kino.","Ich konnte gestern nicht kommen."],"du":["Du lerntest viele Menschen kennen.","Du arbeitetest früher viel.","Du gingst gestern nach Hause.","Du konntest gestern nicht kommen."],"er/sie/es":["Er lernte Französisch.","Sie arbeitete in Berlin.","Er ging zu Fuß.","Sie konnte gut schwimmen."],"wir":["Wir lernten in Afrika viel.","Wir arbeiteten den ganzen Tag.","Wir gingen ins Kino.","Wir konnten nicht schlafen."],"ihr":["Lerntet ihr Spanisch?","Warum wartetet ihr so lange?","Wohin gingt ihr gestern?","Konntet ihr gestern kommen?"],"sie/Sie":["Sie lernten viel für das Leben.","Die Frauen antworteten nicht.","Sie gingen nach Hause.","Sie konnten nicht kommen."]};
+const GK=["Wo warst du gestern Abend?","Hattest du gestern Zeit?","Was wolltest du als Kind werden?","Was musstest du gestern machen?","Was konntest du als Kind schon gut?","Was durftest du als Kind nicht?","Wo warst du letzten Sommer?","Wie war dein Tag gestern?","Was wolltest du gestern machen? Konntest du es?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich ___ gestern Deutsch. (lernen)",["lernte","lernete","lerne"],"lernte","Stamm + -te: ich lernte."),C("Er ___ gestern lange. (arbeiten)",["arbeitte","arbeitete","arbeitet"],"arbeitete","Der Stamm endet auf -t: Zwischen Stamm und Endung steht ein -e-."),T("Wir ___ gestern im Kino. (sein)","waren","wir → waren")],
+ S1:[C("Damals ___ ich in Berlin. (wohnen)",["wohnte","wohnete","wohnten"],"wohnte","ich + Stamm + -te: wohnte."),C("Der Junge ___ Französisch. (lernen)",["lernte","lernten","lerntest"],"lernte","er/sie/es: lernte."),T("Wir ___ in Afrika viel über die Wildnis. (lernen)","lernten","wir → lernten"),T("Die Frauen ___ ihnen nicht. (antworten)","antworteten","Der Stamm endet auf -t: antworteten (mit -e-)."),T("Der Verletzte ___ nur noch schwach. (atmen)","atmete","Der Stamm endet auf -m nach Konsonant: atmete (mit -e-).")],
+ S2:[C("Ich ___ gestern müde. (sein)",["war","waren","wart"],"war","ich → war."),C("Wir ___ gestern keine Zeit. (haben)",["hatte","hatten","hattet"],"hatten","wir → hatten."),T("Der Zug ___ um neun Uhr ab. (abfahren)","fuhr","fahren → fuhr (neuer Stamm)"),T("Wir ___ gestern ins Kino. (gehen)","gingen","gehen → ging → wir gingen"),T("Anna ___ ein Geschenk mit. (mitbringen)","brachte","bringen → brachte")],
+ S3:[C("Die Kinder ___ gestern ins Kino gehen. (dürfen)",["durften","dürften","durfte"],"durften","dürfen → durften (ohne Umlaut)."),C("Peter ___ nie zur Schule gehen. (wollen)",["wollte","wollten","wolltest"],"wollte","Peter = er: wollte."),T("Die Arbeiter ___ wegen des Wetters nicht arbeiten. (können)","konnten","können → konnten"),T("Alle Arbeitnehmer ___ viele Überstunden leisten. (müssen)","mussten","müssen → mussten"),T("Ich ___ als Kind Arzt werden. (möchten)","wollte","möchten → wollte im Präteritum")],
+ V:[C("Welcher Satz ist richtig?",["Damals arbeitete ich in Berlin.","Damals arbeitte ich in Berlin.","Damals arbeit ich in Berlin."],"Damals arbeitete ich in Berlin.","Stamm auf -t: arbeit + e + te."),C("Welcher Satz ist richtig?",["Wir waren gestern im Kino.","Wir wurden gestern im Kino.","Wir war gestern im Kino."],"Wir waren gestern im Kino.","sein → wir waren."),C("Welcher Satz ist richtig?",["Er ging nach Hause.","Er gehte nach Hause.","Er gangen nach Hause."],"Er ging nach Hause.","gehen → ging (neuer Stamm)."),C("Welcher Satz ist richtig?",["Der Junge konnte nicht kommen.","Der Junge konnten nicht kommen.","Der Junge konnt nicht kommen."],"Der Junge konnte nicht kommen.","Der Junge = er: konnte."),C("Welcher Satz steht im Präteritum und ist richtig?",["Peter wollte nie zur Schule gehen.","Peter möchte nie zur Schule gehen.","Peter wolltete nie zur Schule gehen."],"Peter wollte nie zur Schule gehen.","wollen → wollte.")],
+ F:[T("Gestern ich lernte Deutsch.","Gestern lernte ich Deutsch.|Ich lernte gestern Deutsch.","Das Verb steht auf Position 2."),T("Er arbeitte gestern lange.","Er arbeitete gestern lange.","Stamm auf -t: mit -e-."),T("Wir gehten ins Kino.","Wir gingen ins Kino.","gehen → ging → wir gingen."),T("Die Kinder durften ins Kino gingen.","Die Kinder durften ins Kino gehen.","Das zweite Verb steht im Infinitiv am Ende."),T("Ich muss gestern arbeiten.","Ich musste gestern arbeiten.","Für gestern braucht man das Präteritum: musste.")],
+ A:[C("Ich ___ gestern Fußball. (spielen)",["spielte","spielete","spielten"],"spielte","ich + Stamm + -te."),C("Wir ___ am Wochenende. (reisen)",["reisten","reiste","reistet"],"reisten","wir: -ten."),C("Ihr ___ lange auf den Bus. (warten)",["wartetet","wartet","wartetest"],"wartetet","Stamm auf -t: ihr wartetet."),C("Er ___ sein Auto. (kaufen)",["kaufte","kauftet","kaufen"],"kaufte","er + Stamm + -te."),C("Du ___ in Berlin. (wohnen)",["wohnte","wohntest","wohnten"],"wohntest","du: -test."),C("Ich ___ Hunger. (haben)",["hatte","hatten","hattest"],"hatte","ich → hatte."),C("Wir ___ nach Hause. (gehen)",["gingen","gingt","ging"],"gingen","wir → gingen.")],
+ B:[T("Ich ___ gestern Musik. (hören)","hörte","ich → hörte"),T("Du ___ gestern zu Hause. (sein)","warst","du → warst"),T("Er ___ jeden Tag. (arbeiten)","arbeitete","Stamm auf -t: arbeitete"),T("Wir ___ ein Auto. (haben)","hatten","wir → hatten"),T("Ihr ___ nach Berlin. (fahren)","fuhrt","ihr → fuhrt"),T("Sie ___ nach Hause. (gehen; mehrere Personen)","gingen","sie (Plural) → gingen"),T("Ich ___ nicht kommen. (können)","konnte","ich → konnte"),T("Du ___ gestern arbeiten. (müssen)","musstest","du → musstest"),T("Er ___ gestern Lehrer. (werden)","wurde","er → wurde")],
+ C:[T("gestern / ich / müde / war","Gestern war ich müde.|Ich war gestern müde.","Verb auf Position 2."),T("wir / ins Kino / gingen / am Samstag","Wir gingen am Samstag ins Kino.|Am Samstag gingen wir ins Kino.","Verb auf Position 2."),T("die Kinder / durften / gestern / ins Kino / gehen","Die Kinder durften gestern ins Kino gehen.|Gestern durften die Kinder ins Kino gehen.","Das zweite Verb steht am Ende."),T("er / früher / in Berlin / wohnte","Er wohnte früher in Berlin.|Früher wohnte er in Berlin.","Verb auf Position 2."),T("der Zug / fuhr / um neun Uhr / ab","Der Zug fuhr um neun Uhr ab.|Um neun Uhr fuhr der Zug ab.","Das Präfix „ab“ steht am Ende."),T("Peter / als Kind / nie / wollte / zur Schule gehen","Peter wollte als Kind nie zur Schule gehen.|Als Kind wollte Peter nie zur Schule gehen.","Modalverb auf Position 2, Infinitiv am Ende.")],
+ D:[T("Gestern war das Wetter schlecht. Wir ___ nicht spazieren gehen. (können)","konnten","wir → konnten"),T("Es war ein heißer Tag. Der Mann ___ großen Durst. (haben)","hatte","er → hatte"),T("Das Kind war krank. Es ___ im Bett bleiben. (müssen)","musste","es → musste"),T("Letzten Sommer ___ wir nach Italien. (fahren)","fuhren","wir → fuhren"),T("Die Schüler waren müde. Sie ___ keine Hausaufgaben machen. (wollen)","wollten","sie (Plural) → wollten")],
+ E:[T("Mit „wir“: Ich lernte gestern Deutsch.","Wir lernten gestern Deutsch.|Gestern lernten wir Deutsch.","ich lernte → wir lernten"),T("Mit „er“: Wir waren im Kino.","Er war im Kino.","wir waren → er war"),T("Mit „ich“: Sie konnten nicht kommen.","Ich konnte nicht kommen.","sie konnten → ich konnte"),T("Mit „ihr“: Wir hatten Hunger.","Ihr hattet Hunger.","wir hatten → ihr hattet"),T("Mit „sie“ (Plural): Er ging nach Hause.","Sie gingen nach Hause.","er ging → sie gingen"),T("Mit „du“: Ich musste arbeiten.","Du musstest arbeiten.","ich musste → du musstest")],
+ T:[C("Meine Mutter ___ gestern Suppe. (kochen)",["kochte","kochete","kochten"],"kochte","er/sie/es + Stamm + -te."),T("Wo ___ ihr gestern Abend? (sein)","wart","ihr → wart"),C("Welcher Satz ist im Präteritum richtig?",["Wir bringten Kuchen mit.","Wir brachten Kuchen mit.","Wir brachen Kuchen mit."],"Wir brachten Kuchen mit.","bringen → brachte → wir brachten."),T("Ihr ___ gestern keine Zeit. (haben)","hattet","ihr → hattet"),T("Die Ärzte ___ sich beim Chefarzt melden. (sollen)","sollten","sollen → sollten"),C("Welcher Satz ist richtig?",["Er wurde Arzt.","Er worde Arzt.","Er wurden Arzt."],"Er wurde Arzt.","werden → wurde."),T("Wir ___ nicht, wo der Bahnhof war. (wissen)","wussten","wissen → wussten"),C("Der Lehrer ___ lange. (reden)",["redete","redte","redet"],"redete","Stamm auf -d: mit -e-: redete."),T("Korrigiere: Gestern ich ging nach Hause.","Gestern ging ich nach Hause.|Ich ging gestern nach Hause.","Das Verb steht auf Position 2."),C("Mein Opa ___ früher oft mit dem Zug. (fahren)",["fuhr","fahrte","fuhrt"],"fuhr","fahren → fuhr.")]
+};
+const TEST_FEEDBACK="Du hast das Präteritum verstanden.";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+PLAN.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

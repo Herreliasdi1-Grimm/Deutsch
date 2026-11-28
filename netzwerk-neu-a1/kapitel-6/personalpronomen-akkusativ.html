@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Personalpronomen im Akkusativ | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Personalpronomen im Akkusativ</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Personalpronomen im Akkusativ</h1>
+<p class="big"><i>„Ich sehe dich. Siehst du mich?“</i></p>
+<div class="g">
+<div class="card k"><h3>👤 ich → mich</h3>Rufst du mich heute Abend an?</div>
+<div class="card mu"><h3>👥 du → dich</h3>Ich hole dich in 5 Minuten ab.</div>
+<div class="card w"><h3>🧑 er → ihn</h3>Anna liebt ihn sehr.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>Nominativ und Akkusativ unterscheiden (Wer? Wen?).</li><li>die Personalpronomen im Akkusativ nennen.</li><li>ein Akkusativobjekt durch ein Pronomen ersetzen.</li><li>mit „ihn, sie, es“ auf Personen und Sachen verweisen.</li><li>die Pronomen im Satz an der richtigen Stelle verwenden.</li><li>über Personen und Dinge im Alltag sprechen.</li></ul>
+<h2>Einstiegsfrage: Wen siehst du jeden Tag?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich sehe meine Mutter. Ich sehe sie jeden Tag.</div><div class="rv">Ich sehe meinen Lehrer. Ich sehe ihn jeden Tag.</div><div class="rv">Ich sehe meine Freunde. Ich sehe sie jeden Tag.</div><div class="rv">Ich sehe meinen Bruder. Ich sehe ihn jeden Tag.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Stelle die Frage zuerst mündlich. Lass die Lernenden antworten, bevor du eine Antwort zeigst. Frage nach: „Und du? Wen siehst du jeden Tag?“ Typischer Fehler: „Ich sehe er jeden Tag.“ Notiere den Fehler an der Tafel, korrigiere noch nicht. Übergang: „Heute lernen wir, wie man Wörter wie ‚meinen Lehrer‘ durch ein kurzes Wort ersetzt.“</div></details></section>
+
+<section class="s"><h2>Nominativ und Akkusativ</h2>
+<p>Personalpronomen stehen für ein Nomen. Im Akkusativ ersetzen sie das direkte Objekt. Die Frage lautet: <b>Wen oder was?</b></p>
+<div class="g">
+<div class="card">Ich sehe den Mann.<br><small>Wen sehe ich? den Mann</small></div>
+<div class="card k">Ich sehe <span class="v">ihn</span>.<br><small>der Mann → ihn</small></div>
+<div class="card mu">Du magst das Bier. → Du magst <span class="v">es</span>.<br><small>das Bier → es</small></div>
+<div class="card w">Dr. Meyer liebt Betty. → Dr. Meyer liebt <span class="v">sie</span>.<br><small>Betty → sie</small></div></div>
+<h3>Die Satzstruktur</h3>
+<p><b>Subjekt (Nominativ) + Verb + Objekt (Akkusativ)</b></p>
+<table><tr><th>Ich</th><th>sehe</th><th>ihn.</th></tr><tr><td>Wer? Nominativ</td><td class="d">Verb</td><td class="d">Wen? Akkusativ</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Er liebt ich.</span> → <span class="good">Er liebt mich.</span><br>Das Objekt steht im Akkusativ: Wen liebt er? mich.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Schreibe „Wer?“ und „Wen?“ in zwei Farben an die Tafel. Frage bei jedem Beispiel: „Wer sieht? Wen sieht er?“ Betone: Das Subjekt steht im Nominativ, das Objekt im Akkusativ. Typischer Fehler: Lernende benutzen den Nominativ nach dem Verb („Ich liebe du“). Übergang: „Wie heißen die Formen?“</div></details></section>
+
+<section class="s"><h2>Die Formen</h2>
+<table><tr><th>Person</th><th>Nominativ</th><th>Akkusativ</th><th>Beispiel</th></tr>
+<tr><td>1. Singular</td><td>ich</td><td class="d">mich</td><td>Rufst du mich an?</td></tr><tr><td>2. Singular</td><td>du</td><td class="d">dich</td><td>Ich hole dich ab.</td></tr>
+<tr><td>3. Sg. maskulin</td><td>er</td><td class="d">ihn</td><td>Anna liebt ihn.</td></tr><tr><td>3. Sg. feminin</td><td>sie</td><td>sie</td><td>Ich bewundere sie.</td></tr><tr><td>3. Sg. neutral</td><td>es</td><td>es</td><td>Ich mag es.</td></tr>
+<tr><td>1. Plural</td><td>wir</td><td class="d">uns</td><td>Kennt ihr uns?</td></tr><tr><td>2. Plural</td><td>ihr</td><td class="d">euch</td><td>Ich habe euch gesucht.</td></tr><tr><td>3. Plural</td><td>sie</td><td>sie</td><td>Hast du sie probiert?</td></tr><tr><td>Höflichkeitsform</td><td>Sie</td><td>Sie</td><td>Ich kann Sie nicht verstehen.</td></tr></table>
+<ul><li>Nur bei ich, du, er, wir und ihr ändert sich die Form.</li><li>Bei sie, es und Sie bleibt die Form gleich.</li><li>Das Pronomen „Sie“ (formell) schreibt man immer groß.</li></ul>
+<h3>Wähle ein Pronomen</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Tabelle laut sprechen. Frage: „Welche Formen sind gleich?“ Typische Fehler: „Ich sehe ihm“ (Dativ), „Ich sehe er“, „Wir sehen euch“ statt „uns“ bei Verwechslung der Personen. Übergang: „Jetzt benutzen wir die Formen in Sätzen: zuerst für Personen.“</div></details></section>
+
+<section class="s"><h2>Personen: sehen, hören, kennen, lieben</h2>
+<div class="g"><div class="card k"><h3>A. Personen im Satz</h3><p>Das Pronomen ersetzt eine Person.</p>
+<ul><li class="hl">Ich sehe dich.</li><li class="hl">Du hörst ihn.</li><li class="hl">Wir kennen sie.</li><li class="hl">Er liebt uns.</li><li class="hl">Sie fragt euch.</li><li class="hl">Sie besuchen mich.</li></ul><small>Wen? Das Objekt steht nach dem Verb.</small></div>
+<div class="card k"><h3>B. Frage und Antwort</h3><p>Mit „Wen?“ fragt man nach Personen.</p>
+<ul><li>Wen siehst du? – Ich sehe ihn.</li><li>Wen liebt Anna? – Sie liebt ihn.</li><li>Wen kennst du? – Ich kenne sie.</li><li>Wen besuchst du? – Ich besuche euch.</li></ul><small>Auf „Wen?“ antwortet man mit dem Akkusativ.</small></div></div>
+<h3>Welches Pronomen passt?</h3><div id="exKz"></div>
+<h3>Sprechen: Wen kennst du gut?</h3><p>Ich kenne … gut. | Ich sehe … jeden Tag. | Ich vermisse … | Ich besuche … oft.</p>
+<h3>Übung: Personen</h3><div id="exKo"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Zeige auf Personen im Raum: „Ich sehe dich. Ich sehe ihn. Ich sehe sie.“ Lass die Lernenden nachsprechen und auf die Person zeigen. Typischer Fehler: „Ich sehe er.“ Musterantwort: „Ich kenne ihn gut.“ Hinweis: Verben wie „helfen“ und „danken“ brauchen den Dativ. Sie gehören nicht in diese Einheit. Übergang: „Und wie ersetzen wir Sachen?“</div></details></section>
+
+<section class="s"><h2>Sachen: der, die, das und Plural</h2>
+<div class="g"><div class="card mu"><ul><li class="hl">Ich mag es.</li><li class="hl">Du brauchst ihn.</li><li class="hl">Wir kaufen sie.</li><li class="hl">Er isst es.</li><li class="hl">Ich suche ihn.</li></ul></div>
+<div class="card"><h3>Der Artikel zeigt das Pronomen</h3><ul><li>der Kaffee → <b>ihn</b></li><li>die Suppe → <b>sie</b></li><li>das Buch → <b>es</b></li><li>die Schuhe (Plural) → <b>sie</b></li></ul></div></div>
+<h3>Besonders wichtig: Nomen und Pronomen</h3>
+<table><tr><th>Nomen</th><th>Satz mit Nomen</th><th>Satz mit Pronomen</th></tr>
+<tr><td>der Kaffee</td><td>Ich trinke den Kaffee.</td><td>Ich trinke ihn.</td></tr><tr><td>die Suppe</td><td>Die Gäste mögen die Suppe.</td><td>Die Gäste mögen sie.</td></tr><tr><td>das Buch</td><td>Ich lese das Buch.</td><td>Ich lese es.</td></tr><tr><td>die Schuhe</td><td>Ich kaufe die Schuhe.</td><td>Ich kaufe sie.</td></tr></table>
+<p><b>Das Pronomen richtet sich nach dem Genus des Nomens: maskulin → ihn, feminin → sie, neutral → es, Plural → sie.</b></p>
+<h3>Sprechen: Was brauchst du?</h3><p>Ich brauche … Ich brauche ihn / sie / es. | Wo ist …? Ich suche …</p>
+<h3>Übung: Sachen</h3><div id="exMu"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Halte Gegenstände hoch (Stift, Tasche, Buch, Schuhe) und frage: „Brauchst du den Stift?“ – „Ja, ich brauche ihn.“ Lass die Lernenden zuerst das Genus nennen. Typischer Fehler: „Ich suche es“ für „der Schlüssel“. Tipp: Das Pronomen immer vom Artikel ableiten. Übergang: „Jetzt kommen wir, ihr und Sie.“</div></details></section>
+
+<section class="s"><h2>uns, euch und Sie</h2>
+<div class="g"><div class="card w"><ul><li class="hl">Er sieht uns.</li><li class="hl">Du hörst uns.</li><li class="hl">Ich höre euch.</li><li class="hl">Wir sehen euch.</li><li class="hl">Ich verstehe Sie.</li><li class="hl">Wir fragen Sie.</li></ul></div>
+<div class="card"><h3>Wer spricht mit wem?</h3><p>Ich spreche mit meinen Freunden: „Ich sehe euch.“</p><p>Meine Freunde sprechen über uns: „Sie sehen uns.“</p><p>Ich spreche mit Frau Meyer: „Ich verstehe Sie.“</p></div></div>
+<h3>sie oder Sie?</h3>
+<div class="g"><div class="card">Ich höre <span class="v">sie</span>.<br><small>sie = eine Frau oder mehrere Personen (klein)</small></div><div class="card">Ich höre <span class="v">Sie</span>.<br><small>Sie = formell: eine oder mehrere Personen (groß)</small></div></div>
+<h3>Sprechen: Wen besuchst du am Wochenende?</h3><div class="g"><div class="rv">Ich besuche meine Eltern. Ich besuche sie.</div><div class="rv">Ich besuche meine Oma. Ich besuche sie.</div><div class="rv">Ich besuche meinen Onkel. Ich besuche ihn.</div><div class="rv">Ich besuche euch.</div><div class="rv">Ich besuche dich.</div></div>
+<h3>Übung: uns, euch, Sie</h3><div id="exW"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Spiele kurze Dialoge in Gruppen: Lernende sprechen sich mit „du“, „ihr“ und „Sie“ an. Frage: „Wen siehst du in der Gruppe? Sieh uns an: Du siehst uns.“ Typischer Fehler: Verwechslung von „uns“ und „euch“ (die Perspektive wechselt!). Zeige mit den Händen: ich/wir → uns, du/ihr → euch. Übergang: „Wir vergleichen Nominativ und Akkusativ.“</div></details></section>
+
+<section class="s"><h2>Nominativ oder Akkusativ?</h2>
+<table><tr><th>Fall</th><th>Frage</th><th>Formen</th></tr>
+<tr><td>Nominativ</td><td>Wer oder was?</td><td>ich, du, er, sie, es, wir, ihr, sie, Sie</td></tr>
+<tr><td>Akkusativ</td><td>Wen oder was?</td><td class="d">mich, dich, ihn, sie, es, uns, euch, sie, Sie</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k"><span class="m">Ich</span> sehe <span class="v">dich</span>.<br><small>Wer sieht? ich. Wen sehe ich? dich.</small></div><div class="card mu"><span class="m">Du</span> siehst <span class="v">mich</span>.<br><small>Wer sieht? du. Wen siehst du? mich.</small></div><div class="card w"><span class="m">Wir</span> sehen <span class="v">euch</span>.<br><small>Wer sieht? wir. Wen sehen wir? euch.</small></div></div>
+<h3>Verben mit Akkusativ</h3><p>sehen, hören, kennen, lieben, besuchen, suchen, brauchen, fragen, vermissen</p>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Lass die Lernenden bei jedem Satz zuerst „Wer?“ und dann „Wen?“ fragen. Frage: „Warum ‚mich‘ und nicht ‚ich‘?“ Betone die Rolle im Satz, nicht die Person. Übergang: „Jetzt schauen wir auf den Satzbau.“</div></details></section>
+
+<section class="s"><h2>Wo steht das Pronomen im Satz?</h2>
+<p><b>Das Verb steht auf Position 2. Das Akkusativpronomen steht direkt nach dem Verb oder nach dem Subjekt.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">sehe</td><td class="d">dich</td><td>heute.</td></tr><tr><td>Anna</td><td class="d">liebt</td><td class="d">ihn</td><td>sehr.</td></tr><tr><td>Wir</td><td class="d">besuchen</td><td class="d">euch</td><td>am Samstag.</td></tr>
+<tr><td>Heute</td><td class="d">rufe</td><td>ich <span class="v">dich</span></td><td>an.</td></tr><tr><td>Morgen</td><td class="d">holt</td><td>er <span class="v">uns</span></td><td>ab.</td></tr></table>
+<p>Auch wenn eine Zeitangabe am Anfang steht, bleibt das Verb auf Position 2. Das Pronomen steht dann nach dem Subjekt.</p>
+<h3>Weitere Satztypen</h3>
+<table><tr><th>Satztyp</th><th>Beispiel</th></tr>
+<tr><td>W-Frage</td><td>Wen <span class="m">siehst</span> du?</td></tr>
+<tr><td>Ja/Nein-Frage</td><td><span class="m">Rufst</span> du <span class="v">mich</span> morgen an?</td></tr>
+<tr><td>trennbares Verb</td><td>Ich <span class="m">hole</span> <span class="v">dich</span> ab.</td></tr>
+<tr><td>mit Modalverb</td><td>Ich <span class="m">will</span> <span class="v">dich</span> besuchen.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Sätze mit Wortkarten legen: Pronomenkarten in einer eigenen Farbe. Frage: „Welches Wort steht auf Position 2?“ Typische Fehler: Nominativ statt Akkusativ („Er liebt ich“), Dativform („ihm“), Präfix nicht am Ende bei trennbaren Verben. Die Zeilen mit trennbarem Verb und Modalverb wiederholen die letzten Einheiten. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle das richtige Pronomen</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Die Form</h3><p>Ergänze das Pronomen im Akkusativ. Das Pronomen im Nominativ steht in Klammern.</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge. Achte auf den Punkt und die Großschreibung.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ersetze das Nomen durch ein Pronomen</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz mit einem anderen Pronomen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten (Auswahl). Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Bei Übung C gibt es mehrere richtige Lösungen (z. B. Zeitangabe am Anfang). Typische Fehler: falsches Genus (ihn/sie/es), Nominativ statt Akkusativ, falsche Verbform. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wen siehst du jeden Tag?</b><div class="rv">Ich sehe meine Freunde. Ich sehe sie jeden Tag.</div></div>
+<div class="card"><b>2. Wen rufst du oft an?</b><div class="rv">Ich rufe meine Mutter oft an. Ich rufe sie oft an.</div></div>
+<div class="card"><b>3. Kennst du meinen Lehrer?</b><div class="rv">Ja, ich kenne ihn.</div></div>
+<div class="card"><b>4. Wer holt dich ab?</b><div class="rv">Mein Freund holt mich ab.</div></div>
+<div class="card"><b>5. Magst du Pizza?</b><div class="rv">Ja, ich mag sie.</div></div>
+<div class="card"><b>6. Brauchst du das Buch?</b><div class="rv">Ja, ich brauche es.</div></div></div>
+<h3>Drei Sätze über mich</h3>
+<ul><li>Ich liebe …</li><li>Ich vermisse …</li><li>Ich besuche … oft.</li></ul><p>Hilfe: meine Mutter → sie / meinen Bruder → ihn / meine Freunde → sie / mein Haustier → es</p>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten, Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf das richtige Pronomen (ihn, sie, es) und die Position. Frage danach: „Was hat dein Partner gesagt?“ (Er/Sie sieht seine/ihre Freunde jeden Tag.) Schnelle Paare bearbeiten die Gesprächskarten.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien zu den Formen und zum Genus (ihn, sie, es).</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen oder lasse eine der drei Gruppen (Folien 4–6) als Hausaufgabe lesen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>Nominativ</b> = Wer oder was? ich, du, er, sie, es, wir, ihr, sie, Sie</div><div class="card mu"><b>Akkusativ</b> = Wen oder was? mich, dich, ihn, sie, es, uns, euch, sie, Sie</div><div class="card w"><b>Genus</b> = der → ihn, die → sie, das → es, Plural → sie</div></div>
+<p class="big"><b>Das Pronomen im Akkusativ ersetzt das direkte Objekt.</b></p>
+<ul class="big"><li class="hl">Ich sehe dich.</li><li class="hl">Du liebst ihn.</li><li class="hl">Er hört uns.</li></ul>
+<h3>Wen oder was siehst, hörst oder magst du?</h3><p>Formuliere drei eigene Sätze mit Pronomen.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: Schreibe fünf Sätze über deine Familie oder Freunde mit fünf verschiedenen Akkusativpronomen.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MV="sehe siehst sieht sehen seht höre hörst hört hören kenne kennst kennt kennen liebe liebst liebt lieben besuche besuchst besucht besuchen frage fragst fragt fragen suche suchst sucht suchen brauche brauchst braucht brauchen mag magst mögen mögt kaufe kaufst kauft kaufen esse isst essen verstehe verstehst versteht verstehen vermisse vermisst vermissen trinke trinkst trinkt trinken lese liest lesen".split(" ");
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.findIndex(x=>MV.includes(x.toLowerCase()));
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L&&j!=i?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+
+const S=$$(".s");let cur=0;
+const names=["Einstieg und Lernziele","Nominativ und Akkusativ","Die Formen","Personen","Sachen","uns, euch und Sie","Nominativ oder Akkusativ?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+[["Einstieg und Lernziele",5,0],["Einführung: Nominativ und Akkusativ",5,1],["Die Formen",10,2],["Erklärung: Personen, Sachen, uns/euch/Sie",15,3],["Satzstellung und angeleitete Übungen",10,7],["Sprechtraining",10,9],["Abschlusstest und Zusammenfassung",5,10]]
+.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+
+const PX={mich:["Anna sieht mich.","Du hörst mich.","Er kennt mich."],dich:["Ich sehe dich.","Wir hören dich.","Sie kennt dich."],ihn:["Ich kenne ihn.","Wir besuchen ihn.","Sie liebt ihn."],"sie (Sg.)":["Ich höre sie.","Er sucht sie.","Wir kennen sie."],es:["Ich mag es.","Du brauchst es.","Wir sehen es."],uns:["Er sieht uns.","Du hörst uns.","Sie kennt uns."],euch:["Ich höre euch.","Er sucht euch.","Wir sehen euch."],"sie (Pl.)":["Ich sehe sie.","Wir besuchen sie.","Er kennt sie."],Sie:["Ich verstehe Sie.","Wir fragen Sie.","Er sucht Sie."]};
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w"][j]}">${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+
+const GK=["Wen siehst du jeden Tag?","Wen rufst du oft an?","Wen vermisst du?","Wen besuchst du am Wochenende?","Wer holt dich von der Schule oder von der Arbeit ab?","Kennst du meinen Lehrer?","Magst du Kaffee? Trinkst du ihn jeden Tag?","Brauchst du dein Handy? Brauchst du es oft?","Wen fragst du, wenn du ein Problem hast?"];
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! Du hast die Personalpronomen im Akkusativ verstanden.":pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe die Konjugation und den Satzbau noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+mk("exK",[C("Ich liebe dich. Du liebst ___. (ich)",["mich","dich","ich"],"mich","Mit „ich“ im Akkusativ: mich."),C("Wir sehen euch. Ihr seht ___. (wir)",["euch","uns","sie"],"uns","Mit „wir“ im Akkusativ: uns."),C("Anna kennt Tim. Anna kennt ___. (er)",["ihn","er","ihm"],"ihn","Mit „er“ im Akkusativ: ihn.")]);
+mk("exKz",[C("Ich sehe den Lehrer. Ich sehe ___.",["ihn","sie","es"],"ihn","der Lehrer → ihn."),C("Wir besuchen die Oma. Wir besuchen ___.",["ihn","sie","es"],"sie","die Oma → sie."),C("Wir hören das Baby. Wir hören ___.",["ihn","sie","es"],"es","das Baby → es."),C("Ich liebe meine Eltern. Ich liebe ___.",["ihn","sie","es"],"sie","die Eltern (Plural) → sie."),C("Wir sind Anna und Tim! Kennt ihr ___ nicht?",["uns","euch","sie"],"uns","Anna und Tim sprechen über sich: wir → uns.")]);
+mk("exKo",[C("Welcher Satz ist richtig?",["Er liebt mich.","Er liebt ich.","Er liebt mir."],"Er liebt mich.","Wen liebt er? Akkusativ: mich."),C("Ich bin zu Hause. Du kannst ___ anrufen.",["mich","dich","ich"],"mich","Mit „ich“ im Akkusativ: mich."),T("Du bist am Bahnhof. Ich hole ___ ab. (du)","dich","du → dich"),T("Das ist Tim. Anna liebt ___ sehr. (er)","ihn","er → ihn"),T("Wir sind neu hier. Kennt ihr ___ schon? (wir)","uns","wir → uns")]);
+mk("exMu",[C("Der Job ist schlecht bezahlt. Niemand möchte ___ machen.",["ihn","sie","es"],"ihn","der Job → ihn."),C("Die Suppe ist lecker. Die Gäste mögen ___.",["ihn","sie","es"],"sie","die Suppe → sie."),C("Das Eis schmeckt gut. Ich mag ___.",["ihn","sie","es"],"es","das Eis → es."),T("Wo ist der Schlüssel? Ich suche ___.","ihn","der Schlüssel → ihn"),T("Die Schuhe waren teuer. Ich habe ___ trotzdem gekauft.","sie","die Schuhe (Plural) → sie")]);
+mk("exW",[C("Liebe Freunde, ich sehe ___.",["euch","uns","dich"],"euch","Mehrere Freunde (ihr) → euch."),C("Frau Meyer, ich kann ___ nicht verstehen.",["dich","Sie","euch"],"Sie","Formell: Sie (groß)."),C("Anna und Tim, ich suche ___ schon lange.",["euch","uns","ihn"],"euch","Anna und Tim (ihr) → euch."),T("Wir sind neu hier. Kennst du ___? (wir)","uns","wir → uns"),C("Meine Eltern sind zu Hause. Ich rufe ___ an.",["sie","euch","uns"],"sie","Die Eltern (Plural) → sie.")]);
+mk("exV",[C("Welches Wort ist Akkusativ?",["ich","mich"],"mich","„mich“ ist Akkusativ."),C("Welcher Satz ist richtig?",["Du rufst mich an.","Du rufst ich an."],"Du rufst mich an.","Das Objekt steht im Akkusativ: mich."),C("Wer sieht? „Er sieht dich.“",["er","dich"],"er","„Er“ ist das Subjekt (Nominativ)."),C("Welcher Satz ist richtig?",["Sie besucht uns.","Sie besucht wir."],"Sie besucht uns.","wir → uns im Akkusativ."),C("Welche Form bleibt im Akkusativ gleich?",["es","er","ich"],"es","es → es")]);
+mk("exF",[T("Er liebt ich.","Er liebt mich.","Wen liebt er? Akkusativ: mich."),T("Ich rufe du an.","Ich rufe dich an.","du → dich"),T("Ich hole dich ab in 5 Minuten.","Ich hole dich in 5 Minuten ab.|In 5 Minuten hole ich dich ab.","Das Präfix „ab“ steht am Satzende."),T("Ihr seht wir nicht.","Ihr seht uns nicht.","wir → uns"),T("Kennst du ihm?","Kennst du ihn?","Akkusativ: ihn (nicht „ihm“).")]);
+const EX={A:["exA",[C("Ich sehe den Mann. Ich sehe ___.",["ihn","sie","es"],"ihn","der Mann → ihn."),C("Du magst das Bier. Du magst ___.",["ihn","sie","es"],"es","das Bier → es."),C("Dr. Meyer liebt Betty. Dr. Meyer liebt ___.",["ihn","sie","es"],"sie","Betty (eine Frau) → sie."),C("Wir kaufen die Tomaten. Wir kaufen ___.",["ihn","sie","es"],"sie","die Tomaten (Plural) → sie."),C("Ich brauche den Kugelschreiber. Ich brauche ___.",["ihn","sie","es"],"ihn","der Kugelschreiber → ihn."),C("Er isst das Brot. Er isst ___.",["ihn","sie","es"],"es","das Brot → es."),C("Sie liest die Zeitung. Sie liest ___.",["ihn","sie","es"],"sie","die Zeitung → sie.")]],
+B:["exB",[T("Ich sehe ___. (du)","dich","du → dich"),T("Du rufst ___ an. (ich)","mich","ich → mich"),T("Anna liebt ___. (er)","ihn","er → ihn"),T("Wir besuchen ___. (ihr)","euch","ihr → euch"),T("Er hört ___. (wir)","uns","wir → uns"),T("Ich kenne ___ gut. (sie, Plural)","sie","sie (Plural) → sie"),T("Ich verstehe ___ nicht. (Sie, formell)","Sie","Sie → Sie"),T("Wir suchen ___. (es)","es","es → es"),T("Du siehst ___. (ich)","mich","ich → mich")]],
+C:["exC",[T("sehen / ich / dich / heute","Ich sehe dich heute.|Heute sehe ich dich.","Verb auf Position 2, Pronomen nach dem Subjekt oder Verb."),T("ihn / Anna / lieben","Anna liebt ihn.|Ihn liebt Anna.","Subjekt, Verb, Objekt."),T("euch / besuchen / wir / am Samstag","Wir besuchen euch am Samstag.|Am Samstag besuchen wir euch.","Verb auf Position 2."),T("mich / anrufen / du / morgen?","Rufst du mich morgen an?","Ja/Nein-Frage: Das Verb steht auf Position 1."),T("uns / er / abholen / heute","Er holt uns heute ab.|Heute holt er uns ab.","Das Präfix „ab“ steht am Satzende."),T("kennen / ihr / uns?","Kennt ihr uns?","Ja/Nein-Frage mit „ihr“: kennt.")]],
+D:["exD",[T("Ich sehe meinen Bruder. Ich sehe ___.","ihn","der Bruder → ihn"),T("Wir kaufen die Äpfel. Wir kaufen ___.","sie","die Äpfel (Plural) → sie"),T("Du liest das Buch. Du liest ___.","es","das Buch → es"),T("Ich besuche Anna und Tom. Ich besuche ___.","sie","Anna und Tom (Plural) → sie"),T("Er ruft seine Oma an. Er ruft ___ an.","sie","die Oma → sie")]],
+E:["exE",[T("Mit „dich“: Ich sehe ihn.","Ich sehe dich.","ihn → dich"),T("Mit „mich“: Er ruft dich an.","Er ruft mich an.","dich → mich"),T("Mit „uns“: Sie besucht euch.","Sie besucht uns.","euch → uns"),T("Mit „ihn“: Wir sehen sie.","Wir sehen ihn.","sie → ihn"),T("Mit „euch“: Er hört uns.","Er hört euch.","uns → euch"),T("Mit „Sie“: Ich verstehe dich nicht.","Ich verstehe Sie nicht.","dich → Sie")],{sol:1}]};
+Object.keys(EX).forEach((k,i)=>{mk(EX[k][0],EX[k][1],EX[k][2]||{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",[C("Welches Wort ist Akkusativ?",["wir","uns","ihr"],"uns","„uns“ ist der Akkusativ von „wir“."),T("Ich liebe dich. Du liebst ___. (ich)","mich","ich → mich"),C("Welcher Satz ist richtig?",["Ich kenne ihn gut.","Ich kenne er gut.","Ich kenne ihm gut."],"Ich kenne ihn gut.","Wen kenne ich? Akkusativ: ihn."),C("Die Zeitung ist neu. Ich lese ___.",["ihn","sie","es"],"sie","die Zeitung → sie."),T("Das Auto ist neu. Wir kaufen ___.","es","das Auto → es"),C("Herr Müller, ich höre ___ nicht. Sprechen Sie bitte lauter!",["Sie","dich","ihn"],"Sie","Formell: Sie (groß)."),T("Korrigiere: Er sieht ich.","Er sieht mich.","Wen sieht er? Akkusativ: mich."),T("Ordne: dich / ich / abholen / morgen","Ich hole dich morgen ab.|Morgen hole ich dich ab.","Das Pronomen steht nach dem Verb, das Präfix am Ende."),C("Der Film ist gut. Ich sehe ___ heute.",["ihn","sie","es"],"ihn","der Film → ihn."),T("Ihr seid meine Freunde. Ich vermisse ___. (ihr)","euch","ihr → euch")],{test:1});
+go(0);
+</script></body></html>

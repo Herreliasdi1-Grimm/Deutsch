@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Redewendungen und Alltagsdeutsch · B1–B2 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d;--acc:#1f6feb;--accl:#e6f0ff}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.2vw+8px,22px);line-height:1.5;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.4em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select,textarea{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--accl);border:2px solid var(--acc)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 3em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+.t2{--acc:#12805c;--accl:#e3f4ee}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}*{transition:none!important}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.t2 .card{border-color:#bfe3d6}
+.ac{border-top:8px solid var(--acc)}.nv{border-top:8px solid var(--navy)}.su{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.big{font-size:1.35em}.sm{font-size:.85em}.hint{font-size:.82em;color:#4a5a7a}
+.badge{display:inline-block;border-radius:20px;padding:0 .7em;font-size:.75em;font-weight:700;margin-right:.4em;background:var(--accl);color:var(--navy);border:1px solid var(--acc)}
+.badge.q{background:#fff3c4;border-color:#d9a400}
+.tabs{display:flex;gap:.4em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.card h3 .reg{font-family:"Segoe UI",sans-serif;font-size:.6em;font-weight:400;color:#4a5a7a}
+.dlg{display:grid;gap:.3em;margin:.4em 0}.dlg div{padding:.3em .7em;border-radius:12px;max-width:92%}
+.dlg .a{background:var(--accl);justify-self:start}.dlg .z{background:#fff3c4;justify-self:end}
+details.dd{border-top:1px solid #dbe6fa;padding:.3em 0}details.dd summary{cursor:pointer;font-weight:700;color:var(--acc)}
+.tbox{border:2px dashed var(--acc);background:var(--accl);border-radius:10px;padding:.5em .8em;margin:.5em 0}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.15em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--acc);color:#fff;border-color:var(--acc)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,22em)}
+textarea{width:100%;min-height:4em;border:2px solid #bcd0f2;border-radius:8px;padding:.4em .6em;cursor:text}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.rv{cursor:pointer;background:var(--accl);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}.rv.on{filter:none}
+.bigc{background:var(--navy);color:#fff;border-radius:16px;padding:1em 1.2em;min-height:4em;font-size:1.2em;margin:.6em 0}.bigc small{display:block;color:#ffd978;margin-top:.4em;font-size:.7em}
+.fo{cursor:pointer;border:2px solid #cfdcf5;border-radius:12px;padding:.4em .8em;margin:.35em 0}.fo.foc{background:#fff3c4;border-color:var(--sun)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:1.5em;align-items:center}@media(max-width:800px){.hero{grid-template-columns:1fr}}
+@media print{header,footer,#prog,.bar2 button,.tabs{display:none}html,body{height:auto;display:block}main{position:static}.s{display:block!important;position:static;page-break-after:always;overflow:visible}.rv{filter:none}details>*{display:block}}
+</style></head>
+<body>
+<header><b>🎓 Herr Elias · Redewendungen & Alltagsdeutsch</b><span id="cnt"></span>
+<select id="sel" aria-label="Bereich wählen"></select><button id="rst">Alle Übungen zurücksetzen</button><button id="prt">Drucken</button></header>
+<div id="prog"><div id="bar"></div></div><main id="main"></main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff" id="vis"></span><button id="nx">Weiter →</button></footer>
+<script>
+const R=[
+[`an der richtigen Adresse sein`,`Adresse`,`ugs.`,`sich an die zuständige (richtige) Person oder Stelle gewandt haben`,`Lukas: „Ich habe keine Ahnung. Ruf das Akademische Auslandsamt an, da bist du an der richtigen Adresse.“`,
+`Man steht vor dem richtigen Haus.`,`Man hat sich an die Person oder Stelle gewandt, die wirklich helfen kann.`,`Wenn du jemandem bestätigst oder empfiehlst, wen er fragen soll. Neutral bis locker, freundlich.`,
+[`Wegen der falschen Rechnung sind Sie bei mir an der richtigen Adresse.`,`Wenn du Tipps für Wien brauchst, bist du bei Nora an der richtigen Adresse. Sie wohnt seit zehn Jahren dort.`,`Du suchst einen guten Zahnarzt? Dann bist du bei meiner Schwester an der richtigen Adresse.`],
+[`Ich suche jemanden, der meinen Lebenslauf liest.`,`Da bist du bei mir an der richtigen Adresse. Schick ihn mir einfach.`],
+`Am Kundenservice, im Büro, wenn Freunde Rat suchen.`,`„zuständig sein“ – sachlicher, eher formell. „der/die Richtige sein“ – betont die Eignung der Person, nicht die Stelle.`,`Nenne eine Person in deiner Familie oder in deinem Freundeskreis, bei der man für ein bestimmtes Problem an der richtigen Adresse ist.`],
+[`(an etwas) Anstoß nehmen`,`Anstoß`,``,`sich (über etwas) ärgern`,`„Laut eigener Aussage nehmen viele ausländische Mitbürger Anstoß daran, dass Deutsche sehr oft in gebrochenem Deutsch mit ihnen sprechen.“`,
+`Man stößt gegen etwas.`,`Etwas stört oder empört einen, weil es nicht zu den eigenen Regeln oder Werten passt.`,`Eher geschrieben oder förmlich, wenn man Kritik an einem Verhalten beschreibt. Das Register ist im Buch nicht markiert.`,
+[`Mehrere Nachbarn nehmen Anstoß an der lauten Musik.`,`Er nahm Anstoß daran, dass niemand ihn gefragt hatte.`,`Manche Gäste nahmen Anstoß an ihrer Kleidung.`],
+[`Warum hat sich Frau Weber beschwert?`,`Sie nimmt Anstoß daran, dass wir abends so spät grillen.`],
+`Hausordnung, Beschwerden, Zeitungstexte, Diskussionen über Normen.`,`„sich ärgern über“ – allgemein und persönlich. „sich an etwas stören“ – neutraler, sehr ähnlich.`,`Woran nehmen Menschen in deiner Heimat Anstoß? Erkläre mit einem Beispiel.`],
+[`jemanden auf den Arm nehmen`,`Arm`,`ugs.`,`sich über jemanden lustig machen; jemandem im Scherz etwas Unwahres sagen`,`„Ulrich hat erzählt, dass seine Firma ihn nächstes Jahr ins Ausland schickt und er dort das doppelte Gehalt bekommt.“ – „Das glaube ich nicht, da hat er dich sicher auf den Arm genommen. Das tut er gern.“`,
+`Man hebt jemanden hoch, wie ein Kind.`,`Man macht einen Scherz mit jemandem und erzählt etwas, das nicht stimmt.`,`Unter Freunden und Kollegen, humorvoll. Auch als Frage bei Unglaublichem: „Willst du mich auf den Arm nehmen?“`,
+[`Du hast im Lotto gewonnen? Nimmst du mich auf den Arm?`,`Mein Bruder hat mich auf den Arm genommen: Er sagte, die Prüfung sei abgesagt.`,`Keine Sorge, ich nehme dich nur auf den Arm.`],
+[`Der Chef hat mich heute zum Essen eingeladen.`,`Echt? Nimmst du mich auf den Arm?`],
+`Am 1. April, unter Freunden, bei unglaublichen Nachrichten.`,`„jemanden veräppeln“ – ugs., fast gleich. „jemanden verarschen“ – derb, nicht für den Unterricht. „einen Bären aufbinden“ – eine konkrete Lüge, die der andere glaubt.`,`Erzähle einem Partner eine kleine, harmlose Geschichte. Er soll sagen: „Willst du mich auf den Arm nehmen?“`],
+[`jemandem die Augen öffnen`,`Augen`,`ugs.`,`jemandem sagen oder zeigen, wie unerfreulich etwas wirklich ist`,`„Der neue Freund von Elke ist verheiratet und hat zwei Kinder. Und Elke weiß nichts davon.“ – „Na, da muss ihr dringend jemand die Augen öffnen.“`,
+`Man macht die geschlossenen Augen eines Menschen auf.`,`Man zeigt jemandem eine unangenehme Wahrheit, die er bisher nicht sehen wollte oder konnte.`,`Der Mensch handelt aktiv: ICH öffne DIR die Augen. Typisch bei Beziehungen, Betrug, falschen Hoffnungen. Unterschied: „jemandem gehen die Augen auf“ (Nr. 5) – dort erkennt die Person selbst.`,
+[`Die Dokumentation hat vielen die Augen geöffnet, wie viel Plastik wir verbrauchen.`,`Ich muss meiner Schwester die Augen öffnen: Ihr Freund lügt sie an.`,`Die Reise hat mir die Augen geöffnet, wie wenig Wasser manche Menschen haben.`],
+[`Ich glaube, Tom meint es mit mir nicht ernst.`,`Das sage ich dir schon lange. Vielleicht öffnet dir dieser Streit endlich die Augen.`],
+`Gespräche über Beziehungen, Medien, Reisen, schlechte Erfahrungen.`,`„jemanden aufklären“ – neutraler. „jemandem die Wahrheit sagen“ – direkter, ohne Bild.`,`Was oder wer hat dir einmal die Augen geöffnet? Erzähle in drei Sätzen.`],
+[`jemandem gehen die Augen auf`,`Augen`,`ugs.`,`jemand durchschaut etwas plötzlich`,`„Elke, was ich dir jetzt sagen muss, macht dich sicher sehr traurig. Dein Freund ist …“ – „Jetzt gehen mir die Augen auf! Deswegen hat er am Wochenende nie Zeit.“`,
+`Die Augen gehen von selbst auf, wie beim Aufwachen.`,`Man versteht plötzlich die wahre Situation. Niemand muss es aktiv zeigen: Die Erkenntnis kommt von selbst.`,`Wenn ein Aha-Moment kommt, meist nach negativen Informationen. Die Person ist Dativ-Objekt, das Verb steht im Plural: „mir gingen die Augen auf“.`,
+[`Als ich die Abrechnung sah, gingen mir die Augen auf.`,`Plötzlich gingen ihm die Augen auf: Seine Kollegin hatte seine Idee übernommen.`,`Nach dem Streit gingen ihr die Augen auf, wie egoistisch ihr Freund war.`],
+[`Warum bist du so still?`,`Mir sind gerade die Augen aufgegangen: Der Vermieter hat uns die ganze Zeit zu viel berechnet.`],
+`Nach einem Gespräch, einem Beleg, einer Entdeckung.`,`„es fällt jemandem wie Schuppen von den Augen“ – ebenfalls plötzliches Verstehen. „etwas durchschauen“ – neutral.`,`Wann sind dir zuletzt die Augen aufgegangen? Was hast du plötzlich verstanden?`],
+[`nur Bahnhof verstehen`,`Bahnhof`,`ugs.`,`etwas nicht richtig oder überhaupt nicht verstehen`,`Emilia: „Jan, kannst du mir bitte beim Ausfüllen der Formulare helfen?“ Jan: „Ich kann es versuchen, aber ich sage dir ehrlich, bei diesen Formularen verstehen selbst Deutsche oft nur Bahnhof.“`,
+`Man hört nur das Wort „Bahnhof“.`,`Man versteht fast nichts, weil es zu schwierig, zu schnell oder zu fachlich ist.`,`Bei Fachsprache, Behördendeutsch, Dialekt, schneller Sprache. Locker und selbstironisch.`,
+[`Im Vortrag über Technik habe ich nur Bahnhof verstanden.`,`Mein Opa spricht Dialekt. Am Telefon verstehe ich nur Bahnhof.`,`Bei der Steuererklärung verstehe ich nur Bahnhof.`],
+[`Hast du den Vertrag gelesen?`,`Ja, aber ich habe nur Bahnhof verstanden. Ich frage einen Anwalt.`],
+`Beim Arzt, auf dem Amt, in der IT, in der Prüfung.`,`„kein Wort verstehen“ – neutral, direkter. „böhmische Dörfer“ – ugs., etwas ist einem völlig unbekannt.`,`Bei welchem Thema verstehst du auf Deutsch (oder in deiner Sprache) nur Bahnhof? Erkläre.`],
+[`jemandem einen Bären aufbinden`,`Bären`,`ugs.`,`jemandem etwas Unwahres so erzählen, dass er es glaubt`,`„Hallo Udo! Gestern habe ich Mario getroffen und er hat mir erzählt, dass du nächsten Monat heiratest. Herzlichen Glückwunsch!“ – „Das stimmt nicht! Da hat er dir einen Bären aufgebunden.“`,
+`Man bindet jemandem eine schwere Last (einen Bären) auf.`,`Man erzählt eine erfundene Geschichte, und die andere Person glaubt sie. Wichtig: Hier wird die Lüge geglaubt; bei „auf den Arm nehmen“ ist es oft ein Scherz.`,`Wenn man merkt, dass jemand getäuscht wurde. Oft in der Form „Da hat dir jemand einen Bären aufgebunden“ oder „Lass dir keinen Bären aufbinden“.`,
+[`Mein Cousin hat mir einen Bären aufgebunden: Er behauptete, er kenne einen berühmten Fußballer.`,`Lass dir keinen Bären aufbinden. Das Angebot ist zu gut, um wahr zu sein.`,`Wer hat dir den Bären aufgebunden, dass morgen schulfrei ist?`],
+[`Mario sagt, du ziehst nach Australien!`,`Quatsch! Da hat er dir einen Bären aufgebunden.`],
+`Gerüchte, Internet, Familienklatsch.`,`„jemanden anlügen“ – ernster. „jemanden an der Nase herumführen“ – längere Täuschung.`,`Erfinde eine Geschichte und binde deinem Partner einen Bären auf. Er soll erraten, was nicht stimmt.`],
+[`etwas zum Besten geben`,`Besten`,``,`etwas erzählen, um die Leute zu unterhalten`,`Julia: „Na, wie war es auf der Geburtstagsfeier?“ Nadja: „Sehr lustig. Mein Opa hat viele Geschichten aus seiner Jugend zum Besten gegeben, und wir mussten viel lachen.“`,
+`Man gibt etwas Gutes (das Beste), das man hat, an andere ab.`,`Man erzählt eine Geschichte, einen Witz oder singt ein Lied, damit die anderen Spaß haben.`,`Bei Festen, in Gruppen, am Lagerfeuer. Positiv, neutral. Im Buch ohne Registerangabe.`,
+[`Auf der Hochzeit gab der Onkel eine lustige Anekdote zum Besten.`,`Beim Lagerfeuer gab sie ein Lied zum Besten.`,`Im Kurs gab Max seine Erlebnisse in Wien zum Besten.`],
+[`Wie war der Abend bei deinen Kollegen?`,`Super! Der Chef hat sogar ein paar Witze zum Besten gegeben.`],
+`Familienfeiern, Reisen, Gruppenabende.`,`„erzählen“ – neutral. „vortragen“ – formeller. Kein Synonym für „verschenken“.`,`Gib eine kurze, lustige Geschichte aus deinem Leben zum Besten (30 Sekunden).`],
+[`etwas durch die Blume sagen`,`Blume`,`ugs.`,`etwas nicht direkt sagen, sondern nur andeuten`,`„Kann es sein, dass du gestern bis spät am Abend gearbeitet hast?“ – „Du musst mir nicht durch die Blume sagen, dass ich heute sehr schlecht aussehe.“`,
+`Man verpackt eine Botschaft in eine Blume.`,`Man sagt etwas Unangenehmes so höflich, dass der andere es erst verstehen muss.`,`Bei Kritik, Wünschen oder Bitten, die man nicht direkt sagen will. Oft auch als Aufforderung: „Sag es mir direkt, nicht durch die Blume.“`,
+[`Meine Chefin sagte durch die Blume, dass sie mit meiner Arbeit nicht zufrieden ist.`,`Er hat mir durch die Blume gesagt, dass ich mehr Sport machen sollte.`,`Sag es mir ruhig direkt, nicht durch die Blume.`],
+[`Du siehst müde aus.`,`Willst du mir durch die Blume sagen, dass ich schlecht aussehe?`],
+`Mitarbeitergespräch, Familie, Nachbarn, schwierige Rückmeldung.`,`„etwas andeuten“ – neutral. „um den heißen Brei herumreden“ – kritischer, man traut sich nicht.`,`Gib deinem Partner eine kleine Kritik, aber nur durch die Blume.`],
+[`jemandem etwas aufs Butterbrot schmieren`,`Butterbrot`,`sal.`,`jemandem (wiederholt) Vorwürfe machen; ihn kritisieren`,`„Warum hast du mich letzte Woche angelogen?“ – „Es tut mir sehr leid, und ich habe mich schon bei dir entschuldigt. Aber du musst mir meine Lüge auch nicht immer wieder aufs Butterbrot schmieren.“`,
+`Man streicht Butter oder Marmelade auf das Brot.`,`Man erinnert jemanden immer wieder an einen Fehler, bis er genug hat.`,`Salopp, oft im Streit und häufig verneint: „Schmier mir das nicht aufs Butterbrot!“ Nicht für formelle Situationen.`,
+[`Mein Vater schmiert mir seit Jahren aufs Butterbrot, dass ich mein Studium abgebrochen habe.`,`Sie hat ihm seinen Fehler immer wieder aufs Butterbrot geschmiert.`,`Ich habe mich entschuldigt. Schmier mir das nicht ständig aufs Butterbrot!`],
+[`Du hast schon wieder vergessen, den Müll rauszubringen!`,`Ich hab doch gesagt, es tut mir leid. Du musst mir das nicht jedes Mal aufs Butterbrot schmieren.`],
+`Familienstreit, Beziehung, alte Fehler.`,`„jemandem etwas vorhalten“ – neutral, formeller. „jemandem etwas unter die Nase reiben“ – ugs., mit Schadenfreude.`,`Spiele eine Szene: Dein Partner schmiert dir einen alten Fehler aufs Butterbrot. Wie reagierst du?`]];
+const A=[
+[`Nicht, dass ich wüsste.`,`Soweit ich weiß, nicht.`,`Du vermutest, dass die Antwort „nein“ ist, bist aber nicht ganz sicher. Du bleibst vorsichtig und ehrlich.`,`Auskünfte im Büro, Fragen zu Terminen, Gerüchte, Fragen nach Dingen, die du nicht kontrollieren kannst.`,
+[[`Gibt es in Singapur gefährliche Tiere?`,`Nicht, dass ich wüsste.`],[`Hat sich die Chefin heute krankgemeldet?`,`Nicht, dass ich wüsste.`],[`Gibt es hier in der Nähe eine Apotheke, die sonntags geöffnet hat?`,`Nicht, dass ich wüsste.`]],
+[`Ist Paula morgen auch auf der Party?`,`Nicht, dass ich wüsste. Sie hat nichts gesagt.`,`Dann frage ich sie nochmal.`],
+`Neutral und höflich-vorsichtig. Es klingt nach: „Ich weiß es nicht genau, aber ich habe keine Information dafür.“ Man verwendet es nur als Antwort auf Fragen, die „ja“ oder „nein“ erlauben (Konjunktiv II: wüsste).`,
+`„Ich glaube nicht.“ – ähnlich, aber persönlicher. „Soweit ich weiß, nicht.“ – wörtlich dasselbe, weniger idiomatisch. „Auf keinen Fall.“ – sicher und stärker.`,
+`Dein Partner stellt dir fünf Fragen zu deiner Stadt oder Arbeit. Beantworte zwei davon mit „Nicht, dass ich wüsste.“`],
+[`Mag sein.`,`Das kann stimmen. / Vielleicht.`,`Du gibst zu, dass der andere vielleicht recht hat, möchtest aber nicht diskutieren oder nicht komplett zustimmen.`,`Kritik von Familie und Kollegen, Ratschläge, Streit, in dem du dich nicht rechtfertigen willst.`,
+[[`Du arbeitest viel zu viel.`,`Mag sein, aber im Moment geht's nicht anders.`],[`Du hast schon wieder zu viel Geld für Kleidung ausgegeben.`,`Mag sein, aber die Jacke war im Angebot.`],[`Das Restaurant ist zu teuer für uns.`,`Mag sein. Ich möchte es trotzdem ausprobieren.`]],
+[`Du solltest öfter Sport machen.`,`Mag sein. Aber nach der Arbeit bin ich einfach zu müde.`,`Dann fang mit kurzen Spaziergängen an.`],
+`Kann neutral oder etwas distanziert klingen. Bei fallender Stimme wirkt es abwehrend, bei freundlicher Stimme offen. Es ist keine volle Zustimmung.`,
+`„Kann sein.“ – lockerer. „Da ist was dran.“ – mehr Zustimmung. „Da hast du recht.“ – klare Zustimmung.`,
+`Dein Partner kritisiert dich freundlich dreimal. Antworte mit „Mag sein“ und einem Satz mit „aber“.`],
+[`Halb so wild.`,`Nicht so schlimm. / Kein Problem.`,`Du beruhigst jemanden, der sich entschuldigt oder sich Sorgen macht.`,`Kleine Missgeschicke, Verspätungen, Flecken, Fehler bei der Arbeit.`,
+[[`Ich habe aus Versehen deine Tasse kaputt gemacht.`,`Ach, halb so wild, die war sowieso schon alt.`],[`Entschuldige, ich bin zehn Minuten zu spät.`,`Halb so wild, wir fangen gerade erst an.`],[`Ich habe Kaffee auf mein Hemd gekippt!`,`Halb so wild, der Fleck geht wieder raus.`]],
+[`Tut mir leid, ich habe die Mail zu spät geschickt.`,`Halb so wild. Die Frist war ja erst am Freitag.`,`Danke, ich schicke es dir jetzt sofort.`],
+`Locker, freundlich, beruhigend. Nicht passend bei echtem Schaden oder wenn der andere ernsthaft verletzt ist.`,
+`„Kein Problem.“ und „Nicht so schlimm.“ – neutral. „Macht nichts.“ – etwas höflicher. „Schon gut.“ – kurz und beruhigend.`,
+`Spiele mit einem Partner drei kleine Missgeschicke. Er entschuldigt sich, du reagierst mit „Halb so wild“ und einem Grund.`],
+[`Das kann ja heiter werden!`,`Das wird bestimmt anstrengend, nervig oder chaotisch.`,`Du siehst voraus, dass eine Situation unangenehm wird. Die Aussage ist ironisch: „heiter“ heißt eigentlich fröhlich, gemeint ist das Gegenteil.`,`Verspätungen, Umzug, Familienbesuch, Großprojekt, schlechtes Wetter am Urlaubstag.`,
+[[`Mein Zug hat schon zwei Stunden Verspätung und mein Handyakku ist gleich leer.`,`Das kann ja heiter werden!`],[`Morgen kommen meine Schwiegereltern, und im Kühlschrank ist nichts.`,`Oje, das kann ja heiter werden!`],[`Es regnet seit Stunden, und wir wollten heute wandern.`,`Na, das kann ja heiter werden!`]],
+[`Wir haben für 30 Gäste gekocht, aber die Hälfte ist krank.`,`Und der Herd geht auch nicht richtig?`,`Das kann ja heiter werden!`],
+`Ironisch, humorvoll, oft mit einem Seufzer. Immer vor oder zu Beginn des Problems, nicht danach. Nicht ernst meinen!`,
+`„Na, das kann ja was werden!“ – sehr ähnlich. „Das kann ja lustig werden!“ – ironisch. „Das wird bestimmt schön.“ – Ironie noch deutlicher.`,
+`Beschreibe deinem Partner eine problematische Situation im nächsten Monat. Er reagiert ironisch.`],
+[`Da ist was dran.`,`Da hast du nicht ganz unrecht. / Es steckt etwas Wahrheit darin.`,`Du stimmst ehrlich, aber nicht vollständig zu. Das ist mehr als „Mag sein“. Als Frage („Ist da was dran?“) prüfst du, ob ein Gerücht stimmt.`,`Diskussionen, Kritik, Gerüchte, Ratschläge.`,
+[[`Ich finde, unsere Meetings dauern immer viel zu lange.`,`Ja, da ist was dran.`],[`Man sagt, dass der Laden nächsten Monat schließt. Ist da was dran?`,`Ich habe es auch gehört, aber ich weiß nichts Genaues.`],[`Wer früh aufsteht, ist produktiver.`,`Da ist was dran. Ich schaffe morgens wirklich mehr.`]],
+[`Ich glaube, dass wir zu viele E-Mails schreiben und zu wenig reden.`,`Da ist was dran. Neulich hätte ein Anruf zwei Tage Mails gespart.`,`Genau. Lass uns das im Team ausprobieren.`],
+`Nachdenklich, ehrlich, höflich. Es zeigt Respekt für das Argument, ohne alles zu akzeptieren. Die Betonung liegt auf „dran“.`,
+`„Mag sein.“ – schwächer. „Du hast nicht ganz unrecht.“ – sehr ähnlich. „Da hast du recht.“ – volle Zustimmung.`,
+`Nenne einen Satz, den dir jemand gesagt hat und bei dem du denkst: „Da ist was dran.“ Erkläre warum.`]];
+const EXT=[[`Das ist Ansichtssache.`,`Das sieht jeder anders; es gibt keine eindeutige Antwort.`],[`Das kommt darauf an.`,`Die Antwort hängt von der Situation ab.`],[`Wenn du meinst.`,`Ich bin nicht ganz überzeugt, widerspreche aber nicht.`]];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX1={
+Z:[C(`einen Scherz machen und etwas Unwahres sagen`,[`jemanden auf den Arm nehmen`,`jemandem die Augen öffnen`,`nur Bahnhof verstehen`],`jemanden auf den Arm nehmen`,`Der Scherz ist erfunden. „Auf den Arm nehmen“ ist der lockere Ausdruck dafür.`),
+C(`jemandem eine unangenehme Wahrheit zeigen`,[`etwas zum Besten geben`,`jemandem die Augen öffnen`,`an der richtigen Adresse sein`],`jemandem die Augen öffnen`,`Bei „öffnen“ handelt eine Person aktiv.`),
+C(`plötzlich verstehen, wie es wirklich ist`,[`jemandem gehen die Augen auf`,`Anstoß nehmen`,`einen Bären aufbinden`],`jemandem gehen die Augen auf`,`Die Erkenntnis kommt von selbst.`),
+C(`wiederholt an einen Fehler erinnern`,[`etwas durch die Blume sagen`,`jemandem etwas aufs Butterbrot schmieren`,`nur Bahnhof verstehen`],`jemandem etwas aufs Butterbrot schmieren`,`Das Bild: Man streicht den Vorwurf wie Butter immer wieder auf.`),
+C(`etwas nur andeuten`,[`etwas durch die Blume sagen`,`etwas zum Besten geben`,`Anstoß nehmen`],`etwas durch die Blume sagen`,`Die Botschaft ist „verpackt“.`),
+C(`sich über etwas ärgern`,[`Anstoß nehmen`,`auf den Arm nehmen`,`zum Besten geben`],`Anstoß nehmen`,`Quelle: „sich (über etwas) ärgern“.`)],
+S:[C(`Du suchst einen Arzt. Eine Freundin sagt: „Frag Dr. Meyer, bei ihm ___.“`,[`bist du an der richtigen Adresse`,`gehen dir die Augen auf`,`nimmst du Anstoß`],`bist du an der richtigen Adresse`,`Du wirst an die passende Stelle verwiesen.`),
+C(`Dein Kollege sagt, er hat im Lotto gewonnen, aber er lacht dabei. Du sagst: „Du willst mich doch ___!“`,[`auf den Arm nehmen`,`zum Besten geben`,`durch die Blume sagen`],`auf den Arm nehmen`,`Du vermutest einen Scherz.`),
+C(`Du liest einen juristischen Text und verstehst fast nichts. Du sagst: „Ich verstehe ___.“`,[`nur Bahnhof`,`Anstoß`,`die Augen`],`nur Bahnhof`,`Bahnhof = nichts verstehen.`),
+C(`Auf einer Feier erzählt dein Onkel Geschichten, damit alle lachen. Er hat sie ___.`,[`zum Besten gegeben`,`aufs Butterbrot geschmiert`,`aufgebunden`],`zum Besten gegeben`,`Positive Unterhaltung für andere.`),
+C(`Deine Nachbarin sagt: „Es wäre schön, wenn es abends ein bisschen leiser wäre“, statt „Seid leise!“. Sie sagt es ___.`,[`durch die Blume`,`auf den Arm`,`zum Besten`],`durch die Blume`,`Sie deutet es nur an.`),
+C(`Dein Bruder erinnert dich jedes Mal an deinen alten Fehler. Du sagst: „Du musst mir das nicht ständig ___.“`,[`aufs Butterbrot schmieren`,`durch die Blume sagen`,`zum Besten geben`],`aufs Butterbrot schmieren`,`Wiederholte Vorwürfe.`)],
+L:[T(`Ich habe das Formular gelesen, aber ich verstehe nur ___.`,`Bahnhof`,`nur Bahnhof verstehen`),T(`Du kannst mir das nicht immer wieder aufs ___ schmieren!`,`Butterbrot`,`Salopp: sal.`),T(`Du willst mich wohl auf den ___ nehmen!`,`Arm`,`auf den Arm nehmen`),T(`Sie sagte es nicht direkt, sondern durch die ___.`,`Blume`,`etwas durch die Blume sagen`),T(`Beim Fest hat Opa eine lustige Geschichte zum ___ gegeben.`,`Besten`,`Ohne Artikel, immer „zum Besten“.`),T(`Am Ende des Gesprächs gingen mir die ___ auf.`,`Augen`,`Die Augen gehen auf: Plural.`),T(`Viele Nachbarn nehmen ___ an der lauten Musik.`,`Anstoß`,`Anstoß nehmen an + Dativ.`)],
+F:[C(`„Ich öffne mir die Augen, dass mein Freund lügt.“ Was ist richtig?`,[`Mir gehen die Augen auf: Mein Freund lügt.`,`Ich gehe die Augen auf.`,`Meine Augen öffnen mich.`],`Mir gehen die Augen auf: Mein Freund lügt.`,`Die Person erkennt etwas selbst: „mir gehen die Augen auf“.`),
+C(`„Ich nehme dich auf dem Arm.“ Was ist richtig?`,[`Ich nehme dich auf den Arm.`,`Ich nehme dich in den Arm.`,`Ich nehme dir auf den Arm.`],`Ich nehme dich auf den Arm.`,`Feste Form: auf den Arm (Akkusativ).`),
+C(`„Er hat mir den Bären gebunden.“ Was ist richtig?`,[`Er hat mir einen Bären aufgebunden.`,`Er hat mich einen Bären aufgebunden.`,`Er hat mir einen Bären aufgenommen.`],`Er hat mir einen Bären aufgebunden.`,`Das Verb ist „aufbinden“, mit Dativ-Person.`),
+C(`Dein Chef kritisiert dich, aber sehr höflich verpackt. Welcher Satz ist natürlich?`,[`Er hat es mir durch die Blume gesagt.`,`Er hat es mir auf den Arm genommen.`,`Er hat es mir zum Besten gegeben.`],`Er hat es mir durch die Blume gesagt.`,`Nur „durch die Blume sagen“ bedeutet: nur andeuten, nicht direkt sagen.`)],
+D:[C(`Elias: „Mein neuer Kollege hat bestimmt fünf Sprachen gesprochen, alles ging so schnell. Ich habe ___.“`,[`nur Bahnhof verstanden`,`die Augen geöffnet`,`Anstoß genommen`],`nur Bahnhof verstanden`,`Er konnte nicht folgen.`),
+C(`Sara: „Du sagst mir ständig, dass ich letztes Jahr den Termin vergessen habe!“ Lea: „Stimmt, aber ich will dir das nicht ___.“`,[`aufs Butterbrot schmieren`,`auf den Arm nehmen`,`zum Besten geben`],`aufs Butterbrot schmieren`,`Lea gibt zu: Sie will keine neuen Vorwürfe machen.`),
+C(`A: „Wohin muss ich mit meinem Visum?“ B: „Zur Ausländerbehörde, dort ___.“`,[`bist du an der richtigen Adresse`,`gehen dir die Augen auf`,`wirst du aufgebunden`],`bist du an der richtigen Adresse`,`Man verweist an die zuständige Stelle.`)]};
+const EX2={
+Z:[C(`Soweit ich weiß, nicht.`,[`Nicht, dass ich wüsste.`,`Mag sein.`,`Halb so wild.`],`Nicht, dass ich wüsste.`,`Vorsichtiges Nein.`),C(`Das kann stimmen. / Vielleicht.`,[`Mag sein.`,`Da ist was dran.`,`Das kann ja heiter werden!`],`Mag sein.`,`Möglich, ohne volle Zustimmung.`),C(`Nicht so schlimm.`,[`Halb so wild.`,`Nicht, dass ich wüsste.`,`Das kann ja heiter werden!`],`Halb so wild.`,`Beruhigend.`),C(`Das wird bestimmt stressig (ironisch).`,[`Das kann ja heiter werden!`,`Halb so wild.`,`Mag sein.`],`Das kann ja heiter werden!`,`Ironie.`),C(`Es steckt etwas Wahrheit darin.`,[`Da ist was dran.`,`Mag sein.`,`Nicht, dass ich wüsste.`],`Da ist was dran.`,`Ehrliche, moderate Zustimmung.`)],
+S:[C(`Dein Freund entschuldigt sich, weil er einen Kuli verloren hat, den du ihm geliehen hast.`,[`Halb so wild, ich habe noch zehn davon.`,`Das kann ja heiter werden!`,`Nicht, dass ich wüsste.`],`Halb so wild, ich habe noch zehn davon.`,`Kleine Panne, du beruhigst.`),
+C(`„Gibt es hier einen Parkplatz?“ Du bist nicht sicher, glaubst aber: nein.`,[`Nicht, dass ich wüsste.`,`Halb so wild.`,`Da ist was dran.`],`Nicht, dass ich wüsste.`,`Vorsichtige Auskunft.`),
+C(`Deine Mutter sagt: „Du schläfst zu wenig.“ Du hast recht, willst aber nicht diskutieren.`,[`Mag sein.`,`Halb so wild!`,`Das kann ja heiter werden!`],`Mag sein.`,`Neutral, ohne Diskussion.`),
+C(`Dein Kollege sagt: „Wir sollten die Besprechung kürzen.“ Du denkst: gute Idee, ein bisschen stimmt das.`,[`Da ist was dran.`,`Nicht, dass ich wüsste.`,`Halb so wild.`],`Da ist was dran.`,`Echte, teilweise Zustimmung.`),
+C(`Du hörst, dass morgen 30 Kinder zur Party kommen und du musst alleine betreuen.`,[`Das kann ja heiter werden!`,`Mag sein.`,`Halb so wild.`],`Das kann ja heiter werden!`,`Du erwartest Stress, ironisch.`),
+C(`Ein Freund sagt: „Man sagt, dass die Bahn ab nächstem Jahr teurer wird.“ Du willst wissen, ob das stimmt.`,[`Ist da was dran?`,`Halb so wild?`,`Nicht, dass ich wüsste?`],`Ist da was dran?`,`Frageform für Gerüchte.`)],
+L:[T(`„Entschuldige die Verspätung!“ – „Ach, halb so ___.“`,`wild`,`Feste Wendung.`),T(`„Gibt es hier Taxis?“ – „Nicht, dass ich ___.“`,`wüsste`,`Konjunktiv II von „wissen“.`),T(`„Ich glaube, wir reden zu wenig.“ – „Ja, da ist was ___.“`,`dran`,`Da ist was dran.`),T(`„Das kann ja ___ werden!“ (ironisch)`,`heiter`,`Ironisch gemeint.`),T(`„Du arbeitest zu viel.“ – „___ sein, aber es geht gerade nicht anders.“`,`Mag`,`Mag sein.`)],
+F:[C(`„Ich habe dein Auto zerstört, es ist total kaputt!“ – „Halb so wild!“ Warum passt das nicht?`,[`Der Schaden ist zu groß für „halb so wild“.`,`Das ist grammatisch falsch.`,`Es passt gut.`],`Der Schaden ist zu groß für „halb so wild“.`,`Der Ausdruck verharmlost kleine Probleme.`),
+C(`„Kommt Paula heute?“ – „Das kann ja heiter werden.“ Passt das?`,[`Nein, die Antwort passt nicht zur Frage.`,`Ja, perfekt.`,`Nur im Büro.`],`Nein, die Antwort passt nicht zur Frage.`,`Hier passt „Nicht, dass ich wüsste“.`),
+C(`Welcher Satz ist richtig?`,[`Nicht, dass ich wüsste.`,`Nicht, dass ich weiß.`,`Nicht, dass ich wüsste es.`],`Nicht, dass ich wüsste.`,`Konjunktiv II, feste Form.`),
+C(`„Du hast recht, das ist absolut richtig.“ – „Mag sein.“ Was stimmt?`,[`„Mag sein“ ist zu schwach für volle Zustimmung.`,`Es passt genau.`,`Es ist ein Fehler im Artikel.`],`„Mag sein“ ist zu schwach für volle Zustimmung.`,`Für klare Zustimmung: „Da hast du recht.“`)],
+D:[C(`A: „Ich glaube, wir haben zu viele Termine.“ B: „___ Ich habe diese Woche kaum Luft zum Atmen.“`,[`Da ist was dran.`,`Halb so wild.`,`Nicht, dass ich wüsste.`],`Da ist was dran.`,`B stimmt zu.`),
+C(`A: „Tut mir leid, ich habe dein Buch nass gemacht.“ B: „___ Es war eh ein Geschenk von der Bibliothek, ich kaufe ein neues.“`,[`Halb so wild.`,`Mag sein.`,`Das kann ja heiter werden!`],`Halb so wild.`,`Er beruhigt A.`),
+C(`A: „Morgen früh um sieben müssen wir alle zum Zoll, und das Auto ist kaputt.“ B: „___“`,[`Das kann ja heiter werden!`,`Halb so wild!`,`Nicht, dass ich wüsste.`],`Das kann ja heiter werden!`,`Ironie.`)]};
+const FINAL=[...EX1.Z.slice(0,3),EX1.S[0],EX1.F[0],...EX2.Z.slice(0,2),EX2.S[0],EX2.S[3],EX2.F[0]];
+const SP=[[`Dein Freund kommt 15 Minuten zu spät und entschuldigt sich.`,`Halb so wild, ich habe gerade erst bestellt.`],[`Dein Kollege sagt: „Ich glaube, unsere Besprechungen sind zu lang.“ Du siehst es auch ein bisschen so.`,`Da ist was dran.`],[`Jemand fragt: „Gibt es Parkplätze vor dem Haus?“ Du denkst: eher nein.`,`Nicht, dass ich wüsste.`],[`Du hörst: Heute Abend kommen 12 Gäste, aber nur zwei Stühle sind da.`,`Das kann ja heiter werden!`],[`Dein Vater sagt: „Du sitzt zu viel am Handy.“`,`Mag sein.`],[`Ein Freund erzählt, er hat im Lotto 1 Million gewonnen. Du glaubst es nicht.`,`Nimmst du mich auf den Arm?`],[`Du bekommst eine Mail voller Fachwörter.`,`Ich verstehe nur Bahnhof.`],[`Du suchst die Personalabteilung. Man schickt dich zu Frau Klein.`,`Bei ihr bin ich an der richtigen Adresse.`]];
+const DQ=[`Wann hast du zuletzt jemanden auf den Arm genommen? Wie hat die Person reagiert?`,`Sollte man unangenehme Wahrheiten direkt sagen oder lieber durch die Blume? Wovon hängt das ab?`,`Wann hat dir jemand die Augen geöffnet? Warst du dankbar oder wütend?`,`Woran nehmen Menschen in deiner Heimat Anstoß, in Deutschland aber nicht, oder umgekehrt?`,`Wie reagierst du, wenn jemand deine Meinung kritisiert? Sagst du eher „Mag sein“ oder „Da ist was dran“?`,`Wann ist es besser, eine Situation nicht zu ernst zu nehmen und „halb so wild“ zu sagen?`,`Wie gehst du mit Menschen um, die immer recht haben wollen?`,`Warum schmieren manche Menschen anderen alte Fehler immer wieder aufs Butterbrot? Wie kann man das beenden?`];
+const RP1=[[`Beim Amt`,`Person A: Du suchst Hilfe für ein Formular. Person B: Du bist Mitarbeiter und verstehst die Frage nicht ganz.`,`Ziel: Finde die richtige Stelle.`,`an der richtigen Adresse sein, nur Bahnhof verstehen`],[`Streit um alte Fehler`,`Person A: Du hast vor einer Woche gelogen und dich entschuldigt. Person B: Du bist noch sauer.`,`Ziel: Ein Gespräch ohne weitere Vorwürfe.`,`jemandem etwas aufs Butterbrot schmieren, die Augen öffnen`],[`Feier mit Gerüchten`,`Person A: Du erzählst eine unglaubliche Geschichte. Person B: Du glaubst sie erst, merkst dann den Scherz.`,`Ziel: Spaß haben, dann die Wahrheit sagen.`,`auf den Arm nehmen, einen Bären aufbinden, zum Besten geben`],[`Feedback im Büro`,`Person A: Chef/in, du willst Kritik höflich verpacken. Person B: Mitarbeiter/in, du fragst nach.`,`Ziel: Kritik verstehen, ohne beleidigt zu sein.`,`durch die Blume sagen, Anstoß nehmen`]];
+const RP2=[[`Kleine Panne`,`Person A: Du hast etwas kaputt gemacht. Person B: Du beruhigst.`,`Ziel: Entschuldigung und Beruhigung.`,`Halb so wild`],[`Reise-Katastrophe`,`Person A: Verspätung, kein Hotel. Person B: Du reagierst ironisch.`,`Ziel: Den Stress humorvoll nehmen und Lösungen finden.`,`Das kann ja heiter werden!`],[`Meinungsverschiedenheit`,`Person A: Du kritisierst die Arbeitsweise im Team. Person B: Du gibst teilweise recht.`,`Ziel: Konstruktives Gespräch mit Zustimmung und Einschränkung.`,`Mag sein, Da ist was dran`],[`Gerüchteküche`,`Person A: Du hast ein Gerücht gehört. Person B: Du bist nicht sicher.`,`Ziel: Prüfen, ob es stimmt, und vorsichtig antworten.`,`Ist da was dran?, Nicht, dass ich wüsste`]];
+const CHL=[`Erzähle in 60 Sekunden eine Geschichte, in der du mindestens vier Ausdrücke aus Teil 1 oder Teil 2 benutzt.`,`Spiele mit einem Partner ein 2-Minuten-Gespräch über einen Fehler. Benutzt zusammen mindestens fünf Ausdrücke.`,`Schreibe drei eigene Mini-Dialoge (je drei Sätze) für drei verschiedene Ausdrücke.`];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const names=[`Startseite`,`Einführung`,`Teil 1 – Redewendungen`,`Übungen zu Teil 1`,`Teil 2 – Alltagsausdrücke`,`Übungen zu Teil 2`,`Diskussion & Rollenspiele`,`Abschluss-Challenge`];
+const ri=a=>a[Math.floor(Math.random()*a.length)];
+const dl=l=>`<div class="dlg">${l.map((x,i)=>`<div class="${i%2?"z":"a"}"><small><b>${i%2?"Ben":"Mia"}</b></small><br>${x}</div>`).join("")}</div>`;
+const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join("")}</ul>`;
+function card1(r){const f=r[0].replace(r[1],`<span class="m">${r[1]}</span>`);
+return `<div class="card ac"><h3>${f} ${r[2]?`<span class="reg">(${r[2]})</span>`:""}</h3>
+<p><span class="badge q">Quelle: Das A und O</span><b>Bedeutung:</b> ${r[3]}</p><p class="sm"><span class="badge q">Quelle</span><i>${r[4]}</i></p>
+<details class="dd"><summary>Wörtlich und übertragen</summary><p><b>Wörtlich:</b> ${r[5]}</p><p><b>Übertragen:</b> ${r[6]}</p></details>
+<details class="dd"><summary>Wann verwendet man das?</summary><p>${r[7]}</p></details>
+<h3>Beispiele aus dem Alltag <span class="badge">Ergänzung</span></h3>${li(r[8])}
+<h3>Mini-Dialog <span class="badge">Ergänzung</span></h3>${dl(r[9])}
+<details class="dd"><summary>Typische Situationen</summary><p>${r[10]}</p></details>
+<details class="dd"><summary>Ähnliche Ausdrücke</summary><p>${r[11]}</p></details>
+<div class="tbox"><b>🗣 Aktiv sprechen:</b> ${r[12]}</div></div>`}
+function card2(a){return `<div class="card ac"><h3><span class="m">${a[0]}</span></h3><p><b>Bedeutung:</b> ${a[1]}</p>
+<details class="dd"><summary>Wann und warum sagt man das?</summary><p>${a[2]}</p></details>
+<details class="dd"><summary>Typische Gesprächssituationen</summary><p>${a[3]}</p></details>
+<h3>Beispiele</h3>${a[4].map(e=>dl([e[0],e[1]])).join("")}
+<h3>Mini-Dialog</h3>${dl(a[5])}
+<details class="dd"><summary>Ton und Nuance</summary><p>${a[6]}</p></details>
+<details class="dd"><summary>Ähnliche Ausdrücke</summary><p>${a[7]}</p></details>
+<div class="tbox"><b>🗣 Sprech-Challenge:</b> ${a[8]}</div></div>`}
+const P=[];
+P.push(`<div class="hero"><div><h1>Redewendungen und Alltagsdeutsch</h1><p class="big"><i>Wie sagt man es wirklich? Von „nur Bahnhof“ bis „halb so wild“.</i></p><p>Zwei Teile: Zuerst Redewendungen aus dem Lehrbuch <i>Das A und O</i>, danach natürliche Ausdrücke aus dem Gespräch. Du lernst sie nicht nur kennen, sondern benutzt sie sofort.</p><p><span class="badge">B1–B2</span><span class="badge q">Teil 1: Quelle Klett</span></p><div class="bar2"><button class="b" data-g="2">Teil 1 starten</button><button class="b alt" data-g="4">Teil 2 starten</button></div></div><div class="g" style="grid-template-columns:1fr"><div class="card ac"><h3>Teil 1 · Redewendungen</h3>10 Ausdrücke, bildlich und oft salopp.</div><div class="card" style="border-top:8px solid #12805c"><h3>Teil 2 · Alltagsausdrücke</h3>5 Reaktionen für echte Gespräche.</div></div></div>`);
+P.push(`<h2>Einführung: So funktioniert diese Seite</h2><div class="g"><div class="card ac"><h3>Redewendung</h3><p>Ein fester Ausdruck mit übertragener Bedeutung. Das Bild stimmt nicht wörtlich: „Auf den Arm nehmen“ heißt nicht, jemanden zu tragen.</p></div><div class="card" style="border-top:8px solid #12805c"><h3>Alltagsausdruck</h3><p>Eine feste Formel im Gespräch, die Haltung und Ton zeigt: Zustimmung, Beruhigung, Ironie, Vorsicht.</p></div><div class="card su"><h3>Registerangaben</h3><p><b>ugs.</b> = umgangssprachlich, im Alltag locker. <b>sal.</b> = salopp, noch lockerer und oft im Streit.</p></div></div>
+<h3>Herkunft der Inhalte</h3><p><span class="badge q">Quelle: Das A und O</span> Originale Redewendungen, Bedeutungen und Beispielsätze aus dem Lehrbuch. <span class="badge">Ergänzung</span> Weitere Erklärungen, Beispiele und Dialoge, neu geschrieben für diese Seite. Teil 2 basiert auf den Ausdrücken der Lehrkraft.</p>
+<h3>Lernziele</h3>${li([`Redewendungen verstehen und situationsgerecht benutzen.`,`Auf Meinungen und Fehler natürlich reagieren.`,`Den Ton erkennen: locker, ironisch, vorsichtig, höflich.`,`Frei sprechen mit den neuen Ausdrücken.`])}<p>Nutze den Knopf „Drucken“ oben, um alles als Handout zu speichern.</p><p>Warm-up: Klicke auf eine Frage.</p><div class="rv">Hat dich schon einmal jemand „auf den Arm genommen“? Wann?</div><div class="rv">Wann sagst du in deiner Sprache „Das ist nicht so schlimm“?</div>`);
+P.push(`<h2>Teil 1 – Redewendungen</h2><p class="hint">Wähle eine Redewendung.</p><div class="tabs" id="t1"></div><div id="c1"></div><div class="card su" style="margin-top:1em"><h3>Wichtig: Augen öffnen oder Augen gehen auf?</h3><p><b>jemandem die Augen öffnen:</b> Jemand zeigt dir aktiv die unangenehme Wahrheit. <b>jemandem gehen die Augen auf:</b> Du erkennst sie selbst, plötzlich.</p></div>`);
+const ex=(id,titles)=>`<div class="tabs" id="et${id}"></div>${titles.map((t,i)=>`<div class="ep" data-t="${id}${i}"><h3>${t[0]}</h3><p class="hint">${t[1]}</p><div id="ex${id}${i}"></div></div>`).join("")}`;
+P.push(`<h2>Übungen zu Teil 1</h2>`+ex("a",[[`Was passt zusammen?`,`Wähle zu jeder Bedeutung die passende Redewendung.`],[`Was würdest du sagen?`,`Wähle den Ausdruck, der in die Situation passt.`],[`Lücken ergänzen`,`Schreibe das fehlende Wort.`],[`Fehler erkennen`,`Wähle die richtige oder passende Version.`],[`Dialog ergänzen`,`Wähle den besten Ausdruck.`]]));
+P.push(`<h2>Teil 2 – Alltagsausdrücke</h2><p class="hint">Fünf Ausdrücke der Lehrkraft.</p><div class="tabs" id="t2"></div><div id="c2"></div><details class="card su" style="margin-top:1em"><summary><b>Optionale Erweiterung</b> (nicht von der Lehrkraft; Vorschläge)</summary>${EXT.map(e=>`<p><b>${e[0]}</b> – ${e[1]}</p>`).join("")}<p class="hint">Hinweis: Die Überschrift der Lehrkraft nennt sechs Ausdrücke, geliefert wurden fünf. Hier wurde keiner als „sechster“ ausgegeben.</p></details>`);
+P.push(`<h2>Übungen zu Teil 2</h2>`+ex("b",[[`Was passt zusammen?`,`Ordne jede Bedeutung dem Ausdruck zu.`],[`Was würdest du sagen?`,`Welcher Ausdruck passt natürlich?`],[`Lücken ergänzen`,`Schreibe das fehlende Wort.`],[`Fehler erkennen`,`Warum passt der Ausdruck (nicht)?`],[`Dialog ergänzen`,`Wähle die passende Reaktion.`]]));
+P.push(`<h2>Diskussion & Rollenspiele</h2>
+<h3>Reagiere spontan!</h3><p class="hint">Du hast 8 Sekunden. Sage zuerst, dann klicke auf den Vorschlag.</p><div class="bar2"><button class="b" id="spb">Neue Situation</button><b id="spt">8</b></div><div class="bigc" id="spo">Klicke auf „Neue Situation“.</div><div class="rv" id="spa"></div>
+<h3>Diskussion</h3><p class="hint">Klicke auf eine Frage, um sie groß zu markieren, oder nutze den Zufallsknopf.</p><button class="b alt" id="dqb">Zufällige Frage</button><div id="dq">${DQ.map(q=>`<div class="fo" tabindex="0">${q}</div>`).join("")}</div>
+<h3>Rollenspiele Teil 1 (Redewendungen)</h3><div class="g">${RP1.map(r=>`<details class="card ac"><summary><b>${r[0]}</b></summary><p>${r[1]}</p><p>${r[2]}</p><p><span class="m">Benutzt</span> ${r[3]}</p><p class="hint">Fragen: Wie geht das Gespräch weiter? Welche Rolle ist schwieriger?</p></details>`).join("")}</div>
+<h3>Rollenspiele Teil 2 (Alltagsausdrücke)</h3><div class="g t2">${RP2.map(r=>`<details class="card ac"><summary><b>${r[0]}</b></summary><p>${r[1]}</p><p>${r[2]}</p><p><span class="m">Benutzt</span> ${r[3]}</p><p class="hint">Fragen: Wie hat sich der Ton im Gespräch verändert?</p></details>`).join("")}</div>
+<h3>Eigene Beispiele</h3><div class="g"><div class="card"><b>Schreibe drei Sätze mit Redewendungen aus Teil 1.</b><textarea aria-label="Eigene Sätze Teil 1" placeholder="Meine Sätze …"></textarea></div><div class="card"><b>Schreibe einen Mini-Dialog mit mindestens zwei Ausdrücken aus Teil 2.</b><textarea aria-label="Eigener Dialog Teil 2" placeholder="Mein Dialog …"></textarea></div></div>`);
+P.push(`<h2>Abschluss-Challenge</h2><p>10 gemischte Fragen aus beiden Teilen. Die Ergebnisse siehst du nach dem Prüfen.</p><div id="exT"></div><h3>Sprech-Aufträge</h3>${li(CHL)}<div class="bar2"><button class="b" data-g="0">Zurück zum Anfang</button></div>`);
+$("#main").innerHTML=P.map((h,i)=>`<section class="s${i==4||i==5?" t2":""}">${h}</section>`).join("");
+const S=$$(".s");let cur=0;const seen=new Set();
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}"></option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));seen.add(cur);S.forEach((s,i)=>s.classList.toggle("on",i==cur));$("#cnt").textContent=`${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";[...$("#sel").options].forEach((o,i)=>o.textContent=(seen.has(i)?"✓ ":"")+(i+1)+". "+names[i]);$("#sel").value=cur;$("#vis").textContent=`Besucht: ${seen.size} von ${S.length}`;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#prt").onclick=()=>window.print();
+$$("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+function tabs(id,arr,fn,lab){arr.forEach((r,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=lab(r,i);b.onclick=()=>{$$("#"+id+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");fn(r)};$("#"+id).append(b);if(!i)b.click()})}
+tabs("t1",R,r=>$("#c1").innerHTML=card1(r),(r,i)=>(i+1)+". "+r[0].replace(/^\(an etwas\) /,""));
+tabs("t2",A,a=>$("#c2").innerHTML=card2(a),(a,i)=>a[0].replace(/[.!]$/,""));
+const nm=s=>s.toLowerCase().replace(/[.!?„“]+/g,"").replace(/\s+/g,"").trim();
+const draws=[];
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+`<div class="bar2"><button class="b chk">Antworten prüfen</button><button class="b alt re">Zurücksetzen</button><span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let p=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),ok=!!v&&nm(it.a)==nm(v),fb=d.querySelector(".fb");if(ok)p++;fb.className="fb "+(ok?"ok":"no");fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht ganz. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+it.a+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${p} / ${n}`;
+  if(o.fin){const m=p>=9?"Sehr gut! Du benutzt die Ausdrücke sicher.":p>=7?"Gut gemacht! Wiederhole die schwierigen Fälle.":p>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole Teil 1 und Teil 2 und versuche es erneut.";el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${p} von ${n} Punkten (${Math.round(p/n*100)} %)</h3><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw};draw();draws.push(draw)}
+function exset(pre,E){["Z","S","L","F","D"].forEach((k,i)=>{mk("ex"+pre+i,E[k]);const b=document.createElement("button");b.className="b alt";b.textContent=$$(`[data-t="${pre}${i}"] h3`)[0].textContent;b.onclick=()=>{$$("#et"+pre+" button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(`.ep[data-t^="${pre}"]`).forEach(p=>p.style.display=p.dataset.t==pre+i?"":"none")};$("#et"+pre).append(b);if(!i)b.click()})}
+exset("a",EX1);exset("b",EX2);mk("exT",FINAL,{fin:1});
+$("#rst").onclick=()=>draws.forEach(f=>f());
+let st=null;$("#spb").onclick=()=>{clearInterval(st);const x=ri(SP);$("#spo").textContent=x[0];const a=$("#spa");a.textContent=x[1];a.classList.remove("on");let t=8;$("#spt").textContent=t;st=setInterval(()=>{t--;$("#spt").textContent=t;if(t<=0){clearInterval(st);$("#spt").textContent="Zeit!"}},1000)};
+const fo=$$(".fo");fo.forEach(e=>{e.onclick=()=>{const on=!e.classList.contains("foc");fo.forEach(x=>x.classList.remove("foc"));if(on)e.classList.add("foc")};e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+$("#dqb").onclick=()=>{fo.forEach(x=>x.classList.remove("foc"));const q=ri(fo);q.classList.add("foc");q.scrollIntoView({block:"center",behavior:"smooth"})};
+go(0);
+</script></body></html>

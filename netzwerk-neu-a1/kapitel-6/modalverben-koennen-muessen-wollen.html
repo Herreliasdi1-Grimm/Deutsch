@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modalverben: können, müssen und wollen | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Modalverben</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Modalverben: können, müssen und wollen</h1>
+<p class="big"><i>„Was kannst du? Was musst du? Was willst du?“</i></p>
+<div class="g">
+<div class="card k"><h3>🏊 können</h3>Fähigkeit oder Möglichkeit</div>
+<div class="card mu"><h3>📚 müssen</h3>Notwendigkeit oder Pflicht</div>
+<div class="card w"><h3>⭐ wollen</h3>Wunsch oder Absicht</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>die Bedeutung der drei Modalverben verstehen.</li><li>die Modalverben richtig konjugieren.</li><li>Sätze mit Modalverben bilden.</li><li>das Modalverb an die richtige Position setzen.</li><li>das Vollverb im Infinitiv am Satzende verwenden.</li><li>über Fähigkeiten, Pflichten und Wünsche sprechen.</li></ul>
+<h2>Einstiegsfrage: Was kannst du gut?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich kann gut kochen.</div><div class="rv">Ich kann schwimmen.</div><div class="rv">Ich kann Deutsch sprechen.</div><div class="rv">Ich kann schnell laufen.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Stelle die Frage zuerst mündlich. Lass die Lernenden selbst antworten, bevor du eine Antwort zeigst. Frage: „Und du? Was kannst du gut?“ Typischer Fehler: „Ich kann Deutsch spreche.“ Übergang: „Heute lernen wir drei wichtige Verben.“</div></details></section>
+
+<section class="s"><h2>Was sind Modalverben?</h2>
+<p>Modalverben verändern die Bedeutung eines anderen Verbs. Sie zeigen, ob jemand etwas kann, tun muss oder tun will.</p>
+<div class="g">
+<div class="card">Ich <span class="v">lerne</span> Deutsch.<br><small>Das ist die Handlung.</small></div>
+<div class="card k">Ich <span class="m">kann</span> Deutsch <span class="v">lernen</span>.<br><small>Fähigkeit oder Möglichkeit.</small></div>
+<div class="card mu">Ich <span class="m">muss</span> Deutsch <span class="v">lernen</span>.<br><small>Notwendigkeit.</small></div>
+<div class="card w">Ich <span class="m">will</span> Deutsch <span class="v">lernen</span>.<br><small>Wunsch oder Absicht.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<p><b>Subjekt + Modalverb (konjugiert) + weitere Satzteile + Vollverb (Infinitiv)</b></p>
+<table><tr><th>Ich</th><th>kann</th><th>heute sehr gut</th><th>schwimmen.</th></tr><tr><td>Subjekt</td><td class="d">konjugiertes Modalverb</td><td>weitere Satzteile</td><td class="d">Vollverb im Infinitiv</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich kann Deutsch spreche.</span> → <span class="good">Ich kann Deutsch sprechen.</span><br>Das Vollverb steht im Infinitiv am Ende des Hauptsatzes.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Spiele die vier Sätze mit Gestik vor. Frage: „Was ist der Unterschied zwischen ‚Ich lerne‘ und ‚Ich muss lernen‘?“ Betone: Das Modalverb wird konjugiert, das Vollverb nicht. Übergang: „Wie sieht die Konjugation aus?“</div></details></section>
+
+<section class="s"><h2>Konjugation</h2>
+<table><tr><th>Pronomen</th><th>können</th><th>müssen</th><th>wollen</th></tr>
+<tr><td>ich</td><td>kann</td><td>muss</td><td>will</td></tr><tr><td>du</td><td class="d">kannst</td><td class="d">musst</td><td class="d">willst</td></tr>
+<tr><td>er/sie/es</td><td>kann</td><td>muss</td><td>will</td></tr><tr><td>wir</td><td>können</td><td>müssen</td><td>wollen</td></tr>
+<tr><td>ihr</td><td class="d">könnt</td><td class="d">müsst</td><td class="d">wollt</td></tr><tr><td>sie/Sie</td><td>können</td><td>müssen</td><td>wollen</td></tr></table>
+<ul><li>Bei „ich“ und „er/sie/es“ sind die Formen gleich.</li><li>Bei „du“ endet das Verb auf -st: kannst, musst, willst.</li><li>Bei „wir“ und „sie/Sie“ ist die Form wie der Infinitiv.</li><li>Bei „ihr“: könnt, müsst, wollt.</li></ul>
+<h3>Wähle ein Pronomen</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden die Tabelle laut sprechen. Frage: „Welche Form ist bei ‚ich‘ und ‚er‘ gleich?“ Typische Fehler: „Er kannt“, „Ich muß“, „Du kann“. Übergang: „Jetzt schauen wir uns jedes Verb genauer an.“</div></details></section>
+
+<section class="s"><h2>KÖNNEN – Fähigkeit und Möglichkeit</h2>
+<div class="g"><div class="card k"><h3>A. Fähigkeit</h3><p>Jemand hat etwas gelernt. Er ist dazu fähig.</p>
+<ul><li class="hl">Ich kann schwimmen.</li><li class="hl">Sie kann sehr gut kochen.</li><li class="hl">Er kann Auto fahren.</li><li class="hl">Wir können Deutsch sprechen.</li><li class="hl">Kannst du Fahrrad fahren?</li></ul><small>Ich habe schwimmen gelernt. Ich bin dazu fähig.</small></div>
+<div class="card k"><h3>B. Möglichkeit</h3><p>Etwas ist möglich. Jemand hat eine Gelegenheit.</p>
+<ul><li class="hl">Wir können heute ins Kino gehen.</li><li class="hl">Ich kann dir morgen helfen.</li><li class="hl">Du kannst hier Deutsch lernen.</li><li class="hl">Wir können am Samstag Fußball spielen.</li></ul><small>Die Situation zeigt, was gemeint ist.</small></div></div>
+<h3>Fähigkeit oder Möglichkeit?</h3><div id="exKz"></div>
+<h3>Sprechen: Was kannst du gut?</h3><p>Ich kann gut … | Ich kann sehr gut … | Ich kann ein bisschen … | Ich kann nicht …</p>
+<h3>Übung zu können</h3><div id="exKo"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Erkläre: Fähigkeit = gelernt, Möglichkeit = Gelegenheit. Frage: „Was kannst du nicht?“ Musterantwort: „Ich kann nicht tanzen.“ Typischer Fehler: „Ich kann schwimmen gut“ statt „Ich kann gut schwimmen.“ Übergang: „Jetzt sprechen wir über Pflichten.“</div></details></section>
+
+<section class="s"><h2>MÜSSEN – Notwendigkeit und Pflicht</h2>
+<div class="g"><div class="card mu"><ul><li class="hl">Ich muss lernen.</li><li class="hl">Du musst zum Arzt gehen.</li><li class="hl">Er muss heute arbeiten.</li><li class="hl">Wir müssen früh aufstehen.</li><li class="hl">Ihr müsst eure Hausaufgaben machen.</li><li class="hl">Sie muss den Bus nehmen.</li></ul></div>
+<div class="card"><h3>Typische Situationen</h3><ul><li>Man hat eine Prüfung.</li><li>Man geht zur Arbeit.</li><li>Man hat einen wichtigen Termin.</li><li>Man macht Hausaufgaben.</li><li>Man steht früh auf.</li></ul></div></div>
+<h3>Besonders wichtig: müssen nicht</h3>
+<div class="g"><div class="card">Ich <span class="m">muss</span> arbeiten.<br><small>Arbeiten ist notwendig.</small></div><div class="card">Ich <span class="m">muss</span> nicht arbeiten.<br><small>Arbeiten ist nicht notwendig. Ich habe keine Pflicht.</small></div></div>
+<p><b>„Nicht müssen“ bedeutet nicht dasselbe wie „nicht dürfen“.</b></p>
+<ul><li>Ich muss heute nicht arbeiten. = Es ist nicht notwendig.</li><li>Ich darf heute nicht arbeiten. = Es ist nicht erlaubt.</li></ul>
+<h3>Sprechen: Was musst du heute machen?</h3><p>Ich muss heute … | Ich muss jeden Tag … | Am Wochenende muss ich … | Morgen muss ich …</p>
+<h3>Übung zu müssen</h3><div id="exMu"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Nimm ein Beispiel: „Morgen ist Sonntag. Muss ich arbeiten? Nein, ich muss nicht arbeiten.“ Typischer Fehler: „nicht müssen“ wird als „verboten“ verstanden. Musterantwort: „Ich muss heute Deutsch lernen.“ Übergang: „Und was wollt ihr?“</div></details></section>
+
+<section class="s"><h2>WOLLEN – Wunsch und Absicht</h2>
+<div class="g"><div class="card w"><ul><li class="hl">Ich will Deutsch lernen.</li><li class="hl">Du willst Fußball spielen.</li><li class="hl">Er will Arzt werden.</li><li class="hl">Sie will nach Deutschland reisen.</li><li class="hl">Wir wollen einen Film sehen.</li><li class="hl">Sie wollen am Wochenende Freunde treffen.</li></ul></div>
+<div class="card"><h3>Wunsch oder Pflicht?</h3><p>Ich <span class="m">will</span> lernen. → Ich habe den Wunsch, zu lernen.</p><p>Ich <span class="m">muss</span> lernen. → Es ist notwendig, dass ich lerne.</p></div></div>
+<h3>wollen und möchten</h3><p>„Wollen“ klingt oft sehr direkt. Bei höflichen Bitten sagt man lieber „möchten“.</p>
+<div class="g"><div class="card">Ich will einen Kaffee.<br><small>sehr direkt</small></div><div class="card">Ich möchte einen Kaffee.<br><small>höflicher</small></div></div>
+<h3>Sprechen: Was willst du am Wochenende machen?</h3><div class="g"><div class="rv">Ich will Fußball spielen.</div><div class="rv">Ich will meine Freunde treffen.</div><div class="rv">Ich will einen Film sehen.</div><div class="rv">Ich will Deutsch lernen.</div><div class="rv">Ich will meine Familie besuchen.</div></div>
+<h3>Übung zu wollen</h3><div id="exW"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Vergleiche „Ich will“ und „Ich muss“ an der Tafel. Frage: „Willst du das oder musst du das?“ Typischer Fehler: „Ich will zu schwimmen.“ Richtig: „Ich will schwimmen.“ Übergang: „Wir vergleichen jetzt alle drei Verben.“</div></details></section>
+
+<section class="s"><h2>Die drei Modalverben im Vergleich</h2>
+<table><tr><th>Modalverb</th><th>Bedeutung</th><th>Beispielsatz</th></tr><tr><td>können</td><td>Fähigkeit oder Möglichkeit</td><td>Ich kann schwimmen.</td></tr><tr><td>müssen</td><td>Notwendigkeit oder Pflicht</td><td>Ich muss lernen.</td></tr><tr><td>wollen</td><td>Wunsch oder Absicht</td><td>Ich will reisen.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich <span class="m">kann</span> Auto <span class="v">fahren</span>.<br><small>Ich habe es gelernt.</small></div><div class="card mu">Ich <span class="m">muss</span> heute Auto <span class="v">fahren</span>.<br><small>Es ist notwendig.</small></div><div class="card w">Ich <span class="m">will</span> ein Auto <span class="v">kaufen</span>.<br><small>Das ist mein Wunsch.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden die Situationen zuerst selbst zuordnen. Frage: „Warum passt hier ‚muss‘?“ Betone die Bedeutung, nicht die Form. Übergang: „Jetzt schauen wir auf den Satzbau.“</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze mit Modalverben?</h2>
+<p><b>Im Hauptsatz steht das konjugierte Modalverb auf Position 2. Das Vollverb steht im Infinitiv am Satzende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">kann</td><td>sehr gut</td><td class="d">schwimmen.</td></tr><tr><td>Heute</td><td class="d">muss</td><td>ich Deutsch</td><td class="d">lernen.</td></tr><tr><td>Morgen</td><td class="d">will</td><td>ich meine Freunde</td><td class="d">treffen.</td></tr>
+<tr><td>Am Wochenende</td><td class="d">können</td><td>wir Fußball</td><td class="d">spielen.</td></tr><tr><td>Am Abend</td><td class="d">muss</td><td>er lange</td><td class="d">arbeiten.</td></tr></table>
+<p>Auch wenn eine Zeitangabe am Anfang steht, bleibt das Modalverb auf Position 2.</p>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden die Wörter mit Karten legen. Frage: „Welches Wort steht auf Position 2?“ Typische Fehler: Verb am Ende vergessen, Infinitiv falsch konjugiert, Subjekt vor dem Modalverb nach Zeitangabe. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle das richtige Modalverb</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Konjugation</h3><p>Ergänze die richtige Verbform.</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge. Achte auf den Punkt und die Großschreibung.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze das passende Modalverb</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz mit einem anderen Pronomen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Bei Übung E gibt es mehrere richtige Lösungen (z. B. Zeitangabe am Anfang). Typische Fehler: falsche Endung bei „du“ und „ihr“, Infinitiv fehlt. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was kannst du gut?</b><div class="rv">Ich kann gut kochen.</div></div>
+<div class="card"><b>2. Was kannst du nicht?</b><div class="rv">Ich kann nicht tanzen.</div></div>
+<div class="card"><b>3. Was musst du jeden Tag machen?</b><div class="rv">Ich muss jeden Tag früh aufstehen.</div></div>
+<div class="card"><b>4. Was musst du heute machen?</b><div class="rv">Ich muss heute Hausaufgaben machen.</div></div>
+<div class="card"><b>5. Was willst du am Wochenende machen?</b><div class="rv">Ich will Freunde treffen.</div></div>
+<div class="card"><b>6. Was willst du später werden?</b><div class="rv">Ich will Lehrer werden.</div></div></div>
+<h3>Drei Sätze über mich</h3>
+<ul><li>Ich kann …</li><li>Ich muss …</li><li>Ich will …</li></ul><p>Hilfe: gut / sehr gut / ein bisschen / jeden Tag / heute / morgen / am Wochenende / später</p>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf Position 2 und Infinitiv am Satzende. Frage danach: „Was hat dein Partner gesagt?“ (Er/Sie kann …)</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien zu Konjugation und Satzstellung.</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>können</b> = Fähigkeit oder Möglichkeit</div><div class="card mu"><b>müssen</b> = Notwendigkeit oder Pflicht</div><div class="card w"><b>wollen</b> = Wunsch oder Absicht</div></div>
+<p class="big"><b>Das Modalverb wird konjugiert. Das Vollverb steht im Infinitiv am Satzende.</b></p>
+<ul class="big"><li class="hl">Ich kann schwimmen.</li><li class="hl">Ich muss lernen.</li><li class="hl">Ich will reisen.</li></ul>
+<h3>Was kannst du, was musst du und was willst du heute machen?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: drei Sätze über die eigene Woche schreiben.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MV="kann kannst können könnt muss musst müssen müsst will willst wollen wollt".split(" ");
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.findIndex(x=>MV.includes(x.toLowerCase()));
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L&&j!=i?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+
+const S=$$(".s");let cur=0;
+const names=["Einstieg und Lernziele","Was sind Modalverben?","Konjugation","können","müssen","wollen","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+[["Einstieg und Lernziele",5,0],["Einführung der Modalverben",5,1],["Konjugation",10,2],["Erklärung der drei Modalverben",15,3],["Satzstellung und angeleitete Übungen",10,7],["Sprechtraining",10,9],["Abschlusstest und Zusammenfassung",5,10]]
+.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+
+const PX={ich:["Ich kann schwimmen.","Ich muss lernen.","Ich will reisen."],du:["Du kannst gut kochen.","Du musst früh aufstehen.","Du willst Fußball spielen."],"er/sie/es":["Er kann Auto fahren.","Sie muss arbeiten.","Es will spielen."],wir:["Wir können heute kommen.","Wir müssen Hausaufgaben machen.","Wir wollen einen Film sehen."],ihr:["Ihr könnt gut singen.","Ihr müsst früh aufstehen.","Ihr wollt Pizza essen."],"sie/Sie":["Sie können Deutsch sprechen.","Sie müssen zur Arbeit gehen.","Sie wollen nach Berlin fahren."]};
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w"][j]}">${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+
+const GK=["Was kannst du gut?","Was kannst du nicht?","Was musst du jeden Tag machen?","Was musst du heute machen?","Was willst du am Wochenende machen?","Was willst du später werden?","Was kannst du gut kochen?","Was musst du morgen machen?","Was willst du im Urlaub machen?"];
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! Du hast die Modalverben verstanden.":pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe die Konjugation und den Satzbau noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+const K3=["können","müssen","wollen"],MS=["kann","muss","will"];
+mk("exK",[C("Du ___ gut singen. (können)",["kann","kannst","könnt"],"kannst","Bei „du“ endet die Form auf -st."),C("Ihr ___ lernen. (müssen)",["muss","müssen","müsst"],"müsst","Bei „ihr“: müsst."),C("Er ___ reisen. (wollen)",["will","willst","wollen"],"will","Bei „er“ ist die Form wie bei „ich“: will.")]);
+mk("exKz",[C("Ich habe schwimmen gelernt. Ich kann schwimmen.",["Fähigkeit","Möglichkeit"],"Fähigkeit","Man hat es gelernt."),C("Wir können morgen kommen.",["Fähigkeit","Möglichkeit"],"Möglichkeit","Morgen ist es für uns möglich."),C("Sie kann sehr gut singen.",["Fähigkeit","Möglichkeit"],"Fähigkeit","Sie kann es gut."),C("Du kannst heute bei mir schlafen.",["Fähigkeit","Möglichkeit"],"Möglichkeit","Es ist möglich."),C("Mein Bruder kann Gitarre spielen.",["Fähigkeit","Möglichkeit"],"Fähigkeit","Er hat es gelernt.")]);
+mk("exKo",[C("Wir ___ morgen ins Kino gehen. Es ist möglich.",["kann","können","könnt"],"können","Bei „wir“: können."),C("Du ___ sehr gut tanzen.",["kann","kannst","könnt"],"kannst","Bei „du“: kannst."),C("Welcher Satz ist richtig?",["Ich kann Deutsch sprechen.","Ich kann Deutsch spreche.","Ich kann sprechen Deutsch."],"Ich kann Deutsch sprechen.","Das Vollverb steht im Infinitiv am Satzende."),C("Ich habe Fahrradfahren gelernt. Ich ___ Fahrrad fahren.",["kann","muss","will"],"kann","Gelernt = Fähigkeit."),T("Ihr ___ hier Deutsch lernen. (können)","könnt","Bei „ihr“: könnt.")]);
+mk("exMu",[C("Er ___ heute arbeiten.",["muss","musst","müssen"],"muss","Bei „er“: muss."),C("„Ich muss nicht arbeiten“ bedeutet:",["Arbeiten ist nicht notwendig.","Arbeiten ist verboten."],"Arbeiten ist nicht notwendig.","„Nicht müssen“ heißt: keine Pflicht. „Nicht dürfen“ heißt: verboten."),C("Welcher Satz ist richtig?",["Heute muss ich lernen.","Heute ich muss lernen.","Heute muss ich lernen ich."],"Heute muss ich lernen.","Das Modalverb steht auf Position 2."),T("Ihr ___ eure Hausaufgaben machen. (müssen)","müsst","Bei „ihr“: müsst."),T("Wir ___ früh aufstehen. Der Zug fährt um sechs Uhr. (müssen)","müssen","Bei „wir“: müssen. Es ist notwendig.")]);
+mk("exW",[C("Sie ___ nach Deutschland reisen. Das ist ihr Wunsch.",["will","willst","wollen"],"will","Bei „sie“ (Singular): will."),C("Mit „wollen“ sagt man:",["Wunsch oder Absicht","Pflicht","Verbot"],"Wunsch oder Absicht","Wollen drückt einen Wunsch oder eine Absicht aus."),C("Welcher Satz ist richtig?",["Wir wollen einen Film sehen.","Wir wollen sehen einen Film.","Wir wollt einen Film sehen."],"Wir wollen einen Film sehen.","Wir → wollen. Der Infinitiv steht am Ende."),T("Du ___ Arzt werden. (wollen)","willst","Bei „du“: willst."),C("Welcher Satz klingt höflicher?",["Ich möchte einen Kaffee.","Ich will einen Kaffee."],"Ich möchte einen Kaffee.","„Möchten“ klingt bei Bitten höflicher.")]);
+mk("exV",[C("Morgen habe ich eine wichtige Prüfung.",["Ich kann lernen.","Ich muss lernen.","Ich will lernen."],"Ich muss lernen.","Eine Prüfung macht das Lernen notwendig."),C("Ich habe schwimmen gelernt.",["Ich kann schwimmen.","Ich muss schwimmen.","Ich will schwimmen."],"Ich kann schwimmen.","Gelernt = Fähigkeit."),C("In den Ferien möchte ich nach Deutschland reisen.",["Ich kann nach Deutschland reisen.","Ich muss nach Deutschland reisen.","Ich will nach Deutschland reisen."],"Ich will nach Deutschland reisen.","Das ist ein Wunsch."),C("Ich habe um 8 Uhr einen Termin beim Arzt.",["Ich kann zum Arzt gehen.","Ich muss zum Arzt gehen.","Ich will zum Arzt gehen."],"Ich muss zum Arzt gehen.","Ein Termin ist eine Pflicht."),C("Mein Traum ist ein eigenes Restaurant.",["Ich will ein Restaurant eröffnen.","Ich muss ein Restaurant eröffnen.","Ich kann ein Restaurant eröffnen."],"Ich will ein Restaurant eröffnen.","Ein Traum ist ein Wunsch.")]);
+mk("exF",[T("Ich kann spreche Deutsch.","Ich kann Deutsch sprechen.","Der Infinitiv „sprechen“ steht am Ende."),T("Heute ich muss lernen.","Heute muss ich lernen.","Das Modalverb steht auf Position 2."),T("Wir wollen spielen Fußball.","Wir wollen Fußball spielen.","Der Infinitiv steht am Satzende."),T("Er muss arbeitet heute.","Er muss heute arbeiten.|Heute muss er arbeiten.","Nach dem Modalverb steht der Infinitiv am Ende."),T("Morgen ich kann kommen.","Morgen kann ich kommen.|Ich kann morgen kommen.","Nach „Morgen“ folgt sofort das Modalverb.")]);
+const EX={A:["exA",[C("Ich ___ schwimmen. Ich habe es gelernt.",["kann","muss","will"],"kann","Gelernt = Fähigkeit."),C("Morgen habe ich eine Prüfung. Ich ___ lernen.",["kann","muss","will"],"muss","Eine Prüfung = Notwendigkeit."),C("In den Ferien ___ ich nach Deutschland reisen. Das ist mein Wunsch.",["kann","muss","will"],"will","Wunsch = wollen."),C("Es ist nicht notwendig, dass du heute arbeitest. Du ___ heute nicht arbeiten.",["kannst","musst","willst"],"musst","„Nicht müssen“ = nicht notwendig."),C("Er hat morgen eine wichtige Prüfung. Er ___ lernen.",["kann","muss","will"],"muss","Prüfung = Pflicht."),C("Maria spricht drei Sprachen. Sie ___ sehr gut Deutsch sprechen.",["kann","muss","will"],"kann","Sie hat es gelernt."),C("Wir haben Hunger. Es ist unser Wunsch: Wir ___ jetzt Pizza essen.",["können","müssen","wollen"],"wollen","Wunsch = wollen.")]],
+B:["exB",[T("Ich ___ Deutsch sprechen. (können)","kann","ich → kann"),T("Du ___ heute arbeiten. (müssen)","musst","du → musst"),T("Er ___ Fußball spielen. (wollen)","will","er → will"),T("Wir ___ morgen kommen. (können)","können","wir → können"),T("Ihr ___ früh aufstehen. (müssen)","müsst","ihr → müsst"),T("Sie ___ nach Berlin fahren. (wollen; mehrere Personen)","wollen","sie (Plural) → wollen"),T("Du ___ sehr gut schwimmen. (können)","kannst","du → kannst"),T("Wir ___ unsere Hausaufgaben machen. (müssen)","müssen","wir → müssen"),T("Ich ___ einen Film sehen. (wollen)","will","ich → will")]],
+C:["exC",[T("kann / ich / schwimmen","Ich kann schwimmen.","Modalverb auf Position 2, Infinitiv am Ende."),T("heute / muss / lernen / ich","Heute muss ich lernen.|Ich muss heute lernen.","Beide Varianten sind richtig."),T("Fußball / wollen / wir / spielen","Wir wollen Fußball spielen.","Subjekt, Modalverb, Objekt, Infinitiv."),T("Deutsch / kann / sie / sehr gut / sprechen","Sie kann sehr gut Deutsch sprechen.|Sie kann Deutsch sehr gut sprechen.","Der Infinitiv „sprechen“ steht am Ende."),T("morgen / er / arbeiten / muss","Er muss morgen arbeiten.|Morgen muss er arbeiten.","Beide Varianten sind richtig."),T("am Wochenende / nach Berlin / wir / wollen / fahren","Wir wollen am Wochenende nach Berlin fahren.|Am Wochenende wollen wir nach Berlin fahren.","Modalverb auf Position 2, „fahren“ am Ende.")]],
+D:["exD",[T("Ich ___ heute zum Arzt gehen. Ich habe einen Termin.","muss","Termin = Pflicht."),T("Sie ___ sehr gut Klavier spielen. Sie hat lange geübt.","kann","Gelernt = Fähigkeit."),T("Wir ___ am Wochenende unsere Großeltern besuchen. Wir haben es geplant.","wollen","Plan = Absicht."),T("Du ___ nicht mitkommen. Es ist nicht notwendig.","musst","„Nicht müssen“ = nicht notwendig."),T("Er ___ früh aufstehen. Seine Arbeit beginnt um sieben Uhr.","muss","Arbeit = Pflicht.")]],
+E:["exE",[T("Mit „wir“: Ich kann kochen.","Wir können kochen.","wir → können"),T("Mit „du“: Ich muss heute lernen.","Du musst heute lernen.|Heute musst du lernen.","du → musst"),T("Mit „ich“: Wir wollen Deutsch lernen.","Ich will Deutsch lernen.","ich → will"),T("Mit „ihr“: Er kann Auto fahren.","Ihr könnt Auto fahren.","ihr → könnt"),T("Mit „er“: Du musst früh aufstehen.","Er muss früh aufstehen.","er → muss"),T("Mit „wir“: Sie will nach Deutschland reisen.","Wir wollen nach Deutschland reisen.","wir → wollen")],{sol:1}]};
+Object.keys(EX).forEach((k,i)=>{mk(EX[k][0],EX[k][1],EX[k][2]||{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",[C("Sie hat lange geübt. Sie ___ jetzt sehr gut Klavier spielen.",["kann","muss","will"],"kann","Gelernt = Fähigkeit."),T("Wir ___ am Montag um 8 Uhr in der Schule sein. (müssen)","müssen","Bei „wir“: müssen."),C("„Ich will nach Spanien fahren“ bedeutet:",["Wunsch","Pflicht","Fähigkeit"],"Wunsch","Wollen = Wunsch oder Absicht."),T("Korrigiere: Du kannst schwimmst gut.","Du kannst gut schwimmen.","Nach „kannst“ steht der Infinitiv am Ende."),T("Ordne: gehen / will / ins Kino / Lena / heute","Lena will heute ins Kino gehen.|Heute will Lena ins Kino gehen.","Modalverb auf Position 2, Infinitiv am Ende."),C("„Du musst nicht kommen“ bedeutet:",["Kommen ist nicht notwendig.","Kommen ist verboten."],"Kommen ist nicht notwendig.","„Nicht müssen“ ist keine Pflicht."),T("Ihr ___ gern Tennis spielen. (wollen)","wollt","Bei „ihr“: wollt."),C("Welcher Satz ist richtig?",["Am Abend muss er lange arbeiten.","Am Abend er muss lange arbeiten.","Am Abend muss arbeiten er lange."],"Am Abend muss er lange arbeiten.","Das Modalverb steht auf Position 2."),C("Das Kind ___ jeden Abend früh ins Bett gehen. Das ist die Regel der Eltern.",["kann","muss","will"],"muss","Regel = Pflicht."),T("Meine Eltern ___ nächstes Jahr ein Haus kaufen. Das ist ihr Plan. (wollen)","wollen","Plan = Absicht; sie (Plural) → wollen.")],{test:1});
+go(0);
+</script></body></html>

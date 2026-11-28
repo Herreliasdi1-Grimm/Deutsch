@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiederholung · Session 2 – Online-Sucht | Herr Elias</title>
+<style>
+:root{--navy:#1F3A5F;--acc:#D9572B;--light:#EEF3F8;--warm:#FDF1EA;--ok:#2E7D4F;--bad:#C0392B;--ink:#1d2733;--grey:#667}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#f6f8fb;color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:22px 20px 0}
+header small{color:#f4b9a3;font-weight:600;letter-spacing:.03em}
+header h1{margin:4px 0 14px;font-size:1.7rem}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav button{border:0;background:transparent;color:#cdd8e6;padding:10px 14px;font:inherit;font-weight:600;border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap}
+nav button.on{background:#f6f8fb;color:var(--navy)}
+main{max-width:820px;margin:0 auto;padding:20px}
+.intro{color:var(--grey);margin:0 0 16px}
+.card{background:#fff;border-radius:14px;box-shadow:0 2px 10px rgba(31,58,95,.08);padding:18px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{border:1px solid #c9d3de;background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:.88rem;cursor:pointer}
+.chip.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;cursor:pointer;user-select:none}
+.flash .def{font-size:1.3rem;line-height:1.45;max-width:560px}
+.flash .de{font-size:1.5rem;font-weight:700;color:var(--navy);margin-top:14px}
+.flash .gr{color:var(--grey);font-size:.9rem}
+.flash .ex{margin-top:10px;font-style:italic;max-width:560px}
+.flash .tap{color:var(--grey);font-size:.85rem;margin-top:16px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;background:var(--light);color:var(--navy)}
+.btn.p{background:var(--navy);color:#fff}.btn.ok{background:#e3f2e8;color:var(--ok)}.btn.no{background:#fbe5e1;color:var(--bad)}
+.prog{text-align:center;color:var(--grey);font-size:.9rem;margin:10px 0}
+.q{margin:0 0 8px;font-weight:600}
+input[type=text]{width:100%;padding:10px 12px;border:1.5px solid #c9d3de;border-radius:10px;font:inherit}
+input.ok{border-color:var(--ok);background:#f0f8f3}input.no{border-color:var(--bad);background:#fdf3f1}
+.sol{margin-top:8px;font-size:.95rem;display:none}.sol.show{display:block}
+.sol b{color:var(--ok)}.why{color:var(--grey);font-size:.88rem}
+.wrong{background:var(--warm);border-left:4px solid var(--acc);padding:8px 12px;border-radius:6px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+td{padding:9px 8px;border-bottom:1px solid #e3e8ef;vertical-align:top}
+td:first-child{font-weight:700;color:var(--navy);width:38%}
+.hide td:not(:first-child) span{filter:blur(6px);cursor:pointer}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.two{grid-template-columns:1fr}td:first-child{width:45%}}
+.real{background:#E8F4EA}.irreal{background:var(--warm)}
+.two>div{border-radius:12px;padding:14px}
+.score{font-weight:700;color:var(--navy)}
+footer{text-align:center;color:var(--grey);font-size:.8rem;padding:20px}
+</style>
+</head>
+<body>
+<header>
+  <small>HERR ELIAS · KONVERSATIONSKURS · SESSION 2 · B1/B2</small>
+  <h1>Online-Sucht – Wiederholung</h1>
+  <nav id="nav"></nav>
+</header>
+<main id="main"></main>
+<footer>Herr Elias · Konversationskurs</footer>
+<script>
+const LS = {
+  title: "Konversationskurs Session 2 – Online-Sucht",
+  level: "B1/B2",
+  cando: [
+    "Ich kann über meine eigene Bildschirmzeit sprechen.",
+    "Ich kann erklären, warum Apps und Spiele süchtig machen können.",
+    "Ich kann Folgen von Online-Sucht beschreiben.",
+    "Ich kann Tipps für einen gesunden Umgang mit dem Handy geben.",
+    "Ich kann mit Redewendungen lebendiger sprechen.",
+    "Ich kann sagen, was ich hätte anders machen sollen."
+  ],
+  howto: [
+    ["Abdecken und testen", "Decke in den Wortschatz-Tabellen die linke Spalte ab. Lies das Arabische und sag das deutsche Wort laut. Dann kontrollieren."],
+    ["Laut sprechen", "Lies jeden Beispielsatz zweimal laut. Ein Satz im Mund ist mehr wert als zehn Wörter im Kopf."],
+    ["Eigene Sätze", "Sag zu jedem Satzbaustein einen Satz über dich selbst – zuerst laut, dann schreiben."]
+  ],
+  vocab: [
+    { group: "Ursachen – Warum kommen wir nicht vom Handy los?", items: [
+      ["der Algorithmus", "die Algorithmen", "Der Algorithmus sozialer Medien ist darauf programmiert, unsere Aufmerksamkeit möglichst lange zu fesseln.", "", "ein Computerprogramm, das entscheidet, welche Inhalte du als Nächstes siehst"],
+      ["die Aufmerksamkeit fesseln", "fesselt, hat gefesselt", "Kurze Videos fesseln unsere Aufmerksamkeit sofort.", "", "dafür sorgen, dass jemand nur noch auf eine Sache schaut und nicht wegsehen kann"],
+      ["das Belohnungssystem", "die Belohnungssysteme", "Jedes Like wirkt sich auf unser Belohnungssystem aus.", "", "der Teil im Gehirn, der uns ein gutes Gefühl gibt, wenn wir etwas Angenehmes erleben"],
+      ["einen Dopaminschub auslösen", "löst aus, hat ausgelöst", "Eine neue Nachricht löst einen kleinen Dopaminschub aus.", "", "dafür sorgen, dass das Gehirn plötzlich viel von einem „Glückshormon“ produziert"],
+      ["Glücksgefühle auslösen", "", "Gewinnen im Spiel löst Glücksgefühle aus.", "", "dafür sorgen, dass man sich plötzlich sehr froh fühlt"],
+      ["das endlose Scrollen", "nur Singular", "Das endlose Scrollen hat kein natürliches Ende.", "", "immer weiter über den Bildschirm wischen, weil die neuen Inhalte nie aufhören"],
+      ["scrollen", "scrollt, hat gescrollt", "Abends scrolle ich oft eine Stunde, ohne es zu merken.", "", "mit dem Finger über den Bildschirm wischen, um immer neue Inhalte zu sehen"],
+      ["die Benachrichtigung", "die Benachrichtigungen", "Beim Lernen schalte ich alle Benachrichtigungen aus.", "", "ein kurzer Hinweis auf dem Handy, zum Beispiel bei einer neuen Nachricht"],
+      ["die Angst, etwas zu verpassen", "Ausdruck", "Aus Angst, etwas zu verpassen, schaut sie ständig in den Gruppenchat.", "", "die Sorge, nicht mitzubekommen, was andere gerade erleben"],
+      ["ständig erreichbar sein", "Verb-Ausdruck", "Im neuen Job muss ich ständig erreichbar sein.", "", "immer per Handy oder Nachricht kontaktiert werden können"],
+      ["der ständige Vergleich", "nur Singular", "Der ständige Vergleich mit anderen macht unzufrieden.", "", "man schaut immer wieder, ob andere schöner, reicher oder glücklicher sind als man selbst"],
+      ["der soziale Druck", "nur Singular", "Viele Jugendliche posten aus sozialem Druck.", "", "das Gefühl, dass man etwas tun muss, weil die anderen es erwarten"],
+      ["die sozialen Medien", "Plural", "In den sozialen Medien sehen alle glücklich aus.", "", "Plattformen wie Instagram oder TikTok, auf denen man Inhalte teilt und mit anderen kommuniziert"],
+      ["das Onlinespiel", "die Onlinespiele", "Onlinespiele haben oft kein Ende.", "", "ein Spiel, das man im Internet spielt, oft zusammen mit anderen"]
+    ]},
+    { group: "Folgen – Was passiert mit uns?", items: [
+      ["die Sucht", "die Süchte", "Eine Sucht beginnt oft langsam.", "", "ein sehr starkes Verlangen nach etwas, das man nicht mehr kontrollieren kann"],
+      ["süchtig nach + Dat.", "Adjektiv", "Er war fast süchtig nach Onlinespielen.", "", "so stark von etwas abhängig, dass man ohne es nicht mehr gut leben kann"],
+      ["die Abhängigkeit (von + Dat.)", "die Abhängigkeiten", "Die Abhängigkeit vom Handy merkt man oft erst im Urlaub.", "", "der Zustand, wenn man etwas unbedingt braucht und nicht mehr frei entscheiden kann"],
+      ["die Verhaltenssucht", "die Verhaltenssüchte", "Online-Sucht gilt als Verhaltenssucht.", "", "eine Sucht ohne Drogen oder Alkohol – zum Beispiel nach Spielen oder Einkaufen"],
+      ["der Kontrollverlust", "nur Singular", "Zehn Minuten wollte ich spielen – es waren drei Stunden: Kontrollverlust.", "", "man kann nicht mehr selbst bestimmen, wie oft und wie lange man etwas tut"],
+      ["vernachlässigen", "vernachlässigt, hat vernachlässigt", "Wenn man ständig aufs Handy schaut, vernachlässigt man oft seine Aufgaben.", "", "sich zu wenig um etwas oder jemanden kümmern"],
+      ["durch + Akk. abgelenkt werden", "Passiv", "Ich werde durch mein Handy ständig abgelenkt.", "", "etwas stört dich, und du kannst nicht mehr bei deiner Aufgabe bleiben"],
+      ["die Ablenkung", "die Ablenkungen", "Die Nutzung des Handys kann zu vielen Ablenkungen führen.", "", "etwas, das deine Gedanken von der eigentlichen Aufgabe wegzieht"],
+      ["unter Konzentrationsschwäche leiden", "leidet, hat gelitten", "Viele Jugendliche leiden heute unter Konzentrationsschwäche.", "", "sich nur sehr kurz auf eine Sache fokussieren können"],
+      ["gereizt reagieren", "Adjektiv + Verb", "Wenn er nicht scrollen kann, reagiert er sofort gereizt.", "", "schnell nervös und unfreundlich werden"],
+      ["die Vereinsamung", "nur Singular", "Zu viel Zeit online kann zur Vereinsamung führen.", "", "man hat immer weniger Kontakt zu anderen Menschen und fühlt sich allein"],
+      ["die Gehirnfäule (ugs.)", "nur Singular", "Nach drei Stunden Kurzvideos spricht man scherzhaft von Gehirnfäule.", "", "scherzhaft: das Gefühl, dass das Gehirn durch zu viele sinnlose Videos „kaputtgeht“"],
+      ["Zeit verschwenden", "verschwendet, hat verschwendet", "Ich habe gestern viel Zeit mit Scrollen verschwendet.", "", "Zeit für etwas Unnützes verbrauchen"]
+    ]},
+    { group: "Lösungen – Was können wir tun?", items: [
+      ["die Bildschirmzeit", "meist Singular", "Wie kann man die Bildschirmzeit reduzieren?", "", "die Zeit, die man am Handy, am Computer oder vor dem Fernseher verbringt"],
+      ["die Nutzung begrenzen", "begrenzt, hat begrenzt", "Mit etwas Selbstkontrolle kann man die Handyzeit gut begrenzen.", "", "dafür sorgen, dass man etwas nur noch eine bestimmte Zeit verwendet"],
+      ["sich (Dat.) Grenzen setzen", "setzt sich, hat sich gesetzt", "Ich setze mir eine Grenze: Nach 22 Uhr bleibt das Handy in der Küche.", "", "selbst bestimmen, wie viel man von etwas tun darf"],
+      ["etwas festlegen", "legt fest, hat festgelegt", "Wir legen feste Handyzeiten fest.", "", "etwas verbindlich bestimmen, zum Beispiel eine Uhrzeit oder eine Regel"],
+      ["die (digitale) Auszeit", "die Auszeiten", "Eine Auszeit ist eine Pause, in der man bewusst auf etwas verzichtet.", "", "eine Pause, in der man freiwillig auf Handy und Internet verzichtet"],
+      ["die Selbstkontrolle", "nur Singular", "Selbstkontrolle kann man trainieren.", "", "die Fähigkeit, die eigenen Wünsche und Gewohnheiten selbst zu steuern"],
+      ["bewusst", "Adjektiv / Adverb", "Ich nutze mein Handy heute bewusster.", "", "mit Absicht; man weiß genau, was man tut"],
+      ["Zeit einplanen", "plant ein, hat eingeplant", "Ich plane jeden Tag Zeit für Sport ein.", "", "im Kalender oder im Kopf Zeit für etwas reservieren"],
+      ["sich (Dat.) Zeit nehmen (für + Akk.)", "nimmt sich, hat sich genommen", "Nimm dir Zeit für deine Familie.", "", "sich ohne Eile mit etwas oder jemandem beschäftigen"],
+      ["einer Sache Zeit widmen", "widmet, hat gewidmet", "Ich widme meinen Hobbys wieder mehr Zeit.", "", "seine Zeit ganz einer bestimmten Sache schenken (eher gehoben)"],
+      ["etwas ausgleichen", "gleicht aus, hat ausgeglichen", "Regelmäßiges Lesen kann Konzentrationsschwäche ausgleichen.", "", "einen Nachteil durch etwas anderes wiedergutmachen"],
+      ["den Horizont erweitern", "erweitert, hat erweitert", "Bücher erweitern unseren Horizont.", "", "Neues lernen und die Welt besser verstehen"],
+      ["aufklären (über + Akk.)", "klärt auf, hat aufgeklärt", "Eltern sollten ihre Kinder über die Risiken aufklären.", "", "jemandem wichtige Informationen über ein Thema geben, besonders über Risiken"],
+      ["beobachten", "beobachtet, hat beobachtet", "Eltern sollten das Verhalten ihres Kindes aufmerksam beobachten.", "", "etwas oder jemanden längere Zeit aufmerksam ansehen"]
+    ]}
+  ],
+  bausteine: [
+    ["Es fällt mir leicht / schwer, … zu + Infinitiv.", "Es fällt mir schwer, das Handy einfach wegzulegen."],
+    ["Ich nutze … zum Spaß / zur Unterhaltung / zur Ablenkung.", "Ich schaue gern Filme zur Ablenkung."],
+    ["Etwas wirkt sich auf + Akk. aus.", "Das Scrollen wirkt sich auf unser Belohnungssystem aus."],
+    ["Etwas löst + Akk. aus.", "Jedes Like löst Glücksgefühle aus."],
+    ["X spielt eine (große) Rolle bei + Dat.", "Der Algorithmus spielt eine große Rolle bei der Sucht."],
+    ["Das hat (nichts) mit + Dat. zu tun.", "Hat das Lesen etwas mit Online-Sucht zu tun?"],
+    ["Das hängt von + Dat. ab. / Das ist von + Dat. abhängig.", "Das hängt von der Person ab."],
+    ["Wenn man …, (dann) …", "Wenn man ständig aufs Handy schaut, vernachlässigt man oft seine Aufgaben."],
+    ["in einen Streit (mit + Dat.) geraten", "Gestern bin ich mit meinem Bruder in einen Streit geraten."],
+    ["Wir sind so verblieben, dass …", "Wir sind so verblieben, dass jeder den anderen respektiert."]
+  ],
+  verwechseln: [
+    ["einschenken", "ein Getränk in ein Glas oder eine Tasse geben", "Sie schenkt ein Glas Wasser ein.",
+     "gießen", "Wasser über etwas laufen lassen (Pflanzen, Garten)", "Sie gießt die Blumen."],
+    ["ersetzen", "etwas statt etwas anderem nehmen (A → B)", "Ein Buch kann das Handy nicht ersetzen.",
+     "ausgleichen / kompensieren", "einen Nachteil wiedergutmachen", "Lesen kann Konzentrationsschwäche ausgleichen."]
+  ],
+  zeug: "-zeug = ein Ding für einen Zweck: das Werkzeug (zum Arbeiten), das Spielzeug (zum Spielen), das Fahrzeug (zum Fahren), das Flugzeug (zum Fliegen). Immer: das!",
+  luecken: [
+    ["Kannst du mir bitte ein Glas Tee ________?", "einschenken"],
+    ["Im Sommer muss man die Blumen jeden Tag ________.", "gießen"],
+    ["Ein Videochat kann ein echtes Treffen nicht ________.", "ersetzen"],
+    ["Mit Sport kann man das lange Sitzen am Computer ________.", "ausgleichen / kompensieren"],
+    ["Kinder brauchen kein teures Spiel________, sondern Zeit mit den Eltern.", "Spielzeug"],
+    ["Ob ich heute Abend spiele, hängt von meinen Hausaufgaben ________.", "ab"]
+  ],
+  idioms: [
+    ["sich die Nacht um die Ohren schlagen", "die ganze Nacht wach bleiben", "Er hat sich wieder die Nacht mit Onlinespielen um die Ohren geschlagen."],
+    ["die Zeit totschlagen", "Zeit ohne Sinn verbringen", "Im Wartezimmer schlage ich die Zeit mit Scrollen tot."],
+    ["mit Leib und Seele (dabei sein)", "mit großer Begeisterung", "Bei seinem Lieblingsspiel ist er mit Leib und Seele dabei."],
+    ["den Kopf in den Sand stecken", "ein Problem nicht sehen wollen", "Statt zu lernen, steckt sie den Kopf in den Sand."],
+    ["auf / hinter dem Mond leben", "nicht wissen, was passiert", "Du weißt das nicht? Lebst du hinter dem Mond?"],
+    ["jdm. fällt die Decke auf den Kopf", "sich zu Hause eingesperrt fühlen", "Nach drei Tagen vor dem Bildschirm fällt mir die Decke auf den Kopf."],
+    ["etwas in den Griff bekommen", "etwas unter Kontrolle bringen", "Sie hat ihre Bildschirmzeit in den Griff bekommen."],
+    ["Das Maß ist voll!", "Jetzt reicht es!", "Sechs Stunden am Computer – das Maß ist voll!"],
+    ["jdn. aus den Augen verlieren", "den Kontakt verlieren", "Ich habe meine Schulfreunde aus den Augen verloren."],
+    ["jdm. auf den Leim gehen", "auf einen Trick hereinfallen", "Viele gehen gefälschten Gewinnspielen auf den Leim."]
+  ],
+  grammar: {
+    real: ["Gestern musste ich zum Arzt.", "Gestern habe ich zum Arzt gehen müssen."],
+    realNote: "Präteritum = Perfekt: gleiche Bedeutung. Es ist passiert. Im Alltag sagt man meistens: musste, konnte, wollte, sollte.",
+    irreal: ["Gestern hätte ich zum Arzt gehen müssen.", "Ich hätte nicht so lange am Handy sitzen sollen."],
+    irrealNote: "hätte + Infinitiv + Modalverb (Infinitiv): Es ist NICHT passiert. Oft Kritik oder Bedauern.",
+    nebensatz: "Im Nebensatz steht hätte VOR den zwei Infinitiven: …, weil ich früher hätte schlafen gehen sollen.",
+    uebung: [
+      ["Gestern ________ ich zum Arzt. Ich hatte Fieber. (müssen, Präteritum)", "musste"],
+      ["Ich bin nicht zum Arzt gegangen. Das war ein Fehler. (müssen)", "Ich hätte zum Arzt gehen müssen."],
+      ["Ich habe zu lange am Handy gesessen. (sollen, nicht)", "Ich hätte nicht so lange am Handy sitzen sollen."],
+      ["Ich bin müde. Ich bin nicht früher schlafen gegangen. (weil … sollen)", "Ich bin müde, weil ich früher hätte schlafen gehen sollen."],
+      ["„Letzte Woche hätte ich die Präsentation halten sollen.“ Hat die Person die Präsentation gehalten?", "Nein. hätte … sollen = nicht passiert."]
+    ]
+  },
+  fehler: [
+    ["Wie kann man das Bildschirmzeit reduzieren?", "Wie kann man die Bildschirmzeit reduzieren?", "die Zeit → die Bildschirmzeit"],
+    ["Die Netzung des Handys kann zu Ablenkungen führen.", "Die Nutzung des Handys kann zu Ablenkungen führen.", "nutzen → die Nutzung"],
+    ["Bücher erweitern unser Horizont.", "Bücher erweitern unseren Horizont.", "der Horizont, Akkusativ: unseren"],
+    ["Es wirkt sich auf unser Belohnungssystem.", "Es wirkt sich auf unser Belohnungssystem aus.", "sich auswirken: aus am Ende"],
+    ["Spielen die Algorithmus eine Rolle?", "Spielt der Algorithmus eine Rolle? / Spielen die Algorithmen eine Rolle?", "Plural: die Algorithmen"],
+    ["…, um keine Streite mehr zu haben.", "…, um keinen Streit mehr zu haben.", "der Streit, meist Singular"],
+    ["Ich habe gestern zum Arzt gehen gemusst.", "Ich habe gestern zum Arzt gehen müssen.", "Mit Infinitiv: müssen statt gemusst"],
+    ["Gestern hätte ich viel Zeit am Handy bleiben sollen.", "Gestern hätte ich nicht so viel Zeit am Handy verbringen sollen.", "Bedeutung! Und: Zeit verbringen"]
+  ],
+  fragen: [
+    ["Ist Online-Sucht eine echte Krankheit oder nur eine schlechte Gewohnheit?", "die Verhaltenssucht · der Kontrollverlust · Das hängt von … ab."],
+    ["Warum fällt es vielen so schwer, das Handy einfach wegzulegen?", "Es fällt mir schwer, … zu … · der Algorithmus · einen Dopaminschub auslösen"],
+    ["Spielt das Lesen eine Rolle? Kann es Konzentrationsschwäche ausgleichen?", "den Horizont erweitern · ausgleichen · die Geduld trainieren"],
+    ["Welche Rolle spielen die Eltern?", "aufklären · beobachten · Zeit widmen · Grenzen setzen"],
+    ["Wie wird unser Verhältnis zu digitalen Medien in zehn Jahren aussehen – und was sollten wir schon heute ändern?", "die Nutzung begrenzen · bewusst · Ich glaube, dass …"]
+  ],
+  sprach: [
+    "Wähle eine Frage oben.",
+    "Nimm eine Sprachnachricht auf (ca. 90 Sekunden). Erst Stichwörter notieren, dann frei sprechen – nicht ablesen!",
+    "Benutze mindestens: 3 Wörter aus dem Wortschatz, 1 Satzbaustein, 1 Redewendung und 1 Satz mit hätte … sollen/müssen.",
+    "Schick die Nachricht in die Gruppe. Hör dir mindestens eine Nachricht von anderen an und antworte mit einer Frage."
+  ]
+};
+
+
+const $=s=>document.querySelector(s);
+const norm=s=>s.toLowerCase().replace(/[„“"'.!?,…]/g,"").replace(/\s+/g," ").trim();
+function ed(a,b){const d=[];for(let i=0;i<=a.length;i++){d[i]=[i];}for(let j=0;j<=b.length;j++)d[0][j]=j;
+ for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));
+ if(i>1&&j>1&&a[i-1]==b[j-2]&&a[i-2]==b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1);}return d[a.length][b.length];}
+const match=(inp,sol)=>sol.split("/").map(norm).some(s=>{const x=norm(inp);return x&&(x===s||ed(x,s)<=Math.max(1,Math.floor(s.length/12)))});
+const TABS=[["karten","Karteikarten"],["bausteine","Satzbausteine"],["woerter","Wörter wählen"],["idioms","Redewendungen"],["gram","Grammatik"],["fehler","Fehler finden"],["sprechen","Sprechen"]];
+let cur="karten";
+function nav(){$("#nav").innerHTML=TABS.map(([k,l])=>`<button class="${k==cur?"on":""}" onclick="go('${k}')">${l}</button>`).join("");}
+function go(k){cur=k;nav();R[k]();window.scrollTo(0,0);}
+const R={};
+
+let fc={g:-1,deck:[],i:0,flip:false,known:0};
+function deck(){const all=[];LS.vocab.forEach((g,gi)=>g.items.forEach(it=>{if(fc.g<0||fc.g==gi)all.push(it)}));
+ for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]];}fc.deck=all;fc.i=0;fc.flip=false;fc.known=0;}
+R.karten=()=>{if(!fc.deck.length)deck();
+ const chips=`<div class="chips"><button class="chip ${fc.g<0?"on":""}" onclick="fc.g=-1;deck();R.karten()">Alle</button>`+LS.vocab.map((g,i)=>`<button class="chip ${fc.g==i?"on":""}" onclick="fc.g=${i};deck();R.karten()">${g.group.split(" –")[0]}</button>`).join("")+`</div>`;
+ if(fc.i>=fc.deck.length){$("#main").innerHTML=`<p class="intro">Lies die Erklärung und sag das passende Wort laut. Dann tippen.</p>${chips}<div class="card flash"><div class="de">Fertig! 🎉</div><p class="score">Gewusst: ${fc.known} von ${fc.deck.length}</p><button class="btn p" onclick="deck();R.karten()">Noch einmal</button></div>`;return;}
+ const [w,gr,ex,ar,def]=fc.deck[fc.i];
+ $("#main").innerHTML=`<p class="intro">Lies die Erklärung und sag das passende Wort laut. Dann tippen.</p>${chips}
+ <div class="card flash" onclick="fc.flip=true;R.karten()"><div class="def">${def}</div>
+ ${fc.flip?`<div class="de">${w}</div><div class="gr">${gr}</div><div class="ex">${ex}</div>`:`<div class="tap">Tippen zum Umdrehen</div>`}</div>
+ ${fc.flip?`<div class="row"><button class="btn no" onclick="fc.deck.push(fc.deck[fc.i]);fc.i++;fc.flip=false;R.karten()">Nochmal üben</button><button class="btn ok" onclick="fc.known++;fc.i++;fc.flip=false;R.karten()">Gewusst ✓</button></div>`:""}
+ <div class="prog">Karte ${fc.i+1} / ${fc.deck.length}</div>`;};
+
+R.bausteine=()=>{$("#main").innerHTML=`<p class="intro">Lies den Baustein, sag laut einen eigenen Satz über dich – dann vergleiche mit dem Beispiel (tippen).</p>`+
+ LS.bausteine.map(([b,e],i)=>`<div class="card"><p class="q">${b}</p><input type="text" placeholder="Dein Satz …"><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn" onclick="this.parentNode.nextElementSibling.classList.toggle('show')">Beispiel zeigen</button></div><div class="sol"><i>${e}</i></div></div>`).join("");};
+
+R.woerter=()=>{const v=LS.verwechseln;
+ $("#main").innerHTML=`<p class="intro">Erst die Unterschiede ansehen, dann die Lücken füllen.</p>`+
+ v.map(x=>`<div class="two" style="margin-bottom:12px"><div class="real" style="background:var(--light)"><b>${x[0]}</b><br><small>${x[1]}</small><br><i>${x[2]}</i></div><div class="irreal"><b>${x[3]}</b><br><small>${x[4]}</small><br><i>${x[5]}</i></div></div>`).join("")+
+ `<div class="card" style="background:var(--warm)">${LS.zeug}</div>`+
+ LS.luecken.map(([s,a],i)=>`<div class="card"><p class="q">${i+1}. ${s}</p><input type="text" data-a="${a}" onkeydown="if(event.key=='Enter')chk(this)"><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn p" onclick="chk(this.parentNode.previousElementSibling)">Prüfen</button></div><div class="sol"></div></div>`).join("");};
+function chk(inp){const a=inp.dataset.a,ok=match(inp.value,a);inp.className=ok?"ok":"no";const s=inp.parentNode.querySelector(".sol");const f=inp.dataset.full||a;s.innerHTML=ok?`<b>Richtig! ✓</b> ${f!==a?f:""}`:`Lösung: <b>${f}</b>`;s.classList.add("show");}
+
+let hideIdi=true;
+R.idioms=()=>{$("#main").innerHTML=`<p class="intro">Abdecken-Modus: Erkläre die Redewendung laut und bilde einen Satz. Tippe auf die verschwommene Zeile zum Kontrollieren.</p>
+ <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn" onclick="hideIdi=!hideIdi;R.idioms()">${hideIdi?"Alles zeigen":"Abdecken"}</button></div>
+ <div class="card"><table class="${hideIdi?"hide":""}">`+LS.idioms.map(([a,b,c])=>`<tr><td>${a}</td><td><span onclick="this.style.filter='none'">${b}<br><i style="color:var(--grey)">${c}</i></span></td></tr>`).join("")+`</table></div>`;};
+
+R.gram=()=>{const g=LS.grammar;
+ $("#main").innerHTML=`<p class="intro">Zwei Welten: Was passiert ist – und was nicht passiert ist.</p>
+ <div class="two" style="margin-bottom:12px"><div class="real"><b>✓ Reale Welt</b><p>${g.real.join("<br>")}</p><small>${g.realNote}</small></div><div class="irreal"><b>✗ Irreale Welt</b><p>${g.irreal.join("<br>")}</p><small>${g.irrealNote}</small></div></div>
+ <div class="card wrong">${g.nebensatz}</div>`+
+ g.uebung.map(([s,a],i)=>`<div class="card"><p class="q">${i+1}. ${s}</p><input type="text" data-a="${a.startsWith("Nein")?"Nein":a}" data-full="${a}" onkeydown="if(event.key=='Enter')chk(this)"><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn p" onclick="chk(this.parentNode.previousElementSibling)">Prüfen</button></div><div class="sol"></div></div>`).join("");};
+
+R.fehler=()=>{$("#main").innerHTML=`<p class="intro">Diese Sätze haben wir in der Stunde gehört. Schreib den Satz richtig, dann vergleiche.</p>`+
+ LS.fehler.map(([f,r,w],i)=>`<div class="card"><div class="wrong">✗ ${f}</div><input type="text" placeholder="Richtig: …"><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn p" onclick="this.parentNode.nextElementSibling.classList.add('show')">Lösung zeigen</button></div><div class="sol"><b>✓ ${r}</b><div class="why">${w}</div></div></div>`).join("");};
+
+R.sprechen=()=>{const KEY="ls-s2-sprach";let st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+ const items=["3 Wörter aus dem Wortschatz","1 Satzbaustein","1 Redewendung","1 Satz mit hätte … sollen/müssen"];
+ $("#main").innerHTML=`<p class="intro">Bereite eine Frage so vor, dass du 1–2 Minuten frei darüber sprechen kannst.</p>`+
+ LS.fragen.map(([q,h],i)=>`<div class="card"><p class="q">${i+1}. ${q}</p><small style="color:var(--acc);font-weight:700">Benutze:</small> <small style="color:var(--grey)">${h}</small></div>`).join("")+
+ `<div class="card" style="background:var(--warm)"><p class="q">🎙 Aufgabe: Sprachnachricht</p><ol>${LS.sprach.map(s=>`<li>${s}</li>`).join("")}</ol>
+ <p class="q">Selbstcheck vor dem Senden:</p>${items.map((t,i)=>`<label style="display:block;margin:6px 0"><input type="checkbox" ${st[i]?"checked":""} onchange="(function(){let s={};try{s=JSON.parse(localStorage.getItem('${KEY}')||'{}')}catch(e){}s[${i}]=event.target.checked;try{localStorage.setItem('${KEY}',JSON.stringify(s))}catch(e){}})()"> ${t}</label>`).join("")}</div>`;};
+
+nav();R.karten();
+</script>
+</body>
+</html>

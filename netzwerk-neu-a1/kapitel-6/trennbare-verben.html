@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trennbare Verben | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Trennbare Verben</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Trennbare Verben</h1>
+<p class="big"><i>„Ich stehe um sieben Uhr auf. Und du?“</i></p>
+<div class="g">
+<div class="card k"><h3>🛏️ auf|stehen</h3>Ich stehe um 7 Uhr auf.</div>
+<div class="card mu"><h3>🛒 ein|kaufen</h3>Wir kaufen im Supermarkt ein.</div>
+<div class="card w"><h3>📞 an|rufen</h3>Er ruft seine Mutter an.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>erkennen, was ein trennbares Verb ist.</li><li>trennbare Verben richtig konjugieren.</li><li>das Präfix am Satzende platzieren.</li><li>trennbare und untrennbare Verben unterscheiden.</li><li>Fragen mit trennbaren Verben bilden.</li><li>über den Alltag sprechen: aufstehen, einkaufen, anrufen.</li></ul>
+<h2>Einstiegsfrage: Wann stehst du auf?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich stehe um sieben Uhr auf.</div><div class="rv">Ich stehe um halb sechs auf.</div><div class="rv">Ich stehe sehr früh auf.</div><div class="rv">Am Wochenende stehe ich spät auf.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Stelle die Frage zuerst mündlich und lass die Lernenden selbst antworten, bevor du eine Antwort zeigst. Frage nach: „Und du? Wann stehst du auf?“ Typischer Fehler: „Ich aufstehe um sieben Uhr.“ Notiere den Fehler an der Tafel, aber korrigiere ihn noch nicht. Übergang: „Heute lernen wir, wo das kleine Wort ‚auf‘ steht.“</div></details></section>
+
+<section class="s"><h2>Was sind trennbare Verben?</h2>
+<p>Trennbare Verben bestehen aus einem Präfix (Vorsilbe) und einem Verb. Das Präfix gibt dem Verb eine neue Bedeutung. Der Trennstrich „ | “ zeigt: Dieses Verb ist trennbar.</p>
+<div class="g">
+<div class="card">Ich <span class="v">fahre</span> nach Berlin.<br><small>fahren: ohne Präfix.</small></div>
+<div class="card k">Der Zug <span class="m">fährt</span> um 7 Uhr <span class="v">ab</span>.<br><small>ab|fahren: Das Präfix steht am Ende.</small></div>
+<div class="card mu">Ich <span class="m">stehe</span> um 7 Uhr <span class="v">auf</span>.<br><small>auf|stehen</small></div>
+<div class="card w">Wir <span class="m">kaufen</span> im Supermarkt <span class="v">ein</span>.<br><small>ein|kaufen</small></div></div>
+<h3>Die Satzstruktur</h3>
+<p><b>Subjekt + Verb (konjugiert) + weitere Satzteile + Präfix</b></p>
+<table><tr><th>Der Zug</th><th>fährt</th><th>pünktlich um 7 Uhr</th><th>ab.</th></tr><tr><td>Subjekt</td><td class="d">konjugiertes Verb</td><td>weitere Satzteile</td><td class="d">Präfix am Satzende</td></tr></table>
+<h3>Ein Verb, viele Bedeutungen</h3>
+<p>machen → <b>an</b>|machen, <b>aus</b>|machen, <b>auf</b>|machen, <b>zu</b>|machen. Jedes Präfix bildet ein neues Verb mit neuer Bedeutung.</p>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich aufstehe um 7 Uhr.</span> → <span class="good">Ich stehe um 7 Uhr auf.</span><br>Das Präfix steht im Hauptsatz am Ende.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Zeige zuerst „fahren“ und dann „abfahren“ und frage: „Was ist neu?“ Schreibe das Präfix in einer zweiten Farbe an die Tafel. Betone: Das Verb wird konjugiert, das Präfix verändert sich nicht. Typischer Fehler: Lernende lassen das Verb zusammen („Ich aufstehe“). Übergang: „Wie sieht die Konjugation aus?“</div></details></section>
+
+<section class="s"><h2>Konjugation</h2>
+<table><tr><th>Pronomen</th><th>auf|stehen</th><th>ein|kaufen</th><th>an|rufen</th></tr>
+<tr><td>ich</td><td>stehe … auf</td><td>kaufe … ein</td><td>rufe … an</td></tr><tr><td>du</td><td class="d">stehst … auf</td><td class="d">kaufst … ein</td><td class="d">rufst … an</td></tr>
+<tr><td>er/sie/es</td><td>steht … auf</td><td>kauft … ein</td><td>ruft … an</td></tr><tr><td>wir</td><td>stehen … auf</td><td>kaufen … ein</td><td>rufen … an</td></tr>
+<tr><td>ihr</td><td class="d">steht … auf</td><td class="d">kauft … ein</td><td class="d">ruft … an</td></tr><tr><td>sie/Sie</td><td>stehen … auf</td><td>kaufen … ein</td><td>rufen … an</td></tr></table>
+<ul><li>Das Verb wird wie gewohnt konjugiert. Das Präfix bleibt gleich.</li><li>Bei „du“ endet das Verb auf -st: stehst, kaufst, rufst.</li><li>Bei „er/sie/es“ und „ihr“ endet das Verb auf -t.</li><li>Bei „wir“ und „sie/Sie“ endet das Verb auf -en.</li></ul>
+<h3>Wähle ein Pronomen</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Tabelle im Chor sprechen. Frage: „Welche Formen sind bei ‚er‘ und ‚ihr‘ gleich?“ Typische Fehler: „Er steht auf“ ohne Präfix, „Du stehen auf“, „Ich stehe aufe“. Übergang: „Jetzt lernen wir viele neue Verben in drei Gruppen.“</div></details></section>
+
+<section class="s"><h2>Im Alltag: Tag und Haushalt</h2>
+<div class="g"><div class="card k"><h3>A. Der Tag</h3><p>Das sind Verben für den Tagesablauf.</p>
+<ul><li class="hl">Ich stehe um 7 Uhr auf.</li><li class="hl">Wir kaufen im Supermarkt ein.</li><li class="hl">Er sieht abends fern.</li><li class="hl">Sie räumt ihr Zimmer auf.</li><li class="hl">Kaufst du heute ein?</li></ul><small>auf|stehen, ein|kaufen, fern|sehen, auf|räumen</small></div>
+<div class="card k"><h3>B. Licht, Fenster, Tür</h3><p>Hier gibt es Gegensätze: an ↔ aus, auf ↔ zu.</p>
+<ul><li class="hl">Ich mache das Licht an.</li><li class="hl">Du machst das Licht aus.</li><li class="hl">Er macht das Fenster auf.</li><li class="hl">Wir machen die Tür zu.</li></ul><small>an|machen, aus|machen, auf|machen, zu|machen</small></div></div>
+<h3>Welches Präfix passt?</h3><div id="exKz"></div>
+<h3>Sprechen: Was machst du am Abend?</h3><p>Ich sehe … fern. | Ich räume … auf. | Ich kaufe … ein. | Ich mache … aus.</p>
+<h3>Übung: Tag und Haushalt</h3><div id="exKo"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Zeige die Gegensätze mit Gestik: Licht an, Licht aus, Fenster auf, Fenster zu. Frage: „Was machst du, wenn es dunkel ist?“ Musterantwort: „Ich mache das Licht an.“ Typischer Fehler: „Ich mache an das Licht.“ Bei „fernsehen“ auf den Vokalwechsel hinweisen (er sieht … fern). Übergang: „Jetzt gehen wir nach draußen: Verben für unterwegs.“</div></details></section>
+
+<section class="s"><h2>Unterwegs: Verkehr und Reisen</h2>
+<div class="g"><div class="card mu"><ul><li class="hl">Der Zug fährt um 9 Uhr ab.</li><li class="hl">Der Bus kommt gleich an.</li><li class="hl">Ich steige in Berlin aus.</li><li class="hl">Wir steigen in Köln um.</li><li class="hl">Ich hole dich am Bahnhof ab.</li><li class="hl">Kommst du mit?</li></ul></div>
+<div class="card"><h3>Typische Situationen</h3><ul><li>Man wartet am Bahnhof.</li><li>Man steigt in den Zug ein.</li><li>Man steigt in der Stadt aus.</li><li>Man holt Freunde am Bahnhof ab.</li><li>Man fährt am Abend zurück.</li></ul></div></div>
+<h3>Wichtig: Gegensätze</h3>
+<div class="g"><div class="card">ab|fahren ↔ an|kommen<br><small>Der Zug fährt ab. Der Zug kommt an.</small></div><div class="card">ein|steigen ↔ aus|steigen<br><small>Ich steige ein. Ich steige aus.</small></div></div>
+<h3>Besonders wichtig: Fragen</h3>
+<div class="g"><div class="card">Wann <span class="m">fährt</span> der Zug <span class="v">ab</span>?<br><small>W-Frage: Das Verb steht auf Position 2.</small></div><div class="card"><span class="m">Kommst</span> du morgen <span class="v">mit</span>?<br><small>Ja/Nein-Frage: Das Verb steht auf Position 1.</small></div></div>
+<p><b>In beiden Fragen steht das Präfix am Ende.</b></p>
+<h3>Sprechen: Wann fährt dein Bus ab?</h3><p>Mein Bus fährt um … ab. | Ich steige in … aus. | Ich komme um … an.</p>
+<h3>Übung: Unterwegs</h3><div id="exMu"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Nimm ein konkretes Beispiel: „Der Zug fährt um 9 Uhr ab. Wann kommt er in Berlin an?“ Lass die Lernenden einen echten Fahrplan oder eine Skizze lesen. Typischer Fehler: „Wann ankommt der Bus?“ Musterantwort: „Mein Bus fährt um 7:30 Uhr ab.“ Übergang: „Und wie sprechen wir mit anderen Menschen?“</div></details></section>
+
+<section class="s"><h2>Mit anderen Menschen: anrufen, einladen, mitbringen</h2>
+<div class="g"><div class="card w"><ul><li class="hl">Ich rufe meine Mutter an.</li><li class="hl">Er lädt uns zur Party ein.</li><li class="hl">Ich bringe Kuchen mit.</li><li class="hl">Der Kurs fängt um 10 Uhr an.</li><li class="hl">Sie kommt um 8 Uhr zurück.</li><li class="hl">Wir laden Freunde ein.</li></ul></div>
+<div class="card"><h3>Achtung: Vokalwechsel</h3><p>Einige Verben ändern bei „du“ und „er/sie/es“ den Vokal. Das Präfix bleibt gleich.</p>
+<table><tr><th>Verb</th><th>ich</th><th>du</th><th>er/sie/es</th></tr><tr><td>ab|fahren</td><td>fahre</td><td class="d">fährst</td><td class="d">fährt</td></tr><tr><td>ein|laden</td><td>lade</td><td class="d">lädst</td><td class="d">lädt</td></tr><tr><td>an|fangen</td><td>fange</td><td class="d">fängst</td><td class="d">fängt</td></tr><tr><td>fern|sehen</td><td>sehe</td><td class="d">siehst</td><td class="d">sieht</td></tr></table></div></div>
+<h3>Ein Verb, drei Präfixe: kommen</h3>
+<div class="g"><div class="card">Der Zug <span class="m">kommt</span> um 9 Uhr <span class="v">an</span>.<br><small>an|kommen: das Ziel erreichen</small></div><div class="card">Ich <span class="m">komme</span> heute Abend <span class="v">mit</span>.<br><small>mit|kommen: zusammen gehen</small></div><div class="card">Er <span class="m">kommt</span> um 6 Uhr <span class="v">zurück</span>.<br><small>zurück|kommen: wieder da sein</small></div></div>
+<h3>Sprechen: Was bringst du zur Party mit?</h3><div class="g"><div class="rv">Ich bringe Kuchen mit.</div><div class="rv">Ich bringe Getränke mit.</div><div class="rv">Ich bringe Obst mit.</div><div class="rv">Ich bringe Musik mit.</div><div class="rv">Ich bringe meine Freunde mit.</div></div>
+<h3>Übung: Mit anderen Menschen</h3><div id="exW"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Mache an der Tafel eine Wortigel-Skizze mit „kommen“: ankommen, mitkommen, zurückkommen. Frage: „Was ist der Unterschied zwischen ‚Ich komme‘ und ‚Ich komme mit‘?“ Typischer Fehler: „Er ladet uns ein“ statt „Er lädt uns ein“. Musterantwort: „Ich rufe oft meine Freundin an.“ Übergang: „Nicht jedes Präfix ist trennbar. Das schauen wir uns jetzt an.“</div></details></section>
+
+<section class="s"><h2>Trennbar oder untrennbar?</h2>
+<p>Die Regel: <b>Betontes Präfix = trennbar. Unbetontes Präfix = nicht trennbar.</b></p>
+<table><tr><th>Typ</th><th>Präfixe</th><th>Beispielsatz</th></tr>
+<tr><td>trennbar (betont)</td><td>ab-, an-, auf-, aus-, ein-, mit-, zu-, zurück-, fern-</td><td>Ich stehe um 7 Uhr auf.</td></tr>
+<tr><td>untrennbar (unbetont)</td><td>be-, emp-, ent-, er-, ge-, ver-, zer-</td><td>Ich verstehe dich.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">AUFstehen: Ich <span class="m">stehe</span> um 7 Uhr <span class="v">auf</span>.<br><small>Das Präfix ist betont. Es ist trennbar.</small></div><div class="card mu">verSTEHen: Ich <span class="m">verstehe</span> dich.<br><small>Das Präfix ist unbetont. Es bleibt am Verb.</small></div></div>
+<h3>Untrennbare Verben im Satz</h3>
+<ul><li>Ich <span class="m">bezahle</span> den Kaffee.</li><li>Er <span class="m">besucht</span> seine Oma.</li><li>Wir <span class="m">verstehen</span> die Aufgabe.</li><li>Sie <span class="m">erzählt</span> eine Geschichte.</li><li>Das Buch <span class="m">gehört</span> mir.</li></ul>
+<h3>Auch trennbar: Wörter, die man getrennt schreibt</h3>
+<div class="g"><div class="card">Ich fahre jeden Tag <span class="v">Rad</span>.<br><small>Rad fahren</small></div><div class="card">Er fährt gern <span class="v">Auto</span>.<br><small>Auto fahren</small></div><div class="card">Wir gehen im Park <span class="v">spazieren</span>.<br><small>spazieren gehen</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten. Sprich „AUFstehen“ und „verSTEHen“ laut vor und klopfe bei der Betonung auf den Tisch. Lass die Lernenden die Betonung nachsprechen. Frage: „Hörst du den Akzent auf dem Präfix?“ Für A1 genügt die Liste der Präfixe in der Tabelle. Präfixe wie durch-, über-, um-, unter- können beides sein; sie gehören nicht zum A1-Pflichtstoff. Übergang: „Jetzt schauen wir genau auf den Satzbau.“</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze mit trennbaren Verben?</h2>
+<p><b>Im Hauptsatz steht das konjugierte Verb auf Position 2. Das Präfix steht am Satzende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">stehe</td><td>um 7 Uhr</td><td class="d">auf.</td></tr><tr><td>Der Zug</td><td class="d">fährt</td><td>um 9 Uhr</td><td class="d">ab.</td></tr><tr><td>Wir</td><td class="d">kaufen</td><td>heute im Supermarkt</td><td class="d">ein.</td></tr>
+<tr><td>Am Abend</td><td class="d">sieht</td><td>er</td><td class="d">fern.</td></tr><tr><td>Morgen</td><td class="d">rufe</td><td>ich meine Mutter</td><td class="d">an.</td></tr></table>
+<p>Auch wenn eine Zeitangabe am Anfang steht, bleibt das Verb auf Position 2.</p>
+<h3>Weitere Satztypen</h3>
+<table><tr><th>Satztyp</th><th>Beispiel</th></tr>
+<tr><td>W-Frage</td><td>Wann <span class="m">fährst</span> du <span class="v">ab</span>?</td></tr>
+<tr><td>Ja/Nein-Frage</td><td><span class="m">Rufst</span> du mich morgen <span class="v">an</span>?</td></tr>
+<tr><td>Imperativ</td><td><span class="m">Steh</span> um 7 Uhr <span class="v">auf</span>! | <span class="m">Mach</span> bitte das Licht <span class="v">aus</span>!</td></tr>
+<tr><td>mit Modalverb</td><td>Ich <span class="m">muss</span> früh <span class="v">aufstehen</span>. (Das Verb bleibt zusammen.)</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten. Lass die Lernenden die Wörter mit Karten auf dem Tisch legen: Das Präfix kommt auf eine eigene Karte. Frage: „Welches Wort steht auf Position 2? Welches steht am Ende?“ Typische Fehler: Verb nicht getrennt, Präfix nach dem Mittelfeld vergessen, falsche Endung bei „er“ und „du“. Die Modalverb-Zeile nur kurz zeigen, sie wiederholt die letzte Einheit. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle das richtige Präfix</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Konjugation</h3><p>Ergänze die richtige Verbform.</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge. Achte auf den Punkt und die Großschreibung.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze das passende Präfix</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz mit einem anderen Pronomen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 5 Minuten (Auswahl). Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Bei den Übungen C und E gibt es mehrere richtige Lösungen (z. B. Zeitangabe am Anfang). Typische Fehler: falsche Endung bei „du“ und „ihr“, Präfix fehlt oder steht nicht am Ende. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wann stehst du auf?</b><div class="rv">Ich stehe um 7 Uhr auf.</div></div>
+<div class="card"><b>2. Wo kaufst du ein?</b><div class="rv">Ich kaufe im Supermarkt ein.</div></div>
+<div class="card"><b>3. Wen rufst du oft an?</b><div class="rv">Ich rufe oft meine Mutter an.</div></div>
+<div class="card"><b>4. Wann fängt dein Deutschkurs an?</b><div class="rv">Mein Kurs fängt um 9 Uhr an.</div></div>
+<div class="card"><b>5. Siehst du abends fern?</b><div class="rv">Ja, ich sehe abends fern.</div></div>
+<div class="card"><b>6. Was bringst du zur Party mit?</b><div class="rv">Ich bringe Kuchen mit.</div></div></div>
+<h3>Drei Sätze über mich</h3>
+<ul><li>Ich stehe … auf.</li><li>Ich kaufe … ein.</li><li>Ich rufe … an.</li></ul><p>Hilfe: um 6 Uhr / um 7 Uhr / am Wochenende / im Supermarkt / jeden Tag / oft / meine Mutter / meinen Freund</p>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Dauer: ca. 10 Minuten, Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf die Position des Präfixes am Satzende. Frage danach: „Was hat dein Partner gesagt?“ (Er/Sie steht um … auf.) Schnelle Paare bearbeiten die Gesprächskarten.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien zu Konjugation und Satzstellung.</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen oder lasse eine der drei Verbgruppen (Folien 4–6) als Hausaufgabe lesen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>trennbar</b> = betontes Präfix: Es steht am Satzende.</div><div class="card mu"><b>untrennbar</b> = unbetontes Präfix: Es bleibt am Verb.</div><div class="card w"><b>Fragen und Befehle</b> = Das Präfix steht auch am Ende.</div></div>
+<p class="big"><b>Das Verb steht auf Position 2. Das Präfix steht am Satzende.</b></p>
+<ul class="big"><li class="hl">Ich stehe auf.</li><li class="hl">Ich kaufe ein.</li><li class="hl">Ich rufe an.</li></ul>
+<h3>Was machst du jeden Tag? Welche trennbaren Verben kennst du?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: Schreibe fünf Sätze über deinen Tag mit fünf verschiedenen trennbaren Verben.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MV="stehe stehst steht stehen kaufe kaufst kauft kaufen rufe rufst ruft rufen fahre fährst fährt fahren fahrt komme kommst kommt kommen sehe siehst sieht sehen seht mache machst macht machen hole holst holt holen bringe bringst bringt bringen lade lädst lädt laden ladet fange fängst fängt fangen räume räumst räumt räumen steige steigst steigt steigen gehe gehst geht gehen".split(" ");
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.findIndex(x=>MV.includes(x.toLowerCase()));
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L&&j!=i?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+
+const S=$$(".s");let cur=0;
+const names=["Einstieg und Lernziele","Was sind trennbare Verben?","Konjugation","Tag und Haushalt","Unterwegs","Mit anderen Menschen","Trennbar oder untrennbar?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+[["Einstieg und Lernziele",5,0],["Einführung der trennbaren Verben",5,1],["Konjugation",10,2],["Erklärung der drei Verbgruppen",15,3],["Satzstellung und angeleitete Übungen",10,7],["Sprechtraining",10,9],["Abschlusstest und Zusammenfassung",5,10]]
+.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+
+const PX={ich:["Ich stehe um 7 Uhr auf.","Ich kaufe heute ein.","Ich rufe meine Mutter an."],du:["Du stehst früh auf.","Du kaufst im Supermarkt ein.","Du rufst deinen Freund an."],"er/sie/es":["Er steht um 8 Uhr auf.","Sie kauft Obst ein.","Er ruft seine Oma an."],wir:["Wir stehen um 6 Uhr auf.","Wir kaufen Brot ein.","Wir rufen Anna an."],ihr:["Ihr steht früh auf.","Ihr kauft Brot ein.","Ihr ruft euren Lehrer an."],"sie/Sie":["Sie stehen um 7 Uhr auf.","Sie kaufen im Supermarkt ein.","Sie rufen den Arzt an."]};
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w"][j]}">${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+
+const GK=["Wann stehst du am Wochenende auf?","Wo kaufst du ein?","Wen rufst du oft an?","Wann fängt dein Deutschkurs an?","Was bringst du zu einer Party mit?","Siehst du abends fern?","Wen lädst du zu deinem Geburtstag ein?","Räumst du dein Zimmer oft auf?","Wann steigst du morgens in den Bus ein?"];
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! Du hast die trennbaren Verben verstanden.":pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe die Konjugation und den Satzbau noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+mk("exK",[C("Du ___ um 7 Uhr auf. (aufstehen)",["stehe","stehst","steht"],"stehst","Bei „du“ endet die Form auf -st."),C("Ihr ___ heute im Supermarkt ein. (einkaufen)",["kaufen","kauft","kaufst"],"kauft","Bei „ihr“: kauft."),C("Er ___ seine Mutter an. (anrufen)",["rufe","ruft","rufen"],"ruft","Bei „er“ endet die Form auf -t.")]);
+mk("exKz",[C("Es ist dunkel. Ich mache das Licht ___.",["an","aus","auf","zu"],"an","Dunkel: Man macht das Licht an."),C("Ich gehe schlafen. Ich mache das Licht ___.",["an","aus","auf","zu"],"aus","Beim Schlafen macht man das Licht aus."),C("Das Zimmer ist warm. Ich brauche frische Luft. Ich mache das Fenster ___.",["an","aus","auf","zu"],"auf","Frische Luft: Man macht das Fenster auf."),C("Es ist kalt und es regnet. Ich mache das Fenster ___.",["an","aus","auf","zu"],"zu","Kalt und Regen: Man macht das Fenster zu."),C("Der Unterricht ist vorbei. Der Lehrer macht den Computer ___.",["an","aus","auf","zu"],"aus","Ende: Man macht den Computer aus.")]);
+mk("exKo",[C("Wir ___ im Supermarkt ein. (einkaufen)",["kauft","kaufen","kaufe"],"kaufen","Bei „wir“: kaufen."),C("Anna ___ abends fern. (fernsehen)",["sieht","siehst","sehe"],"sieht","Bei „sie“ (Anna): sieht. Das e wird zu ie."),C("Welcher Satz ist richtig?",["Ich stehe um 7 Uhr auf.","Ich aufstehe um 7 Uhr.","Ich stehe auf um 7 Uhr."],"Ich stehe um 7 Uhr auf.","Das Präfix steht am Satzende."),T("Ich räume mein Zimmer ___. (aufräumen)","auf","Das Präfix „auf“ steht am Ende."),T("Du ___ das Licht an. (anmachen)","machst","Bei „du“: machst.")]);
+mk("exMu",[C("Der Zug ___ um 9 Uhr ab. (abfahren)",["fährt","fahrt","fahre"],"fährt","Bei „der Zug“ (er/sie/es): fährt. Das a wird zu ä."),C("Welcher Satz ist richtig?",["Wann kommt der Bus an?","Wann ankommt der Bus?","Wann kommt an der Bus?"],"Wann kommt der Bus an?","Das Verb steht auf Position 2, das Präfix am Ende."),C("Wir ___ in Köln aus. (aussteigen)",["steigen","steigt","steige"],"steigen","Bei „wir“: steigen."),T("Ich ___ dich am Bahnhof ab. (abholen)","hole","ich → hole"),C("„Kommst du mit?“ ist eine ...",["Ja/Nein-Frage","W-Frage"],"Ja/Nein-Frage","Es gibt kein Fragewort. Das Verb steht auf Position 1.")]);
+mk("exW",[C("Der Kurs ___ um 10 Uhr an. (anfangen)",["fängt","fangt","fange"],"fängt","Bei „der Kurs“ (er/sie/es): fängt. Das a wird zu ä."),C("Welcher Satz ist richtig?",["Ich bringe Kuchen mit.","Ich mitbringe Kuchen.","Ich bringe mit Kuchen."],"Ich bringe Kuchen mit.","Das Präfix „mit“ steht am Satzende."),T("Er ___ uns zur Party ein. (einladen)","lädt","er → lädt (a → ä)"),T("Du ___ deine Oma jeden Sonntag an. (anrufen)","rufst","du → rufst"),C("Was bedeutet „zurückkommen“?",["wieder zum Ausgangsort kommen","jemanden anrufen","im Supermarkt etwas kaufen"],"wieder zum Ausgangsort kommen","„zurück“ bedeutet: wieder dorthin, wo man war.")]);
+mk("exV",[C("Welches Verb ist trennbar?",["verstehen","aufstehen","bezahlen"],"aufstehen","„auf-“ ist betont und trennbar."),C("Welches Verb ist untrennbar?",["einkaufen","mitkommen","besuchen"],"besuchen","„be-“ ist unbetont und untrennbar."),C("Welcher Satz ist richtig?",["Ich verstehe dich gut.","Ich stehe dich gut ver."],"Ich verstehe dich gut.","„ver-“ bleibt am Verb."),C("Welcher Satz ist richtig?",["Ich bezahle den Kaffee.","Ich zahle den Kaffee be."],"Ich bezahle den Kaffee.","„be-“ ist unbetont und bleibt am Verb."),C("Welcher Satz ist richtig?",["Der Zug fährt um 8 Uhr ab.","Der Zug abfährt um 8 Uhr.","Der Zug fährt ab um 8 Uhr."],"Der Zug fährt um 8 Uhr ab.","Das Präfix „ab“ steht am Satzende.")]);
+mk("exF",[T("Ich aufstehe um 7 Uhr.","Ich stehe um 7 Uhr auf.|Um 7 Uhr stehe ich auf.","Das Verb wird getrennt: „auf“ steht am Ende."),T("Der Zug fährt ab um 9 Uhr.","Der Zug fährt um 9 Uhr ab.|Um 9 Uhr fährt der Zug ab.","Das Präfix „ab“ steht am Satzende."),T("Wir einkaufen heute im Supermarkt.","Wir kaufen heute im Supermarkt ein.|Heute kaufen wir im Supermarkt ein.|Wir kaufen im Supermarkt heute ein.","Position 2: „kaufen“. Ende: „ein“."),T("Er rufst seine Mutter an.","Er ruft seine Mutter an.","Zu „er“ passt „ruft“."),T("Morgen ich rufe dich an.","Morgen rufe ich dich an.|Ich rufe dich morgen an.","Nach „Morgen“ folgt sofort das Verb.")]);
+const EX={A:["exA",[C("Ich stehe jeden Morgen um 6 Uhr ___. (aufstehen)",["auf","aus","an"],"auf","aufstehen = nicht mehr im Bett sein."),C("Der Bus kommt um 8 Uhr am Bahnhof ___. (ankommen)",["ab","an","mit"],"an","ankommen = das Ziel erreichen."),C("Wir steigen in Frankfurt in den Zug ___. (einsteigen)",["ein","aus","ab"],"ein","einsteigen = in den Zug gehen."),C("Alle Fahrgäste verlassen den Zug. Sie steigen ___. (aussteigen)",["ein","aus","mit"],"aus","aussteigen = den Zug verlassen."),C("Mein Freund ruft mich jeden Abend ___. (anrufen)",["an","auf","aus"],"an","anrufen = telefonieren."),C("Ich bringe Kuchen zur Party ___. (mitbringen)",["mit","ein","zu"],"mit","mitbringen = etwas zu einem Ort bringen."),C("Der Film fängt um 20 Uhr ___. (anfangen)",["an","auf","ab"],"an","anfangen = beginnen.")]],
+B:["exB",[T("Ich ___ um 6 Uhr auf. (aufstehen)","stehe","ich → stehe"),T("Du ___ heute im Supermarkt ein. (einkaufen)","kaufst","du → kaufst"),T("Er ___ seine Freundin an. (anrufen)","ruft","er → ruft"),T("Der Zug ___ um 8 Uhr ab. (abfahren)","fährt","er/sie/es → fährt (a → ä)"),T("Ihr ___ morgen mit. (mitkommen)","kommt","ihr → kommt"),T("Sie ___ nach Hause zurück. (zurückkommen; mehrere Personen)","kommen","sie (Plural) → kommen"),T("Du ___ gern fern. (fernsehen)","siehst","du → siehst (e → ie)"),T("Er ___ das Fenster auf. (aufmachen)","macht","er → macht"),T("Ich ___ meine Eltern zur Party ein. (einladen)","lade","ich → lade")]],
+C:["exC",[T("ich / um 7 Uhr / aufstehen","Ich stehe um 7 Uhr auf.|Um 7 Uhr stehe ich auf.","Verb auf Position 2, Präfix am Ende."),T("der Zug / ankommen / um 9 Uhr","Der Zug kommt um 9 Uhr an.|Um 9 Uhr kommt der Zug an.","Verb auf Position 2, „an“ am Ende."),T("wir / im Supermarkt / einkaufen / heute","Wir kaufen heute im Supermarkt ein.|Heute kaufen wir im Supermarkt ein.|Wir kaufen im Supermarkt heute ein.","Das Präfix „ein“ steht am Satzende."),T("anrufen / du / mich / morgen?","Rufst du mich morgen an?","Ja/Nein-Frage: Das Verb steht auf Position 1."),T("er / fernsehen / abends","Er sieht abends fern.|Abends sieht er fern.","fernsehen: er sieht … fern."),T("am Samstag / wir / Freunde / einladen","Wir laden am Samstag Freunde ein.|Am Samstag laden wir Freunde ein.|Wir laden Freunde am Samstag ein.","Das Präfix „ein“ steht am Satzende.")]],
+D:["exD",[T("Es ist dunkel. Ich mache das Licht ___.","an","Dunkel: Licht an|machen."),T("Es ist kalt. Wir machen das Fenster ___.","zu","Kalt: Fenster zu|machen."),T("Der Zug hält in Hamburg. Die Passagiere verlassen den Zug. Sie steigen ___.","aus","Den Zug verlassen = aus|steigen."),T("Ich bringe Kuchen zur Party ___.","mit","mit|bringen"),T("Wir waren im Park. Jetzt gehen wir nach Hause. Wir fahren nach Hause ___.","zurück","zurück|fahren")]],
+E:["exE",[T("Mit „wir“: Ich stehe um 7 Uhr auf.","Wir stehen um 7 Uhr auf.","wir → stehen"),T("Mit „du“: Er kauft heute ein.","Du kaufst heute ein.|Heute kaufst du ein.","du → kaufst"),T("Mit „ich“: Wir rufen Anna an.","Ich rufe Anna an.","ich → rufe"),T("Mit „ihr“: Sie kommt heute mit.","Ihr kommt heute mit.|Heute kommt ihr mit.","ihr → kommt"),T("Mit „er“: Du siehst abends fern.","Er sieht abends fern.|Abends sieht er fern.","er → sieht"),T("Mit „wir“: Der Zug fährt um 9 Uhr ab.","Wir fahren um 9 Uhr ab.|Um 9 Uhr fahren wir ab.","wir → fahren")],{sol:1}]};
+Object.keys(EX).forEach((k,i)=>{mk(EX[k][0],EX[k][1],EX[k][2]||{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",[C("Welcher Satz ist richtig?",["Wir kaufen am Samstag ein.","Wir einkaufen am Samstag.","Wir kaufen ein am Samstag."],"Wir kaufen am Samstag ein.","Das Präfix „ein“ steht am Satzende."),T("Du ___ jeden Morgen früh auf. (aufstehen)","stehst","Bei „du“: stehst."),C("Welches Verb ist untrennbar?",["abholen","verstehen","mitkommen"],"verstehen","„ver-“ ist unbetont: untrennbar."),T("Korrigiere: Ich anrufe dich heute Abend.","Ich rufe dich heute Abend an.|Heute Abend rufe ich dich an.","Das Präfix „an“ steht am Satzende."),C("Wir sehen am Abend gern ___. (fernsehen)",["fern","ein","mit"],"fern","fernsehen: Wir sehen … fern."),T("Ordne: wir / um 10 Uhr / ankommen","Wir kommen um 10 Uhr an.|Um 10 Uhr kommen wir an.","Verb auf Position 2, „an“ am Ende."),C("___ du heute Abend mit? (mitkommen)",["Kommst","Komme","Kommt"],"Kommst","Bei „du“: kommst. Bei der Ja/Nein-Frage steht das Verb auf Position 1."),C("Das Präfix „auf-“ in „aufstehen“ ist ...",["betont und trennbar","unbetont und untrennbar"],"betont und trennbar","Betontes Präfix = trennbar."),T("Ihr ___ euer Zimmer auf. (aufräumen)","räumt","Bei „ihr“: räumt."),T("Es ist kalt. Mach bitte die Tür ___!","zu","Imperativ: Mach die Tür zu!")],{test:1});
+go(0);
+</script></body></html>

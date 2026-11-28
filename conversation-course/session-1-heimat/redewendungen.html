@@ -1,0 +1,1647 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herr Elias – Deutsch lernen mit System | Redewendungen B1–B2</title>
+<style>
+  :root {
+    --navy: #0f2544;
+    --navy-light: #1b3b6f;
+    --blue: #2563eb;
+    --sky: #eff6ff;
+    --sun: #f59e0b;
+    --sun-light: #fef3c7;
+    --mint: #0d9488;
+    --mint-light: #ccfbf1;
+    --coral: #e11d48;
+    --coral-light: #ffe4e6;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 8px rgba(15, 37, 68, 0.06);
+    --shadow-md: 0 12px 32px rgba(15, 37, 68, 0.09);
+    --shadow-lg: 0 20px 44px rgba(15, 37, 68, 0.13);
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+    header {
+    background-color: var(--navy);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sun), #fbbf24);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    display: block;
+    letter-spacing: 0.03em;
+  }
+
+    nav.modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.3rem;
+    border-radius: 12px;
+  }
+
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .mode-btn.active {
+    background: #ffffff;
+    color: var(--navy);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+    main {
+    flex: 1;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .mode-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .mode-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+    .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 11px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--navy);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--navy-light);
+  }
+
+  .btn-accent {
+    background-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-accent:hover {
+    background-color: #1d4ed8;
+  }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: var(--navy);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--sky);
+    border-color: #bfdbfe;
+  }
+
+  .btn-sun {
+    background-color: var(--sun);
+    color: var(--navy);
+  }
+
+  .btn-sun:hover {
+    background-color: #d97706;
+    color: #ffffff;
+  }
+
+    .flashcard-stage {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+    gap: 1rem;
+  }
+
+  .counter-pill {
+    background: var(--sky);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #dbeafe;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 10%;
+    transition: width 0.3s ease;
+  }
+
+  .card-scene {
+    perspective: 1400px;
+    width: 100%;
+    height: 450px;
+    cursor: pointer;
+    margin-bottom: 1.35rem;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card-scene.is-flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+    .card-front {
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #ffffff;
+  }
+
+  .card-front { flex-direction: column; gap: 0.6rem; }
+  .front-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    line-height: 1.25;
+    text-align: center;
+    margin: 0.2rem 0 0;
+    flex: 0 0 auto;
+  }
+  .art-container { flex: 1; min-height: 0; }
+
+  .art-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art-container svg {
+    width: 100%;
+    height: 100%;
+    max-width: 480px;
+    max-height: 360px;
+    display: block;
+  }
+
+    .card-front, .card-back {
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+  }
+  .card-front { visibility: visible; }
+  .card-scene.is-flipped .card-front { visibility: hidden; }
+  .card-scene.is-flipped .card-back { visibility: visible; }
+
+  .flip-cue {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+    .card-back {
+    transform: rotateY(180deg);
+    padding: 2rem 2.2rem;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-top: 6px solid var(--navy);
+  }
+
+  .back-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .register-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: lowercase;
+    background: var(--sun-light);
+    color: #92400e;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid #fde68a;
+  }
+
+  .level-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .idiom-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .info-block {
+    margin-bottom: 0.95rem;
+  }
+
+  .info-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    margin-bottom: 0.2rem;
+  }
+
+  .info-meaning {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .info-example {
+    background: var(--sky);
+    border-left: 3.5px solid var(--blue);
+    padding: 0.7rem 0.95rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.94rem;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  .info-hint {
+    background: #f1f5f9;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: #334155;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .controls-group {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+    .guess-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 1.75rem;
+  }
+
+  .guess-art {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 14px;
+    padding: 1rem;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .guess-art svg {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+  }
+
+  .reveal-panel {
+    display: none;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .reveal-panel.visible {
+    display: block;
+  }
+
+  .step-box {
+    background: var(--sky);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .step-box.details-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+
+    .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mini-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+
+  .mini-art {
+    height: 195px;
+    padding: 0.85rem;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f1f5f9;
+    position: relative;
+  }
+
+  .mini-art svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mini-num {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f8fafc;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .mini-body {
+    padding: 1rem 1.1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .mini-hidden-prompt {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+  }
+
+  .mini-revealed {
+    display: none;
+  }
+
+  .mini-card.revealed .mini-hidden-prompt {
+    display: none;
+  }
+
+  .mini-card.revealed .mini-revealed {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .mini-revealed h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .mini-revealed p {
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+
+  .mini-revealed small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+    .recall-box {
+    max-width: 660px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 1.75rem;
+  }
+
+  .recall-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .recall-form {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .recall-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+
+  .recall-input:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+
+  .feedback-card {
+    display: none;
+    margin-top: 1.25rem;
+    border-radius: 14px;
+    padding: 1.15rem 1.3rem;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-card.visible {
+    display: block;
+  }
+
+  .feedback-card.correct {
+    background: var(--mint-light);
+    border: 1.5px solid #5eead4;
+  }
+
+  .feedback-card.incorrect {
+    background: var(--coral-light);
+    border: 1.5px solid #fda4af;
+  }
+
+  .feedback-status {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .feedback-card.correct .feedback-status {
+    color: #0f766e;
+  }
+
+  .feedback-card.incorrect .feedback-status {
+    color: #be123c;
+  }
+
+  .feedback-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 0.45rem;
+  }
+
+    footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    header {
+      padding: 0.85rem 1rem;
+    }
+    .card-scene {
+      height: 490px;
+    }
+    .card-back {
+      padding: 1.35rem 1.25rem;
+    }
+    .idiom-title {
+      font-size: 1.38rem;
+    }
+    .recall-form {
+      flex-direction: column;
+    }
+    .controls-bar {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">HE</div>
+      <div class="brand-text">
+        <h1>Herr Elias – Deutsch lernen mit System</h1>
+        <span>Teil 1 · Redewendungen (Niveau B1–B2)</span>
+      </div>
+    </div>
+    <nav class="modes" aria-label="Lernmodi">
+      <button class="mode-btn active" data-mode="mode-a">Lernkarten</button>
+      <button class="mode-btn" data-mode="mode-b">Bilderrätsel</button>
+      <button class="mode-btn" data-mode="mode-c">Schnellübersicht</button>
+      <button class="mode-btn" data-mode="mode-d">Aktiver Abruf</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+    <section id="mode-a" class="mode-section active">
+    <div class="section-header">
+      <h2>Visuelle Lernkarten</h2>
+      <p>Betrachte die Illustration, rufe die passende Redewendung ab und klicke zum Umdrehen auf die Karte.</p>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="progress-bar-wrap">
+        <span class="counter-pill" id="fc-counter">1 / 10</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="fc-progress"></div>
+        </div>
+      </div>
+
+      <div class="card-scene" id="fc-scene" tabindex="0" role="button" aria-label="Lernkarte umdrehen">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <h3 class="front-title" id="fc-front-title"></h3>
+            <div class="art-container" id="fc-art"></div>
+            <span class="flip-cue">Klicken zum Umdrehen</span>
+          </div>
+          <div class="card-face card-back">
+            <div>
+              <div class="back-top">
+                <span class="register-tag" id="fc-reg">ugs.</span>
+                <span class="level-tag">B1–B2 · Teil 1</span>
+              </div>
+              <h3 class="idiom-title" id="fc-idiom"></h3>
+
+              <div class="info-block">
+                <div class="info-label">Bedeutung</div>
+                <div class="info-meaning" id="fc-meaning"></div>
+              </div>
+
+              <div class="info-block">
+                <div class="info-label">Beispiel aus dem Kontext</div>
+                <div class="info-example" id="fc-example"></div>
+              </div>
+            </div>
+
+            <div class="info-hint" id="fc-hint"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <button class="btn btn-secondary" id="fc-prev">← Zurück</button>
+          <button class="btn btn-primary" id="fc-next">Weiter →</button>
+        </div>
+        <div class="controls-group">
+          <button class="btn btn-secondary" id="fc-shuffle">Mischen</button>
+          <button class="btn btn-secondary" id="fc-restart">Neustart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="mode-b" class="mode-section">
+    <div class="section-header">
+      <h2>Redewendung erraten</h2>
+      <p>Analysiere das Bildmotiv zuerst selbst, bevor du die Redewendung und danach ihre Bedeutung aufdeckst.</p>
+    </div>
+
+    <div class="guess-box">
+      <div class="progress-bar-wrap">
+        <span class="counter-pill" id="guess-counter">Karte 1 von 10</span>
+        <button class="btn btn-secondary" id="guess-shuffle" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">Zufällige Reihenfolge</button>
+      </div>
+
+      <div class="guess-art" id="guess-art"></div>
+
+      <div class="controls-bar" style="justify-content: center;">
+        <button class="btn btn-sun" id="guess-reveal-idiom">Redewendung aufdecken</button>
+        <button class="btn btn-secondary" id="guess-reveal-details" style="display: none;">Bedeutung & Beispiel zeigen</button>
+        <button class="btn btn-primary" id="guess-next">Nächste Karte →</button>
+      </div>
+
+      <div class="reveal-panel" id="guess-panel">
+        <div class="step-box" id="guess-idiom-box">
+          <div class="info-label">Gesuchte Redewendung</div>
+          <h3 class="idiom-title" id="guess-idiom" style="margin-bottom: 0;"></h3>
+        </div>
+
+        <div class="step-box details-box" id="guess-details-box" style="display: none;">
+          <div class="info-block">
+            <div class="info-label">Bedeutung</div>
+            <div class="info-meaning" id="guess-meaning"></div>
+          </div>
+          <div class="info-block" style="margin-bottom: 0.65rem;">
+            <div class="info-label">Beispiel</div>
+            <div class="info-example" id="guess-example"></div>
+          </div>
+          <div class="info-hint" id="guess-hint"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+    <section id="mode-c" class="mode-section">
+    <div class="section-header">
+      <h2>Schnellübersicht (Alle 10 Redewendungen)</h2>
+      <p>Klicke auf eine Karte, um die Redewendung und ihre Bedeutung sichtbar zu machen.</p>
+      <div style="margin-top: 0.9rem; display: flex; justify-content: center; gap: 0.6rem;">
+        <button class="btn btn-secondary" id="gallery-show-all">Alle aufdecken</button>
+        <button class="btn btn-secondary" id="gallery-hide-all">Alle verdecken</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+    <section id="mode-d" class="mode-section">
+    <div class="section-header">
+      <h2>Aktiver Abruf (Schreibtraining)</h2>
+      <p>Schreibe die passende Redewendung zur Illustration aus dem Gedächtnis auf.</p>
+    </div>
+
+    <div class="recall-box">
+      <div class="recall-stats">
+        <span id="recall-round">Aufgabe 1</span>
+        <span id="recall-score">Richtig gelöst: 0</span>
+      </div>
+
+      <div class="guess-art" id="recall-art"></div>
+
+      <form class="recall-form" id="recall-form" autocomplete="off">
+        <input type="text" class="recall-input" id="recall-input" placeholder="Redewendung eingeben …" aria-label="Redewendung eingeben" required>
+        <button type="submit" class="btn btn-primary">Prüfen</button>
+      </form>
+
+      <div class="feedback-card" id="recall-feedback">
+        <div class="feedback-status" id="recall-status"></div>
+        <h3 id="recall-correct-idiom"></h3>
+        <p style="margin-bottom: 0.6rem;"><strong>Bedeutung:</strong> <span id="recall-meaning"></span></p>
+        <div class="info-example" id="recall-example" style="margin-bottom: 0.9rem;"></div>
+        <button type="button" class="btn btn-primary" id="recall-next">Nächste Illustration →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Herr Elias – Deutsch lernen mit System · Visuelles Wortschatztraining B1–B2 (Teil 1: Redewendungen)
+</footer>
+
+<script>
+const SVGS = {
+  1: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#f4f8fd"/>
+    <ellipse cx="200" cy="262" rx="155" ry="14" fill="#dbe7f6"/>
+        <rect x="48" y="88" width="76" height="166" rx="8" fill="#cbd5e1"/>
+    <rect x="58" y="100" width="56" height="62" rx="4" fill="#94a3b8"/>
+    <circle cx="112" cy="176" r="4" fill="#64748b"/>
+    <circle cx="86" cy="68" r="14" fill="#e2e8f0"/>
+    <path d="M80 62 L92 74 M92 62 L80 74" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+        <rect x="156" y="70" width="96" height="184" rx="10" fill="#1b3b6f"/>
+    <rect x="168" y="84" width="72" height="74" rx="6" fill="#fef3c7"/>
+    <circle cx="236" cy="174" r="5" fill="#f59e0b"/>
+        <polygon points="204,22 146,254 262,254" fill="#fde68a" opacity="0.28"/>
+        <circle cx="204" cy="44" r="18" fill="#10b981"/>
+    <path d="M195 44 L201 50 L214 37" fill="none" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(275, 118)">
+            <rect x="12" y="84" width="12" height="46" rx="6" fill="#0f2544"/>
+      <rect x="30" y="84" width="12" height="46" rx="6" fill="#0f2544"/>
+      <ellipse cx="16" cy="132" rx="9" ry="5" fill="#334155"/>
+      <ellipse cx="36" cy="132" rx="9" ry="5" fill="#334155"/>
+            <rect x="8" y="38" width="38" height="52" rx="14" fill="#2563eb"/>
+            <path d="M10 48 L-18 36" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="-21" cy="35" r="6" fill="#f4b897"/>
+            <path d="M44 48 L54 74" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <rect x="44" y="66" width="22" height="16" rx="3" fill="#f59e0b"/>
+            <circle cx="27" cy="18" r="17" fill="#f4b897"/>
+      <path d="M11 14 C12 2, 42 2, 43 14 C38 8, 16 8, 11 14 Z" fill="#1e293b"/>
+      <circle cx="21" cy="17" r="2.2" fill="#1e293b"/>
+      <circle cx="31" cy="17" r="2.2" fill="#1e293b"/>
+      <path d="M21 24 Q26 29 31 24" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  2: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fff5f5"/>
+    <ellipse cx="200" cy="264" rx="150" ry="13" fill="#ffe4e6"/>
+        <g transform="translate(56, 148)">
+      <rect x="10" y="34" width="78" height="68" rx="12" fill="#334155"/>
+      <circle cx="34" cy="68" r="16" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+      <circle cx="34" cy="68" r="6" fill="#f59e0b"/>
+      <circle cx="68" cy="68" r="12" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M96 42 L116 30 L110 48 L130 42" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M98 70 L122 68 L114 82 L134 84" fill="none" stroke="#e11d48" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <polygon points="88,104 108,96 112,108 90,112" fill="#f59e0b"/>
+      <ellipse cx="122" cy="110" rx="14" ry="4" fill="#fb7185"/>
+    </g>
+        <polygon points="184,118 198,134 182,146 202,162 186,174" fill="none" stroke="#e11d48" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+        <g transform="translate(226, 86)">
+            <rect x="24" y="114" width="14" height="54" rx="7" fill="#0f2544"/>
+      <rect x="48" y="114" width="14" height="54" rx="7" fill="#0f2544"/>
+      <ellipse cx="29" cy="170" rx="11" ry="5" fill="#1e293b"/>
+      <ellipse cx="57" cy="170" rx="11" ry="5" fill="#1e293b"/>
+            <rect x="16" y="54" width="54" height="66" rx="18" fill="#0d9488"/>
+            <path d="M18 72 Q44 88 70 72" fill="none" stroke="#0f766e" stroke-width="12" stroke-linecap="round"/>
+      <path d="M68 82 Q42 96 16 82" fill="none" stroke="#14b8a6" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="44" cy="28" r="21" fill="#eab08a"/>
+            <path d="M23 24 C23 6, 65 6, 65 24 C56 14, 32 14, 23 24 Z" fill="#475569"/>
+            <path d="M31 21 L40 25" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M55 21 L46 25" stroke="#1e293b" stroke-width="2.8" stroke-linecap="round"/>
+      <circle cx="36" cy="28" r="2.3" fill="#1e293b"/>
+      <circle cx="50" cy="28" r="2.3" fill="#1e293b"/>
+            <path d="M36 40 Q43 34 50 40" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M72 4 L78 12 L86 6" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+      <path d="M74 18 L82 14 L88 22" fill="none" stroke="#e11d48" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  3: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fefce8"/>
+    <ellipse cx="195" cy="268" rx="145" ry="13" fill="#fef08a"/>
+        <g transform="translate(88, 74)">
+            <rect x="24" y="126" width="15" height="60" rx="7" fill="#0f2544"/>
+      <rect x="50" y="126" width="15" height="60" rx="7" fill="#0f2544"/>
+      <ellipse cx="31" cy="188" rx="12" ry="5" fill="#1e293b"/>
+      <ellipse cx="58" cy="188" rx="12" ry="5" fill="#1e293b"/>
+            <rect x="16" y="58" width="58" height="74" rx="20" fill="#2563eb"/>
+            <path d="M68 78 L168 78" stroke="#1d4ed8" stroke-width="15" stroke-linecap="round"/>
+      <circle cx="172" cy="78" r="8" fill="#f4b897"/>
+            <path d="M18 74 L4 94 L18 108" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="46" cy="28" r="22" fill="#f4b897"/>
+      <path d="M24 24 C26 4, 68 4, 68 24 C58 14, 34 14, 24 24 Z" fill="#0f2544"/>
+            <circle cx="40" cy="26" r="2.5" fill="#1e293b"/>
+      <path d="M51 26 Q55 22 59 26" fill="none" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M38 35 Q48 45 58 35 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    </g>
+        <g transform="translate(208, 48)">
+            <path d="M24 94 L20 128" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+      <path d="M42 94 L48 126" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+      <ellipse cx="19" cy="131" rx="8" ry="4.5" fill="#1e293b"/>
+      <ellipse cx="49" cy="129" rx="8" ry="4.5" fill="#1e293b"/>
+            <rect x="14" y="46" width="38" height="50" rx="14" fill="#f59e0b"/>
+            <path d="M14 56 L-2 38" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+      <path d="M52 56 L68 38" stroke="#f59e0b" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="-4" cy="36" r="5" fill="#eab08a"/>
+      <circle cx="70" cy="36" r="5" fill="#eab08a"/>
+            <circle cx="33" cy="22" r="17" fill="#eab08a"/>
+      <path d="M16 18 C18 2, 48 2, 50 18 C42 10, 24 10, 16 18 Z" fill="#7c2d12"/>
+      <circle cx="28" cy="21" r="2.2" fill="#1e293b"/>
+      <circle cx="38" cy="21" r="2.2" fill="#1e293b"/>
+            <circle cx="33" cy="30" r="4" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    </g>
+        <circle cx="315" cy="70" r="5" fill="#e11d48"/>
+    <polygon points="175,42 180,52 190,52 182,58 185,68 175,62 165,68 168,58 160,52 170,52" fill="#f59e0b"/>
+  </svg>`,
+
+  4: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#eff6ff"/>
+    <ellipse cx="200" cy="264" rx="155" ry="13" fill="#dbeafe"/>
+        <g transform="translate(64, 96)">
+      <rect x="20" y="106" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="42" y="106" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="12" y="48" width="48" height="62" rx="16" fill="#0d9488"/>
+            <path d="M56 62 L114 44" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="117" cy="43" r="6" fill="#eab08a"/>
+            <path d="M117 43 Q145 30 165 44" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="36" cy="24" r="19" fill="#eab08a"/>
+      <path d="M17 20 C19 4, 53 4, 55 20 Z" fill="#1e293b"/>
+      <circle cx="32" cy="23" r="2.2" fill="#1e293b"/>
+      <circle cx="43" cy="23" r="2.2" fill="#1e293b"/>
+      <path d="M32 32 L43 32" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(194, 96)">
+      <rect x="20" y="106" width="13" height="54" rx="6" fill="#334155"/>
+      <rect x="42" y="106" width="13" height="54" rx="6" fill="#334155"/>
+      <rect x="12" y="48" width="48" height="62" rx="16" fill="#2563eb"/>
+      <path d="M14 64 L4 94" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+      <path d="M58 64 L68 94" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="37" cy="24" r="20" fill="#f4b897"/>
+      <path d="M17 18 C20 2, 54 2, 57 18 C48 10, 26 10, 17 18 Z" fill="#7c2d12"/>
+            <circle cx="30" cy="23" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="30" cy="23" r="2.2" fill="#1e293b"/>
+      <circle cx="44" cy="23" r="5" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="44" cy="23" r="2.2" fill="#1e293b"/>
+      <ellipse cx="37" cy="34" rx="4" ry="3" fill="#1e293b"/>
+    </g>
+        <g transform="translate(296, 66)">
+      <circle cx="38" cy="46" r="34" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+            <path d="M38 64 L22 48 C16 42, 16 32, 24 28 C30 25, 35 28, 38 33 C41 28, 46 25, 52 28 C60 32, 60 42, 54 48 Z" fill="#e11d48"/>
+      <path d="M38 32 L34 43 L42 49 L36 63" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </svg>`,
+
+  5: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fefce8"/>
+    <ellipse cx="200" cy="264" rx="145" ry="13" fill="#fef3c7"/>
+        <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+      <line x1="200" y1="22" x2="200" y2="42"/>
+      <line x1="138" y1="42" x2="152" y2="56"/>
+      <line x1="262" y1="42" x2="248" y2="56"/>
+      <line x1="114" y1="92" x2="134" y2="92"/>
+      <line x1="286" y1="92" x2="266" y2="92"/>
+    </g>
+        <g transform="translate(152, 66)">
+            <rect x="24" y="132" width="15" height="58" rx="7" fill="#0f2544"/>
+      <rect x="56" y="132" width="15" height="58" rx="7" fill="#0f2544"/>
+            <rect x="14" y="64" width="68" height="74" rx="22" fill="#1b3b6f"/>
+            <path d="M16 82 L-10 104 L12 118" fill="none" stroke="#1b3b6f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="-12" y="96" width="38" height="48" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+      <line x1="-4" y1="108" x2="18" y2="108" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+      <line x1="-4" y1="118" x2="14" y2="118" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="7" cy="132" r="6" fill="#e11d48"/>
+            <path d="M80 82 L96 64 L78 48" fill="none" stroke="#1b3b6f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="76" cy="46" r="7" fill="#f4b897"/>
+            <circle cx="48" cy="30" r="25" fill="#f4b897"/>
+      <path d="M23 26 C24 4, 72 4, 73 26 C64 14, 32 14, 23 26 Z" fill="#1e293b"/>
+            <circle cx="38" cy="29" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="38" cy="29" r="3" fill="#1e293b"/>
+      <circle cx="58" cy="29" r="7" fill="#ffffff" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="58" cy="29" r="3" fill="#1e293b"/>
+            <path d="M31 18 Q38 14 45 18" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M51 18 Q58 14 65 18" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="48" cy="43" r="5" fill="#1e293b"/>
+    </g>
+        <g transform="translate(184, 14)">
+      <path d="M16 4 C7 4, 2 11, 2 18 C2 24, 6 28, 9 32 L23 32 C26 28, 30 24, 30 18 C30 11, 25 4, 16 4 Z" fill="#f59e0b"/>
+      <rect x="10" y="34" width="12" height="5" rx="2" fill="#475569"/>
+    </g>
+  </svg>`,
+
+  6: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#f1f5f9"/>
+    <ellipse cx="200" cy="266" rx="155" ry="13" fill="#e2e8f0"/>
+        <g transform="translate(178, 22)">
+      <ellipse cx="105" cy="64" rx="94" ry="52" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+      <circle cx="34" cy="122" r="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+      <circle cx="18" cy="138" r="5.5" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="34" y1="94" x2="176" y2="94" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+      <line x1="46" y1="90" x2="46" y2="98" stroke="#64748b" stroke-width="3"/>
+      <line x1="68" y1="90" x2="68" y2="98" stroke="#64748b" stroke-width="3"/>
+      <line x1="90" y1="90" x2="90" y2="98" stroke="#64748b" stroke-width="3"/>
+      <line x1="112" y1="90" x2="112" y2="98" stroke="#64748b" stroke-width="3"/>
+      <line x1="134" y1="90" x2="134" y2="98" stroke="#64748b" stroke-width="3"/>
+      <line x1="156" y1="90" x2="156" y2="98" stroke="#64748b" stroke-width="3"/>
+            <path d="M40 52 L105 26 L170 52" fill="none" stroke="#1b3b6f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="105" cy="44" r="9" fill="#fef3c7" stroke="#1b3b6f" stroke-width="2"/>
+      <path d="M105 44 L105 39 M105 44 L109 44" stroke="#1b3b6f" stroke-width="1.8" stroke-linecap="round"/>
+            <rect x="64" y="60" width="76" height="26" rx="5" fill="#2563eb"/>
+      <rect x="112" y="48" width="28" height="20" rx="4" fill="#1d4ed8"/>
+      <rect x="74" y="50" width="10" height="12" rx="2" fill="#0f2544"/>
+      <circle cx="78" cy="88" r="6" fill="#0f2544"/>
+      <circle cx="102" cy="88" r="6" fill="#0f2544"/>
+      <circle cx="126" cy="88" r="6" fill="#0f2544"/>
+            <circle cx="74" cy="38" r="5" fill="#cbd5e1"/>
+      <circle cx="64" cy="30" r="6" fill="#e2e8f0"/>
+    </g>
+        <g transform="translate(64, 102)">
+      <rect x="24" y="102" width="14" height="54" rx="7" fill="#0f2544"/>
+      <rect x="48" y="102" width="14" height="54" rx="7" fill="#0f2544"/>
+      <rect x="14" y="46" width="56" height="62" rx="18" fill="#0d9488"/>
+            <path d="M20 58 L4 34 L24 16" fill="none" stroke="#0d9488" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="26" cy="14" r="6" fill="#eab08a"/>
+            <path d="M68 62 L92 78" stroke="#0d9488" stroke-width="11" stroke-linecap="round"/>
+      <rect x="86" y="64" width="44" height="56" rx="5" fill="#ffffff" stroke="#94a3b8" stroke-width="2" transform="rotate(8 86 64)"/>
+            <path d="M94 78 Q106 72 116 80 T100 92 T118 102" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="44" cy="24" r="20" fill="#eab08a"/>
+      <path d="M24 20 C26 4, 62 4, 64 20 C56 12, 32 12, 24 20 Z" fill="#334155"/>
+            <path d="M32 17 L40 20" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M48 19 L56 15" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="36" cy="24" r="2.3" fill="#1e293b"/>
+      <circle cx="52" cy="24" r="2.3" fill="#1e293b"/>
+      <path d="M36 34 Q40 31 44 34 T52 34" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  7: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fdf8f6"/>
+    <ellipse cx="205" cy="266" rx="155" ry="13" fill="#f3e8e2"/>
+        <g transform="translate(64, 108)">
+      <rect x="20" y="98" width="13" height="52" rx="6" fill="#0f2544"/>
+      <rect x="42" y="98" width="13" height="52" rx="6" fill="#0f2544"/>
+      <rect x="12" y="44" width="48" height="58" rx="16" fill="#2563eb"/>
+      <path d="M16 58 L6 86" stroke="#2563eb" stroke-width="10" stroke-linecap="round"/>
+      <circle cx="38" cy="22" r="19" fill="#f4b897"/>
+      <path d="M19 18 C21 2, 55 2, 57 18 Z" fill="#1e293b"/>
+      <circle cx="32" cy="21" r="2.3" fill="#1e293b"/>
+      <circle cx="44" cy="21" r="2.3" fill="#1e293b"/>
+      <circle cx="38" cy="31" r="3.5" fill="#1e293b"/>
+    </g>
+        <g transform="translate(114, 52)">
+            <circle cx="52" cy="24" r="11" fill="#78350f"/>
+      <circle cx="88" cy="24" r="11" fill="#78350f"/>
+      <circle cx="52" cy="24" r="5" fill="#b45309"/>
+      <circle cx="88" cy="24" r="5" fill="#b45309"/>
+            <ellipse cx="66" cy="84" rx="36" ry="44" fill="#92400e"/>
+      <ellipse cx="64" cy="86" rx="20" ry="26" fill="#b45309"/>
+            <circle cx="70" cy="40" r="24" fill="#92400e"/>
+      <ellipse cx="70" cy="45" rx="11" ry="8" fill="#fde68a"/>
+      <ellipse cx="70" cy="42" rx="4.5" ry="3" fill="#1e293b"/>
+      <circle cx="60" cy="35" r="2.5" fill="#1e293b"/>
+      <circle cx="80" cy="35" r="2.5" fill="#1e293b"/>
+            <ellipse cx="36" cy="74" rx="10" ry="7" fill="#78350f"/>
+      <ellipse cx="38" cy="108" rx="11" ry="8" fill="#78350f"/>
+            <path d="M-4 104 Q56 112 112 94" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+      <path d="M-4 86 Q56 94 112 78" fill="none" stroke="#e11d48" stroke-width="7" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(248, 96)">
+      <rect x="22" y="106" width="14" height="54" rx="7" fill="#1e293b"/>
+      <rect x="46" y="106" width="14" height="54" rx="7" fill="#1e293b"/>
+      <rect x="14" y="48" width="52" height="62" rx="18" fill="#f59e0b"/>
+            <path d="M16 62 L-22 54" stroke="#f59e0b" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="-25" cy="53" r="6" fill="#eab08a"/>
+            <path d="M-25 53 C-38 40, -38 66, -25 53 C-12 40, -12 66, -25 53 Z" fill="#e11d48"/>
+      <circle cx="40" cy="24" r="20" fill="#eab08a"/>
+      <path d="M20 20 C22 4, 58 4, 60 20 Z" fill="#0f2544"/>
+      <circle cx="33" cy="23" r="2.3" fill="#1e293b"/>
+      <path d="M43 23 Q47 19 51 23" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+      <path d="M32 32 Q40 39 48 32" fill="none" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  8: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fffbeb"/>
+    <ellipse cx="200" cy="264" rx="165" ry="14" fill="#fef3c7"/>
+        <circle cx="132" cy="135" r="88" fill="#fde68a" opacity="0.45"/>
+        <g transform="translate(82, 82)">
+      <rect x="24" y="116" width="14" height="56" rx="7" fill="#0f2544"/>
+      <rect x="50" y="116" width="14" height="56" rx="7" fill="#0f2544"/>
+      <rect x="14" y="54" width="60" height="68" rx="20" fill="#2563eb"/>
+            <path d="M16 68 L-6 48" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <path d="M72 66 L98 46" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="-8" cy="46" r="6" fill="#f4b897"/>
+      <circle cx="100" cy="44" r="6" fill="#f4b897"/>
+            <circle cx="44" cy="26" r="22" fill="#f4b897"/>
+            <path d="M22 22 C24 4, 64 4, 66 22 C58 14, 30 14, 22 22 Z" fill="#cbd5e1"/>
+      <path d="M35 32 Q44 28 53 32" fill="none" stroke="#94a3b8" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="37" cy="23" r="2.3" fill="#1e293b"/>
+      <circle cx="51" cy="23" r="2.3" fill="#1e293b"/>
+      <path d="M37 36 Q44 43 51 36" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+        <g fill="#f59e0b">
+      <polygon points="196,46 201,57 213,57 203,64 207,75 196,68 185,75 189,64 179,57 191,57"/>
+      <circle cx="228" cy="92" r="6"/>
+      <path d="M232 92 L232 70 L246 66 L246 86" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="242" cy="86" r="6"/>
+      <polygon points="256,42 259,49 267,49 261,54 263,61 256,57 249,61 251,54 245,49 253,49"/>
+    </g>
+        <g transform="translate(242, 114)">
+      <rect x="14" y="88" width="12" height="50" rx="6" fill="#334155"/>
+      <rect x="34" y="88" width="12" height="50" rx="6" fill="#334155"/>
+      <rect x="8" y="40" width="44" height="52" rx="15" fill="#0d9488"/>
+      <circle cx="30" cy="20" r="18" fill="#eab08a"/>
+      <path d="M12 16 C14 2, 46 2, 48 16 Z" fill="#7c2d12"/>
+            <path d="M21 19 Q24 15 27 19" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M33 19 Q36 15 39 19" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23 25 Q30 34 37 25 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    </g>
+    <g transform="translate(304, 120)">
+      <rect x="14" y="82" width="12" height="50" rx="6" fill="#1e293b"/>
+      <rect x="34" y="82" width="12" height="50" rx="6" fill="#1e293b"/>
+      <rect x="8" y="38" width="44" height="48" rx="15" fill="#e11d48"/>
+      <circle cx="30" cy="18" r="17" fill="#f4b897"/>
+      <path d="M13 14 C15 1, 45 1, 47 14 Z" fill="#0f2544"/>
+      <path d="M21 17 Q24 13 27 17" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M33 17 Q36 13 39 17" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M23 23 Q30 31 37 23 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.8"/>
+    </g>
+  </svg>`,
+
+  9: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#f0fdf4"/>
+    <ellipse cx="200" cy="264" rx="155" ry="13" fill="#dcfce7"/>
+        <g transform="translate(56, 102)">
+      <rect x="20" y="102" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="42" y="102" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="12" y="46" width="50" height="60" rx="17" fill="#2563eb"/>
+            <path d="M58 62 L94 46" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="96" cy="45" r="6" fill="#f4b897"/>
+      <circle cx="38" cy="22" r="19" fill="#f4b897"/>
+      <path d="M19 18 C21 2, 55 2, 57 18 Z" fill="#334155"/>
+      <circle cx="34" cy="21" r="2.2" fill="#1e293b"/>
+      <circle cx="45" cy="21" r="2.2" fill="#1e293b"/>
+      <path d="M35 30 Q41 34 47 30" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(152, 54)">
+            <path d="M46 82 L46 204" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+      <ellipse cx="30" cy="146" rx="16" ry="8" fill="#10b981" transform="rotate(-25 30 146)"/>
+      <ellipse cx="62" cy="166" rx="16" ry="8" fill="#059669" transform="rotate(25 62 166)"/>
+            <circle cx="46" cy="24" r="20" fill="#fb7185"/>
+      <circle cx="74" cy="40" r="20" fill="#f43f5e"/>
+      <circle cx="68" cy="70" r="20" fill="#fb7185"/>
+      <circle cx="24" cy="70" r="20" fill="#f43f5e"/>
+      <circle cx="18" cy="40" r="20" fill="#fb7185"/>
+            <circle cx="46" cy="48" r="22" fill="#fbbf24"/>
+            <path d="M88 38 Q98 48 88 58" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+      <path d="M98 30 Q112 48 98 66" fill="none" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(274, 102)">
+      <rect x="20" y="102" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="42" y="102" width="13" height="54" rx="6" fill="#0f2544"/>
+      <rect x="12" y="46" width="50" height="60" rx="17" fill="#0d9488"/>
+      <path d="M16 62 L4 86 L20 96" fill="none" stroke="#0d9488" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="36" cy="22" r="19" fill="#eab08a"/>
+      <path d="M17 18 C19 2, 53 2, 55 18 Z" fill="#0f2544"/>
+      <circle cx="30" cy="21" r="2.2" fill="#1e293b"/>
+      <circle cx="41" cy="21" r="2.2" fill="#1e293b"/>
+      <path d="M30 31 Q35 29 40 32" fill="none" stroke="#1e293b" stroke-width="2.2" stroke-linecap="round"/>
+    </g>
+  </svg>`,
+
+  10: `<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect width="400" height="300" rx="16" fill="#fffbeb"/>
+    <ellipse cx="200" cy="264" rx="155" ry="13" fill="#fef3c7"/>
+        <g transform="translate(56, 94)">
+      <rect x="20" y="108" width="14" height="56" rx="7" fill="#0f2544"/>
+      <rect x="44" y="108" width="14" height="56" rx="7" fill="#0f2544"/>
+      <rect x="12" y="50" width="54" height="64" rx="18" fill="#e11d48"/>
+            <path d="M62 66 L108 60" stroke="#e11d48" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="111" cy="60" r="6" fill="#f4b897"/>
+            <rect x="112" y="57" width="44" height="6" rx="3" fill="#94a3b8"/>
+            <circle cx="40" cy="24" r="20" fill="#f4b897"/>
+      <path d="M20 20 C22 4, 58 4, 60 20 Z" fill="#1e293b"/>
+      <path d="M30 18 L38 21" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M52 18 L44 21" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="35" cy="24" r="2.3" fill="#1e293b"/>
+      <circle cx="47" cy="24" r="2.3" fill="#1e293b"/>
+      <path d="M35 34 Q41 30 47 34" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(166, 118)">
+            <path d="M12 24 C4 24, 2 10, 14 4 C26 -2, 54 -2, 66 4 C78 10, 76 24, 68 24 L68 78 C68 84, 62 88, 56 88 L24 88 C18 88, 12 84, 12 78 Z" fill="#b45309"/>
+            <path d="M17 26 C11 26, 10 14, 19 9 C29 4, 51 4, 61 9 C70 14, 69 26, 63 26 L63 75 C63 79, 59 82, 54 82 L26 82 C21 82, 17 79, 17 75 Z" fill="#fde68a"/>
+            <path d="M22 24 Q42 18 58 26 Q62 42 54 56 Q36 62 22 52 Q18 38 22 24 Z" fill="#f59e0b"/>
+            <path d="M18 12 Q40 2 62 12" fill="none" stroke="#d97706" stroke-width="3" stroke-linecap="round"/>
+    </g>
+        <g transform="translate(268, 98)">
+      <rect x="22" y="106" width="14" height="54" rx="7" fill="#1e293b"/>
+      <rect x="46" y="106" width="14" height="54" rx="7" fill="#1e293b"/>
+      <rect x="14" y="48" width="52" height="62" rx="18" fill="#2563eb"/>
+            <path d="M16 64 L-6 48" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="-9" cy="45" r="7" fill="#eab08a"/>
+      <circle cx="40" cy="24" r="20" fill="#eab08a"/>
+      <path d="M20 20 C22 4, 58 4, 60 20 Z" fill="#475569"/>
+            <line x1="29" y1="23" x2="37" y2="23" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="43" y1="23" x2="51" y2="23" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M34 34 Q40 30 46 34" fill="none" stroke="#1e293b" stroke-width="2.3" stroke-linecap="round"/>
+    </g>
+  </svg>`
+};
+
+const CARDS = [
+  {
+    id: 1,
+    idiom: "an der richtigen Adresse sein",
+    register: "ugs.",
+    meaning: "sich an die zuständige (richtige) Person oder Stelle gewandt haben",
+    example: "„Ich habe keine Ahnung. Ruf das Akademische Auslandsamt an, da bist du an der richtigen Adresse.“",
+    hint: "Kontext: Wenn du jemandem bestätigst oder empfiehlst, wer wirklich weiterhelfen kann (oft mit „bei + Dativ“)."
+  },
+  {
+    id: 2,
+    idiom: "(an etwas) Anstoß nehmen",
+    register: "",
+    meaning: "sich (über etwas) ärgern",
+    example: "„Laut eigener Aussage nehmen viele ausländische Mitbürger Anstoß daran, dass Deutsche sehr oft in gebrochenem Deutsch mit ihnen sprechen.“",
+    hint: "Grammatik & Stil: Eher formell oder geschrieben; Anschluss mit „an + Dativ“ oder „daran, dass …“."
+  },
+  {
+    id: 3,
+    idiom: "jemanden auf den Arm nehmen",
+    register: "ugs.",
+    meaning: "sich über jemanden lustig machen; jemandem im Scherz etwas Unwahres sagen",
+    example: "„Das glaube ich nicht, da hat er dich sicher auf den Arm genommen. Das tut er gern.“",
+    hint: "Kontext: Humorvoller Scherz unter Freunden. Typische Rückfrage: „Willst du mich auf den Arm nehmen?“"
+  },
+  {
+    id: 4,
+    idiom: "jemandem die Augen öffnen",
+    register: "ugs.",
+    meaning: "jemandem sagen oder zeigen, wie unerfreulich etwas wirklich ist",
+    example: "„Der neue Freund von Elke ist verheiratet und hat zwei Kinder. Und Elke weiß nichts davon.“ – „Na, da muss ihr dringend jemand die Augen öffnen.“",
+    hint: "Unterschied zu Nr. 5: Hier handelt eine andere Person aktiv und zeigt die unangenehme Wahrheit."
+  },
+  {
+    id: 5,
+    idiom: "jemandem gehen die Augen auf",
+    register: "ugs.",
+    meaning: "jemand durchschaut etwas plötzlich",
+    example: "„Jetzt gehen mir die Augen auf! Deswegen hat er am Wochenende nie Zeit.“",
+    hint: "Unterschied zu Nr. 4: Die Erkenntnis kommt von selbst (Aha-Moment); das Subjekt ist „die Augen“ (Plural)."
+  },
+  {
+    id: 6,
+    idiom: "nur Bahnhof verstehen",
+    register: "ugs.",
+    meaning: "etwas nicht richtig oder überhaupt nicht verstehen",
+    example: "„Ich kann es versuchen, aber ich sage dir ehrlich, bei diesen Formularen verstehen selbst Deutsche oft nur Bahnhof.“",
+    hint: "Kontext: Locker und selbstironisch bei Fachsprache, Behördendeutsch, Dialekt oder zu schnellem Sprechen."
+  },
+  {
+    id: 7,
+    idiom: "jemandem einen Bären aufbinden",
+    register: "ugs.",
+    meaning: "jemandem etwas Unwahres so erzählen, dass er es glaubt",
+    example: "„Das stimmt nicht! Da hat er dir einen Bären aufgebunden.“",
+    hint: "Kontext: Eine erfundene Geschichte oder Lüge, die der Zuhörer zunächst wirklich glaubt."
+  },
+  {
+    id: 8,
+    idiom: "etwas zum Besten geben",
+    register: "",
+    meaning: "etwas erzählen, um die Leute zu unterhalten",
+    example: "„Sehr lustig. Mein Opa hat viele Geschichten aus seiner Jugend zum Besten gegeben, und wir mussten viel lachen.“",
+    hint: "Kontext: Positiv bei Feiern oder in geselliger Runde – z. B. eine Anekdote, einen Witz oder ein Lied."
+  },
+  {
+    id: 9,
+    idiom: "etwas durch die Blume sagen",
+    register: "ugs.",
+    meaning: "etwas nicht direkt sagen, sondern nur andeuten",
+    example: "„Du musst mir nicht durch die Blume sagen, dass ich heute sehr schlecht aussehe.“",
+    hint: "Kontext: Höflich verpackte Kritik oder Andeutung, wenn man etwas Unangenehmes nicht direkt aussprechen möchte."
+  },
+  {
+    id: 10,
+    idiom: "jemandem etwas aufs Butterbrot schmieren",
+    register: "sal.",
+    meaning: "jemandem (wiederholt) Vorwürfe machen; ihn kritisieren",
+    example: "„Es tut mir sehr leid, und ich habe mich schon bei dir entschuldigt. Aber du musst mir meine Lüge auch nicht immer wieder aufs Butterbrot schmieren.“",
+    hint: "Register: Salopp, häufig im Streit oder verneint („Du musst mir das nicht ständig aufs Butterbrot schmieren“)."
+  }
+];
+
+function shuffled(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const modeBtns = document.querySelectorAll(".mode-btn");
+const modeSections = document.querySelectorAll(".mode-section");
+
+modeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.mode;
+    modeBtns.forEach(b => b.classList.remove("active"));
+    modeSections.forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(target).classList.add("active");
+  });
+});
+
+let fcDeck = [...CARDS];
+let fcIndex = 0;
+
+const fcScene = document.getElementById("fc-scene");
+const fcCounter = document.getElementById("fc-counter");
+const fcProgress = document.getElementById("fc-progress");
+const fcArt = document.getElementById("fc-art");
+const fcReg = document.getElementById("fc-reg");
+const fcIdiom = document.getElementById("fc-idiom");
+const fcMeaning = document.getElementById("fc-meaning");
+const fcExample = document.getElementById("fc-example");
+const fcHint = document.getElementById("fc-hint");
+
+function renderFlashcard() {
+  fcScene.classList.remove("is-flipped");
+  const card = fcDeck[fcIndex];
+  fcCounter.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+  fcProgress.style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+  fcArt.innerHTML = SVGS[card.id];
+  document.getElementById("fc-front-title").textContent = card.idiom;
+  fcReg.textContent = card.register;
+  fcReg.style.display = card.register ? "" : "none";
+  fcIdiom.textContent = card.idiom;
+  fcMeaning.textContent = card.meaning;
+  fcExample.textContent = card.example;
+  fcHint.textContent = card.hint;
+}
+
+fcScene.addEventListener("click", () => {
+  fcScene.classList.toggle("is-flipped");
+});
+
+fcScene.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fcScene.classList.toggle("is-flipped");
+  } else if (e.key === "ArrowRight") {
+    document.getElementById("fc-next").click();
+  } else if (e.key === "ArrowLeft") {
+    document.getElementById("fc-prev").click();
+  }
+});
+
+document.getElementById("fc-next").addEventListener("click", () => {
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("fc-prev").addEventListener("click", () => {
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("fc-shuffle").addEventListener("click", () => {
+  fcDeck = shuffled(CARDS);
+  fcIndex = 0;
+  renderFlashcard();
+});
+
+document.getElementById("fc-restart").addEventListener("click", () => {
+  fcDeck = [...CARDS];
+  fcIndex = 0;
+  renderFlashcard();
+});
+
+let guessDeck = [...CARDS];
+let guessIndex = 0;
+
+const guessCounter = document.getElementById("guess-counter");
+const guessArt = document.getElementById("guess-art");
+const guessPanel = document.getElementById("guess-panel");
+const guessIdiom = document.getElementById("guess-idiom");
+const guessDetailsBox = document.getElementById("guess-details-box");
+const guessMeaning = document.getElementById("guess-meaning");
+const guessExample = document.getElementById("guess-example");
+const guessHint = document.getElementById("guess-hint");
+const btnRevealIdiom = document.getElementById("guess-reveal-idiom");
+const btnRevealDetails = document.getElementById("guess-reveal-details");
+
+function renderGuess() {
+  const card = guessDeck[guessIndex];
+  guessCounter.textContent = `Karte ${guessIndex + 1} von ${guessDeck.length}`;
+  guessArt.innerHTML = SVGS[card.id];
+  guessIdiom.textContent = card.idiom;
+  guessMeaning.textContent = card.meaning;
+  guessExample.textContent = card.example;
+  guessHint.textContent = card.hint;
+
+  guessPanel.classList.remove("visible");
+  guessDetailsBox.style.display = "none";
+  btnRevealIdiom.style.display = "inline-flex";
+  btnRevealDetails.style.display = "none";
+}
+
+btnRevealIdiom.addEventListener("click", () => {
+  guessPanel.classList.add("visible");
+  btnRevealIdiom.style.display = "none";
+  btnRevealDetails.style.display = "inline-flex";
+});
+
+btnRevealDetails.addEventListener("click", () => {
+  guessDetailsBox.style.display = "block";
+  btnRevealDetails.style.display = "none";
+});
+
+document.getElementById("guess-next").addEventListener("click", () => {
+  guessIndex = (guessIndex + 1) % guessDeck.length;
+  renderGuess();
+});
+
+document.getElementById("guess-shuffle").addEventListener("click", () => {
+  guessDeck = shuffled(CARDS);
+  guessIndex = 0;
+  renderGuess();
+});
+
+const galleryGrid = document.getElementById("gallery-grid");
+
+function buildGallery() {
+  galleryGrid.innerHTML = CARDS.map((card, idx) => `
+    <article class="mini-card" tabindex="0" role="button" aria-label="Karte ${idx + 1} aufdecken">
+      <div class="mini-art">
+        <span class="mini-num">${idx + 1} / 10</span>
+        ${SVGS[card.id]}
+      </div>
+      <div class="mini-body">
+        <div class="mini-hidden-prompt">Klicken zum Aufdecken</div>
+        <div class="mini-revealed">
+          <h4>${card.idiom}</h4>
+          <p>${card.meaning}</p>
+          <small>${card.example}</small>
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => {
+    el.addEventListener("click", () => el.classList.toggle("revealed"));
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el.classList.toggle("revealed");
+      }
+    });
+  });
+}
+
+document.getElementById("gallery-show-all").addEventListener("click", () => {
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => el.classList.add("revealed"));
+});
+
+document.getElementById("gallery-hide-all").addEventListener("click", () => {
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => el.classList.remove("revealed"));
+});
+
+let recallQueue = shuffled(CARDS);
+let recallPos = 0;
+let recallRound = 1;
+let recallScore = 0;
+let recallAnswered = false;
+
+const recallArt = document.getElementById("recall-art");
+const recallInput = document.getElementById("recall-input");
+const recallFeedback = document.getElementById("recall-feedback");
+const recallStatus = document.getElementById("recall-status");
+const recallCorrectIdiom = document.getElementById("recall-correct-idiom");
+const recallMeaning = document.getElementById("recall-meaning");
+const recallExample = document.getElementById("recall-example");
+const recallRoundEl = document.getElementById("recall-round");
+const recallScoreEl = document.getElementById("recall-score");
+
+function normalizeGerman(str) {
+  return str
+    .toLowerCase()
+    .replace(/[().,!?;:„“"'–—-]/g, " ")
+    .replace(/\b(jemanden|jemandem|jemandes|etwas|an etwas)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function checkRecallAnswer(userRaw, targetIdiom) {
+  const userNorm = normalizeGerman(userRaw);
+  const fullNorm = targetIdiom
+    .toLowerCase()
+    .replace(/[().,!?;:„“"'–—-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const coreNorm = normalizeGerman(targetIdiom);
+
+  if (!userNorm) return false;
+  if (userNorm === fullNorm || userNorm === coreNorm) return true;
+
+  const userWithoutPronouns = userNorm
+    .replace(/\b(mir|dir|ihm|ihr|uns|euch|ihnen|mich|dich|ihn|sie|es|das)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  return userWithoutPronouns === coreNorm && coreNorm.length >= 6;
+}
+
+function renderRecall() {
+  if (recallPos >= recallQueue.length) {
+    recallQueue = shuffled(CARDS);
+    recallPos = 0;
+  }
+  const card = recallQueue[recallPos];
+  recallArt.innerHTML = SVGS[card.id];
+  recallInput.value = "";
+  recallInput.disabled = false;
+  recallFeedback.classList.remove("visible", "correct", "incorrect");
+  recallRoundEl.textContent = `Aufgabe ${recallRound}`;
+  recallScoreEl.textContent = `Richtig gelöst: ${recallScore}`;
+  recallAnswered = false;
+  recallInput.focus();
+}
+
+document.getElementById("recall-form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (recallAnswered) return;
+
+  const card = recallQueue[recallPos];
+  const userVal = recallInput.value.trim();
+  if (!userVal) return;
+
+  recallAnswered = true;
+  recallInput.disabled = true;
+
+  const isCorrect = checkRecallAnswer(userVal, card.idiom);
+  if (isCorrect) {
+    recallScore++;
+    recallFeedback.classList.add("visible", "correct");
+    recallStatus.textContent = "Richtig abgerufen!";
+  } else {
+    recallFeedback.classList.add("visible", "incorrect");
+    recallStatus.textContent = `Deine Eingabe: „${userVal}“ – Vergleiche mit der Standardform:`;
+  }
+
+  recallScoreEl.textContent = `Richtig gelöst: ${recallScore}`;
+  recallCorrectIdiom.textContent = card.idiom;
+  recallMeaning.textContent = card.meaning;
+  recallExample.textContent = card.example;
+});
+
+document.getElementById("recall-next").addEventListener("click", () => {
+  recallPos++;
+  recallRound++;
+  renderRecall();
+});
+
+renderFlashcard();
+renderGuess();
+buildGallery();
+renderRecall();
+</script>
+</body>
+</html>

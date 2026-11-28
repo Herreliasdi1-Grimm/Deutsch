@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Heimat – Diskussionsseite B1/B1+ | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.6em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select,textarea{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.rv:focus-visible,.fl:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 5em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}*{transition:none!important}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(21em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+ul,ol{padding-left:1.2em}li{margin:.25em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.4em .8em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.sm{font-size:.85em}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2em;align-items:center;min-height:60%}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.lvl{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;border-radius:20px;padding:.1em .8em}
+.nav{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
+.fl{cursor:pointer;text-align:left;width:100%;border:2px solid #cfdcf5;border-radius:14px;background:#fff;padding:.7em 1em;color:inherit}
+.fl .w1{font-family:Georgia,serif;font-size:1.15em;color:var(--navy);font-weight:700}
+.fl .more{display:none;margin-top:.4em;font-size:.88em;border-top:1px dashed #bcd0f2;padding-top:.4em}.fl.on .more{display:block}
+.fl.on{background:#f4f8ff}
+.q{border:2px solid #cfdcf5;border-radius:14px;padding:.6em 1em;margin:.5em 0;cursor:pointer;background:#fff;transition:background .2s}
+.q.foc{background:#fff3c4;border-color:var(--sun);font-size:1.2em}
+.big-card{background:var(--navy);color:#fff;border-radius:16px;padding:1em 1.3em;min-height:5em;margin:.7em 0;font-size:1.25em}
+.big-card small{display:block;color:#ffd978;margin-top:.5em;font-size:.7em}
+.pick{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.pick button{border:3px solid #cfdcf5;background:#fff;border-radius:14px;padding:.6em;font-size:1em;color:var(--ink);text-align:center}
+.pick button.on{border-color:var(--blue);background:var(--sky)}
+.pick .em{display:block;font-size:2.6em;line-height:1.1}
+textarea{width:100%;min-height:4.5em;border:2px solid #bcd0f2;border-radius:8px;padding:.4em .6em;cursor:text}
+.vote{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin-top:.4em}
+.vote button{font-size:.85em}.vb{height:10px;border-radius:5px;display:flex;overflow:hidden;background:#e6ecf7;margin-top:.4em}
+.vb i{display:block;height:100%;transition:width .3s}
+details.card summary{cursor:pointer;font-weight:700;color:var(--navy);font-family:Georgia,serif;font-size:1.1em}
+details.card[open]{background:#fbfdff}
+.tag{font-size:.8em;font-weight:700;color:var(--blue)}
+#dock{position:fixed;right:.8em;bottom:3.6em;background:var(--navy);color:#fff;border-radius:14px;padding:.4em .7em;display:flex;gap:.4em;align-items:center;z-index:5;flex-wrap:wrap;max-width:94vw;box-shadow:0 4px 18px #0005}
+#dock b{font-size:1.4em;font-variant-numeric:tabular-nums;min-width:2.6em}#dock button{font-size:.75em;padding:.2em .6em;background:var(--sky);color:var(--navy);border:0;border-radius:6px;font-weight:700}
+#dock.end{background:var(--no);animation:bl .5s 6}@keyframes bl{50%{background:var(--sun);color:var(--navy)}}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(27em,92vw);background:#fff;border-left:4px solid var(--sun);z-index:9;overflow-y:auto;padding:1em;transform:translateX(105%);transition:transform .25s;font-size:.85em}
+#dr.open{transform:none}#dr h3{margin-top:.8em}#dr li{margin:.1em 0}
+#exitp{display:none;position:fixed;top:.5em;right:.5em;z-index:20}
+body.pres header,body.pres footer,body.pres #prog{display:none}body.pres #exitp{display:block}body.pres{font-size:clamp(18px,1.7vw+8px,30px)}body.pres .tn-box{display:none!important}
+body.pres main{min-height:100%}
+</style></head>
+<body>
+<header><b>🏡 Heimat · B1/B1+</b><span id="cnt"></span>
+<select id="sel" aria-label="Aktivität wählen"></select>
+<button id="rd">Redemittel</button><button id="tnb">Lehrerhinweise</button><button id="pm">Präsentationsmodus</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main id="main"></main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff" id="vis"></span><button id="nx">Weiter →</button></footer>
+<button id="exitp" class="b">Präsentation beenden (Esc)</button>
+<div id="dock" aria-label="Timer"><b id="tm" role="timer">02:00</b>
+<button data-s="60">1 Min</button><button data-s="120">2 Min</button><button data-s="180">3 Min</button><button id="tgo">▶ Start</button><button id="trs">↺</button></div>
+<aside id="dr" aria-label="Redemittel"></aside>
+
+<script>
+const names=["Heimat","Einstieg","Wortschatz","Redemittel","Zufallskarten","Runde 1: Persönliche Perspektiven","Runde 2: Gesellschaft und Identität","Kontroverse Thesen","Dilemma: Was würdest du tun?","Perspektivwechsel & Rollenspiele","Sprechchallenge","Abschlusspräsentation","Reflexion"];
+const IMG=[["👨‍👩‍👧","Familie und Kindheit","Gemeinsames Essen, Spiele im Hof, die Stimme der Großmutter."],["🏘️","Heimatstadt","Die Straße, der Markt, der Weg zur Schule – alles ist vertraut."],["🌍","Migration und Vielfalt","Menschen aus vielen Ländern leben und arbeiten zusammen."],["🧳","Ein neues Zuhause","Der erste Abend in einer neuen Wohnung in einem fremden Land."]];
+const EIN=["Ist Heimat ein Ort, ein Gefühl oder vielleicht beides?","Kann man mehrere Heimaten haben?","Kann man sich in seinem eigenen Heimatland fremd fühlen?","Wann fühlt man sich wirklich zu Hause?","Ist Heimat etwas, das man findet, oder etwas, das man selbst aufbaut?"];
+const CAT=["Heimat und Herkunft","Identität und Zugehörigkeit","Kultur und Tradition","Migration und Integration","Gefühle und persönliche Erfahrungen"];
+const VOC=[
+["die Heimat",0,"Der Ort oder das Gefühl, wo man zu Hause ist und sich zugehörig fühlt.","Für mich ist Heimat dort, wo meine Familie wohnt.","seine Heimat vermissen; eine neue Heimat finden"],
+["die Herkunft",0,"Das Land, die Familie oder die Kultur, aus der man kommt.","Seine Herkunft spielt für ihn keine große Rolle.","die Herkunft eines Menschen; seine Herkunft nicht vergessen"],
+["das Heimatland",0,"Das Land, in dem man geboren oder aufgewachsen ist.","Nach zehn Jahren besucht sie ihr Heimatland wieder.","ins Heimatland zurückkehren"],
+["die Wurzeln (Pl.)",0,"Die enge Verbindung zu Familie, Herkunft und Kindheit.","Er lebt in Berlin, aber seine Wurzeln liegen in Kairo.","die eigenen Wurzeln kennen"],
+["das Heimweh",0,"Die Traurigkeit, weil man seine Heimat oder seine Familie vermisst.","Im ersten Winter hatte sie großes Heimweh.","Heimweh haben; Heimweh nach der Familie"],
+["die Identität",1,"Alles, was einen Menschen als Person ausmacht.","Meine Sprache ist ein wichtiger Teil meiner Identität.","die eigene Identität finden"],
+["die Zugehörigkeit",1,"Das Gefühl, Teil einer Gruppe oder Gemeinschaft zu sein.","Im Sportverein habe ich ein starkes Gefühl der Zugehörigkeit.","ein Gefühl der Zugehörigkeit"],
+["die Verbundenheit",1,"Eine enge, emotionale Beziehung zu Menschen oder zu einem Ort.","Sie hat eine starke Verbundenheit mit ihrem Dorf.","Verbundenheit mit etwas spüren"],
+["die Muttersprache",1,"Die Sprache, die man als Kind zuerst lernt.","In meiner Muttersprache kann ich Gefühle besser ausdrücken.","die Muttersprache pflegen"],
+["die Tradition",2,"Ein Brauch, der von Generation zu Generation weitergegeben wird.","In unserer Familie ist das Essen am Freitag eine Tradition.","Traditionen pflegen; mit einer Tradition brechen"],
+["der Brauch",2,"Eine feste Gewohnheit in einer Region oder Kultur, besonders an Feiertagen.","In jeder Region gibt es andere Bräuche.","alte Bräuche; einen Brauch kennenlernen"],
+["die kulturelle Vielfalt",2,"Viele verschiedene Kulturen leben nebeneinander in einer Gesellschaft.","Die kulturelle Vielfalt macht Großstädte lebendig.","kulturelle Vielfalt schätzen"],
+["die Werte (Pl.)",2,"Prinzipien, die einem Menschen oder einer Gesellschaft wichtig sind.","Meine Eltern haben mir wichtige Werte mitgegeben.","Werte vermitteln; gemeinsame Werte"],
+["die Integration",3,"Der Prozess, in dem man ein Teil der Gesellschaft wird.","Integration funktioniert nur, wenn beide Seiten offen sind.","gelungene Integration; Integration fördern"],
+["auswandern",3,"Das eigene Land verlassen, um dauerhaft in einem anderen Land zu leben.","Viele junge Leute wandern aus, weil sie bessere Chancen suchen.","ins Ausland auswandern"],
+["sich anpassen (an + Akk.)",3,"Das eigene Verhalten nach den Regeln oder Gewohnheiten anderer richten.","Er hat sich schnell an den Alltag in Wien angepasst.","sich an eine Kultur anpassen"],
+["das Vorurteil",3,"Eine feste Meinung über Menschen, die man gar nicht richtig kennt.","Vorurteile machen das Zusammenleben schwerer.","Vorurteile haben / abbauen"],
+["sich heimisch fühlen",4,"Sich an einem Ort wohl und wie zu Hause fühlen.","Nach einem Jahr fühle ich mich in der neuen Stadt heimisch.","sich schnell / nie ganz heimisch fühlen"],
+["sich fremd fühlen",4,"Das Gefühl haben, nicht dazuzugehören.","In der großen Gruppe fühlte er sich fremd.","sich fremd fühlen in + Dat."],
+["Wurzeln schlagen",4,"Sich an einem neuen Ort fest einleben und bleiben.","Nach fünf Jahren hat sie in Wien Wurzeln geschlagen.","neue Wurzeln schlagen"],
+["die Entwurzelung",4,"Das Gefühl, die Verbindung zur Herkunft und zur Familie verloren zu haben.","Viele Migranten erleben am Anfang eine Entwurzelung.","ein Gefühl der Entwurzelung"],
+["die Sehnsucht",4,"Ein starker Wunsch nach etwas, das weit weg ist.","Ich habe Sehnsucht nach dem Essen meiner Oma.","Sehnsucht nach etwas haben"]];
+const RM=[
+["Meinung äußern",[["Meiner Meinung nach …","… ist Heimat vor allem ein Gefühl."],["Ich bin der Ansicht, dass …","… man seine Wurzeln nie ganz verliert."],["Ich persönlich finde, dass …","… die Sprache wichtiger ist als der Wohnort."],["Aus meiner Erfahrung …","… dauert es lange, bis man sich heimisch fühlt."]]],
+["Zustimmen",[["Da stimme ich dir vollkommen zu.","Genau das habe ich auch erlebt."],["Das sehe ich genauso.","Besonders beim Thema Sprache."],["Das ist ein überzeugendes Argument.","Darüber habe ich noch nie nachgedacht."]]],
+["Widersprechen",[["Da bin ich anderer Meinung.","Für mich ist die Familie nicht entscheidend."],["Ich sehe das etwas anders.","Ich glaube, dass man sich Heimat auch aufbauen kann."],["Das überzeugt mich nicht ganz.","Gilt das wirklich für alle Menschen?"]]],
+["Argumentieren",[["Ein wichtiger Grund dafür ist …","… dass Kindheitserinnerungen sehr stark sind."],["Das lässt sich dadurch erklären, dass …","… Sprache eng mit Gefühlen verbunden ist."],["Ein gutes Beispiel dafür ist …","… meine Tante, die seit zwanzig Jahren in Wien lebt."]]],
+["Einschränken und differenzieren",[["Das hängt davon ab, ob …","… man freiwillig geht oder nicht."],["Einerseits …, andererseits …","Einerseits vermisse ich zu Hause, andererseits habe ich hier mehr Chancen."],["Man darf nicht vergessen, dass …","… nicht jeder die Wahl hat."],["Das gilt nur, wenn …","… die Gesellschaft offen ist."]]],
+["Nachfragen und reagieren",[["Wie meinst du das genau?","Frage nach, wenn etwas unklar ist."],["Kannst du das näher erklären?","Bitte um mehr Details."],["Warum denkst du so?","Frage nach dem Grund."],["Hast du dafür ein Beispiel?","Bitte um ein konkretes Beispiel."],["Habe ich dich richtig verstanden? Du meinst, dass …","Wiederhole die Meinung mit eigenen Worten."]]],
+["Zusammenfassen",[["Zusammenfassend lässt sich sagen, dass …","Für das Fazit am Ende."],["Alles in allem …","Kurz und natürlich."],["Das Wichtigste für mich ist, dass …","Zeigt deine Hauptidee."]]]];
+const Q1=["Erinnere dich an einen Geruch, ein Essen oder ein Lied aus deiner Kindheit. Was löst es in dir aus, und warum gerade das?","Welche Familientradition möchtest du später unbedingt weitergeben – und welche lieber nicht? Begründe deine Entscheidung.","In welcher Sprache fühlst du dich am meisten wie du selbst? Verändert sich deine Persönlichkeit, wenn du eine andere Sprache sprichst?","Beschreibe einen Moment, in dem du dich zum ersten Mal richtig zu Hause gefühlt hast. Was war an diesem Ort anders als an anderen?","Du darfst nur drei Dinge in ein neues Land mitnehmen, die dich an zu Hause erinnern. Welche wählst du und warum?","Welche Menschen gehören für dich zur Heimat? Könnte Heimat auch ohne sie existieren?","Hast du dich schon einmal an einem Ort fremd gefühlt, obwohl du die Sprache gesprochen hast? Was hat gefehlt?","Was vermisst du am meisten, wenn du lange von zu Hause weg bist – und was vermisst du überhaupt nicht?","Wie hat sich dein Bild von Heimat verändert, seit du ein Kind warst?"];
+const Q2=["Kann man sich vollständig von seiner Herkunft lösen? Wäre das überhaupt wünschenswert?","Gehört man zu einer Gesellschaft, wenn man ihre Sprache spricht, aber ihre Traditionen nicht teilt?","Ist Integration eine Aufgabe der Zugewanderten oder der gesamten Gesellschaft? Wer muss mehr tun?","Kann ein Mensch seine Heimat lieben und gleichzeitig mit ihrer Gesellschaft unzufrieden sein?","Wie viel Anpassung darf man von Menschen erwarten, die neu in ein Land kommen? Wo liegt die Grenze?","Wer entscheidet, wer dazugehört: die Mehrheit, der Staat oder jeder Mensch für sich selbst?","Können Menschen mit zwei Kulturen beiden gerecht werden, oder gehören sie am Ende keiner Kultur richtig an?","Warum fragen manche Menschen immer wieder: „Woher kommst du wirklich?“ Was steckt hinter dieser Frage, und wie kann sie auf die andere Person wirken?","Sind Traditionen wichtig für den Zusammenhalt einer Gesellschaft, oder halten sie Menschen manchmal zurück?","Verändert sich die Heimat, wenn Menschen aus anderen Ländern dazukommen? Ist das eher ein Verlust oder ein Gewinn?"];
+const TH=[
+["Heimat ist dort, wo die Familie ist.","Nennt zu zweit je ein Beispiel, das die Aussage stützt, und eins, das sie infrage stellt.","Was ist mit Menschen, die keinen Kontakt zu ihrer Familie haben?","Das trifft zu, solange … / Das gilt nicht für …"],
+["Man kann seine Heimat verlassen, aber niemals seine Wurzeln.","Erklärt, was ihr unter „Wurzeln“ versteht. Meint ihr alle dasselbe?","Können sich Wurzeln im Laufe des Lebens verändern?","Unter Wurzeln verstehe ich … / Das lässt sich dadurch erklären, dass …"],
+["Die Sprache ist wichtiger als der Ort, an dem man lebt.","Ihr dürft nur eins behalten: die Sprache oder den Ort. Entscheidet euch und begründet.","Was passiert, wenn man die Sprache seiner Kindheit nicht mehr spricht?","Für mich wäre … wichtiger, weil …"],
+["Wer in einem anderen Land lebt, sollte sich vollständig anpassen.","Sammelt Bereiche (Sprache, Essen, Kleidung, Feiertage, Werte) und bewertet jeden Bereich einzeln.","Wer bestimmt eigentlich, was „normal“ ist?","Bei … finde ich Anpassung wichtig, aber bei … nicht."],
+["Heimat ist ein Gefühl und keine geografische Grenze.","Sammelt Situationen, in denen ein Heimatgefühl entsteht, ohne dass ein bestimmter Ort wichtig ist.","Wenn Heimat nur ein Gefühl ist: Warum kämpfen Menschen dann um Orte und Grenzen?","Einerseits …, andererseits …"],
+["Man kann sich überall zu Hause fühlen.","Sucht Bedingungen: Was braucht ein Mensch, um sich an einem neuen Ort zu Hause zu fühlen?","Gilt das auch für Menschen, die ihr Land nicht freiwillig verlassen haben?","Das hängt davon ab, ob …"],
+["Die eigene Herkunft bestimmt einen großen Teil der Identität.","Zeichnet eine Identitätsskizze: Welche Teile kommen aus der Herkunft, welche aus eigenen Entscheidungen?","Wie frei ist man, sich selbst zu definieren?","Ein großer Teil davon kommt von … / Man darf nicht vergessen, dass …"],
+["Ein Mensch braucht keine feste Heimat, um glücklich zu sein.","Überlegt: Wie leben Menschen, die oft umziehen? Was gewinnen sie, was verlieren sie?","Ist Glück ohne Zugehörigkeit überhaupt möglich?","Ich bin der Ansicht, dass … / Dagegen spricht, dass …"]];
+const DI=[
+["Das Jobangebot","Du bekommst ein sehr gutes Jobangebot in einem anderen Land: doppeltes Gehalt und eine große Karrierechance. Deine Eltern sind älter und brauchen immer mehr Hilfe. Du bist ihr einziges Kind.",["Ich gehe und unterstütze meine Eltern aus der Ferne.","Ich bleibe und verzichte auf die Chance."],["Was bedeutet Verantwortung gegenüber der Familie?","Wie sieht dein Leben in fünf Jahren bei jeder Entscheidung aus?","Gibt es eine dritte Lösung? Was würde sie kosten?"],"Eine Freundin sagt: „Wer geht, lässt seine Familie im Stich.“ Verteidige deine Entscheidung ihr gegenüber."],
+["Zwei Kulturen, ein Kind","Ihr lebt seit zehn Jahren in einem neuen Land. Eure Tochter (8) spricht zu Hause kaum noch eure Muttersprache und will nicht mehr zu Familienfesten gehen. Ihre Freundinnen feiern ganz andere Feste.",["Wir bestehen darauf, dass sie Sprache und Traditionen lernt.","Wir lassen ihr die Freiheit, selbst zu entscheiden.","Wir suchen einen Kompromiss mit festen Regeln."],["Was verliert das Kind, was gewinnt es bei jeder Möglichkeit?","Wie viel Druck ist erlaubt, wenn es um die eigene Kultur geht?","Wie wichtig ist die Meinung der Großeltern?"],"Die Großmutter sagt: „Ohne unsere Sprache stirbt unsere Familie.“ Antworte ihr und erkläre deine Entscheidung."],
+["Fremd im eigenen Dorf","Du bist in einer kleinen Stadt aufgewachsen und hast zehn Jahre im Ausland gelebt. Jetzt bist du zurück. Alte Freunde sagen: „Du bist anders geworden“, und behandeln dich wie einen Gast.",["Ich bleibe und versuche, wieder dazuzugehören.","Ich gehe zurück ins Ausland, wo ich mich akzeptiert fühle."],["Wer hat sich verändert: du, die anderen oder beide?","Was bist du bereit, für Zugehörigkeit zu ändern?","Kann man in zwei Welten gleichzeitig zu Hause sein?"],"Dein bester Freund fragt: „Warum bleibst du nicht einfach, wie du warst?“ Was antwortest du?"],
+["Betriebsfest oder Familienfeiertag","Du bist neu in einem Land und hast endlich eine gute Stelle. Das wichtige Betriebsfest findet an einem Tag statt, der für deine Familie ein sehr wichtiger traditioneller Feiertag ist. Wenn du fehlst, könnten deine Kollegen denken, du willst dich nicht integrieren.",["Ich gehe zum Betriebsfest und rufe meine Familie später an.","Ich feiere mit meiner Familie und erkläre es meinen Kollegen."],["Welche Folgen hat jede Entscheidung für deine Karriere und deine Familie?","Wer muss hier Verständnis zeigen: du oder die Kollegen?","Wie kannst du deine Entscheidung höflich erklären?"],"Dein Chef sagt: „Wer dazugehören will, muss auch mitfeiern.“ Reagiere darauf."]];
+const RP=[
+["Der Abschied","Eine junge Frau (26) will drei Jahre lang in Kanada arbeiten. Ihre Familie ist dagegen.",[["Tochter / Sohn","Du willst gehen. Das ist deine große Chance, und du möchtest nicht für immer ein „Was wäre, wenn …“ im Kopf haben."],["Mutter / Vater","Du hast Angst, die Familie zu verlieren. Du denkst: Wer geht, kommt nie richtig zurück."]],"Findet eine Lösung, die beide akzeptieren können. Beide müssen mindestens ein Zugeständnis machen.",["Welches Argument war am stärksten?","Was hätte die Person sagen müssen, damit du nachgibst?"]],
+["Wie viel Anpassung?","Ein Gespräch in der Kaffeepause: Zwei Kollegen streiten, wie sehr man sich an eine neue Kultur anpassen muss.",[["Person A (seit zehn Jahren im Land)","Sprache und Regeln sind Pflicht. Traditionen sind Privatsache."],["Person B (neu im Land)","Man darf seine Kultur offen leben. Auch die Gesellschaft muss sich öffnen."],["Person C (Moderation)","Stelle Nachfragen, fasse zusammen und achte darauf, dass beide ausreden können."]],"Findet drei Punkte, bei denen ihr euch einig seid.",["Wo gab es die größte Überraschung?","Was ändert sich, wenn man die Situation aus der Sicht des anderen sieht?"]],
+["Zwischen den Welten","Ein Jugendlicher (17) und seine Großmutter sprechen beim Abendessen über Traditionen.",[["Jugendlicher","Traditionen wirken auf dich altmodisch. Du fühlst dich in der Familie manchmal fremd, aber auch in deiner Schule nicht ganz zugehörig."],["Großmutter / Großvater","Traditionen sind für dich Identität. Du fühlst dich zurückgewiesen, wenn Kinder sie nicht wollen."]],"Jeder nennt einen konkreten Wunsch. Am Ende soll es eine gemeinsame Idee geben, wie man Tradition neu leben kann.",["Was habt ihr über die andere Person verstanden?","Wie schwer war es, eine Rolle zu spielen, die nicht deiner Meinung entspricht?"]]];
+const CH=[
+["Ohne das Wort","Erkläre, warum Heimat wichtig ist, ohne das Wort „Heimat“ zu benutzen.",60],
+["Gegenposition","Ziehe eine These und verteidige sie, auch wenn du sie nicht teilst.",90],
+["Drei Gründe","Nenne drei Gründe, warum sich jemand in einem fremden Land zu Hause fühlen kann.",45],
+["Überzeuge mich","Überzeuge eine andere Person davon, dass Zugehörigkeit wichtiger ist als Herkunft.",120],
+["Ich habe dich verstanden","Fasse die Meinung deiner Partnerin / deines Partners in 30 Sekunden zusammen. Dann darf sie / er sagen, ob du richtig liegst.",30]];
+const PR=[["Einleitung (ca. 20 Sek.)","Stelle das Thema vor und mache neugierig, z. B. mit einer Frage oder einem Bild.","Heute möchte ich über … sprechen."],["Persönliche Perspektive (ca. 40 Sek.)","Was bedeutet Heimat für dich? Erzähle ein konkretes Beispiel.","Für mich persönlich bedeutet Heimat …"],["Gesellschaftliche Perspektive (ca. 40 Sek.)","Wie sehen Gesellschaft, Migration oder Integration das Thema? Nenne einen Unterschied zu deinem Bild.","In unserer Gesellschaft sieht man oft …"],["Eigene Argumente und Beispiele (ca. 40 Sek.)","Gib deine Position und mindestens zwei Argumente mit Beispielen. Beziehe eine Gegenposition ein.","Ein wichtiger Grund dafür ist … / Man könnte einwenden, dass …"],["Fazit (ca. 20 Sek.)","Fasse deine Hauptidee in ein bis zwei Sätzen zusammen und schließe mit einem Gedanken.","Zusammenfassend lässt sich sagen, dass …"]];
+const AQ=["Welches Argument hat dich am meisten überzeugt – und warum?","Wo siehst du es anders als die Sprecherin / der Sprecher?","Welches Beispiel war besonders gut? Kannst du ein eigenes dazu nennen?","Welche Frage würdest du als Nächstes diskutieren wollen?"];
+const RF=["Hat sich deine Meinung über Heimat verändert? Wodurch?","Welche Perspektive fandest du besonders interessant?","Welche Frage war für dich am schwierigsten – und warum?","Was hast du heute sprachlich dazugelernt? Nenne drei Wörter oder Ausdrücke."];
+const NOTES=["Als Einstieg die Leitfrage stellen. Lernende kurz Vermutungen äußern lassen. Alle Aktivitäten sind frei kombinierbar; über das Menü oben springen Sie direkt zu jeder Folie.","Bild wählen lassen, dann in Zweiergruppen begründen (ca. 3 Min.). Die fünf Fragen eignen sich für Murmelgruppen. Fragen sind verdeckt: Klick deckt jeweils eine auf.","Karten in Gruppen aufteilen. Jede Gruppe erklärt ihre Kategorie den anderen mit einem eigenen Beispielsatz. Alle Wörter lassen sich auch über „Alle aufdecken“ öffnen.","Das Panel „Redemittel“ oben bleibt auf jeder Folie abrufbar. Lernende wählen pro Gespräch zwei Redemittel, die sie aktiv benutzen wollen.","Das Generator-Prinzip: Zufall entscheidet Frage, Redemittel und Rolle. So sprechen auch zurückhaltende Lernende; es gibt keine „richtige“ Antwort.","Zeit: 20–30 Min. Ablauf: Einzelarbeit 1 Min., Zweiergespräch 4 Min., Austausch im Plenum. Tipp: Nach jeder Frage wechseln die Partner.","Anspruchsvoller. Gruppen von 3–4 Personen, eine Person beobachtet und notiert Redemittel. Bei sensiblen Themen auf respektvollen Ton achten. Korrigiert wird erst nach dem Gespräch.","Abstimmung ist ein Anlass zum Reden, nicht das Ziel. Fordern Sie auf, jemanden zu fragen, der anders abgestimmt hat. Zähler lassen sich zurücksetzen.","Es gibt keine richtige Lösung. Lernende sollen sich für eine Option entscheiden und begründen. Danach die Herausforderung mit Partnerwechsel durchführen.","Rollen zuweisen, auch gegen die eigene Meinung. 5 Min. Vorbereitung, 5 Min. Spiel, 5 Min. Reflexion. Beim Wechsel der Rollen sprechen lassen, was schwer war.","Timer unten rechts nutzen. Die Dauer wird durch Klick auf den Start-Button der Aufgabe automatisch eingestellt. Feedback nur zu Inhalt und Struktur, Fehler später sammeln.","Die Vorbereitung dauert ca. 10 Min. Das Publikum stellt mindestens eine Frage. Bewertungskriterien: Struktur, Argumente, Redemittel, Verständlichkeit.","Reflexion schriftlich (Textfelder) oder im Gespräch. Hier lassen sich Fehler und Fortschritte aus den Gesprächen ansprechen."];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const col=i=>["k","mu","w"][i%3],ri=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const slide=(h,i)=>`<section class="s">${h}<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>${NOTES[i]}</div></details></section>`;
+const qlist=(arr,id)=>`<div id="${id}">`+arr.map((q,i)=>`<div class="q" tabindex="0" role="button" aria-pressed="false"><b>${i+1}.</b> ${q}</div>`).join("")+`</div>`;
+const parts=[];
+parts.push(`<div class="hero"><div><span class="lvl">B1 / B1+</span><h1>HEIMAT</h1><p class="big"><i>Was bedeutet Heimat wirklich?</i></p>
+<p>Ein Ort. Ein Geruch. Eine Sprache. Menschen, bei denen man nicht erklären muss, wer man ist. Heimat klingt einfach, aber sobald man darüber spricht, gehen die Meinungen auseinander. Genau darum geht es hier: nachdenken, widersprechen, überzeugen.</p>
+<div class="nav" id="hnav"></div></div>
+<svg viewBox="0 0 360 320" role="img" aria-label="Ein Haus mit Baum, dessen Wurzeln weit in die Erde reichen"><circle cx="180" cy="130" r="120" fill="#e6f0ff"/><rect x="0" y="200" width="360" height="120" fill="#cfdcf5" opacity=".5"/>
+<path d="M95 170 L180 100 L265 170 Z" fill="#0b2447"/><rect x="115" y="170" width="130" height="75" fill="#ffc83d"/><rect x="165" y="195" width="30" height="50" fill="#0b2447"/><rect x="125" y="185" width="25" height="25" fill="#fff"/><rect x="210" y="185" width="25" height="25" fill="#fff"/>
+<g stroke="#0b2447" stroke-width="5" fill="none" stroke-linecap="round"><path d="M180 245 C180 270 150 280 110 300"/><path d="M180 245 C180 275 180 290 180 312"/><path d="M180 245 C180 270 215 280 255 300"/><path d="M150 262 C130 262 100 258 75 266"/><path d="M215 266 C240 262 270 262 292 268"/></g></svg></div>`);
+parts.push(`<h2>Einstieg: Was ist Heimat?</h2><p class="hint">Klicke auf eine Frage, um sie aufzudecken.</p><div class="g g2">${EIN.map(q=>`<div class="rv">${q}</div>`).join("")}</div>
+<h3>Bildimpuls: Welches Bild steht für dich für Heimat?</h3><div class="pick" id="pick">${IMG.map((x,i)=>`<button data-i="${i}"><span class="em" aria-hidden="true">${x[0]}</span><b>${x[1]}</b><br><span class="sm">${x[2]}</span></button>`).join("")}</div>
+<div class="card k" style="margin-top:1em"><b id="pickT">Wähle ein Bild.</b><p class="sm">Erkläre deiner Partnerin / deinem Partner: Warum steht dieses Bild für dich für Heimat? Welche Erinnerung oder welches Gefühl hast du dabei?</p><p class="sm"><i>Dieses Bild zeigt Heimat für mich, weil … / Dabei denke ich an …</i></p></div>`);
+parts.push(`<h2>Wortschatz: Heimat und Identität</h2><p class="hint">Klicke auf eine Karte: Erklärung, Beispiel und typische Wortverbindung erscheinen.</p>
+<div class="tabs" id="vt"></div><div class="bar2"><button class="b alt" id="vall">Alle aufdecken</button> <button class="b alt" id="vnone">Alle zudecken</button></div><div class="g" id="vg"></div>`);
+parts.push(`<h2>Redemittel: Meine Meinung ausdrücken</h2><p class="hint">Klicke auf ein Redemittel, um ein Beispiel oder einen Tipp zu sehen. Die Sammlung bleibt über den Button „Redemittel“ oben immer erreichbar.</p>
+<div class="g">${RM.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3>${c[1].map(r=>`<div class="fl" tabindex="0" role="button" style="margin:.3em 0;padding:.4em .7em"><b>${r[0]}</b><div class="more">${r[1]}</div></div>`).join("")}</div>`).join("")}</div>`);
+parts.push(`<h2>Zufallskarten</h2><p>Wähle ein Thema und ziehe eine Frage oder eine komplette Gesprächskarte.</p>
+<div class="tabs" id="gf"></div><div class="bar2"><button class="b" id="g1">Frage ziehen</button> <button class="b alt" id="g2">Gesprächskarte ziehen</button></div>
+<div class="big-card" id="gout" aria-live="polite">Klicke auf „Frage ziehen“.</div>`);
+parts.push(`<h2>Diskussionsrunde 1: Persönliche Perspektiven</h2><p class="hint">Sprecht zu zweit oder in Dreiergruppen. Klicke auf eine Frage, um sie groß zu markieren. Wechselt nach jeder Frage den Partner.</p><button class="b alt" id="r1">Zufällige Frage markieren</button>${qlist(Q1,"q1")}`);
+parts.push(`<h2>Diskussionsrunde 2: Gesellschaft und Identität</h2><p class="hint">Hier gibt es keine einfachen Antworten. Argumentiert, fragt nach und widersprecht höflich.</p><button class="b alt" id="r2">Zufällige Frage markieren</button>${qlist(Q2,"q2")}`);
+parts.push(`<h2>Kontroverse Thesen</h2><p>Wie stehst du dazu? Stimme ab, dann begründe deine Meinung.</p><div class="bar2"><button class="b alt" id="tr">Zufällige These</button> <button class="b alt" id="vr">Abstimmung zurücksetzen</button></div><div class="g g2" id="thg">${TH.map((t,i)=>`<details class="card ${col(i)}" data-i="${i}"><summary>${i+1}. ${t[0]}</summary>
+<p><b>Aufgabe:</b> ${t[1]}</p><p><b>Weiterdenken:</b> ${t[2]}</p><p class="sm"><i>Sprachhilfe: ${t[3]}</i></p>
+<div class="vote"><button class="b alt" data-v="0">Stimme zu</button><button class="b alt" data-v="1">Stimme teilweise zu</button><button class="b alt" data-v="2">Stimme nicht zu</button></div><div class="vb"><i style="background:#12805c"></i><i style="background:#ffc83d"></i><i style="background:#c0262d"></i></div><div class="sm cn"></div></details>`).join("")}</div>`);
+parts.push(`<h2>Dilemma: Was würdest du tun?</h2><p class="hint">Entscheide dich zuerst allein. Dann verteidige deine Entscheidung vor der Gruppe.</p><div class="g g2">${DI.map((d,i)=>`<details class="card ${col(i)}"><summary>${d[0]}</summary><p>${d[1]}</p><p><b>Deine Möglichkeiten:</b></p><ol type="A">${d[2].map(o=>`<li>${o}</li>`).join("")}</ol><p><b>Diskutiert:</b></p><ul>${d[3].map(o=>`<li>${o}</li>`).join("")}</ul><p class="m" style="display:block;padding:.3em .6em">Herausforderung: ${d[4]}</p></details>`).join("")}</div>`);
+parts.push(`<h2>Perspektivwechsel & Rollenspiele</h2><p class="hint">Vertritt deine Rolle überzeugend, auch wenn du persönlich anderer Meinung bist.</p><div class="g g2">${RP.map((r,i)=>`<details class="card ${col(i)}"><summary>${r[0]}</summary><p>${r[1]}</p>${r[2].map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join("")}<p><span class="m">Ziel</span> ${r[3]}</p><p><b>Danach besprechen:</b></p><ul>${r[4].map(o=>`<li>${o}</li>`).join("")}</ul></details>`).join("")}</div>`);
+parts.push(`<h2>Sprechchallenge: Meine Position verteidigen</h2><p class="hint">Der Start-Button stellt den Timer unten rechts ein und startet ihn.</p><div class="g g2">${CH.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3><p>${c[1]}</p>${i==1?'<div class="big-card" id="cth" style="font-size:1em;min-height:2em">Noch keine These gezogen.</div><button class="b alt" id="ctb">These ziehen</button> ':""}<button class="b" data-t="${c[2]}">▶ ${c[2]} Sekunden starten</button></div>`).join("")}</div>`);
+parts.push(`<h2>Abschlusspräsentation</h2><p class="big"><i>Was bedeutet Heimat im 21. Jahrhundert?</i></p><p>Sprich 2–3 Minuten. Nutze nur Stichwörter, keinen vollständigen Text.</p><div class="g">${PR.map((p,i)=>`<div class="card ${col(i)}"><h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p><p class="sm"><i>${p[2]}</i></p></div>`).join("")}</div>
+<h3>Fragen an das Publikum</h3><ul>${AQ.map(q=>`<li>${q}</li>`).join("")}</ul><button class="b" data-t="180">▶ 3 Minuten starten</button>`);
+parts.push(`<h2>Reflexion</h2><p>Nimm dir fünf Minuten. Schreibe Stichpunkte oder besprich die Fragen mit deinem Partner.</p><div class="g g2">${RF.map((q,i)=>`<div class="card ${col(i)}"><h3>${q}</h3><textarea aria-label="Antwort ${i+1}" placeholder="Deine Gedanken …"></textarea></div>`).join("")}</div><div class="bar2"><button class="b" id="again">Zurück zum Anfang</button></div>`);
+$("#main").innerHTML=parts.map(slide).map((h,i)=>h).join("");
+const S=$$(".s");let cur=0;const seen=new Set();
+$("#hnav").innerHTML=[1,2,3,4,7,8,9,10].map(i=>`<button class="b alt" data-g="${i}">${names[i].split(":")[0]}</button>`).join("");
+$$("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));seen.add(cur);S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";
+ [...$("#sel").options].forEach((o,i)=>o.textContent=(seen.has(i)?"✓ ":"")+(i+1)+". "+names[i]);$("#sel").value=cur;
+ $("#vis").textContent=`Besucht: ${seen.size} von ${S.length}`;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+function pres(on){document.body.classList.toggle("pres",on);if(on){document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}
+$("#pm").onclick=()=>pres(true);$("#exitp").onclick=()=>pres(false);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1);if(e.key=="Escape"){pres(false);$("#dr").classList.remove("open")}};
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+$$(".fl,.q").forEach(e=>e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}});
+$$(".fl").forEach(e=>e.onclick=()=>e.classList.toggle("on"));
+$$(".q").forEach(e=>e.onclick=()=>{const on=!e.classList.contains("foc");$$(".q.foc",e.parentNode).forEach(x=>{x.classList.remove("foc");x.setAttribute("aria-pressed","false")});if(on){e.classList.add("foc");e.setAttribute("aria-pressed","true")}});
+["1","2"].forEach(n=>$("#r"+n).onclick=()=>{const l=$$("#q"+n+" .q");l.forEach(x=>x.classList.remove("foc"));const q=ri(l);q.classList.add("foc");q.scrollIntoView({block:"center",behavior:"smooth"})});
+$$("#pick button").forEach(b=>b.onclick=()=>{$$("#pick button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#pickT").textContent="Dein Bild: "+IMG[b.dataset.i][1]});
+let vf=-1;const vt=$("#vt");["Alle",...CAT].forEach((c,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=c;b.onclick=()=>{vf=i-1;$$("#vt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");vdraw()};vt.append(b)});
+function vdraw(){$("#vg").innerHTML=VOC.filter(v=>vf<0||v[1]==vf).map(v=>`<button class="fl ${col(v[1])} k" style="border-top-width:8px" aria-expanded="false"><span class="w1">${v[0]}</span><div class="sm hint">${CAT[v[1]]}</div><div class="more"><p><b>Bedeutung:</b> ${v[2]}</p><p><b>Beispiel:</b> <i>${v[3]}</i></p><p><b>Typisch:</b> ${v[4]}</p></div></button>`).join("");
+ $$("#vg .fl").forEach(e=>e.onclick=()=>{e.classList.toggle("on");e.setAttribute("aria-expanded",e.classList.contains("on"))})}
+$("#vall").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.add("on"));$("#vnone").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.remove("on"));vdraw();
+const POOL={"Alle":[...Q1,...Q2,...TH.map(t=>t[0]),...DI.map(d=>d[3][0])],"Persönlich":Q1,"Gesellschaft":Q2,"Thesen":TH.map(t=>"These: "+t[0]+" – "+t[2]),"Dilemma":DI.map(d=>d[0]+": "+d[3][0])};
+let gf="Alle",last="";
+Object.keys(POOL).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=k;b.onclick=()=>{gf=k;$$("#gf button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("#gf").append(b)});
+function pick(){let q;do{q=ri(POOL[gf])}while(q==last&&POOL[gf].length>1);last=q;return q}
+const ROLLEN=["Du stimmst teilweise zu und nennst ein Beispiel.","Du bist skeptisch und fragst nach Gründen.","Du erzählst eine eigene Erfahrung dazu.","Du vertrittst bewusst die Gegenposition.","Du fasst die Antwort deines Partners zusammen und stellst eine neue Frage."];
+$("#g1").onclick=()=>$("#gout").textContent=pick();
+$("#g2").onclick=()=>{const r=ri(RM)[1];const x=ri(ri(RM)[1]);$("#gout").innerHTML=`${pick()}<small>Benutze: ${x[0]}</small><small>Deine Rolle: ${ri(ROLLEN)}</small>`};
+const V=TH.map(()=>[0,0,0]);
+function vup(d){const i=+d.dataset.i,v=V[i],n=v[0]+v[1]+v[2],bs=d.querySelectorAll(".vb i");bs.forEach((b,j)=>b.style.width=n?v[j]/n*100+"%":"0");d.querySelector(".cn").textContent=n?`Zustimmung: ${v[0]} · teilweise: ${v[1]} · Ablehnung: ${v[2]}`:""}
+$$("#thg details").forEach(d=>d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V[+d.dataset.i][+b.dataset.v]++;vup(d)}));
+$("#vr").onclick=()=>{V.forEach((v,i)=>V[i]=[0,0,0]);$$("#thg details").forEach(vup)};
+$("#tr").onclick=()=>{const d=ri($$("#thg details"));$$("#thg details").forEach(x=>x.open=false);d.open=true;d.scrollIntoView({block:"center",behavior:"smooth"})};
+$("#ctb").onclick=()=>$("#cth").textContent=ri(TH)[0];
+$("#dr").innerHTML=`<button class="b" id="drc" style="float:right">Schließen</button><h2>Redemittel</h2>`+RM.map(c=>`<h3>${c[0]}</h3><ul>${c[1].map(r=>`<li>${r[0]}</li>`).join("")}</ul>`).join("");
+$("#rd").onclick=()=>$("#dr").classList.toggle("open");$("#drc").onclick=()=>$("#dr").classList.remove("open");
+let left=120,tid=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const show=()=>$("#tm").textContent=fmt(left);
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},600)}catch(e){}}
+function stop(){clearInterval(tid);tid=null;$("#tgo").textContent="▶ Start"}
+function run(){if(tid)return stop();if(left<=0)return;$("#dock").classList.remove("end");$("#tgo").textContent="⏸ Pause";tid=setInterval(()=>{left--;show();if(left<=0){stop();$("#dock").classList.add("end");beep()}},1000)}
+function setT(s,go){stop();left=s;$("#dock").classList.remove("end");show();if(go)run()}
+$$("#dock [data-s]").forEach(b=>b.onclick=()=>setT(+b.dataset.s));$("#tgo").onclick=run;$("#trs").onclick=()=>setT(120);
+$$("[data-t]").forEach(b=>b.onclick=()=>setT(+b.dataset.t,true));
+show();go(0);
+</script></body></html>

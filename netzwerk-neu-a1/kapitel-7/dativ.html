@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dativ A1 – Verben mit Dativ-Ergänzung | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Dativ – A1</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Dativ: Wem hilfst du?</h1>
+<p class="big"><i>„Welche Verben brauchen eine Person im Dativ?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Die Frage „Wem?“</h3>Manche Verben fragen nach einer Person: Wem hilft er? Wem gehört das Buch?</div>
+<div class="card mu"><h3>🔹 Die Dativ-Ergänzung</h3>Die Antwort steht im Dativ: mir, dir, ihm, ihr oder dem Mann, der Frau.</div>
+<div class="card w"><h3>🔹 Wichtige Verben</h3>helfen, danken, antworten, gehören, gefallen, schmecken und mehr.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>die Frage „Wem?“ stellen und beantworten.</li><li>die Pronomen im Dativ benutzen: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.</li><li>die wichtigsten Verben mit Dativ-Ergänzung nennen und in Sätzen verwenden.</li></ul>
+<h2>Einstiegsfrage: Welche Verben passen zur Frage „Wem?“</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">helfen – Wem hilft der Mann?</div><div class="rv">danken – Wem dankst du?</div><div class="rv">gehören – Wem gehört das Buch?</div><div class="rv">gratulieren – Wem gratulierst du?</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Nehmen Sie ein Buch in die Hand und fragen Sie: „Wem gehört das Buch?“ Sammeln Sie Antworten wie „Mir.“ oder „Peter.“ Fragen an die Lernenden: Welche Verben kennt ihr schon? Wem helft ihr oft? Typischer Fehler: „Ich helfe dich.“ Die meisten Verben haben eine Akkusativ-Ergänzung, deshalb übertragen Lernende den Akkusativ auf alle Verben. Übergang: Wir sehen jetzt genau, was eine Dativ-Ergänzung ist.</div></details></section>
+
+<section class="s"><h2>Was ist eine Dativ-Ergänzung?</h2>
+<p>Einige Verben brauchen eine Person im Dativ. Man fragt mit „Wem?“. Es gibt nur wenige solche Verben. Man muss sie lernen.</p>
+<div class="g">
+<div class="card">Er hilft.<br><small>Hier fehlt die Person. Wem hilft er? Der Satz ist nicht vollständig.</small></div>
+<div class="card k">Er <span class="m">hilft</span> <span class="v">ihr</span>.<br><small>Wem hilft er? – Ihr. Das Verb „helfen“ fordert den Dativ.</small></div>
+<div class="card mu">Das Buch <span class="m">gehört</span> <span class="v">mir</span>.<br><small>Wem gehört das Buch? – Mir. Auch „gehören“ fordert den Dativ.</small></div>
+<div class="card w">Ich <span class="m">gratuliere</span> <span class="v">dem Sieger</span>.<br><small>Wem gratulierst du? – Dem Sieger. Auch Nomen stehen im Dativ.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Subjekt</th><th>Verb</th><th>Dativ-Ergänzung</th></tr><tr><td>Wer? / Was?</td><td class="d">Verb</td><td class="d">Wem?</td></tr><tr><td>Der Mann</td><td class="d">hilft</td><td class="d">Ludwina.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich helfe dich.</span> → <span class="good">Ich helfe dir.</span><br>„helfen“ fordert den Dativ. Wem helfe ich? – Dir.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Für A1 genügt: Manche Verben brauchen eine Person im Dativ („Wem?“). Auf Fachbegriffe wie „intransitiv“ oder auf das Passiv verzichten Sie hier. Fragen an die Lernenden: Fehlt im Satz „Er hilft.“ etwas? Welche Frage stellt ihr? Typischer Fehler: Akkusativ statt Dativ („Ich helfe dich.“). Tipp: Die Verben immer mit einem Pronomen lernen, zum Beispiel „helfen + mir“. Übergang: Zuerst lernen wir die Pronomen im Dativ.</div></details></section>
+
+<section class="s"><h2>Die Pronomen im Dativ</h2>
+<table><tr><th>Person</th><th>Dativ</th><th>Beispiel</th></tr>
+<tr><td>ich</td><td class="d">mir</td><td>Der Lehrer hilft mir.</td></tr>
+<tr><td>du</td><td class="d">dir</td><td>Ich danke dir.</td></tr>
+<tr><td>er</td><td class="d">ihm</td><td>Wir gratulieren ihm.</td></tr>
+<tr><td>es</td><td class="d">ihm</td><td>Das Kind? Ich helfe ihm.</td></tr>
+<tr><td>sie (eine Person)</td><td class="d">ihr</td><td>Ich antworte ihr.</td></tr>
+<tr><td>wir</td><td class="d">uns</td><td>Sie hilft uns.</td></tr>
+<tr><td>ihr</td><td class="d">euch</td><td>Ich danke euch.</td></tr>
+<tr><td>sie (mehrere Personen)</td><td class="d">ihnen</td><td>Das Auto gehört ihnen.</td></tr>
+<tr><td>Sie (höflich)</td><td class="d">Ihnen</td><td>Kann ich Ihnen helfen?</td></tr></table>
+<ul><li>„er“ und „es“ haben im Dativ dieselbe Form: ihm.</li><li>„sie“ heißt im Dativ ihr (eine Person) oder ihnen (mehrere Personen).</li><li>Die höfliche Form schreibt man groß: Ihnen.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Üben Sie die Pronomen mit Zeigegesten: „mir“ (auf sich zeigen), „dir“ (auf einen Partner zeigen). Fragen an die Lernenden: Wie heißt „er“ im Dativ? Was ist der Unterschied zwischen „ihm“ und „ihr“? Typische Fehler: Das Pronomen „ihr“ (Nominativ, 2. Person Plural) wird mit „ihr“ (Dativ von „sie“) verwechselt. Außerdem schreiben Lernende „ihnen“ und „Ihnen“ oft gleich. In den Tabs sehen die Lernenden zu jedem Pronomen vier Sätze mit verschiedenen Verben. Übergang: Jetzt bilden wir Sätze mit der Frage „Wem?“.</div></details></section>
+
+<section class="s"><h2>Die Frage „Wem?“</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Der Mann hilft Ludwina.</li><li class="hl">Das Buch gehört mir.</li><li class="hl">Ich gratuliere Anna.</li><li class="hl">Sie antwortet Peter.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Die Frage „Wem?“ fragt nach der Person im Dativ. Wer / Was + Verb + wem?<br>Wem hilft der Mann? – Ludwina.</p></div></div>
+<h3>Sprechen: Wem hilfst du? Wem dankst du?</h3><p>Ich helfe … | Ich danke … | Ich gratuliere …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Schreiben Sie an die Tafel: Wer / Was + Verb + wem? Lassen Sie jeden Satz laut mit der Frage „Wem …?“ lesen. Fragen an die Lernenden: Wem hilft der Mann? Wem gehört das Buch? Wem gratulierst du? Typischer Fehler: „Wen hilft der Mann?“ Das Fragewort „wen“ gehört zum Akkusativ. Beim Sprechen sollen die Lernenden zuerst Namen und Pronomen benutzen. Übergang: Nicht nur Namen und Pronomen stehen im Dativ, sondern auch Nomen mit Artikel.</div></details></section>
+
+<section class="s"><h2>Artikel und Nomen im Dativ</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich helfe dem Mann.</li><li class="hl">Wir danken der Lehrerin.</li><li class="hl">Die Jacke gefällt dem Kind.</li><li class="hl">Das Buch gehört den Kindern.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Maskulin und neutral: dem. Feminin: der. Plural: den und das Nomen bekommt ein -n.</p></div></div>
+<table><tr><th>Genus</th><th>Nominativ</th><th>Dativ</th><th>mit ein- / mein-</th></tr>
+<tr><td>maskulin</td><td>der Mann</td><td class="d">dem Mann</td><td>einem Mann</td></tr>
+<tr><td>neutral</td><td>das Kind</td><td class="d">dem Kind</td><td>einem Kind</td></tr>
+<tr><td>feminin</td><td>die Frau</td><td class="d">der Frau</td><td>einer Frau</td></tr>
+<tr><td>Plural</td><td>die Kinder</td><td class="d">den Kindern</td><td>meinen Kindern</td></tr></table>
+<h3>Sprechen: Wem hilfst du? Wem dankst du?</h3><p>Ich helfe dem … | Ich danke der … | Ich antworte den …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Markieren Sie die Artikel in Farben (dem, dem, der, den). Fragen an die Lernenden: Welchen Artikel hat „Frau“ im Dativ? Was passiert mit dem Nomen im Plural? Hinweis: Im Plural bekommt das Nomen ein -n (den Kindern), außer es endet schon auf -n oder -s (den Frauen, den Autos). Die n-Deklination (dem Studenten, dem Herrn) behandeln Sie erst ab A2. Typischer Fehler: „Ich helfe der Mann.“ oder „Wir danken die Lehrerin.“ Übergang: Jetzt lernen wir die wichtigsten Verben mit Dativ.</div></details></section>
+
+<section class="s"><h2>Verben mit Dativ (1): Personen</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich danke Ihnen.</li><li class="hl">Seine Frau glaubt ihm.</li><li class="hl">Die Kollegen gratulieren Frau Berger.</li><li class="hl">Der Hund folgt dem Mann.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Diese Verben brauchen immer eine Person im Dativ. Lerne sie mit einem Pronomen: helfen + mir.</p></div></div>
+<table><tr><th>Verb</th><th>Beispiel</th></tr>
+<tr><td>antworten</td><td>Warum <span class="m">antwortest</span> du <span class="v">mir</span> nicht?</td></tr>
+<tr><td>danken</td><td>Ich <span class="m">danke</span> <span class="v">Ihnen</span>.</td></tr>
+<tr><td>helfen</td><td>Kannst du <span class="v">mir</span> bitte <span class="m">helfen</span>?</td></tr>
+<tr><td>gratulieren</td><td>Wir <span class="m">gratulieren</span> <span class="v">dir</span> zum Geburtstag.</td></tr>
+<tr><td>zu|hören</td><td><span class="m">Hörst</span> du <span class="v">mir</span> <span class="m">zu</span>?</td></tr>
+<tr><td>glauben</td><td>Ich <span class="m">glaube</span> <span class="v">dir</span> nicht.</td></tr>
+<tr><td>folgen</td><td>Bitte <span class="m">folgen</span> Sie <span class="v">mir</span>.</td></tr>
+<tr><td>zu|stimmen</td><td>Ich <span class="m">stimme</span> <span class="v">dir</span> <span class="m">zu</span>.</td></tr></table>
+<p class="hint">Trennbare Verben (zu|hören, zu|stimmen): Ich höre dir zu. Ich stimme dir zu.</p>
+<h3>Sprechen: Wem glaubst du? Wem gratulierst du?</h3><p>Ich danke … | Ich glaube … | Ich gratuliere …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Diese Verben sind Grundwortschatz. Lassen Sie jedes Verb mit einem Dativ-Pronomen sprechen („helfen + mir“). Die trennbaren Verben „zuhören“ und „zustimmen“ werden im Satz getrennt: Ich höre dir zu. Fragen an die Lernenden: Wem glaubst du? Wem hörst du gern zu? Typischer Fehler: „Ich glaube dich nicht.“ oder „Ich höre dich zu.“ Übergang: Bei den nächsten Verben ist oft eine Sache das Subjekt.</div></details></section>
+
+<section class="s"><h2>Verben mit Dativ (2): Dinge und Gefühle</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Das Eis schmeckt mir.</li><li class="hl">Die Hose passt dir.</li><li class="hl">Du fehlst mir.</li><li class="hl">Die Musik gefällt ihr.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Hier ist oft eine Sache das Subjekt. Die Person steht im Dativ: Das Eis schmeckt mir.</p></div></div>
+<table><tr><th>Verb</th><th>Beispiel</th></tr>
+<tr><td>gehören</td><td><span class="m">Gehört</span> das Fahrrad <span class="v">dir</span>?</td></tr>
+<tr><td>gefallen</td><td><span class="m">Gefällt</span> <span class="v">dir</span> das Kleid?</td></tr>
+<tr><td>schmecken</td><td>Die Suppe <span class="m">schmeckt</span> <span class="v">mir</span> sehr gut.</td></tr>
+<tr><td>passen</td><td>Die Jacke <span class="m">passt</span> <span class="v">meiner Schwester</span> sehr gut.</td></tr>
+<tr><td>fehlen</td><td>Du <span class="m">fehlst</span> <span class="v">mir</span> sehr.</td></tr>
+<tr><td>weh|tun</td><td>Mein Kopf <span class="m">tut</span> <span class="v">mir</span> <span class="m">weh</span>.</td></tr>
+<tr><td>gut|tun</td><td>Ein Spaziergang <span class="m">tut</span> <span class="v">dir</span> <span class="m">gut</span>.</td></tr>
+<tr><td>passieren</td><td>Das <span class="m">passiert</span> <span class="v">mir</span> oft.</td></tr></table>
+<h3>Sprechen: Was schmeckt dir? Was gefällt dir?</h3><p>Mir schmeckt … | Mir gefällt … | Mir fehlt …</p>
+<h3>Übung</h3><div id="exS4"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Bei diesen Verben steht die Sache oft am Satzanfang, die Person steht im Dativ. Das Verb richtet sich nach dem Subjekt: Das Eis schmeckt mir. Die Schuhe passen dir. Bei „weh|tun“ ist der Körperteil das Subjekt: Mein Kopf tut mir weh. Fragen an die Lernenden: Was schmeckt dir gut? Was gefällt dir? Wer fehlt dir? Typischer Fehler: „Ich gefalle das Kleid.“ oder „Ich schmecke das Eis.“ Die Lernenden machen die Person zum Subjekt. Übergang: Wir vergleichen jetzt Dativ und Akkusativ.</div></details></section>
+
+<section class="s"><h2>Dativ oder Akkusativ?</h2>
+<table><tr><th>Frage</th><th>Fall</th><th>Beispielsatz</th></tr><tr><td>Wen? Was?</td><td>Akkusativ</td><td>Ich sehe ihn.</td></tr><tr><td>Wem?</td><td class="d">Dativ</td><td>Ich helfe ihm.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich <span class="m">suche</span> <span class="v">ihn</span>.<br><small>Akkusativ: Wen suche ich? – Ihn. Die meisten Verben haben eine Akkusativ-Ergänzung.</small></div><div class="card mu">Ich <span class="m">helfe</span> <span class="v">ihm</span>.<br><small>Dativ: Wem helfe ich? – Ihm. Nur wenige Verben brauchen den Dativ.</small></div><div class="card w"><b>helfen + Dativ</b><br><small>Lerne diese Verben mit dem Dativ: helfen, danken, antworten, gehören, gefallen.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lassen Sie die Lernenden zuerst raten, bevor sie die Übung lösen: „Wen?“ oder „Wem?“. Wichtig: Es gibt viele Verben mit Akkusativ-Ergänzung und nur wenige mit Dativ-Ergänzung. Deshalb müssen die Dativ-Verben auswendig gelernt werden. Fragen an die Lernenden: Welche Frage stellst du bei „sehen“? Welche bei „helfen“? Typischer Fehler: „Ich helfe ihn.“ oder „Ich sehe ihm.“ Übergang: Wir üben jetzt die Satzstellung.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze mit Dativ?</h2>
+<p><b>Das Verb steht auf Position 2. Die Dativ-Ergänzung steht oft direkt nach dem Verb.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Der Lehrer</td><td class="d">hilft</td><td>dem Schüler</td><td class="d">–</td></tr>
+<tr><td>Ich</td><td class="d">kann</td><td>dir</td><td class="d">helfen</td></tr>
+<tr><td>Morgen</td><td class="d">antworte</td><td>ich dir</td><td class="d">–</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Wiederholen Sie die Grundregel: Das konjugierte Verb steht auf Position 2, der Infinitiv steht am Ende (Ich kann dir helfen). Wenn ein anderes Wort auf Position 1 steht, steht das Subjekt nach dem Verb (Morgen antworte ich dir). Fragen an die Lernenden: Wo steht das Verb? Wo steht das Dativ-Pronomen? Typische Fehler: falscher Kasus („Ich helfe dich.“) und falsche Wortstellung („Ich dir danke.“). Bei der Übung gibt es manchmal zwei richtige Sätze. Übergang: Jetzt üben die Lernenden selbstständig in den Übungen A bis E.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Die richtige Form auswählen</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Pronomen im Dativ ergänzen</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Kontextlücken</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Sätze umformen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Übungen eignen sich für Partner- oder Gruppenarbeit. Differenzierung: Schwächere Lernende beginnen mit A und B, stärkere Lernende arbeiten an C bis E. Übung E hat einen Button „Lösungen anzeigen“. Fragen an die Lernenden: Warum steht hier der Dativ? Welche Frage hilft? Typische Fehler: Verwechslung von mich und mir, von ihn und ihm, von ihr und ihnen. Bei Übung C gibt es oft zwei richtige Sätze, beide werden akzeptiert. Übergang: Jetzt sprechen die Lernenden miteinander.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wem hilfst du oft?</b><div class="rv">Ich helfe oft meiner Mutter.</div></div>
+<div class="card"><b>2. Wem gehört das Handy auf dem Tisch?</b><div class="rv">Es gehört meinem Freund.</div></div>
+<div class="card"><b>3. Wem dankst du heute?</b><div class="rv">Ich danke meinem Lehrer.</div></div>
+<div class="card"><b>4. Wem gratulierst du zum Geburtstag?</b><div class="rv">Ich gratuliere meiner Schwester.</div></div>
+<div class="card"><b>5. Was schmeckt dir gut?</b><div class="rv">Pizza schmeckt mir gut.</div></div>
+<div class="card"><b>6. Wem hörst du gern zu?</b><div class="rv">Ich höre gern meiner Oma zu.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich helfe oft …</li><li>Mir schmeckt …</li><li>Mir gefällt …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden stellen sich die Fragen im Wechsel und antworten mit vollständigen Sätzen. Achten Sie auf den Artikel im Dativ (meiner Mutter, meinem Freund) und auf die Verbform. Bei Fehlern wiederholen Sie den Satz richtig, ohne zu unterbrechen. Für schwächere Gruppen: Antworten nur mit Pronomen („Ich helfe ihr.“). Für stärkere Gruppen: Begründung mit „weil“. Die Gesprächskarten eignen sich als Schlussrunde. Typischer Fehler: „Ich helfe meine Mutter.“</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa zehn Minuten und wird einzeln bearbeitet. Er enthält zehn neue Fragen: vier Auswahlfragen und sechs Eingabefragen. Bewertung: 9–10 Punkte sehr gut, 7–8 Punkte gut, 5–6 Punkte Wiederholung empfohlen. Besprechen Sie danach die häufigsten Fehler an der Tafel, zum Beispiel Akkusativ statt Dativ (mich statt mir, ihn statt ihm). Eingaben mit Groß- oder Kleinschreibung werden gleich bewertet.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Die Frage „Wem?“ fragt nach der Person im Dativ.</div><div class="card mu">Pronomen im Dativ: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.</div><div class="card w">Wichtige Verben: helfen, danken, antworten, gehören, gefallen, schmecken, passen, fehlen.</div></div>
+<p class="big"><b>Einige Verben fordern den Dativ: Subjekt + Verb + Dativ (Wem?).</b></p>
+<ul class="big"><li class="hl">Ich helfe dir.</li><li class="hl">Das Buch gehört mir.</li><li class="hl">Die Pizza schmeckt ihm.</li></ul>
+<h3>Wem hilfst du? Wem dankst du? Was schmeckt dir?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lassen Sie die Lernenden die drei Kernpunkte mit eigenen Worten wiederholen. Fragen an die Lernenden: Welche Frage stellt man beim Dativ? Welche Verben habt ihr heute gelernt? Welche Fehler wollt ihr nicht mehr machen? Hausaufgabe: Schreibe fünf Sätze mit fünf verschiedenen Dativ-Verben. Typischer Fehler zum Schluss: „Ich helfe dich.“ Ausblick: Verben mit Dativ und Akkusativ (zum Beispiel schenken, geben, zeigen).</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["helfe","hilft","helfen","danke","danken","antworte","antwortet","antwortest","gehört","gefällt","gratuliere","gratulieren","schmeckt","passt","fehlst","glaubt","folgt"];
+const names=["Einstieg und Lernziele","Was ist eine Dativ-Ergänzung?","Pronomen im Dativ","Die Frage „Wem?“","Artikel und Nomen","Verben mit Dativ (1)","Verben mit Dativ (2)","Dativ oder Akkusativ?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["Verb: helfen","Verb: gehören","Verb: gefallen","Verb: antworten"];
+const PX={
+"mir":["Der Lehrer hilft mir.","Das Handy gehört mir.","Die Jacke gefällt mir.","Die Schülerin antwortet mir."],
+"dir":["Ich helfe dir.","Gehört das Fahrrad dir?","Der Pullover gefällt dir.","Ich antworte dir."],
+"ihm":["Wir helfen ihm.","Das Auto gehört ihm.","Das Buch gefällt ihm.","Der Lehrer antwortet ihm."],
+"ihr":["Der Junge hilft ihr.","Die Tasche gehört ihr.","Das Kleid gefällt ihr.","Warum antwortest du ihr?"],
+"uns":["Der Nachbar hilft uns.","Das Haus gehört uns.","Die Stadt gefällt uns.","Die Lehrerin antwortet uns."],
+"euch":["Wir helfen euch.","Gehört der Hund euch?","Die Pizza gefällt euch.","Der Lehrer antwortet euch."],
+"ihnen":["Ich helfe ihnen.","Das Auto gehört ihnen.","Das Spiel gefällt ihnen.","Ich antworte ihnen."],
+"Ihnen":["Gern helfe ich Ihnen.","Gehört die Tasche Ihnen?","Das Hotel gefällt Ihnen.","Ich antworte Ihnen."]};
+const GK=["Wem hilfst du zu Hause?","Wem hörst du gern zu?","Wem gratulierst du bald zum Geburtstag?","Wem dankst du heute?","Was schmeckt dir am besten?","Wer fehlt dir manchmal?","Welche Farbe gefällt dir?","Wem antwortest du zuerst auf eine Nachricht?","Welche Jacke passt dir gut?","Wem vertraust du?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich danke Peter. Ich danke ___ .",["er","ihm","ihn"],"ihm","„Peter“ ist „er“. Nach „danken“ steht der Dativ: ihm."),
+  C("Das ist Annas Tasche. Die Tasche gehört ___ .",["sie","ihr","ihm"],"ihr","„Anna“ ist „sie“. Im Dativ heißt „sie“: ihr."),
+  T("Wir lernen Deutsch. Der Lehrer hilft ___ . (wir)","uns","Im Dativ heißt „wir“: uns."),
+  T("Du hast Geburtstag. Ich gratuliere ___ . (du)","dir","Im Dativ heißt „du“: dir."),
+  C("Die Kinder fragen. Die Mutter antwortet ___ .",["ihnen","sie","ihr"],"ihnen","„Die Kinder“ sind „sie“ (Plural). Im Dativ heißt das: ihnen."),
+  T("Herr Meier, ich danke ___ . (Sie)","Ihnen","Die höfliche Form heißt im Dativ „Ihnen“.")],
+ S1:[C("___ hilft der Mann? – Er hilft Ludwina.",["Wer","Wem","Wen"],"Wem","Nach der Person im Dativ fragt man mit „Wem?“."),
+  C("Wem gehört das Buch?",["Es gehört mich.","Es gehört mir.","Es gehört ich."],"Es gehört mir.","„gehören“ fordert den Dativ. „ich“ wird im Dativ zu „mir“."),
+  T("Wem gratulierst du? – Ich ___ Anna. (gratulieren)","gratuliere","Zu „ich“ passt die Endung -e: ich gratuliere."),
+  C("Welcher Satz hat eine Dativ-Ergänzung?",["Ich sehe ihn.","Ich helfe ihm.","Ich kaufe es."],"Ich helfe ihm.","Man fragt: Wem helfe ich? – Ihm. Bei „sehen“ und „kaufen“ fragt man „Wen?“ oder „Was?“.")],
+ S2:[C("Ich helfe ___ Mann.",["der","dem","den"],"dem","„der Mann“ heißt im Dativ „dem Mann“."),
+  C("Wir danken ___ Lehrerin.",["dem","der","den"],"der","„die Lehrerin“ heißt im Dativ „der Lehrerin“."),
+  T("Das Buch gehört ___ Kind. (das Kind)","dem","„das Kind“ heißt im Dativ „dem Kind“."),
+  T("Die Mutter antwortet den ___ . (die Kinder)","Kindern","Im Dativ Plural bekommt das Nomen ein -n: den Kindern."),
+  C("Die Suppe schmeckt ___ Frau.",["der","dem","die"],"der","„die Frau“ heißt im Dativ „der Frau“."),
+  C("Ich helfe ___ Kind. (ein Kind)",["ein","einem","einen"],"einem","„ein Kind“ heißt im Dativ „einem Kind“.")],
+ S3:[C("Herr Braun, ich danke ___ sehr.",["Sie","Ihnen","Ihr"],"Ihnen","„danken“ fordert den Dativ. Die höfliche Form heißt „Ihnen“."),
+  C("Welcher Satz ist richtig?",["Sie glaubt ihn nicht.","Sie glaubt ihm nicht.","Sie glaubt er nicht."],"Sie glaubt ihm nicht.","„glauben“ fordert den Dativ: Wem glaubt sie? – Ihm."),
+  T("Ich ___ dir zu. (zuhören)","höre","„zuhören“ ist trennbar: Ich höre dir zu."),
+  T("Wir gratulieren ___ zum Geburtstag. (du)","dir","Im Dativ heißt „du“: dir."),
+  C("Das Kind ___ der Mutter. (folgen)",["folgt","folge","folgen"],"folgt","Zu „das Kind“ (es) passt die Endung -t: folgt.")],
+ S4:[C("Das Eis schmeckt ___ .",["ich","mir","mich"],"mir","„schmecken“ fordert den Dativ. „ich“ wird zu „mir“."),
+  C("Die Schuhe passen ___ . (du)",["dich","dir","du"],"dir","„passen“ fordert den Dativ. „du“ wird zu „dir“."),
+  T("Mein Kopf tut ___ weh. (ich)","mir","„weh|tun“ fordert den Dativ: Mein Kopf tut mir weh."),
+  T("Das Fahrrad ___ mir. (gehören)","gehört","Zu „das Fahrrad“ (es) passt die Endung -t: gehört."),
+  C("Welches Verb braucht keine Dativ-Ergänzung?",["gehören","kaufen","gefallen"],"kaufen","„kaufen“ hat eine Akkusativ-Ergänzung: Ich kaufe das Buch. „gehören“ und „gefallen“ fordern den Dativ.")],
+ V:[C("Du siehst Tom auf der Straße. Welcher Satz ist richtig?",["Ich sehe ihm.","Ich sehe ihn.","Ich sehe er."],"Ich sehe ihn.","„sehen“ hat eine Akkusativ-Ergänzung: Wen sehe ich? – Ihn."),
+  C("Du hilfst Tom. Welcher Satz ist richtig?",["Ich helfe ihn.","Ich helfe ihm.","Ich helfe er."],"Ich helfe ihm.","„helfen“ fordert den Dativ: Wem helfe ich? – Ihm."),
+  C("Du dankst Frau Weber. Welcher Satz ist richtig?",["Ich danke sie.","Ich danke ihr.","Ich danke ihm."],"Ich danke ihr.","„danken“ fordert den Dativ. „Frau Weber“ ist „sie“, im Dativ also „ihr“."),
+  C("Du suchst den Schlüssel. Welcher Satz ist richtig?",["Ich suche dem Schlüssel.","Ich suche den Schlüssel.","Ich suche der Schlüssel."],"Ich suche den Schlüssel.","„suchen“ hat eine Akkusativ-Ergänzung: Wen oder was suche ich? – Den Schlüssel.")],
+ F:[T("Ich helfe dich.","Ich helfe dir.","„helfen“ fordert den Dativ: Wem helfe ich? – Dir."),
+  T("Das Buch gehört ich.","Das Buch gehört mir.","„gehören“ fordert den Dativ: „ich“ wird zu „mir“."),
+  T("Ich dir danke.","Ich danke dir.|Dir danke ich.","Das Verb steht auf Position 2."),
+  T("Wir gratulieren er.","Wir gratulieren ihm.","„gratulieren“ fordert den Dativ: „er“ wird zu „ihm“."),
+  T("Die Lehrerin antwortet mich.","Die Lehrerin antwortet mir.","„antworten“ fordert den Dativ: „ich“ wird zu „mir“."),
+  T("Das Eis mir schmeckt.","Das Eis schmeckt mir.|Mir schmeckt das Eis.","Das Verb steht auf Position 2.")],
+ A:[C("Ich danke ___ . (du)",["dir","dich","du"],"dir","Nach „danken“ steht der Dativ: dir."),
+  C("Das Fahrrad gehört ___ . (er)",["er","ihn","ihm"],"ihm","Nach „gehören“ steht der Dativ: ihm."),
+  C("Wem hilft die Frau? – Sie hilft ___ Kind.",["dem","das","den"],"dem","„das Kind“ heißt im Dativ „dem Kind“."),
+  C("Wir gratulieren ___ . (ihr)",["euch","ihr","euer"],"euch","Im Dativ heißt „ihr“: euch."),
+  C("Das Essen schmeckt ___ gut. (die Kinder)",["den Kindern","die Kinder","dem Kinder"],"den Kindern","Im Dativ Plural: den Kindern."),
+  C("Der Mann folgt ___ Frau.",["die","der","dem"],"der","„die Frau“ heißt im Dativ „der Frau“.")],
+ B:[T("Anna ist meine Freundin. Ich helfe ___ oft. (sie)","ihr","Im Dativ heißt „sie“ (eine Person): ihr."),
+  T("Meine Eltern sind alt. Ich helfe ___ im Haus. (sie, Plural)","ihnen","Im Dativ heißt „sie“ (Plural): ihnen."),
+  T("Du und ich sind ein Team. Der Trainer gratuliert ___ . (wir)","uns","Im Dativ heißt „wir“: uns."),
+  T("Frau Weber, ich helfe ___ gern. (Sie)","Ihnen","Die höfliche Form heißt im Dativ „Ihnen“."),
+  T("Tim braucht Hilfe. Ich helfe ___ . (er)","ihm","Im Dativ heißt „er“: ihm."),
+  T("Kinder, schmeckt ___ das Eis? (ihr)","euch","Im Dativ heißt „ihr“: euch.")],
+ C:[T("hilft / Der Mann / der Frau","Der Mann hilft der Frau.|Der Frau hilft der Mann.","Das Verb steht auf Position 2."),
+  T("gehört / Das Auto / mir","Das Auto gehört mir.|Mir gehört das Auto.","Das Verb steht auf Position 2."),
+  T("Ich / dir / danke","Ich danke dir.|Dir danke ich.","Das Verb steht auf Position 2."),
+  T("schmeckt / Das Eis / den Kindern","Das Eis schmeckt den Kindern.|Den Kindern schmeckt das Eis.","Das Verb steht auf Position 2."),
+  T("antwortet / Die Lehrerin / uns","Die Lehrerin antwortet uns.|Uns antwortet die Lehrerin.","Das Verb steht auf Position 2."),
+  T("gratulieren / Wir / ihm","Wir gratulieren ihm.|Ihm gratulieren wir.","Das Verb steht auf Position 2.")],
+ D:[T("Das ist mein Bruder Paul. Das Fahrrad gehört ___ . (er)","ihm","Im Dativ heißt „er“: ihm."),
+  T("Meine Mutter hat Geburtstag. Ich gratuliere ___ . (sie)","ihr","Im Dativ heißt „sie“ (eine Person): ihr."),
+  T("Ich brauche Hilfe. Kannst du ___ bitte helfen? (ich)","mir","Im Dativ heißt „ich“: mir."),
+  T("Wir haben Hunger. Die Pizza schmeckt ___ sehr gut. (wir)","uns","Im Dativ heißt „wir“: uns."),
+  T("Ich bin im Urlaub. Meine Freunde fehlen ___ . (ich)","mir","„fehlen“ fordert den Dativ: „ich“ wird zu „mir“."),
+  T("Der Hund läuft schnell. Das Kind folgt ___ . (der Hund)","dem Hund","„der Hund“ heißt im Dativ „dem Hund“.")],
+ E:[T("Ersetze die Person durch ein Pronomen: Ich helfe Anna.","Ich helfe ihr.","„Anna“ ist „sie“, im Dativ „ihr“."),
+  T("Ersetze die Person durch ein Pronomen: Wir danken den Kindern.","Wir danken ihnen.","„Die Kinder“ sind „sie“ (Plural), im Dativ „ihnen“."),
+  T("Ersetze die Person durch ein Pronomen: Das Buch gehört meinem Bruder.","Das Buch gehört ihm.","„Mein Bruder“ ist „er“, im Dativ „ihm“."),
+  T("Mit „ich“: Du hilfst mir.","Ich helfe dir.","Aus „du“ wird „ich“, aus „mir“ wird „dir“."),
+  T("Mit „wir“: Ich danke dir.","Wir danken dir.","Das Verb passt zu „wir“: danken."),
+  T("Mache eine Frage mit „Wem“: Er hilft dem Mann.","Wem hilft er?","Die Frage nach der Person im Dativ heißt „Wem?“."),
+  T("Mache eine Frage mit „Wem“: Das Buch gehört mir.","Wem gehört das Buch?","Die Frage nach der Person im Dativ heißt „Wem?“.")],
+ T:[C("___ gehört das Fahrrad? – Es gehört meinem Bruder.",["Wer","Wem","Wen"],"Wem","Nach der Person im Dativ fragt man mit „Wem?“."),
+  C("Wir glauben ___ nicht. (er)",["ihn","ihm","er"],"ihm","„glauben“ fordert den Dativ. „er“ wird zu „ihm“."),
+  T("Der Pullover ist zu groß. Er passt ___ nicht. (ich)","mir","„passen“ fordert den Dativ. „ich“ wird zu „mir“."),
+  T("Die Lehrerin erklärt etwas. Wir hören ___ zu. (sie, die Lehrerin)","ihr","„zuhören“ fordert den Dativ. „sie“ wird zu „ihr“."),
+  C("Welcher Satz ist richtig?",["Die Blumen gefallen der Mutter.","Die Blumen gefallen die Mutter.","Die Blumen gefallen den Mutter."],"Die Blumen gefallen der Mutter.","„die Mutter“ heißt im Dativ „der Mutter“."),
+  T("Mache eine Frage mit „Wem“: Er antwortet seinem Lehrer.","Wem antwortet er?","Die Frage nach der Person im Dativ heißt „Wem?“."),
+  T("Frau Schmidt, kann ich ___ helfen? (Sie)","Ihnen","Die höfliche Form heißt im Dativ „Ihnen“."),
+  C("Welches Verb braucht eine Dativ-Ergänzung?",["trinken","folgen","machen"],"folgen","„folgen“ fordert den Dativ. „trinken“ und „machen“ haben eine Akkusativ-Ergänzung."),
+  T("Finde den Fehler: Der Film gefällt mich.","Der Film gefällt mir.","„gefallen“ fordert den Dativ: „ich“ wird zu „mir“."),
+  T("Ordne die Wörter: dem Lehrer / ich / danke","Ich danke dem Lehrer.|Dem Lehrer danke ich.","Das Verb steht auf Position 2.")]
+};
+const TEST_FEEDBACK="Du kennst die Dativ-Ergänzung und die wichtigsten Verben."; // wird bei 9–10 Punkten gezeigt
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","S4","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

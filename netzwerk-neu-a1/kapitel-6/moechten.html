@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Modalverb möchten | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 möchten</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Das Modalverb möchten</h1>
+<p class="big"><i>„Was möchtest du? Was möchten Sie?“</i></p>
+<div class="g">
+<div class="card k"><h3>⭐ Wunsch</h3>Ich möchte nach Berlin fahren.</div>
+<div class="card mu"><h3>🙏 Höfliche Bitte</h3>Ich möchte bitte zahlen.</div>
+<div class="card w"><h3>☕ Bestellung</h3>Ich möchte einen Kaffee.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>verstehen, was „möchten“ ausdrückt.</li><li>„möchten“ richtig konjugieren.</li><li>Wünsche, Bitten und Bestellungen höflich formulieren.</li><li>Fragen mit „möchten“ stellen.</li><li>das Modalverb an die richtige Position setzen.</li><li>„möchten“, „wollen“ und „mögen“ unterscheiden.</li></ul>
+<h2>Einstiegsfrage: Was möchtest du trinken?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich möchte einen Tee.</div><div class="rv">Ich möchte einen Kaffee.</div><div class="rv">Ich möchte ein Wasser.</div><div class="rv">Ich möchte einen Saft.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Stelle die Frage wie ein Kellner im Café. Lass die Lernenden zuerst selbst antworten, bevor du Antworten zeigst. Typischer Fehler: „Ich möchten einen Tee.“ Richtig: „Ich möchte einen Tee.“ Übergang: „Was bedeutet möchten genau?“</div></details></section>
+
+<section class="s"><h2>Was bedeutet „möchten“?</h2>
+<p>„Möchten“ drückt einen Wunsch aus. Es klingt höflich und freundlich.</p>
+<div class="g">
+<div class="card">Ich <span class="v">trinke</span> Kaffee.<br><small>Das ist die Handlung.</small></div>
+<div class="card k">Ich <span class="m">möchte</span> Kaffee <span class="v">trinken</span>.<br><small>Das ist mein Wunsch.</small></div>
+<div class="card mu">Ich <span class="m">möchte</span> einen <span class="v">Kaffee</span>.<br><small>Bestellung: ohne zweites Verb.</small></div>
+<div class="card w">Ich will einen Kaffee.<br><small>sehr direkt, nicht so höflich</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Ich</th><th>möchte</th><th>heute nach Berlin</th><th>fahren.</th></tr><tr><td>Subjekt</td><td class="d">konjugiertes Modalverb</td><td>weitere Satzteile</td><td class="d">Vollverb im Infinitiv</td></tr></table>
+<p>Bei Bestellungen darf das zweite Verb fehlen: „Ich möchte einen Kaffee.“</p>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich möchte Deutsch spreche.</span> → <span class="good">Ich möchte Deutsch sprechen.</span><br>Das Vollverb steht im Infinitiv am Ende.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Spiele eine kurze Café-Szene vor. Frage: „Welcher Satz klingt höflicher: ‚Ich will einen Kaffee‘ oder ‚Ich möchte einen Kaffee‘?“ Betone: „möchten“ ist höflich und sehr nützlich im Alltag. Übergang: „Wie konjugiert man möchten?“</div></details></section>
+
+<section class="s"><h2>Konjugation von „möchten“</h2>
+<table><tr><th>Person</th><th>möchten</th><th>Beispiel</th></tr>
+<tr><td>ich</td><td>möchte</td><td>Ich möchte Tee.</td></tr><tr><td>du</td><td class="d">möchtest</td><td>Du möchtest Tee.</td></tr>
+<tr><td>er/sie/es</td><td>möchte</td><td>Er möchte Tee.</td></tr><tr><td>wir</td><td>möchten</td><td>Wir möchten Tee.</td></tr>
+<tr><td>ihr</td><td class="d">möchtet</td><td>Ihr möchtet Tee.</td></tr><tr><td>sie/Sie</td><td>möchten</td><td>Sie möchten Tee.</td></tr></table>
+<ul><li>Bei „ich“ und „er/sie/es“ ist die Form gleich: möchte.</li><li>Bei „du“ kommt -st: möchtest.</li><li>Bei „wir“ und „sie/Sie“ ist die Form wie der Infinitiv: möchten.</li><li>Bei „ihr“ kommt -t: möchtet.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden die Tabelle laut sprechen. Frage: „Welche Formen sind gleich?“ Typische Fehler: „ich möchten“, „du möchte“, „ihr möchten“. Übergang: „Jetzt sprechen wir über Wünsche.“</div></details></section>
+
+<section class="s"><h2>MÖCHTEN – Wunsch</h2>
+<p>Mit „möchten“ sagt man, was man gern tun oder haben will.</p>
+<div class="g"><div class="card k"><ul><li class="hl">Ich möchte nach Berlin fahren.</li><li class="hl">Er möchte Fußball spielen.</li><li class="hl">Sie möchte Deutsch lernen.</li><li class="hl">Wir möchten ins Kino gehen.</li><li class="hl">Ihr möchtet nach Hause gehen.</li><li class="hl">Die Kinder möchten ein Eis.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Modalverb auf Position 2.</p><p>Vollverb im Infinitiv am Ende.</p><p>Oder: nur Nomen, ohne zweites Verb.</p></div></div>
+<h3>Sprechen: Was möchtest du am Wochenende machen?</h3><p>Ich möchte … | Am Wochenende möchte ich … | Ich möchte lieber …</p>
+<h3>Übung zum Wunsch</h3><div id="exWu"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Frage: „Was möchtest du am Wochenende machen?“ Musterantwort: „Ich möchte Freunde treffen.“ Typischer Fehler: „Ich möchte zu schwimmen.“ Richtig: „Ich möchte schwimmen.“ Übergang: „Jetzt üben wir Bitten und Bestellungen.“</div></details></section>
+
+<section class="s"><h2>MÖCHTEN – Höfliche Bitte und Bestellung</h2>
+<div class="g"><div class="card w"><h3>Im Café</h3>
+<p><b>Kellner:</b> Guten Tag! Was möchten Sie trinken?</p><p><b>Gast:</b> Ich möchte einen Kaffee, bitte.</p><p><b>Kellner:</b> Möchten Sie auch etwas essen?</p><p><b>Gast:</b> Nein, danke. Ich möchte bitte zahlen.</p></div>
+<div class="card"><h3>Nützliche Sätze</h3><ul><li class="hl">Ich möchte bitte bestellen.</li><li class="hl">Möchten Sie Tee oder Kaffee?</li><li class="hl">Möchtest du etwas essen?</li><li class="hl">Wir möchten einen Tisch.</li></ul></div></div>
+<p>Wenn die Situation klar ist, kann das zweite Verb fehlen: „Ich möchte einen Kaffee.“ (= Ich möchte einen Kaffee trinken.)</p>
+<h3>Sprechen: Spielt eine Szene im Café!</h3><p>Ich möchte … | Möchten Sie …? | Ich möchte bitte zahlen.</p>
+<h3>Übung zu Bitten und Fragen</h3><div id="exBi"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Rollenspiel: ein Kellner, ein Gast. Verwende echte Speisekarten oder Bilder. Typischer Fehler: „Ich will einen Kaffee“ (zu direkt). Fragen: „Was möchten Sie?“ „Möchtest du …?“ Übergang: „Wie unterscheidet man möchten, wollen und mögen?“</div></details></section>
+
+<section class="s"><h2>möchten – wollen – mögen</h2>
+<table><tr><th>Verb</th><th>Bedeutung</th><th>Beispielsatz</th></tr>
+<tr><td>möchten</td><td>höflicher Wunsch</td><td>Ich möchte einen Kaffee.</td></tr>
+<tr><td>wollen</td><td>starker, direkter Wunsch</td><td>Ich will einen Kaffee.</td></tr>
+<tr><td>mögen</td><td>Vorliebe: etwas gern haben</td><td>Ich mag Kaffee.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich <span class="m">möchte</span> Pizza essen.<br><small>Ich habe jetzt Lust darauf.</small></div><div class="card mu">Ich <span class="m">mag</span> Pizza.<br><small>Pizza schmeckt mir immer.</small></div><div class="card w">Ich <span class="m">will</span> Pizza essen.<br><small>Das klingt direkt.</small></div></div>
+<h3>Welches Verb passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Erkläre kurz: möchten = jetzt oder bald, mögen = immer. Die Formen von „mögen“ werden hier nicht ausführlich geübt. Frage: „Was magst du? Was möchtest du jetzt?“ Übergang: „Jetzt schauen wir auf die Satzstellung.“</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze mit „möchten“?</h2>
+<p><b>Aussage und W-Frage: Das Modalverb steht auf Position 2. Ja/Nein-Frage: Das Modalverb steht auf Position 1. Das Vollverb steht im Infinitiv am Ende.</b></p>
+<table><tr><th>Satztyp</th><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Aussage</td><td>Ich</td><td class="d">möchte</td><td>heute</td><td class="d">schwimmen.</td></tr>
+<tr><td>Aussage mit Zeit</td><td>Heute</td><td class="d">möchte</td><td>ich</td><td class="d">schwimmen.</td></tr>
+<tr><td>W-Frage</td><td>Was</td><td class="d">möchtest</td><td>du</td><td class="d">trinken?</td></tr>
+<tr><td>Ja/Nein-Frage</td><td class="d">Möchtest</td><td>du</td><td>Tee</td><td class="d">trinken?</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden Wortkarten legen. Frage: „Welches Wort steht auf Position 2? Wo steht das Verb in der Ja/Nein-Frage?“ Typische Fehler: Infinitiv nicht am Ende, falsche Endung. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle die richtige Form</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Konjugation</h3><p>Ergänze die richtige Verbform.</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze nach dem Kontext</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Sätze umformen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Bei Übung E gibt es mehrere richtige Lösungen. Typische Fehler: falsche Endung bei „du“ und „ihr“, Infinitiv fehlt. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was möchtest du trinken?</b><div class="rv">Ich möchte einen Tee.</div></div>
+<div class="card"><b>2. Was möchtest du essen?</b><div class="rv">Ich möchte eine Pizza.</div></div>
+<div class="card"><b>3. Was möchtest du am Wochenende machen?</b><div class="rv">Ich möchte Freunde treffen.</div></div>
+<div class="card"><b>4. Was möchtest du später werden?</b><div class="rv">Ich möchte Lehrer werden.</div></div>
+<div class="card"><b>5. Wohin möchtest du reisen?</b><div class="rv">Ich möchte nach Deutschland reisen.</div></div>
+<div class="card"><b>6. Im Café: Was möchten Sie bestellen?</b><div class="rv">Ich möchte einen Kaffee, bitte.</div></div></div>
+<h3>Drei Sätze über mich</h3>
+<ul><li>Ich möchte … (ein Wunsch)</li><li>Im Café: Ich möchte … , bitte.</li><li>Frage an den Partner: Möchtest du …?</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf die Endungen und auf den Infinitiv am Satzende. Frage danach: „Was möchte dein Partner?“ (Er/Sie möchte …)</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien Konjugation und Satzstellung.</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>möchten</b> = höflicher Wunsch</div><div class="card mu"><b>möchten</b> = höfliche Bitte und Bestellung</div><div class="card w"><b>ich möchte</b>, du möchtest, er möchte, wir möchten, ihr möchtet</div></div>
+<p class="big"><b>Das Modalverb wird konjugiert. Das Vollverb steht im Infinitiv am Satzende.</b></p>
+<ul class="big"><li class="hl">Ich möchte reisen.</li><li class="hl">Ich möchte einen Kaffee.</li><li class="hl">Möchtest du Tee?</li></ul>
+<h3>Was möchtest du heute machen, essen und trinken?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: Schreibe einen kurzen Dialog im Restaurant mit „möchten“.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["möchte","möchtest","möchten","möchtet","mag","will"];
+const names=["Einstieg und Lernziele","Was bedeutet „möchten“?","Konjugation","Wunsch","Bitte und Bestellung","möchten – wollen – mögen","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+const PLAN=[["Einstieg und Lernziele",5,0],["Einführung",5,1],["Konjugation",10,2],["Wunsch, Bitte und Vergleich",15,3],["Satzstellung und Übungen",10,6],["Sprechtraining",10,8],["Abschlusstest und Zusammenfassung",5,9]];
+const LB=["Wunsch mit Vollverb","Wunsch mit Nomen","Höfliche Bitte","Frage oder Alternative"];
+const PX={ich:["Ich möchte nach Berlin fahren.","Ich möchte einen Kaffee.","Ich möchte bitte bezahlen.","Ich möchte lieber Tee."],du:["Du möchtest Arzt werden.","Du möchtest ein Eis.","Möchtest du bitte helfen?","Was möchtest du essen?"],er:["Er möchte Fußball spielen.","Er möchte eine Pizza.","Er möchte bitte zahlen.","Was möchte er trinken?"],"sie (Singular)":["Sie möchte Deutsch lernen.","Sie möchte einen Tee.","Sie möchte bitte ein Glas Wasser.","Was möchte sie kaufen?"],"es (das Kind)":["Das Kind möchte schlafen.","Das Kind möchte ein Eis.","Das Kind möchte bitte Wasser.","Was möchte das Kind essen?"],wir:["Wir möchten ins Kino gehen.","Wir möchten zwei Kaffee.","Wir möchten bitte bestellen.","Möchten wir Pizza essen?"],ihr:["Ihr möchtet nach Hause gehen.","Ihr möchtet eine Cola.","Möchtet ihr bitte leise sein?","Was möchtet ihr trinken?"],"sie (Plural)":["Sie möchten reisen.","Sie möchten einen Tisch.","Sie möchten bitte zahlen.","Was möchten sie essen?"],"Sie (höflich)":["Möchten Sie Tee trinken?","Möchten Sie einen Kaffee?","Möchten Sie bitte warten?","Was möchten Sie trinken?"]};
+const GK=["Was möchtest du trinken?","Was möchtest du essen?","Was möchtest du am Wochenende machen?","Was möchtest du später werden?","Wohin möchtest du reisen?","Was möchtest du heute kaufen?","Möchtest du Tee oder Kaffee?","Was möchten Sie bestellen? (im Café)","Möchtest du ins Kino gehen?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const MO=["möchte","möchtest","möchten"],MT=["möchte","möchten","möchtet"];
+const EX={
+K:[C("Du ___ Arzt werden. (möchten)",["möchte","möchtest","möchtet"],"möchtest","Bei „du“: -st."),C("Ihr ___ einen Kaffee. (möchten)",["möchtet","möchten","möchte"],"möchtet","Bei „ihr“: -t."),C("Er ___ nach Berlin fahren. (möchten)",MO,"möchte","Bei „er“ ist die Form wie bei „ich“: möchte.")],
+Wu:[C("Ich ___ nach Spanien reisen. (möchten)",MO,"möchte","Bei „ich“: möchte."),T("Wir ___ ins Kino gehen. (möchten)","möchten","Bei „wir“: möchten."),C("Welcher Satz ist richtig?",["Sie möchte Deutsch lernen.","Sie möchte lernen Deutsch.","Sie möchtest Deutsch lernen."],"Sie möchte Deutsch lernen.","Der Infinitiv steht am Ende. Bei „sie“ (Singular): möchte."),T("Ihr ___ Pizza essen. (möchten)","möchtet","Bei „ihr“: möchtet."),T("Mein Bruder ___ Arzt werden. (möchten)","möchte","Mein Bruder = er → möchte.")],
+Bi:[C("Im Café: Welcher Satz klingt höflich?",["Ich möchte einen Kaffee, bitte.","Ich will einen Kaffee.","Gib mir einen Kaffee."],"Ich möchte einen Kaffee, bitte.","„Möchten“ mit „bitte“ klingt höflich."),C("Der Kellner fragt: „___ Sie etwas trinken?“",["Möchtest","Möchten","Möchte"],"Möchten","Mit „Sie“: möchten."),T("Ein Freund fragt: „___ du Tee oder Kaffee?“ (möchten)","Möchtest","Bei „du“: möchtest. Bei Ja/Nein-Fragen steht das Verb auf Position 1."),C("Du sagst im Restaurant: „Ich ___ bitte zahlen.“",MO,"möchte","Bei „ich“: möchte."),C("Welche Frage ist richtig?",["Möchten Sie etwas essen?","Möchtest Sie etwas essen?","Möchten etwas Sie essen?"],"Möchten Sie etwas essen?","Ja/Nein-Frage: Das Verb steht auf Position 1. Bei „Sie“: möchten.")],
+V:[C("Ich bestelle höflich im Restaurant. Ich ___ eine Suppe.",["möchte","mag","muss"],"möchte","Eine höfliche Bestellung: möchten."),C("Pizza ist mein Lieblingsessen. Ich ___ Pizza.",["möchte","mag","muss"],"mag","„Mögen“ zeigt eine Vorliebe."),C("Ich frage höflich an der Rezeption: „Ich ___ bitte ein Zimmer.“",["möchte","mag","muss"],"möchte","Höfliche Bitte: möchten."),C("Ich esse Schokolade sehr gern. Ich ___ Schokolade.",["möchte","mag","muss"],"mag","Gern haben = mögen.")],
+F:[T("Ich möchte spielen Fußball.","Ich möchte Fußball spielen.","Der Infinitiv steht am Ende."),T("Heute ich möchte schwimmen.","Heute möchte ich schwimmen.","Das Modalverb steht auf Position 2."),T("Möchte du einen Kaffee?","Möchtest du einen Kaffee?","Bei „du“: möchtest."),T("Wir möchtest ins Kino gehen.","Wir möchten ins Kino gehen.","Bei „wir“: möchten."),T("Sie möchte bestellt jetzt.","Sie möchte jetzt bestellen.|Jetzt möchte sie bestellen.","Nach „möchte“ steht der Infinitiv am Ende.")],
+A:[C("Ich ___ einen Kaffee. Ich bestelle höflich im Café.",MO,"möchte","Bei „ich“: möchte."),C("Du ___ nach Berlin fahren. Das ist dein Wunsch.",["möchte","möchtest","möchtet"],"möchtest","Bei „du“: möchtest."),C("Wir ___ bitte zahlen.",MT,"möchten","Bei „wir“: möchten."),C("Ihr ___ ein Eis.",MT,"möchtet","Bei „ihr“: möchtet."),C("Er ___ Arzt werden.",MO,"möchte","Bei „er“: möchte."),C("___ Sie Tee oder Kaffee?",["Möchtest","Möchten","Möchtet"],"Möchten","Mit „Sie“: möchten."),C("Die Kinder ___ im Park spielen.",MT,"möchten","Die Kinder = sie (Plural) → möchten.")],
+B:[T("Ich ___ Wasser trinken. (möchten)","möchte","ich → möchte"),T("Du ___ ein Eis essen. (möchten)","möchtest","du → möchtest"),T("Maria ___ eine Pizza bestellen. (möchten)","möchte","sie → möchte"),T("Wir ___ ins Kino gehen. (möchten)","möchten","wir → möchten"),T("Ihr ___ nach Hause gehen. (möchten)","möchtet","ihr → möchtet"),T("Die Eltern ___ ein Haus kaufen. (möchten)","möchten","sie (Plural) → möchten"),T("___ du etwas essen? (möchten)","Möchtest","du → möchtest"),T("___ ihr Tee trinken? (möchten)","Möchtet","ihr → möchtet"),T("___ Sie bitte warten? (möchten)","Möchten","Sie → möchten")],
+C:[T("möchte / ich / schwimmen","Ich möchte schwimmen.","Modalverb auf Position 2, Infinitiv am Ende."),T("heute / möchte / ich / essen / Pizza","Heute möchte ich Pizza essen.|Ich möchte heute Pizza essen.","Beide Varianten sind richtig."),T("möchtest / du / was / trinken","Was möchtest du trinken?","W-Frage: W-Wort, Modalverb, Subjekt, Infinitiv."),T("wir / ein Eis / möchten","Wir möchten ein Eis.|Ein Eis möchten wir.","Das Modalverb steht auf Position 2."),T("möchten / Sie / einen Tee","Möchten Sie einen Tee?","Ja/Nein-Frage: Das Verb steht auf Position 1."),T("er / am Wochenende / reisen / nach Paris / möchte","Er möchte am Wochenende nach Paris reisen.|Am Wochenende möchte er nach Paris reisen.","„reisen“ steht am Ende.")],
+D:[T("Ich habe Durst. Ich ___ ein Glas Wasser.","möchte","ich → möchte"),T("Maria liebt Musik. Sie ___ Sängerin werden.","möchte","Maria = sie → möchte"),T("Kinder, ___ ihr ein Eis? Hier ist die Karte.","möchtet","ihr → möchtet"),T("Wir sind im Restaurant. Wir ___ bitte bestellen.","möchten","wir → möchten"),T("Der Kellner fragt den Gast: ___ Sie eine Suppe?","Möchten","Sie → möchten")],
+E:[T("Mit „du“: Ich möchte einen Kaffee.","Du möchtest einen Kaffee.","du → möchtest"),T("Mit „wir“: Er möchte nach Hause gehen.","Wir möchten nach Hause gehen.","wir → möchten"),T("Mit „ihr“: Ich möchte Tee trinken.","Ihr möchtet Tee trinken.","ihr → möchtet"),T("Mach eine Frage mit „du“: Du möchtest einen Tee.","Möchtest du einen Tee?","Ja/Nein-Frage: Verb auf Position 1."),T("Mit „sie“ (Singular): Wir möchten bitte zahlen.","Sie möchte bitte zahlen.","sie → möchte"),T("Mach eine höfliche Frage mit „Sie“: Du möchtest Wasser trinken.","Möchten Sie Wasser trinken?","Sie → möchten")],
+T:[C("Im Café sagst du höflich: „Ich ___ einen Tee, bitte.“",MO,"möchte","Bei „ich“: möchte."),T("Ihr ___ nach Italien reisen. (möchten)","möchtet","ihr → möchtet"),C("Welcher Satz ist richtig?",["Wir möchten Pizza essen.","Wir möchten essen Pizza.","Wir möchtet Pizza essen."],"Wir möchten Pizza essen.","Wir → möchten. Der Infinitiv steht am Ende."),T("Korrigiere: Möchte du Tee?","Möchtest du Tee?","Bei „du“: möchtest."),T("Ordne: möchte / ein Glas Wasser / sie","Sie möchte ein Glas Wasser.|Ein Glas Wasser möchte sie.","Das Modalverb steht auf Position 2."),C("Was klingt bei einer Bestellung höflicher?",["Ich möchte einen Salat.","Ich will einen Salat."],"Ich möchte einen Salat.","„Möchten“ klingt höflicher als „wollen“."),T("___ Sie bitte hier warten? (möchten)","Möchten","Ja/Nein-Frage mit „Sie“: Möchten Sie …?"),C("Welche Aussage ist richtig?",["Ich mag Pizza. = Ich esse Pizza gern.","Ich mag Pizza. = Ich bestelle jetzt eine Pizza."],"Ich mag Pizza. = Ich esse Pizza gern.","„Mögen“ zeigt eine Vorliebe, „möchten“ einen Wunsch."),C("Mein Sohn ___ Fußballspieler werden. Das ist sein Traum.",MO,"möchte","Mein Sohn = er → möchte."),T("Die Gäste ___ bitte zahlen. (möchten)","möchten","Die Gäste = sie (Plural) → möchten.")]
+};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+PLAN.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! Du hast das Modalverb „möchten“ verstanden.":pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe die Konjugation und den Satzbau noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","Wu","Bi","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

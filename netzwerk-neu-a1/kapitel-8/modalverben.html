@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modalverben | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Modalverben</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<section class="s"><h1>Modalverben</h1>
+<p class="big"><i>„Was kann ich? Was muss ich? Was will ich?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Das Modalverb</h3>Es steht auf Position 2 und ändert sich mit der Person: ich kann, du kannst.</div>
+<div class="card mu"><h3>🔹 Das Vollverb</h3>Es steht im Infinitiv am Satzende: Ich kann gut schwimmen.</div>
+<div class="card w"><h3>🔹 Sechs Modalverben</h3>dürfen, können, mögen, müssen, sollen, wollen – und die höfliche Form „möchten“.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>Sätze mit Modalverb richtig bauen (Modalverb auf Position 2, Vollverb im Infinitiv am Ende).</li><li>alle Modalverben und „möchten“ in allen Personen konjugieren.</li><li>die Bedeutung unterscheiden: Fähigkeit, Pflicht, Erlaubnis, Verbot, Wunsch, Auftrag.</li><li>ähnliche Modalverben vergleichen (müssen – sollen, wollen – möchten, nicht müssen – nicht dürfen).</li><li>über sich selbst sprechen: Was kann ich? Was muss ich? Was möchte ich?</li></ul>
+<h2>Einstiegsfrage: Was drücken diese vier Sätze aus?</h2>
+<ul><li class="hl">Ich kann gut kochen.</li><li class="hl">Ich muss heute lernen.</li><li class="hl">Ich will nach Spanien reisen.</li><li class="hl">Ich darf hier nicht parken.</li></ul>
+<p class="hint">Sprich mit deinem Partner. Klicke dann auf eine Antwort.</p>
+<div class="g"><div class="rv">Satz 1: Fähigkeit – ich habe es gelernt.</div><div class="rv">Satz 2: Pflicht – ich habe keine Wahl.</div><div class="rv">Satz 3: Wunsch / Plan – ich habe ein Ziel.</div><div class="rv">Satz 4: Verbot – es ist nicht erlaubt.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 8 Minuten. Die Lernenden lesen die vier Sätze und überlegen zu zweit, was das Modalverb jeweils sagt. Lassen Sie sie erst raten und decken Sie dann die Antworten auf. Leitfragen: „Was ist der Unterschied zwischen ‚Ich lerne‘ und ‚Ich muss lernen‘?“ – „Welches Wort ändert die Bedeutung?“ Typischer Fehler: Lernende konjugieren das zweite Verb mit („Ich kann kochen“ wird zu „Ich kann koche“). Übergang: „Heute lernen wir alle Modalverben, ihre Formen und ihren Unterschied.“</div></details></section>
+
+<section class="s"><h2>Was sind Modalverben?</h2>
+<p>Modalverben stehen meistens zusammen mit einem zweiten Verb, dem <b>Vollverb</b>. Das Modalverb sagt, <b>wie</b> etwas gemeint ist: als Wunsch, Pflicht, Erlaubnis, Fähigkeit oder Auftrag. Es „modifiziert“ das Vollverb.</p>
+<div class="g">
+<div class="card">Anna fährt nach Berlin.<br><small>Ohne Modalverb: Das ist eine Tatsache. Sie fährt wirklich.</small></div>
+<div class="card k">Anna <span class="m">möchte</span> nach Berlin <span class="v">fahren</span>.<br><small>Wunsch: Sie hat die Idee. Vielleicht fährt sie, vielleicht nicht.</small></div>
+<div class="card mu">Anna <span class="m">muss</span> nach Berlin <span class="v">fahren</span>.<br><small>Pflicht: Sie hat einen wichtigen Termin.</small></div>
+<div class="card w">Anna <span class="m">darf</span> nach Berlin <span class="v">fahren</span>.<br><small>Erlaubnis: Ihr Chef sagt „Ja“.</small></div>
+<div class="card k">Anna <span class="m">kann</span> nach Berlin <span class="v">fahren</span>.<br><small>Möglichkeit: Sie hat Zeit und Geld.</small></div>
+<div class="card mu">Anna <span class="m">soll</span> nach Berlin <span class="v">fahren</span>.<br><small>Auftrag: Eine andere Person sagt es ihr.</small></div></div>
+<p>Es gibt sechs Modalverben: <span class="m">dürfen</span>, <span class="m">können</span>, <span class="m">mögen</span>, <span class="m">müssen</span>, <span class="m">sollen</span>, <span class="m">wollen</span>. Dazu kommt die höfliche Form <span class="m">möchten</span>.</p>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Anna</td><td class="d">muss</td><td>am Samstag nach Berlin</td><td class="d">fahren.</td></tr>
+<tr><td>Ich</td><td class="d">kann</td><td>sehr gut Deutsch</td><td class="d">sprechen.</td></tr>
+<tr><td>Wir</td><td class="d">dürfen</td><td>hier nicht</td><td class="d">parken.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Anna muss fährt nach Berlin.</span> → <span class="good">Anna muss nach Berlin fahren.</span><br>Das Vollverb steht im Infinitiv am Satzende. Es bekommt keine Personalendung.</p>
+<p><span class="bad">Anna muss nach Berlin zu fahren.</span> → <span class="good">Anna muss nach Berlin fahren.</span><br>Nach einem Modalverb steht kein „zu“.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten. Zuerst die Karten vergleichen lassen: Was ist bei „Anna fährt“ anders als bei „Anna muss fahren“? Dann die Tabelle: Modalverb = Position 2, Vollverb = Ende; zusammen bilden sie eine „Klammer“ um das Mittelfeld. Fragen: „Wo steht das konjugierte Verb?“ – „In welcher Form steht das zweite Verb?“ Typische Fehler: konjugiertes Vollverb („muss fährt“), „zu“ nach dem Modalverb, Vollverb direkt hinter dem Modalverb („Ich muss gehen nach Hause“). Erweiterung (nur bei Bedarf, ab B1): Modalverben im Konjunktiv II („Er dürfte 50 sein“ = Vermutung) bleiben heute bewusst draußen.</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>dürfen</th><th>können</th><th>mögen</th><th>müssen</th><th>sollen</th><th>wollen</th><th>möchten</th></tr>
+<tr><td>ich</td><td class="d">darf</td><td class="d">kann</td><td class="d">mag</td><td class="d">muss</td><td class="d">soll</td><td class="d">will</td><td class="d">möchte</td></tr>
+<tr><td>du</td><td>darfst</td><td>kannst</td><td>magst</td><td>musst</td><td>sollst</td><td>willst</td><td>möchtest</td></tr>
+<tr><td>er/sie/es</td><td class="d">darf</td><td class="d">kann</td><td class="d">mag</td><td class="d">muss</td><td class="d">soll</td><td class="d">will</td><td class="d">möchte</td></tr>
+<tr><td>wir</td><td>dürfen</td><td>können</td><td>mögen</td><td>müssen</td><td>sollen</td><td>wollen</td><td>möchten</td></tr>
+<tr><td>ihr</td><td>dürft</td><td>könnt</td><td>mögt</td><td>müsst</td><td>sollt</td><td>wollt</td><td>möchtet</td></tr>
+<tr><td>sie/Sie</td><td>dürfen</td><td>können</td><td>mögen</td><td>müssen</td><td>sollen</td><td>wollen</td><td>möchten</td></tr></table>
+<ul><li><b>ich</b> und <b>er/sie/es</b> sind gleich und haben keine Endung: ich kann, er kann.</li><li>Im Singular ändert sich oft der Vokal: dürfen → ich darf, können → ich kann, mögen → ich mag, müssen → ich muss, wollen → ich will. Nur „sollen“ bleibt gleich: ich soll.</li><li><b>wir</b> und <b>sie/Sie</b> sind wie der Infinitiv: wir können, sie dürfen.</li><li>„möchten“ hat eigene, regelmäßige Formen: ich möchte, du möchtest, er möchte …</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 12 Minuten. Die Lernenden sprechen die Tabelle im Chor, Spalte für Spalte. Die gelben Felder (ich, er/sie/es) zeigen: gleiche Form, keine Endung. Merkhilfe: „ich = er/sie/es“ gilt für alle Modalverben. Typische Fehler: „er kannt“, „ich muß-e“, „du kannst“ statt „du kannt“ verwechseln, „ihr könnt“ mit „ihr kannt“ verwechseln, „möchten“ wie ein Vollverb mit -t („er möchtet“). Die Tabs zeigen je Person vier Sätze: können, müssen, möchten, dürfen. Lassen Sie die Lernenden die Sätze laut lesen und dann zu Person und Verb ein eigenes Beispiel bilden.</div></details></section>
+
+<section class="s"><h2>Das Modalverb „können“</h2>
+<div class="g"><div class="card k"><ul><li><b>Fähigkeit:</b> <span class="hl">Ich kann sehr gut schwimmen.</span></li><li><b>Fähigkeit:</b> <span class="hl">Meine Schwester kann drei Sprachen sprechen.</span></li><li><b>Möglichkeit:</b> <span class="hl">Heute Abend kann ich ins Kino gehen.</span></li><li><b>Bitte:</b> <span class="hl">Kann ich bitte ein Glas Wasser haben?</span></li><li><b>Unmöglichkeit:</b> <span class="hl">Er kann heute leider nicht kommen.</span></li></ul></div>
+<div class="card"><h3>Merke</h3><p>„können“ heißt: Ich habe etwas gelernt (Fähigkeit) oder es ist möglich. Mit „nicht“ ist es nicht möglich. Bei Fragen mit „Kann ich …?“ bitte ich um etwas.</p></div></div>
+<h3>Sprechen: Was kannst du gut? Was kannst du nicht?</h3><p>Ich kann gut … | Ich kann nicht … | Meine Freundin kann …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 8 Minuten. Fragen: „Was ist eine Fähigkeit?“ – „Wann sagt man ‚Kann ich …?‘?“ Typischer Fehler: „Ich kann nicht schwimmt“ statt „Ich kann nicht schwimmen“. Hinweis: „können“ drückt auch eine Möglichkeit aus (Ich habe Zeit, also kann ich kommen). Erweiterungen für höhere Niveaus (nur mündlich): Schlussfolgerung („Das Licht ist aus, sie kann nicht zu Hause sein“) und Vermutung mit „könnte“.</div></details></section>
+
+<section class="s"><h2>Das Modalverb „müssen“</h2>
+<div class="g"><div class="card k"><ul><li><b>Pflicht:</b> <span class="hl">Ich muss heute früh aufstehen.</span></li><li><b>Notwendigkeit:</b> <span class="hl">Ein Arzt muss viel lernen.</span></li><li><b>Regel:</b> <span class="hl">Im Bus müssen alle eine Fahrkarte kaufen.</span></li><li><b>Befehl:</b> <span class="hl">Du musst jetzt gehen.</span></li><li><b>Nicht nötig:</b> <span class="hl">Du musst heute nicht kommen.</span></li></ul></div>
+<div class="card"><h3>Merke</h3><p>„müssen“ = Pflicht oder Notwendigkeit. Achtung: „nicht müssen“ heißt „nicht nötig“ (= nicht brauchen). Es ist kein Verbot! Ein Verbot sagt man mit „nicht dürfen“.</p></div></div>
+<h3>Sprechen: Was musst du jeden Tag tun? Was musst du am Sonntag nicht tun?</h3><p>Ich muss jeden Tag … | Am Sonntag muss ich nicht … | Mein Chef muss …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten. Zentrale Falle: „Du musst nicht kommen“ bedeutet NICHT „Du darfst nicht kommen“. Lassen Sie die Lernenden beide Sätze mit einem Beispiel erklären („Heute ist frei. Du musst nicht arbeiten, aber du kannst arbeiten.“). Alternative zu „nicht müssen“: „nicht brauchen zu + Infinitiv“ (Du brauchst nicht zu kommen) – nur als Zusatz. Typische Fehler: „müsst“ und „musst“ verwechseln, „Ich muss nicht gehen“ als Verbot verstehen.</div></details></section>
+
+<section class="s"><h2>Das Modalverb „dürfen“</h2>
+<div class="g"><div class="card k"><ul><li><b>Erlaubnis:</b> <span class="hl">Das Kind darf heute länger fernsehen.</span></li><li><b>Erlaubnis:</b> <span class="hl">Im Café dürfen Sie telefonieren.</span></li><li><b>Bitte um Erlaubnis:</b> <span class="hl">Darf ich das Fenster öffnen?</span></li><li><b>Verbot:</b> <span class="hl">Im Museum darf man nicht fotografieren.</span></li><li><b>Verbot:</b> <span class="hl">Hier darfst du nicht parken.</span></li></ul></div>
+<div class="card"><h3>Merke</h3><p>„dürfen“ = Erlaubnis. „nicht dürfen“ = Verbot. Mit „Darf ich …?“ frage ich höflich um Erlaubnis. Vergleiche: Du musst nicht = Es ist nicht nötig. Du darfst nicht = Es ist verboten.</p></div></div>
+<h3>Sprechen: Was darfst du (nicht)? Was dürfen Kinder (nicht)?</h3><p>In der Schule darf man nicht … | Zu Hause darf ich … | Im Auto darf man nicht …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 8 Minuten. Zeigen Sie Verbotsschilder (Rauchen, Parken, Handy) und lassen Sie Sätze mit „darf man nicht“ bilden. Typische Fehler: „Hier muss man nicht parken“ (falsche Bedeutung), „du darfst“ statt „ihr dürft“ bei mehreren Personen. Erweiterung ab B1: „dürfte“ als Vermutung („Er dürfte 50 sein“). Heute nicht üben.</div></details></section>
+
+<section class="s"><h2>Die Modalverben „wollen“ und „möchten“</h2>
+<div class="g"><div class="card k"><ul><li><b>Plan:</b> <span class="hl">Wir wollen im Sommer nach Italien fahren.</span></li><li><b>Starker Wunsch:</b> <span class="hl">Peter will Pilot werden.</span></li><li><b>Weigerung:</b> <span class="hl">Das Kind will nicht ins Bett gehen.</span></li><li><b>Höflicher Wunsch:</b> <span class="hl">Ich möchte bitte einen Tee bestellen.</span></li><li><b>Höfliche Frage:</b> <span class="hl">Möchten Sie Tee oder Kaffee trinken?</span></li></ul></div>
+<div class="card"><h3>Merke</h3><p>„wollen“ = starker Wunsch oder Plan, oft direkt. „möchten“ = höflicher Wunsch, zum Beispiel im Restaurant oder im Geschäft. „Mama, ich will ein Eis!“ klingt direkt. Höflicher: „Mama, ich möchte ein Eis.“</p></div></div>
+<h3>Sprechen: Was möchtest du bestellen? Was willst du dieses Jahr unbedingt machen?</h3><p>Im Restaurant möchte ich … | Dieses Jahr will ich … | Mein Traum: Ich will …</p>
+<h3>Übung</h3><div id="exS4"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten. Rollenspiel: Eine Person ist Kellner/in, die andere bestellt – zuerst mit „Ich will …“ (wirkt unhöflich), dann mit „Ich möchte …“. Fragen: „Welche Variante klingt freundlicher?“ Typische Fehler: „er möchtet“, „möchten“ mit „mögen“ verwechseln, „Ich will“ in höflichen Situationen. Hinweis: „möchten“ ist im Alltag die normale Form für Wünsche bei Anfängern.</div></details></section>
+
+<section class="s"><h2>Das Modalverb „mögen“</h2>
+<div class="g"><div class="card k"><ul><li><b>Gefallen:</b> Ich <span class="m">mag</span> Pizza.</li><li><b>Gefallen:</b> Meine Frau <span class="m">mag</span> klassische Musik.</li><li><b>Frage:</b> <span class="m">Magst</span> du Fisch?</li><li><b>Ablehnung:</b> Ich <span class="m">mag</span> keinen Spinat.</li><li><b>Keine Lust:</b> Heute <span class="m">mag</span> ich nicht <span class="v">arbeiten</span>.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>„mögen“ heißt „gernhaben“ und steht meistens ohne zweites Verb: Ich mag Kaffee. Einen Wunsch im Moment sagst du mit „möchten“: Ich möchte einen Kaffee. Beides ist nicht dasselbe!</p></div></div>
+<h3>Sprechen: Was magst du? Was magst du nicht?</h3><p>Ich mag … | Ich mag keine … | Meine Familie mag …</p>
+<h3>Übung</h3><div id="exS5"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 8 Minuten. Fragen: „Wann sagst du ‚Ich mag Kaffee‘? Wann sagst du ‚Ich möchte einen Kaffee‘?“ (immer / jetzt). Typische Fehler: „Ich mag einen Kaffee“ beim Bestellen, „Ich möchte Kaffee“ für „Ich trinke Kaffee gern“, „mögt“ im Plural. Hinweis: Die Formen „möchte, möchtest …“ gehören historisch zu „mögen“, haben im Alltag aber eine eigene Bedeutung (höflicher Wunsch).</div></details></section>
+
+<section class="s"><h2>Das Modalverb „sollen“</h2>
+<div class="g"><div class="card k"><ul><li><b>Auftrag:</b> <span class="hl">Ich soll Frau Berger heute anrufen.</span></li><li><b>Rat vom Arzt:</b> <span class="hl">Mein Arzt sagt: Ich soll viel Wasser trinken.</span></li><li><b>Regel:</b> <span class="hl">Man soll immer die Wahrheit sagen.</span></li><li><b>Befehl:</b> <span class="hl">Kinder, ihr sollt jetzt die Hausaufgaben machen.</span></li><li><b>Angebot / Frage:</b> <span class="hl">Soll ich das Fenster öffnen?</span></li></ul></div>
+<div class="card"><h3>Merke</h3><p>„sollen“ = Eine andere Person (oder eine Regel) sagt, dass ich etwas tun soll. Bei „müssen“ habe ich selbst die Pflicht. „Soll ich …?“ fragt: Möchtest du, dass ich das tue?</p></div></div>
+<h3>Sprechen: Was sagen dein Lehrer, dein Arzt und deine Eltern?</h3><p>Mein Lehrer sagt: Ich soll … | Mein Arzt sagt: Ich soll … | Meine Eltern sagen: Ich soll …</p>
+<h3>Übung</h3><div id="exS6"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 8 Minuten. Rollenspiel: Chef/Chefin gibt Aufträge, der Partner gibt sie weiter („Du sollst …“ → „Ich soll …“). Typischer Fehler: „sollen“ und „müssen“ gleichsetzen. Hilfe: „sollen = jemand sagt es“ / „müssen = es ist nötig“. Erweiterung ab B1: „sollen“ für Gerüchte („Die Firma soll pleite sein“) – bewusst nicht im A1-Pensum.</div></details></section>
+
+<section class="s"><h2>Modalverben ohne zweites Verb</h2>
+<p>Manchmal fehlt das Vollverb. Das geht, wenn die Situation klar ist.</p>
+<div class="g"><div class="card k"><ul><li>Ich <span class="m">muss</span> jetzt nach Hause.</li><li>Er <span class="m">kann</span> sehr gut Deutsch.</li><li>Das Baby <span class="m">will</span> Milch.</li><li>Du <span class="m">darfst</span> jetzt nach Hause.</li><li>Ich <span class="m">mag</span> keinen Fisch.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Das Vollverb kann fehlen, wenn man es sich denken kann: nach Hause (gehen), Deutsch (sprechen), Milch (haben). Bei „mögen“ fehlt es fast immer.</p></div></div>
+<table><tr><th>Mit Vollverb</th><th>Ohne Vollverb</th></tr>
+<tr><td>Ich muss jetzt nach Hause gehen.</td><td class="d">Ich muss jetzt nach Hause.</td></tr>
+<tr><td>Er kann sehr gut Deutsch sprechen.</td><td class="d">Er kann sehr gut Deutsch.</td></tr>
+<tr><td>Das Baby will Milch haben.</td><td class="d">Das Baby will Milch.</td></tr></table>
+<h3>Sprechen: Wohin musst du heute noch? Was kannst du gut?</h3><p>Ich muss heute noch zur … | Ich kann gut … | Ich will jetzt …</p>
+<h3>Übung</h3><div id="exS7"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 6 Minuten. Die Lernenden ergänzen das „versteckte“ Verb mündlich. Typische Fehler: „Ich muss nach Hause zu“, „Ich muss gehe nach Hause“. Hinweis: Bei „Ich muss mal“ (ugs.) fehlt das Vollverb ebenfalls – bei Anfängern nur kurz erwähnen. Beachten Sie die Hervorhebung: Hier ist das gelbe Wort das Modalverb, es gibt kein blaues Vollverb.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze mit Modalverben?</h2>
+<p><b>Das Modalverb steht auf Position 2, das Vollverb steht im Infinitiv am Ende. Zusammen bilden sie eine Klammer.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">muss</td><td>heute lange</td><td class="d">arbeiten.</td></tr>
+<tr><td>Heute</td><td class="d">muss</td><td>ich lange</td><td class="d">arbeiten.</td></tr>
+<tr><td>Wann</td><td class="d">musst</td><td>du</td><td class="d">arbeiten?</td></tr>
+<tr><td>Warum</td><td class="d">kann</td><td>er nicht</td><td class="d">kommen?</td></tr></table>
+<h3>Ja/Nein-Frage: Das Modalverb steht auf Position 1</h3>
+<table><tr><th>Position 1</th><th>Subjekt</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td class="d">Musst</td><td>du</td><td>heute lange</td><td class="d">arbeiten?</td></tr>
+<tr><td class="d">Kann</td><td>er</td><td>morgen</td><td class="d">kommen?</td></tr></table>
+<ul><li>„nicht“ steht meistens vor dem Vollverb: Ich kann heute nicht kommen.</li><li>Trennbare Verben bleiben am Ende zusammen: Ich muss früh aufstehen. (nicht: Ich muss früh stehe auf.)</li></ul>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten. Zeigen Sie die Klammer mit der Hand: linke Hand = Modalverb (Position 2), rechte Hand = Vollverb (Ende), dazwischen das Mittelfeld. Fragen: „Was passiert, wenn ‚Heute‘ auf Position 1 steht?“ (Das Modalverb bleibt auf Position 2, das Subjekt folgt.) Typische Fehler: Vollverb direkt hinter dem Modalverb, Subjekt auf Position 1 trotz „Heute …“, „zu“ nach dem Modalverb, falsche Frageform („Du kannst kommen?“). Die Übung hat pro Satz einen einzigen Fehler.</div></details></section>
+
+<section class="s"><h2>Die Modalverben im Vergleich</h2>
+<table><tr><th>Modalverb</th><th>Bedeutung</th><th>Beispielsatz</th></tr>
+<tr><td>können</td><td>Fähigkeit, Möglichkeit</td><td>Ich kann schnell laufen.</td></tr>
+<tr><td>müssen</td><td>Pflicht, Notwendigkeit</td><td>Ich muss um acht Uhr da sein.</td></tr>
+<tr><td>dürfen</td><td>Erlaubnis (mit „nicht“: Verbot)</td><td>Hier darf man parken.</td></tr>
+<tr><td>sollen</td><td>Auftrag, Rat, Regel</td><td>Du sollst mehr schlafen.</td></tr>
+<tr><td>wollen</td><td>starker Wunsch, Plan</td><td>Ich will Arzt werden.</td></tr>
+<tr><td>möchten</td><td>höflicher Wunsch</td><td>Ich möchte einen Tee.</td></tr>
+<tr><td>mögen</td><td>gernhaben</td><td>Ich mag Tee.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich <b>kann</b> …<br><small>Ich habe die Fähigkeit oder die Möglichkeit.</small></div><div class="card mu">Ich <b>muss</b> …<br><small>Ich habe keine Wahl.</small></div><div class="card w">Ich <b>darf</b> …<br><small>Jemand erlaubt es mir.</small></div>
+<div class="card k">Ich <b>soll</b> …<br><small>Jemand sagt es mir.</small></div><div class="card mu">Ich <b>will</b> / <b>möchte</b> …<br><small>Ich habe einen Wunsch.</small></div><div class="card w">Ich <b>mag</b> …<br><small>Ich finde es gut.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten. Die Lernenden bilden zu jedem Modalverb eigene Beispiele, danach lösen sie die Zuordnung. Fragen: „Welches Modalverb benutzt du am häufigsten?“ – „Wer entscheidet: ich selbst oder eine andere Person?“ (müssen/wollen: ich; dürfen/sollen: andere). Typischer Fehler: alle Bedeutungen mit „müssen“ oder „können“ abdecken.</div></details></section>
+
+<section class="s"><h2>Gleich oder anders? Die schwierigen Paare</h2>
+<table><tr><th>Paar</th><th>Satz A</th><th>Satz B</th></tr>
+<tr><td class="d">nicht müssen – nicht dürfen</td><td>Du musst nicht kommen. = Es ist nicht nötig.</td><td>Du darfst nicht kommen. = Es ist verboten.</td></tr>
+<tr><td class="d">wollen – möchten</td><td>Ich will ein Eis. = direkt, stark.</td><td>Ich möchte ein Eis. = höflich.</td></tr>
+<tr><td class="d">mögen – möchten</td><td>Ich mag Kaffee. = Ich finde Kaffee gut.</td><td>Ich möchte einen Kaffee. = Ich will jetzt einen.</td></tr>
+<tr><td class="d">müssen – sollen</td><td>Ich muss lernen. = Es ist meine Pflicht.</td><td>Ich soll lernen. = Jemand sagt es mir.</td></tr>
+<tr><td class="d">können – dürfen</td><td>Ich kann hier parken. = Es ist möglich.</td><td>Ich darf hier parken. = Es ist erlaubt.</td></tr></table>
+<p class="big"><b>Merke: „nicht müssen“ ist kein Verbot. „nicht dürfen“ ist ein Verbot.</b></p>
+<h3>Entscheide: Welcher Satz passt?</h3><div id="exV2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 12 Minuten. Das ist die wichtigste Folie zum Unterschied. Lassen Sie jedes Paar in einer Situation spielen (zum Beispiel: Schild „Rauchen verboten“ gegen „Heute ist Ruhetag, du musst nicht kommen“). Fragen: „Was ist in beiden Sätzen gleich? Was ist anders?“ Typische Fehler: „Du musst nicht rauchen“ für ein Verbot, „Ich mag einen Tee“ beim Bestellen, „ich soll“ statt „ich muss“. Die Übung unten nutzt klare Kontexte: Jede Aufgabe hat genau eine richtige Antwort.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Welches Modalverb passt?</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Formen ergänzen</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Mini-Dialoge</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Sätze umformen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 25 Minuten (A–E je 4–6 Minuten, die Lernenden dürfen die Reihenfolge wählen). A = Bedeutung und Form (12 Aufgaben), B = Konjugation (14), C = Satzbau (10), D = Mini-Dialoge (12), E = Umformen (10, mit „Lösungen anzeigen“). Vorgehen: erst allein, dann mit dem Partner vergleichen, dann gemeinsam auswerten. Typische Fehler: falsche Person („du kann“), Vollverb konjugiert, falsche Position von „nicht“. Hilfe: zurück zu Folie 3 (Formen) und Folie 11 (Satzstellung).</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was kannst du besonders gut?</b><div class="rv">Ich kann sehr gut kochen. Mein Lieblingsessen ist Pasta.</div></div>
+<div class="card"><b>2. Was musst du jeden Morgen machen?</b><div class="rv">Ich muss jeden Morgen um sechs Uhr aufstehen.</div></div>
+<div class="card"><b>3. Was darf man im Unterricht nicht machen?</b><div class="rv">Wir dürfen im Unterricht nicht telefonieren.</div></div>
+<div class="card"><b>4. Was möchtest du im Restaurant bestellen?</b><div class="rv">Ich möchte bitte eine Suppe und ein Wasser.</div></div>
+<div class="card"><b>5. Was willst du dieses Jahr unbedingt machen?</b><div class="rv">Ich will unbedingt besser Deutsch sprechen.</div></div>
+<div class="card"><b>6. Was sollst du für deinen Kurs tun?</b><div class="rv">Mein Lehrer sagt: Ich soll jeden Tag zehn Wörter lernen.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich kann gut …</li><li>Ich muss jeden Tag …</li><li>Im Urlaub möchte ich …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 15 Minuten. Die Lernenden stellen die sechs Fragen einander in Paaren oder Breakout-Räumen (zuerst Partner A fragt, dann Partner B). Die verdeckten Beispiele sind Modellantworten, die Lernenden sprechen erst frei. Ziel: je Frage ein vollständiger Satz mit konjugiertem Modalverb und Infinitiv am Ende. Fehlerkorrektur erst nach der Sprechphase. Die Gesprächskarten eignen sich für schüchterne Lernende, da jede Karte eine kurze Frage enthält. Differenzierung: starke Lernende begründen mit „weil“.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 10 Minuten, ohne Hilfsmittel. Der Test prüft: Fähigkeit, Pflicht, Verbot, höflicher Wunsch, Auftrag, mögen, Satzbau mit Modalverb, Frage mit „dürfen“, „nicht müssen“ und Satzbildung. Auswertung: 9–10 Punkte = Thema verstanden, 7–8 = gut, 5–6 = Folien 3, 11 und 13 wiederholen, unter 5 = Erklärfolien noch einmal gemeinsam durchgehen. Bei Fehlern gezielt auf die passende Erklärfolie verweisen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Das Modalverb steht auf Position 2 und wird konjugiert. Das Vollverb steht im Infinitiv am Satzende.</div><div class="card mu">können = Fähigkeit • müssen = Pflicht • dürfen = Erlaubnis • sollen = Auftrag • wollen / möchten = Wunsch • mögen = gernhaben</div><div class="card w">Achtung: nicht müssen ≠ nicht dürfen. wollen ist direkt, möchten ist höflich.</div></div>
+<p class="big"><b>Modalverb auf Position 2 – Vollverb im Infinitiv am Ende!</b></p>
+<ul class="big"><li class="hl">Ich muss früh aufstehen.</li><li class="hl">Wir können Deutsch sprechen.</li><li class="hl">Ich möchte einen Tee trinken.</li></ul>
+<h3>Was kannst du, was musst du und was möchtest du?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeit: ca. 5 Minuten. Die Lernenden formulieren mündlich drei eigene Sätze (einer mit „können“, einer mit „müssen“, einer mit „möchten“). Hausaufgabe: Fünf Sätze über den eigenen Tag mit fünf verschiedenen Modalverben schreiben. Nächstes Thema: Modalverben im Präteritum (konnte, musste, wollte) und im Perfekt. Wiederholung in der nächsten Stunde: zwei Minuten Satzklammer an der Tafel.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["darf","darfst","dürfen","dürft","kann","kannst","können","könnt","mag","magst","mögen","mögt","muss","musst","müssen","müsst","soll","sollst","sollen","sollt","will","willst","wollen","wollt","möchte","möchtest","möchten","möchtet"];
+const names=["Einstieg und Lernziele","Was sind Modalverben?","Formen","können","müssen","dürfen","wollen und möchten","mögen","sollen","Ohne Vollverb","Satzstellung","Vergleich","Schwierige Paare","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["können – Fähigkeit","müssen – Pflicht","möchten – Wunsch","dürfen – Erlaubnis"];
+const PX={"ich":["Ich kann gut kochen.","Ich muss heute arbeiten.","Ich möchte einen Kaffee trinken.","Ich darf heute früh gehen."],
+"du":["Du kannst schnell laufen.","Du musst jetzt lernen.","Du möchtest Pizza essen.","Du darfst hier parken."],
+"er/sie/es":["Er kann sehr gut singen.","Sie muss heute früh aufstehen.","Das Kind möchte ein Eis essen.","Er darf heute länger bleiben."],
+"wir":["Wir können gut tanzen.","Wir müssen jetzt gehen.","Wir möchten ein Eis essen.","Wir dürfen hier warten."],
+"ihr":["Ihr könnt heute helfen.","Ihr müsst leise sein.","Ihr möchtet das Museum besuchen.","Ihr dürft jetzt spielen."],
+"sie/Sie":["Sie können gut Deutsch sprechen.","Sie müssen hier unterschreiben.","Sie möchten ein Zimmer buchen.","Sie dürfen hier nicht rauchen."]};
+const GK=["Was kannst du nicht gut? Warum?","Was musst du am Wochenende nicht machen?","Was darf man in deinem Land nicht machen?","Was möchtest du heute Abend essen?","Was willst du in fünf Jahren machen?","Was sollst du für deinen Job oder dein Studium lernen?","Kannst du kochen? Was kannst du kochen?","Was magst du? Was magst du nicht?","Was musst du heute noch machen?","Was möchtest du im Urlaub machen?","Was dürfen Kinder in deiner Familie nicht machen?","Darf ich dich etwas fragen? Frag deinen Partner!"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich ___ gut kochen.",["kannst","kann","können"],"kann","ich → kann (ohne Endung)."),
+  C("Du ___ heute früh aufstehen.",["muss","musst","müsst"],"musst","du → musst."),
+  T("Er ___ hier nicht parken. (dürfen)","darf","er/sie/es → wie ich: darf."),
+  T("Wir ___ heute Abend ins Kino gehen. (wollen)","wollen","wir → wie der Infinitiv: wollen."),
+  C("Ihr ___ jetzt leise sein.",["soll","sollt","sollen"],"sollt","ihr → sollt."),
+  T("Ich ___ gern einen Tee trinken. (möchten)","möchte","ich → möchte.")],
+ S1:[C("Ich ___ sehr gut Auto fahren. Ich habe es in der Fahrschule gelernt.",["kann","muss","soll"],"kann","Fähigkeit: Man hat etwas gelernt → können."),
+  C("Mein Sohn ist zwei Jahre alt. Er ___ noch nicht sprechen. Er hat es noch nicht gelernt.",["kann","muss","darf"],"kann","Fähigkeit: Er hat es noch nicht gelernt → er kann es nicht."),
+  T("Wir haben heute Zeit. Wir ___ zusammen ins Café gehen. (können)","können","Möglichkeit: wir → können."),
+  T("___ du Spanisch? Ja, ein bisschen. (können)","Kannst","Frage mit du: Kannst du …? Das Vollverb („sprechen“) kann fehlen."),
+  T("Meine Eltern ___ sehr gut kochen. (können)","können","Plural: wie der Infinitiv.")],
+ S2:[C("Im Krankenhaus ___ alle Besucher eine Maske tragen. Das ist Pflicht.",["müssen","können","wollen"],"müssen","Pflicht → müssen."),
+  T("Ich ___ morgen um sechs Uhr aufstehen. Mein Zug fährt um sieben. (müssen)","muss","ich → muss."),
+  C("Es ist Sonntag. Du ___ nicht arbeiten. Du hast frei.",["musst","darfst","sollst"],"musst","„nicht müssen“ = nicht nötig."),
+  T("Wir ___ jetzt gehen. Der Bus kommt in zwei Minuten. (müssen)","müssen","wir → müssen."),
+  T("Ihr ___ die Hausaufgaben machen. Das ist Pflicht. (müssen)","müsst","ihr → müsst."),
+  C("Was bedeutet „Du musst nicht kommen.“?",["Du darfst nicht kommen.","Du hast keine Pflicht zu kommen.","Du kannst nicht kommen."],"Du hast keine Pflicht zu kommen.","„nicht müssen“ = nicht nötig. Das Verbot heißt „nicht dürfen“.")],
+ S3:[C("Im Museum ___ man keine Fotos machen. Das ist verboten.",["darf","muss","will"],"darf","Verbot: nicht dürfen."),
+  T("___ ich hier sitzen? (dürfen)","Darf","Frage nach Erlaubnis: Darf ich …?"),
+  C("Mama sagt: „Du ___ heute Abend zu Lena gehen.“ Sie ist einverstanden.",["darfst","musst","sollst"],"darfst","Erlaubnis → dürfen."),
+  T("Hier ___ man nicht rauchen. Das Schild sagt: Rauchen verboten! (dürfen)","darf","man → wie er/sie/es: darf."),
+  T("Ihr ___ jetzt in die Pause gehen. Die Lehrerin erlaubt es. (dürfen)","dürft","ihr → dürft."),
+  C("Welcher Satz bedeutet „Es ist verboten“?",["Du musst nicht rauchen.","Du darfst nicht rauchen.","Du kannst nicht rauchen."],"Du darfst nicht rauchen.","Verbot = nicht dürfen.")],
+ S4:[C("Im Café zur Kellnerin: „Ich ___ bitte einen Kaffee.“",["will","möchte","soll"],"möchte","Höflich bestellen → möchten."),
+  C("Welcher Satz ist höflicher?",["Ich will einen Tee.","Ich möchte einen Tee.","Ich muss einen Tee."],"Ich möchte einen Tee.","„möchten“ ist höflicher als „wollen“."),
+  T("Wir ___ nächstes Jahr zusammen nach Spanien reisen. Das ist unser Plan. (wollen)","wollen","Plan → wollen; wir → wollen."),
+  T("Was ___ du am Wochenende machen? (wollen)","willst","du → willst."),
+  T("Ich ___ gern ein Eis essen. (möchten)","möchte","ich → möchte."),
+  T("Peter ___ Pilot werden. Das ist sein großer Traum. (wollen)","will","er → will.")],
+ S5:[C("Ich ___ Schokolade sehr. Sie schmeckt super.",["mag","möchte","muss"],"mag","Gefallen → mögen."),
+  T("___ du Fisch? Ja, ich esse ihn oft. (mögen)","Magst","du → magst."),
+  C("Das ist meine Lieblingsband. Ich ___ diese Musik sehr.",["mag","soll","muss"],"mag","Gefallen → mögen."),
+  T("Wir ___ Pizza. Das ist unser Lieblingsessen. (mögen)","mögen","wir → mögen."),
+  C("Du bestellst im Restaurant. Was sagst du?",["Ich mag eine Suppe.","Ich möchte eine Suppe.","Ich muss eine Suppe."],"Ich möchte eine Suppe.","Beim Bestellen sagt man „möchten“. „Ich mag eine Suppe“ heißt: Ich finde Suppe gut.")],
+ S6:[T("Mein Chef hat gesagt: „Du ___ bitte die Gäste begrüßen.“ (sollen)","sollst","Auftrag von einer anderen Person: du → sollst."),
+  C("Der Arzt sagt zu Frau Lang: „Sie ___ jeden Tag spazieren gehen.“ Das ist sein Rat.",["sollen","wollen","mögen"],"sollen","Rat / Anweisung einer anderen Person → sollen."),
+  T("___ ich das Fenster öffnen? Ist dir kalt? (sollen)","Soll","Angebot / Frage: Soll ich …?"),
+  T("Wir ___ alle leise sein. Das sagt die Lehrerin. (sollen)","sollen","Eine andere Person sagt es → sollen."),
+  C("Was ist der Unterschied zwischen „Ich muss lernen.“ und „Ich soll lernen.“?",["Bei „muss“ ist es meine Pflicht, bei „soll“ sagt es eine andere Person.","Bei „muss“ ist es ein Wunsch, bei „soll“ ein Verbot.","Es gibt keinen Unterschied."],"Bei „muss“ ist es meine Pflicht, bei „soll“ sagt es eine andere Person.","müssen = Pflicht / Notwendigkeit, sollen = Auftrag einer anderen Person.")],
+ S7:[C("Welcher Satz ist richtig?",["Ich muss jetzt nach Hause.","Ich muss jetzt nach Hause gehe.","Ich muss jetzt nach Hause zu."],"Ich muss jetzt nach Hause.","Das Vollverb „gehen“ kann fehlen. Falsch wären „gehe“ oder „zu“."),
+  T("Meine Kollegin ___ sehr gut Englisch. (können)","kann","Das Vollverb „sprechen“ fehlt."),
+  C("Welches Verb fehlt in „Ich muss morgen zum Arzt.“?",["gehen oder fahren","essen oder trinken","lesen oder schreiben"],"gehen oder fahren","Bei Orten fehlt oft „gehen“ oder „fahren“."),
+  T("Du ___ jetzt nach Hause. Die Lehrerin erlaubt es. (dürfen)","darfst","du → darfst."),
+  T("Das Baby ___ Milch. Es hat Hunger. (wollen)","will","er/sie/es → will.")],
+ V:[C("Im Restaurant bestellst du höflich einen Salat.",["Ich will einen Salat.","Ich möchte einen Salat.","Ich soll einen Salat."],"Ich möchte einen Salat.","Höflicher Wunsch → möchten."),
+  C("Ein Schild sagt: „Rauchen verboten!“",["Man muss hier rauchen.","Man darf hier nicht rauchen.","Man kann hier rauchen."],"Man darf hier nicht rauchen.","Verbot → nicht dürfen."),
+  C("Dein Chef gibt dir einen Auftrag: Du rufst Herrn Klein an.",["Ich soll Herrn Klein anrufen.","Ich darf Herrn Klein anrufen.","Ich mag Herrn Klein anrufen."],"Ich soll Herrn Klein anrufen.","Auftrag einer anderen Person → sollen."),
+  C("Du hast Schwimmen gelernt.",["Ich kann schwimmen.","Ich muss schwimmen.","Ich soll schwimmen."],"Ich kann schwimmen.","Fähigkeit → können."),
+  C("Dein Termin ist um acht Uhr. Du hast keine Wahl.",["Ich muss um acht Uhr da sein.","Ich darf um acht Uhr da sein.","Ich mag um acht Uhr da sein."],"Ich muss um acht Uhr da sein.","Pflicht → müssen."),
+  C("Du findest Kaffee lecker und trinkst ihn jeden Tag.",["Ich mag Kaffee.","Ich muss Kaffee.","Ich darf Kaffee."],"Ich mag Kaffee.","Gefallen → mögen.")],
+ V2:[C("Heute ist kein Unterricht. Du ___ nicht in die Schule gehen. Du kannst aber gehen, wenn du willst.",["musst","darfst","sollst"],"musst","Es ist nicht nötig → nicht müssen."),
+  C("Auf dem Schild steht: „Eintritt verboten!“ Man ___ hier nicht hineingehen.",["muss","darf","mag"],"darf","Verbot → nicht dürfen."),
+  C("Du bist im Restaurant und höflich. Was sagst du?",["Ich will die Speisekarte.","Ich möchte die Speisekarte, bitte.","Ich mag die Speisekarte."],"Ich möchte die Speisekarte, bitte.","Höflich fragen → möchten."),
+  C("Lena findet Tee lecker. Sie trinkt ihn jeden Tag. Welcher Satz passt?",["Lena mag Tee.","Lena möchte Tee.","Lena soll Tee."],"Lena mag Tee.","Immer gern haben → mögen. „möchten“ ist ein Wunsch für jetzt."),
+  C("Der Lehrer sagt: „Macht eure Hausaufgaben!“ Was sagen die Schüler zu Hause?",["Wir sollen die Hausaufgaben machen.","Wir mögen die Hausaufgaben machen.","Wir können die Hausaufgaben machen."],"Wir sollen die Hausaufgaben machen.","Eine andere Person sagt es → sollen."),
+  T("Du hast einen Parkplatz gefunden. Aber da steht „Parken verboten“. Du ___ hier nicht parken. (dürfen)","darfst","Verbot → nicht dürfen; du → darfst."),
+  T("Ich habe kein Geld. Ich ___ nicht ins Kino gehen. Das geht nicht. (können)","kann","Es ist nicht möglich → nicht können."),
+  T("Mein Bruder sagt: „Ich ___ unbedingt ein Auto haben!“ Das ist sein größter Wunsch. (wollen)","will","Starker Wunsch → wollen; er/ich → will.")],
+ F:[T("Ich kann schwimmt.","Ich kann schwimmen.","Das Vollverb steht im Infinitiv: schwimmen."),
+  T("Ich muss gehen nach Hause.","Ich muss nach Hause gehen.","Das Vollverb steht am Satzende."),
+  T("Er muss heute arbeitet.","Er muss heute arbeiten.","Das Vollverb steht im Infinitiv."),
+  T("Wir können Fußball zu spielen.","Wir können Fußball spielen.","Nach einem Modalverb steht kein „zu“."),
+  T("Heute ich muss lernen.","Heute muss ich lernen.","Das Modalverb steht auf Position 2."),
+  T("Sie darfen hier nicht parken.","Sie dürfen hier nicht parken.","Plural von dürfen: dürfen."),
+  T("Er kannt gut tanzen.","Er kann gut tanzen.","er/sie/es → kann (ohne Endung)."),
+  T("Kannst du kommst morgen?","Kannst du morgen kommen?","Das Vollverb steht im Infinitiv am Ende.")],
+ A:[C("Mein Bruder ___ sehr gut Gitarre spielen. Er übt seit zehn Jahren.",["kann","muss","soll"],"kann","Fähigkeit: Er hat es gelernt."),
+  C("Wir ___ heute nicht ins Kino gehen. Wir haben keine Zeit.",["können","dürfen","sollen"],"können","Es ist nicht möglich → nicht können."),
+  C("Im Flugzeug ___ man das Handy nicht benutzen. Das ist verboten.",["darf","muss","kann"],"darf","Verbot → nicht dürfen."),
+  C("Die Kinder ___ jetzt leise sein. Die Lehrerin hat das gesagt.",["sollen","wollen","mögen"],"sollen","Eine andere Person sagt es → sollen."),
+  C("In der Bäckerei: „Ich ___ bitte zwei Brötchen.“",["möchte","will","muss"],"möchte","Höflich bestellen → möchten."),
+  C("Meine Mutter ___ keinen Fisch. Sie findet ihn nicht lecker.",["mag","darf","soll"],"mag","Ablehnung: mögen + keinen."),
+  C("Ihr ___ heute nicht kochen. Wir gehen ins Restaurant.",["müsst","dürft","wollt"],"müsst","nicht müssen = nicht nötig."),
+  C("Er ___ nicht schwimmen. Er hat es nie gelernt.",["kann","darf","muss"],"kann","Fehlende Fähigkeit → nicht können."),
+  C("Ich ___ nicht mehr arbeiten. Ich bin sehr müde und habe keine Lust.",["mag","muss","soll"],"mag","Keine Lust → mögen + nicht."),
+  C("Welche Form ist richtig? Er ___ Deutsch lernen.",["wollt","will","willst"],"will","er/sie/es → will."),
+  C("Welche Form ist richtig? Ihr ___ hier nicht rauchen.",["dürft","darf","dürfen"],"dürft","ihr → dürft."),
+  C("Welche Form ist richtig? Du ___ viel Wasser trinken. Das sagt der Arzt.",["sollst","soll","sollt"],"sollst","du → sollst.")],
+ B:[T("Ich ___ gut singen. (können)","kann","ich → kann."),
+  T("Du ___ heute arbeiten. (müssen)","musst","du → musst."),
+  T("Er ___ hier parken. (dürfen)","darf","er → darf."),
+  T("Wir ___ ein Eis essen. (wollen)","wollen","wir → wollen."),
+  T("Ihr ___ leise sein. (sollen)","sollt","ihr → sollt."),
+  T("Meine Eltern ___ nach Hause gehen. (müssen)","müssen","Plural → müssen."),
+  T("Du ___ gut Tennis spielen. (können)","kannst","du → kannst."),
+  T("Ich ___ Pizza. (mögen)","mag","ich → mag."),
+  T("Ihr ___ gut kochen. (können)","könnt","ihr → könnt."),
+  T("Du ___ ein Eis essen. (wollen)","willst","du → willst."),
+  T("Er ___ einen Tee trinken. (möchten)","möchte","er → möchte."),
+  T("Wir ___ hier nicht schlafen. (dürfen)","dürfen","wir → dürfen."),
+  T("Ihr ___ heute lernen. (müssen)","müsst","ihr → müsst."),
+  T("Meine Frau ___ keinen Fisch. (mögen)","mag","sie → mag.")],
+ C:[T("ich / Klavier / kann / spielen","Ich kann Klavier spielen.","Modalverb auf Position 2, Vollverb am Ende."),
+  T("wir / müssen / Hausaufgaben / machen / jetzt","Wir müssen jetzt Hausaufgaben machen.|Jetzt müssen wir Hausaufgaben machen.","Das Modalverb steht auf Position 2."),
+  T("du / hier / darfst / nicht / parken","Du darfst hier nicht parken.","„nicht“ steht vor dem Vollverb."),
+  T("möchte / Tee / ich / einen / trinken","Ich möchte einen Tee trinken.","Position 1: ich, Position 2: möchte, Ende: trinken."),
+  T("Frage: Deutsch / kannst / du / sprechen","Kannst du Deutsch sprechen?","Bei einer Ja/Nein-Frage steht das Modalverb auf Position 1."),
+  T("Frage: heute / du / musst / arbeiten / lange","Musst du heute lange arbeiten?","Ja/Nein-Frage: Modalverb auf Position 1."),
+  T("wollen / im Sommer / nach Italien / wir / fahren","Wir wollen im Sommer nach Italien fahren.|Im Sommer wollen wir nach Italien fahren.","Das Modalverb steht auf Position 2."),
+  T("soll / Herrn Schmidt / ich / anrufen","Ich soll Herrn Schmidt anrufen.|Herrn Schmidt soll ich anrufen.","Modalverb auf Position 2, Vollverb am Ende."),
+  T("Frage: ich / darf / öffnen / das Fenster","Darf ich das Fenster öffnen?","Ja/Nein-Frage: Darf ich …?"),
+  T("nicht / Peter / heute / kann / kommen","Peter kann heute nicht kommen.|Heute kann Peter nicht kommen.","„nicht“ steht vor dem Vollverb.")],
+ D:[T("A: Kommst du heute mit ins Kino? B: Nein, ich ___ heute arbeiten. (müssen)","muss","ich → muss."),
+  T("A: ___ du Spanisch sprechen? B: Ja, ein bisschen. (können)","Kannst","du → kannst."),
+  T("Im Kino: Hier ___ man nicht laut sprechen. (dürfen)","darf","man → darf."),
+  T("Kellner: ___ Sie etwas trinken? Gast: Ja, einen Orangensaft, bitte. (möchten)","Möchten","Höfliche Frage: Möchten Sie …?"),
+  T("Mutter: Kinder, ihr ___ jetzt ins Bett gehen! (sollen)","sollt","ihr → sollt."),
+  T("Tom: ___ du Fußball? Lea: Ja, sehr! (mögen)","Magst","du → magst."),
+  T("Lehrer: Ihr ___ heute keine Hausaufgaben machen. Das ist nicht nötig. (müssen)","müsst","nicht müssen = nicht nötig."),
+  T("Ich habe Angst vor Wasser. Ich ___ nicht schwimmen. (können)","kann","ich → kann."),
+  T("Chef: Frau Weber, Sie ___ bitte Herrn Klein anrufen. (sollen)","sollen","Sie → sollen."),
+  T("Kind: Mama, ___ ich ein Eis haben? (dürfen)","darf","ich → darf."),
+  T("Wir haben Urlaub! Wir ___ nach Griechenland fliegen. (wollen)","wollen","wir → wollen."),
+  T("Peter ist erst 15. Er ___ noch nicht Auto fahren. (dürfen)","darf","er → darf.")],
+ E:[T("Mit „du“: Ich muss heute arbeiten.","Du musst heute arbeiten.","ich → du: muss → musst."),
+  T("Mit „wir“: Ich kann gut kochen.","Wir können gut kochen.","wir → können."),
+  T("Mit „er“: Ich will nach Berlin fahren.","Er will nach Berlin fahren.","er → will."),
+  T("Mit „ihr“: Du darfst hier schlafen.","Ihr dürft hier schlafen.","ihr → dürft."),
+  T("Mit „möchten“: Ich esse eine Pizza.","Ich möchte eine Pizza essen.","Das Vollverb geht ans Satzende."),
+  T("Mit „müssen“: Wir lernen jeden Tag.","Wir müssen jeden Tag lernen.","Das Vollverb steht am Ende."),
+  T("Mache eine Frage mit „können“: Du schwimmst gut.","Kannst du gut schwimmen?","Modalverb auf Position 1."),
+  T("Verneine: Er darf hier parken.","Er darf hier nicht parken.","„nicht“ steht vor dem Vollverb."),
+  T("Beginne mit „Heute“ und benutze „wollen“: Wir gehen ins Kino.","Heute wollen wir ins Kino gehen.","Das Modalverb steht auf Position 2."),
+  T("Sage es mit „sollen“: Der Arzt sagt zu mir: „Trinken Sie mehr Wasser!“","Ich soll mehr Wasser trinken.","Der Arzt sagt es → sollen.")],
+ T:[C("Ich ___ sehr gut tanzen. Ich habe es im Kurs gelernt.",["kann","darf","soll"],"kann","Fähigkeit → können."),
+  T("Du ___ morgen früh aufstehen. Dein Flug geht um sechs Uhr. (müssen)","musst","Pflicht; du → musst."),
+  C("Im Theater: „Hier ___ man nicht telefonieren.“ Das Schild sagt: Telefonieren verboten.",["darf","muss","will"],"darf","Verbot → nicht dürfen."),
+  T("Im Hotel: „Ich ___ bitte ein Zimmer reservieren.“ (möchten)","möchte","Höflicher Wunsch; ich → möchte."),
+  C("Der Chef sagt zu mir: „Rufen Sie Frau Meier an!“ Ich sage: „Ich ___ Frau Meier anrufen.“",["soll","mag","darf"],"soll","Auftrag einer anderen Person → sollen."),
+  T("Wir ___ Tennis. Das ist unser Lieblingssport. (mögen)","mögen","Gefallen; wir → mögen."),
+  C("Welche Zeile hat keinen Fehler?",["Er muss heute arbeitet.","Er muss heute arbeiten.","Er muss heute zu arbeiten."],"Er muss heute arbeiten.","Vollverb im Infinitiv, ohne „zu“."),
+  T("Frage höflich mit „dürfen“: Ich bezahle mit Karte.","Darf ich mit Karte bezahlen?|Darf ich mit der Karte bezahlen?","Ja/Nein-Frage: Darf ich …?"),
+  C("Welcher Satz bedeutet: Es ist nicht nötig?",["Du musst nicht warten.","Du darfst nicht warten.","Du kannst nicht warten."],"Du musst nicht warten.","nicht müssen = nicht nötig."),
+  T("Schreibe einen Satz: morgen / müssen / wir / früh / aufstehen","Wir müssen morgen früh aufstehen.|Morgen müssen wir früh aufstehen.","Das Modalverb steht auf Position 2, das Vollverb am Ende.")]  // 10 Fragen, gemischte Typen
+};
+const TEST_FEEDBACK="Du kennst die Modalverben sehr gut."; // wird bei 9–10 Punkten gezeigt
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","S4","S5","S6","S7","V","V2","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

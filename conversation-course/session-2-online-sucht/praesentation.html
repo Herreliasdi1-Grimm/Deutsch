@@ -1,0 +1,1978 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diskussionspräsentation | Herr Elias</title>
+<style>
+  :root {
+    --navy: #0f1d33;
+    --navy-deep: #091220;
+    --navy-light: #1a2f50;
+    --cream: #f7f4ed;
+    --cream-warm: #efe9dc;
+    --slate: #4a658a;
+    --slate-soft: #758fb3;
+    --gold: #c99a3e;
+    --gold-light: #e5c378;
+    --ink: #182232;
+    --ink-muted: #536073;
+    --ok: #2e7d5b;
+    --mid: #c99a3e;
+    --no: #b54545;
+    --radius: 14px;
+    --shadow: 0 18px 45px rgba(9, 18, 32, 0.14);
+    --font-serif: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.25vw + 6px, 22px);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+    header.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: rgba(9, 18, 32, 0.94);
+    backdrop-filter: blur(8px);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-bottom: 1px solid rgba(201, 154, 62, 0.25);
+    font-size: 0.78rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .brand .badge {
+    background: rgba(201, 154, 62, 0.2);
+    color: var(--gold-light);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .part-pill {
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 34vw;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-chrome {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-chrome:hover {
+    background: rgba(201, 154, 62, 0.22);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  .btn-chrome.active {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+  }
+
+  .progress-track {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 51;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--slate), var(--gold));
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+    main#stage {
+    position: fixed;
+    top: 57px;
+    bottom: 56px;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+  }
+
+  section.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    padding: clamp(1.2rem, 3.2vw, 2.8rem) clamp(1.5rem, 5vw, 4.5rem);
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  section.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideFade 0.35s ease;
+  }
+
+  section.slide.top-align.active {
+    justify-content: flex-start;
+  }
+
+  section.slide.dark {
+    background: radial-gradient(circle at 80% 20%, #1a2f50 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    color: var(--cream);
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+    .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: inline-block;
+  }
+
+  .slide:not(.dark) .kicker {
+    color: var(--slate);
+  }
+
+  h1.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.slide-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .slide.dark h2.slide-title {
+    color: var(--cream);
+  }
+
+  .big-question {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.8vw, 2.45rem);
+    line-height: 1.28;
+    color: var(--navy);
+    max-width: 28ch;
+  }
+
+  .slide.dark .big-question {
+    color: var(--cream);
+  }
+
+  .sub-prompt {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    margin-top: 0.7rem;
+    max-width: 52ch;
+  }
+
+  .slide.dark .sub-prompt {
+    color: rgba(247, 244, 237, 0.78);
+  }
+
+  .gold-rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1rem 0;
+    border-radius: 2px;
+  }
+
+    .split-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .split-layout.reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  @media (max-width: 820px) {
+    .split-layout, .split-layout.reverse {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .art-frame {
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--navy-light);
+    aspect-ratio: 4 / 3;
+    position: relative;
+  }
+
+  .art-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+    .btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--slate);
+    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .slide.dark .btn-secondary {
+    color: var(--cream);
+    border-color: rgba(247, 244, 237, 0.35);
+  }
+
+  .slide.dark .btn-secondary:hover {
+    background: rgba(247, 244, 237, 0.12);
+    border-color: var(--gold);
+  }
+
+      .impulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  @media (max-width: 900px) {
+    .impulse-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .impulse-card {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .impulse-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 29, 51, 0.12);
+    border-color: var(--slate);
+  }
+
+  .impulse-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(201, 154, 62, 0.28);
+    background: #fffdf7;
+  }
+
+  .impulse-card .thumb {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .impulse-card .thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .impulse-card .meta {
+    padding: 0.85rem 1rem;
+  }
+
+  .impulse-card .meta h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .impulse-card .meta p {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .impulse-prompt-bar {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.3rem;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1200px;
+  }
+
+    .reveal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 960px;
+    margin-top: 1rem;
+  }
+
+  .reveal-item {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.95rem 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .reveal-item:hover {
+    border-color: var(--slate);
+  }
+
+  .reveal-item .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .reveal-item.revealed .num {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .reveal-item .q-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    filter: blur(7px);
+    opacity: 0.45;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+
+  .reveal-item.revealed .q-text {
+    filter: none;
+    opacity: 1;
+    user-select: auto;
+  }
+
+    .question-stage {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .q-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .q-pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 29, 51, 0.2);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slide.dark .q-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--cream);
+  }
+
+  .q-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+    transform: scale(1.08);
+  }
+
+  .q-pill.done:not(.active) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .spotlight-box {
+    border-left: 5px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    margin: 1rem 0 1.6rem;
+  }
+
+  .spotlight-controls {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+    .word-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .word-tab {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.15);
+    color: var(--navy);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .word-tab.active {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 1100px;
+  }
+
+  .word-chip {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .word-chip:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .word-chip.picked {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+
+    .thesis-stage {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .thesis-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+    line-height: 1.22;
+    color: var(--cream);
+    margin: 1rem auto 1.6rem;
+    max-width: 24ch;
+  }
+
+  .thesis-quote::before {
+    content: "„";
+    color: var(--gold);
+    margin-right: 0.1em;
+  }
+
+  .thesis-quote::after {
+    content: "“";
+    color: var(--gold);
+    margin-left: 0.05em;
+  }
+
+  .vote-panel {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .vote-btn {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0.7rem 1.3rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.15s ease;
+  }
+
+  .vote-btn:hover { transform: translateY(-2px); }
+  .vote-btn.yes { background: rgba(46, 125, 91, 0.22); border-color: #4eb889; color: #b9f5d8; }
+  .vote-btn.mid { background: rgba(201, 154, 62, 0.22); border-color: var(--gold); color: var(--gold-light); }
+  .vote-btn.no  { background: rgba(181, 69, 69, 0.25); border-color: #e06c6c; color: #ffd1d1; }
+
+  .vote-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 1.4rem;
+  }
+
+  .vote-bar {
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .vote-bar span {
+    height: 100%;
+    transition: width 0.35s ease;
+  }
+
+  .vote-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(247, 244, 237, 0.8);
+    margin-top: 0.45rem;
+  }
+
+  .thesis-reveal-box {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.4rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 154, 62, 0.35);
+    border-radius: 12px;
+    display: none;
+    text-align: left;
+  }
+
+  .thesis-reveal-box.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+    .dilemma-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .dilemma-scenario {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    line-height: 1.38;
+    color: var(--navy);
+    margin-bottom: 1.4rem;
+    max-width: 44ch;
+  }
+
+  .options-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .option-choice {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.14);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .option-choice:hover {
+    border-color: var(--slate);
+    transform: translateY(-2px);
+  }
+
+  .option-choice.chosen {
+    border-color: var(--gold);
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .option-letter {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-choice.chosen .option-letter {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .challenge-banner {
+    background: var(--cream-warm);
+    border-left: 5px solid var(--gold);
+    padding: 1rem 1.3rem;
+    border-radius: 10px;
+    display: none;
+  }
+
+  .challenge-banner.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+    .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .role-panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .role-panel.b {
+    border-top-color: var(--slate-soft);
+  }
+
+  .role-panel h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.45rem;
+  }
+
+  .role-panel.b h3 {
+    color: #b7cef0;
+  }
+
+  .goal-strip {
+    background: rgba(201, 154, 62, 0.16);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+  }
+
+    .challenge-center {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+
+    .steps-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 1260px;
+    margin: 1.2rem 0;
+  }
+
+  @media (max-width: 980px) {
+    .steps-flow { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .step-col {
+    background: #fff;
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 6px 20px rgba(15, 29, 51, 0.06);
+  }
+
+  .step-col:nth-child(even) {
+    border-top-color: var(--gold);
+  }
+
+  .step-col .step-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+  }
+
+  .step-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .step-col p {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-col .starter {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--navy);
+    background: var(--cream);
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+  }
+
+    footer.bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(9, 18, 32, 0.96);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .slide-counter {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(247, 244, 237, 0.8);
+    min-width: 5.5rem;
+    text-align: center;
+  }
+
+
+    .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 18, 32, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+  }
+
+  .drawer-backdrop.open {
+    display: block;
+  }
+
+  aside.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(460px, 92vw);
+    background: var(--cream);
+    color: var(--ink);
+    z-index: 100;
+    transform: translateX(102%);
+    transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  aside.drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  .drawer-body {
+    padding: 1.1rem 1.3rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .rm-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .rm-group h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(15, 29, 51, 0.12);
+    padding-bottom: 0.25rem;
+  }
+
+  .rm-phrase {
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .overview-item {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(15, 29, 51, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.15s ease;
+  }
+
+  .overview-item:hover {
+    border-color: var(--gold);
+    background: #fffdf7;
+  }
+
+  .overview-item.current {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .overview-item .idx {
+    font-weight: 800;
+    color: var(--gold);
+    min-width: 1.8rem;
+  }
+
+    body.clean-fs header.topbar,
+  body.clean-fs footer.bottombar,
+  body.clean-fs .progress-track {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  body.clean-fs:hover header.topbar,
+  body.clean-fs:hover footer.bottombar,
+  body.clean-fs:hover .progress-track {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.clean-fs main#stage {
+    top: 0;
+    bottom: 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge" id="brandBadge">B1 / B2</span>
+    <span id="brandName">ONLINE-SUCHT</span>
+  </div>
+  <div class="part-pill" id="partLabel">Teil 1 · Einstieg</div>
+  <div class="top-actions">
+    <button class="btn-chrome" id="btnRedemittel" title="Redemittel öffnen (R)">💬 Redemittel</button>
+    <button class="btn-chrome" id="btnOverview" title="Folienübersicht (O)">☰ Übersicht</button>
+    <button class="btn-chrome" id="btnFullscreen" title="Vollbild (F)">⛶ Vollbild</button>
+  </div>
+</header>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<main id="stage"></main>
+
+<footer class="bottombar">
+  <div class="nav-group">
+    <button class="btn-chrome" id="btnPrev">← Zurück</button>
+    <span class="slide-counter" id="slideCounter">1 / 19</span>
+    <button class="btn-chrome" id="btnNext">Weiter →</button>
+  </div>
+
+</footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="drawerRedemittel" aria-label="Redemittel">
+  <div class="drawer-head">
+    <h3>💬 Redemittel für die Diskussion</h3>
+    <button class="btn-chrome" data-close>✕</button>
+  </div>
+  <div class="drawer-body" id="redemittelBody"></div>
+</aside>
+
+<aside class="drawer" id="drawerOverview" aria-label="Folienübersicht">
+  <div class="drawer-head">
+    <h3>☰ Ablauf der Unterrichtsstunde</h3>
+    <button class="btn-chrome" data-close>✕</button>
+  </div>
+  <div class="drawer-body" id="overviewBody"></div>
+</aside>
+
+<script>
+const TOPIC = {
+  name: "Online-Sucht",
+  level: "B1 / B2",
+  question: "Wann wird das Handy zur Falle?",
+  intro: "Nur kurz die Nachrichten checken – und plötzlich ist eine Stunde vorbei. Wo endet normale Nutzung, und wo beginnt eine Sucht?",
+  einTitle: "Erste Gedanken zur Online-Sucht",
+  impulseQuestion: "Welches Bild passt zu deinem digitalen Alltag?",
+  presTitle: "Online-Sucht: ein persönliches Problem oder eine Aufgabe für die Gesellschaft?"
+};
+
+const AKC={navy:"#0f1d33",n1:"#142642",n2:"#274673",gold:"#c99a3e",goldL:"#e5c378",cream:"#f7f4ed",cream2:"#e9e1cf",ink:"#182336",slate:"#5c6b84",accent:"#c0614b",teal:"#3f7f86",leaf:"#2d5a4e"};
+const AK={
+  scene(uid,mood,build,label,o={}){const H=o.h||450;
+  const g={night:["#142642","#274673"],dusk:["#1b2f55","#b7794a"],dawn:["#274673","#e0b46c"],day:["#f7f4ed","#e9e1cf"]}[mood];
+  const earth=mood==="day"?["#d8cfba","#bfb394"]:["#182336","#0b121e"];
+  return `<svg viewBox="0 0 600 ${H}" role="img" aria-label="${label}"><defs><linearGradient id="${uid}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${g[0]}"/><stop offset="100%" stop-color="${g[1]}"/></linearGradient><linearGradient id="${uid}E" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${earth[0]}"/><stop offset="100%" stop-color="${earth[1]}"/></linearGradient></defs><rect width="600" height="${H}" fill="url(#${uid}S)"/>${build(uid,mood)}</svg>`},
+  earth:(uid,y=250,amp=18)=>`<path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6} L600 450 L0 450 Z" fill="url(#${uid}E)"/><path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6}" fill="none" stroke="${AKC.gold}" stroke-width="2" opacity=".55"/>`,
+ hills:(y,color,amp=26,phase=0)=>`<path d="M0 ${y} Q${100+phase} ${y-amp} 220 ${y} T440 ${y} T600 ${y-amp/2} L600 450 L0 450 Z" fill="${color}"/>`,
+ sun:(x,y,r=24,c=AKC.goldL)=>`<circle cx="${x}" cy="${y}" r="${r*1.8}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`,
+ stars:(n=24,seed=7,maxY=200)=>{let s=seed,o="";const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)o+=`<circle cx="${(r()*580+10).toFixed(0)}" cy="${(r()*maxY).toFixed(0)}" r="${(r()*1.4+.6).toFixed(1)}" fill="#f7f4ed" opacity="${(r()*.5+.3).toFixed(2)}"/>`;return o},
+  house:(x,y,s=1,o={})=>{const w=o.wall||AKC.cream,rf=o.roof||AKC.gold,lit=o.lit!==false;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-58 -60 L0 -108 L58 -60 Z" fill="${rf}"/><rect x="-46" y="-60" width="92" height="60" fill="${w}"/><rect x="-10" y="-38" width="20" height="38" fill="${AKC.navy}"/><rect x="-36" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/><rect x="18" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/></g>`},
+  building:(x,y,w,h,o={})=>{const c=o.c||"#1c2d4a",lit=o.lit||AKC.goldL,cols=Math.max(1,Math.floor(w/18)),rows=Math.max(1,Math.floor(h/24));let s=o.seed||3,win="";const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)win+=`<rect x="${x+8+i*((w-16)/cols)}" y="${y-h+10+j*((h-14)/rows)}" width="8" height="12" rx="1.5" fill="${r()>.45?lit:"#0f1d33"}" opacity="${r()>.45?.9:.7}"/>`;
+  return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/>${win}`},
+ skyline:(y,c="#1c2d4a",seed=5)=>[[10,52,120],[66,44,170],[114,60,100],[178,40,190],[222,56,140],[282,46,110],[332,64,175],[400,40,125],[444,58,155],[506,52,105],[562,44,135]].map((b,i)=>AK.building(b[0],y,b[1],b[2],{c,seed:seed+i})).join(""),
+ tree:(x,y,s=1,c=AKC.leaf)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#3b2f2a"/><circle cx="0" cy="-48" r="24" fill="${c}"/><circle cx="-16" cy="-34" r="16" fill="${c}"/><circle cx="16" cy="-34" r="16" fill="${c}"/></g>`,
+ roots:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${AKC.gold}" fill="none" stroke-linecap="round"><path d="M0 0 C0 43 -35 73 -110 123" stroke-width="4.5"/><path d="M0 0 C0 53 0 98 0 163" stroke-width="5"/><path d="M0 0 C0 43 40 78 115 128" stroke-width="4.5"/><path d="M-38 50 C-80 56 -125 50 -175 73" stroke-width="2.5" opacity=".8"/><path d="M42 53 C85 60 130 53 180 78" stroke-width="2.5" opacity=".8"/></g>`,
+  figure(x,y,s=1,o={}){const c=o.c||AKC.cream,p=o.pose||"stand";
+  const legs=p==="sit"?`<path d="M-6 -34 L18 -34 L18 -6 M-6 -34 L-6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:p==="walk"?`<path d="M-3 -36 L-12 0 M3 -36 L14 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<path d="M-5 -36 L-6 0 M5 -36 L6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const arms={stand:`<path d="M-12 -62 L-17 -38 M12 -62 L17 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,wave:`<path d="M-12 -62 L-17 -38 M12 -62 L24 -84" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,walk:`<path d="M-12 -62 L-20 -42 M12 -62 L18 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,carry:`<path d="M-12 -62 L-17 -38 M12 -62 L18 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="14" y="-34" width="26" height="20" rx="3" fill="${AKC.accent}"/><path d="M22 -34 v-6 h10 v6" fill="none" stroke="${AKC.accent}" stroke-width="3"/>`,sit:`<path d="M-12 -62 L-17 -42 M12 -62 L22 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`}[p];
+  return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}">${legs}<rect x="-13" y="-72" width="26" height="40" rx="12"/>${arms}<circle cx="0" cy="-84" r="11"/></g>`},
+ table:(x,y,w=140,c="#6b4a2f")=>`<rect x="${x-w/2}" y="${y-8}" width="${w}" height="9" rx="3" fill="${c}"/><rect x="${x-w/2+10}" y="${y}" width="7" height="${46}" fill="${c}"/><rect x="${x+w/2-17}" y="${y}" width="7" height="46" fill="${c}"/>`,
+ bowl:(x,y,s=1,steam=true)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 -14 Q0 24 22 -14 Z" fill="${AKC.cream}"/>${steam?`<path d="M-8 -22 Q-14 -34 -8 -44 M2 -22 Q-4 -36 2 -48 M12 -22 Q6 -32 12 -40" fill="none" stroke="${AKC.goldL}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`:""}</g>`,
+ lamp:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-40" r="46" fill="${AKC.goldL}" opacity=".16"/><rect x="-2" y="-34" width="4" height="34" fill="#3b2f2a"/><path d="M-16 -34 L-8 -56 L8 -56 L16 -34 Z" fill="${AKC.goldL}"/></g>`,
+ window:(x,y,w,h,o={})=>`<clipPath id="${o.clip||"wclip"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${o.view||"#274673"}"/><g clip-path="url(#${o.clip||"wclip"})">${o.inner||""}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="${o.frame||AKC.cream}" stroke-width="6"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${o.frame||AKC.cream}" stroke-width="4"/>`,
+ bridge:(x,y,w=360,c=AKC.gold)=>`<path d="M${x} ${y} Q${x+w/2} ${y-70} ${x+w} ${y}" fill="none" stroke="${c}" stroke-width="7"/><rect x="${x}" y="${y}" width="${w}" height="8" fill="${c}"/><g stroke="${c}" stroke-width="2.5" opacity=".7">${Array.from({length:9},(_,i)=>{const px=x+w*(i+1)/10,py=y-4*Math.sin(Math.PI*(i+1)/10)*17;return `<path d="M${px} ${y} V${(y-Math.sin(Math.PI*(i+1)/10)*52).toFixed(0)}"/>`}).join("")}</g>`,
+ suitcase:(x,y,s=1,c=AKC.accent)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-30" width="44" height="30" rx="5" fill="${c}"/><path d="M-8 -30 v-8 h16 v8" fill="none" stroke="${c}" stroke-width="4"/><rect x="-22" y="-16" width="44" height="3" fill="#0f1d33" opacity=".25"/></g>`,
+ road:(uid,y=450,w=170)=>`<path d="M${300-w/2} ${y} L${300-12} 250 L${300+12} 250 L${300+w/2} ${y} Z" fill="#2c3d5c"/><path d="M300 ${y} L300 250" stroke="${AKC.goldL}" stroke-width="3" stroke-dasharray="16 14" opacity=".7"/>`,
+ books:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="-12" width="50" height="12" rx="2" fill="${AKC.accent}"/><rect x="4" y="-24" width="44" height="12" rx="2" fill="${AKC.teal}"/><rect x="2" y="-36" width="48" height="12" rx="2" fill="${AKC.goldL}"/></g>`,
+ plant:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 0 L-10 -22 H10 L14 0 Z" fill="${AKC.accent}"/><path d="M0 -22 C-18 -34 -20 -54 -6 -62 M0 -22 C0 -40 6 -56 4 -70 M0 -22 C16 -34 22 -50 14 -62" fill="none" stroke="${AKC.leaf}" stroke-width="5" stroke-linecap="round"/></g>`
+};
+
+const ART_KIT_EXAMPLES={
+ stadtBruecke:AK.scene("dA","night",(u)=>AK.stars(28,4,150)+AK.sun(470,80,20,"#e8e2cf")+AK.skyline(300,"#1c2d4a",5)+AK.earth(u,300,10)+AK.bridge(60,335,480)+AK.figure(250,332,.8,{c:AKC.cream})+AK.figure(285,332,.7,{c:AKC.goldL,pose:"wave"}),"Zwei Menschen stehen nachts auf einer Brücke vor einer beleuchteten Stadt"),
+ abendEssen:AK.scene("dB","dusk",(u)=>AK.window(190,40,220,150,{clip:"dBw",view:"#1b2f55",inner:AK.sun(350,90,12,"#e8e2cf")+AK.building(200,190,40,70,{seed:2})+AK.building(244,190,50,110,{seed:5})+AK.building(298,190,44,80,{seed:8})+AK.building(346,190,56,100,{seed:11})})+AK.earth(u,300,8)+AK.table(300,320,220)+AK.bowl(250,318,1.1)+AK.bowl(350,318,1.1)+AK.lamp(300,312,1)+AK.figure(165,372,.95,{c:AKC.cream})+AK.figure(435,372,.95,{c:AKC.goldL}),"Zwei Menschen stehen am Abend an einem Tisch mit Lampe und dampfenden Schalen vor einem Fenster mit Stadtblick"),
+ derWeg:AK.scene("dC","dawn",(u)=>AK.sun(300,200,34)+AK.hills(260,"#2d4a6b",30,40)+AK.hills(300,"#1d3350",24,0)+AK.earth(u,330,8)+AK.road(u,450,230)+AK.house(300,252,.55)+AK.tree(110,330,1.1)+AK.tree(500,325,1.3)+AK.figure(300,420,1.1,{c:AKC.cream,pose:"carry"}),"Eine Person mit Koffer geht bei Sonnenaufgang auf einem Weg zu einem kleinen Haus"),
+ tag:AK.scene("dD","day",(u)=>AK.sun(470,90,26,AKC.gold)+AK.hills(300,"#cfc4aa",22,30)+AK.earth(u,330,8)+AK.house(150,332,1.1,{wall:AKC.cream2,roof:AKC.accent,lit:false})+AK.tree(300,336,1.2)+AK.plant(430,400,1.6)+AK.books(470,400,1.4)+AK.figure(360,420,1.2,{c:AKC.navy,pose:"wave"}),"Eine Person winkt an einem hellen Tag vor Haus, Baum, Pflanze und Büchern")
+};
+
+const SCR="#8fc1ff";
+Object.assign(AK,{
+  phone:(x,y,s=1,o={})=>{const sc=o.off?"#2a3a55":(o.screen||SCR);return `<g transform="translate(${x},${y}) scale(${s}) rotate(${o.rot||0})">${o.glow!==false&&!o.off?`<circle r="34" fill="${sc}" opacity=".2"/>`:""}<rect x="-11" y="-19" width="22" height="38" rx="4" fill="${AKC.navy}" stroke="${AKC.cream}" stroke-width="1.5"/><rect x="-8" y="-15" width="16" height="28" rx="2" fill="${sc}"/></g>`},
+  phoneUser(x,y,s=1,o={}){const c=o.c||AKC.cream,sc=o.screen||SCR,sit=o.pose==="sit";
+  const legs=sit?`<path d="M-6 -34 L18 -34 L18 -6 M-6 -34 L-6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:`<path d="M-5 -36 L-6 0 M5 -36 L6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  return `<g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})">${legs}<rect x="-13" y="-72" width="26" height="40" rx="12" fill="${c}"/><circle cx="10" cy="-66" r="24" fill="${sc}" opacity=".22"/><path d="M-12 -62 L-4 -48 L7 -58 M12 -62 L17 -50 L12 -58" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(11,-62) rotate(-18)"><rect x="-6" y="-10" width="12" height="20" rx="2.5" fill="${AKC.navy}"/><rect x="-4" y="-8" width="8" height="15" rx="1" fill="${sc}"/></g><circle cx="3" cy="-83" r="11" fill="${c}"/></g>`},
+  gamer(x,y,s=1,o={}){const c=o.c||AKC.cream;return `<g transform="translate(${x},${y}) scale(${o.flip?-s:s},${s})"><path d="M-6 -34 L18 -34 L18 -6 M-6 -34 L-6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="-13" y="-72" width="26" height="40" rx="12" fill="${c}"/><path d="M-10 -62 L4 -46 L18 -48 M12 -62 L22 -50" stroke="${c}" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="12" y="-56" width="22" height="12" rx="6" fill="${AKC.accent}"/><circle cx="4" cy="-84" r="11" fill="${c}"/></g>`},
+  chair:(x,y,h=40,c="#3b4e6e")=>`<rect x="${x-24}" y="${y-h}" width="48" height="9" rx="3" fill="${c}"/><rect x="${x-3}" y="${y-h+9}" width="6" height="${h-14}" fill="${c}"/><rect x="${x-18}" y="${y-6}" width="36" height="6" rx="3" fill="${c}"/>`,
+  monitor:(x,y,s=1,sc=SCR)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-56" r="78" fill="${sc}" opacity=".14"/><rect x="-46" y="-90" width="92" height="62" rx="5" fill="${AKC.navy}" stroke="${AKC.cream}" stroke-width="1.5"/><rect x="-40" y="-84" width="80" height="50" rx="2" fill="${sc}"/><rect x="-5" y="-28" width="10" height="20" fill="${AKC.navy}"/><rect x="-22" y="-9" width="44" height="9" rx="3" fill="${AKC.navy}"/></g>`,
+  clock:(x,y,r=22)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${AKC.cream}" stroke="${AKC.gold}" stroke-width="4"/><path d="M${x} ${y} V${y-r*.6} M${x} ${y} L${x+r*.45} ${y+r*.2}" stroke="${AKC.navy}" stroke-width="3.5" stroke-linecap="round"/><circle cx="${x}" cy="${y}" r="3" fill="${AKC.navy}"/>`,
+  heart:(x,y,s=1,c=AKC.accent)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="16" fill="${c}"/><path d="M0 8 C-11 0 -11 -9 -5 -9 C-2 -9 0 -7 0 -4 C0 -7 2 -9 5 -9 C11 -9 11 0 0 8 Z" fill="${AKC.cream}"/></g>`,
+  chat:(x,y,s=1,c=AKC.cream,flip=false)=>`<g transform="translate(${x},${y}) scale(${flip?-s:s},${s})"><path d="M-24 -16 H24 Q30 -16 30 -10 V8 Q30 14 24 14 H-6 L-16 24 L-14 14 H-24 Q-30 14 -30 8 V-10 Q-30 -16 -24 -16 Z" fill="${c}"/><circle cx="-12" cy="-1" r="3.5" fill="${AKC.navy}"/><circle cx="0" cy="-1" r="3.5" fill="${AKC.navy}"/><circle cx="12" cy="-1" r="3.5" fill="${AKC.navy}"/></g>`,
+  bed:(x,y,w=240,c="#3b4e6e")=>`<rect x="${x-w/2}" y="${y-100}" width="16" height="100" rx="4" fill="${c}"/><rect x="${x-w/2}" y="${y-40}" width="${w}" height="28" rx="6" fill="${AKC.cream2}"/><rect x="${x-w/2}" y="${y-14}" width="${w}" height="10" fill="${c}"/><rect x="${x-w/2+20}" y="${y-56}" width="54" height="18" rx="8" fill="${AKC.cream}"/><rect x="${x+w/2-12}" y="${y-14}" width="10" height="14" fill="${c}"/>`
+});
+
+const ART = {
+ hero: AK.scene("aH","night",(u)=>AK.stars(30,3,200)+AK.sun(490,80,20,"#e8e2cf")+AK.skyline(300,"#1c2d4a",4)+AK.earth(u,320,10)
+   +AK.heart(170,160,1.3)+AK.chat(430,150,1.2)+AK.heart(450,240,1)+AK.chat(150,250,1,AKC.goldL,true)+AK.heart(520,320,.8,AKC.teal)
+   +AK.phoneUser(300,420,1.7),"Eine Person steht nachts vor einer Stadt und schaut auf ein leuchtendes Handy, um sie herum schweben Herzen und Sprechblasen"),
+ scroll: AK.scene("aS","night",(u)=>AK.window(50,36,170,120,{clip:"aSw",view:"#101d35",inner:AK.stars(14,9,160)+AK.sun(160,80,14,"#e8e2cf")})
+   +AK.clock(470,80,28)+AK.earth(u,330,4)+AK.bed(320,345,300)+AK.phoneUser(320,339,1.25,{pose:"sit"}),"Eine Person sitzt nachts auf dem Bett und schaut auf ihr Handy, an der Wand hängt eine Uhr",{h:375}),
+ gaming: AK.scene("aG","night",(u)=>AK.window(420,30,140,105,{clip:"aGw",view:"#274673",inner:AK.hills(140,"#1d3350",14,10)+AK.sun(490,128,20,"#e0b46c")})
+   +AK.earth(u,330,4)+AK.table(380,262,190,"#3b2f2a")+AK.monitor(380,254,1)+AK.chair(230,330,58)+AK.gamer(226,306,1.15),"Eine Person sitzt mit einem Controller vor einem leuchtenden Bildschirm, draußen geht die Sonne auf",{h:375}),
+ table: AK.scene("aT","dusk",(u)=>AK.window(220,30,160,110,{clip:"aTw",view:"#1b2f55",inner:AK.building(226,140,40,70,{seed:2})+AK.building(270,140,46,95,{seed:5})+AK.building(320,140,54,60,{seed:8})})+AK.earth(u,330,4)
+   +AK.phoneUser(165,340,1.05,{c:AKC.cream})+AK.phoneUser(300,340,1.05,{c:AKC.goldL,flip:true})+AK.phoneUser(435,340,1.05,{c:"#b7cef0",flip:true})
+   +AK.table(300,300,360)+AK.bowl(220,298,1)+AK.bowl(380,298,1),"Drei Menschen stehen an einem gedeckten Tisch, jeder schaut auf sein eigenes Handy",{h:375}),
+ detox: AK.scene("aD","day",(u)=>AK.sun(480,70,26,AKC.gold)+AK.hills(250,"#cfc4aa",22,30)+AK.earth(u,290,8)+AK.tree(90,300,1.3)+AK.tree(530,295,1.1)
+   +AK.figure(255,330,1.15,{c:AKC.navy,pose:"walk"})+AK.figure(330,330,1.1,{c:AKC.accent,pose:"wave"})+AK.phone(440,340,1.1,{off:true,rot:-70}),"Zwei Menschen gehen an einem sonnigen Tag durch die Natur, ein ausgeschaltetes Handy liegt im Gras",{h:375}),
+ morning: AK.scene("aM","dawn",(u)=>AK.window(360,40,180,140,{clip:"aMw",view:"#274673",inner:AK.hills(180,"#1d3350",16,20)+AK.sun(450,170,26,"#e0b46c")})
+   +AK.clock(110,90,30)+AK.earth(u,360,4)+AK.bed(270,400,320)+AK.phoneUser(270,394,1.4,{pose:"sit"})
+   +AK.chat(170,200,1.1)+AK.heart(380,240,1.1)+AK.chat(440,300,.9,AKC.goldL,true),"Eine Person sitzt am Morgen auf dem Bett und schaut sofort auf ihr Handy, Nachrichten und Herzen erscheinen"),
+ society: AK.scene("aY","night",(u)=>AK.stars(24,6,140)+[[10,52,120],[66,44,170],[114,60,100],[178,40,190],[222,56,140],[282,46,110],[332,64,175],[400,40,125],[444,58,155],[506,52,105],[562,44,135]].map((b,i)=>AK.building(b[0],300,b[1],b[2],{c:"#1c2d4a",lit:SCR,seed:i+2})).join("")
+   +AK.earth(u,320,8)+AK.bridge(40,392,520)
+   +AK.phoneUser(150,390,.85)+AK.phoneUser(250,390,.85,{c:AKC.goldL,flip:true})+AK.phoneUser(355,390,.85,{c:"#b7cef0"})+AK.phoneUser(455,390,.85,{flip:true}),"Vier Menschen stehen nachts verteilt auf einer Brücke vor einer Stadt mit blau leuchtenden Fenstern, jeder schaut auf sein Handy")
+};
+
+const EIN_QUESTIONS = [
+  "Wann ist man „zu viel“ online – und wer entscheidet das?",
+  "Ist das Smartphone für dich eher ein Werkzeug oder eher ein Spielzeug?",
+  "Kann man von etwas süchtig werden, das man jeden Tag für die Arbeit braucht?",
+  "Warum fällt es vielen so schwer, das Handy einfach wegzulegen?",
+  "Ist Online-Sucht eine echte Krankheit oder nur eine schlechte Gewohnheit?"
+];
+
+const IMPULSES = [
+  { art: ART.scroll, title: "Endloses Scrollen", hint: "Ein Video nach dem anderen – bis spät in die Nacht" },
+  { art: ART.gaming, title: "Nur noch eine Runde", hint: "Online spielen, bis draußen die Sonne aufgeht" },
+  { art: ART.table, title: "Handy am Esstisch", hint: "Alle sitzen zusammen und schauen auf ihre Bildschirme" },
+  { art: ART.detox, title: "Digitale Auszeit", hint: "Ein Wochenende ohne Handy, ganz offline" }
+];
+
+const WORTSCHATZ_CATS = [
+  { name: "Mediennutzung im Alltag", words: ["die Bildschirmzeit", "die Mediennutzung", "die Benachrichtigung", "scrollen", "ständig erreichbar sein"] },
+  { name: "Sucht & Abhängigkeit", words: ["die Sucht", "süchtig sein nach", "die Abhängigkeit", "der Kontrollverlust", "die Verhaltenssucht", "das Belohnungssystem"] },
+  { name: "Soziale Medien & Gaming", words: ["die sozialen Medien", "das Onlinespiel", "die Angst, etwas zu verpassen", "sich vergleichen mit", "der Algorithmus"] },
+  { name: "Folgen & Risiken", words: ["vernachlässigen", "die Konzentrationsschwäche", "die Vereinsamung", "gereizt", "die Folgen"] },
+  { name: "Lösungen & Selbstkontrolle", words: ["die Selbstkontrolle", "die Auszeit", "sich Grenzen setzen", "Hilfe in Anspruch nehmen", "bewusst"] }
+];
+
+const REDEMITTEL = [
+  ["Meinung äußern", [
+    "Meiner Meinung nach …",
+    "Ich bin der Ansicht, dass …",
+    "Ich persönlich finde, dass …",
+    "Aus meiner Erfahrung …"
+  ]],
+  ["Zustimmen", [
+    "Da stimme ich dir vollkommen zu.",
+    "Das sehe ich genauso.",
+    "Das ist ein überzeugendes Argument."
+  ]],
+  ["Widersprechen", [
+    "Da bin ich anderer Meinung.",
+    "Ich sehe das etwas anders.",
+    "Das überzeugt mich nicht ganz."
+  ]],
+  ["Argumentieren", [
+    "Ein wichtiger Grund dafür ist, dass …",
+    "Das lässt sich dadurch erklären, dass …",
+    "Ein gutes Beispiel dafür ist …"
+  ]],
+  ["Differenzieren", [
+    "Das hängt davon ab, ob …",
+    "Einerseits …, andererseits …",
+    "Man darf nicht vergessen, dass …",
+    "Das gilt nur, wenn …"
+  ]],
+  ["Nachfragen & Reagieren", [
+    "Wie meinst du das genau?",
+    "Kannst du das näher erklären?",
+    "Hast du dafür ein Beispiel?",
+    "Habe ich dich richtig verstanden? Du meinst, dass …"
+  ]],
+  ["Zusammenfassen", [
+    "Zusammenfassend lässt sich sagen, dass …",
+    "Alles in allem …",
+    "Das Wichtigste für mich ist, dass …"
+  ]],
+  ["Zahlen & Fakten nennen", [
+    "Laut einer Studie …",
+    "Ich habe gelesen, dass …",
+    "Nach Angaben von Fachleuten …",
+    "Es wird geschätzt, dass …"
+  ]]
+];
+
+const Q_PERSONAL = [
+  "Wie sehen dein erster und dein letzter Moment am Tag aus? Welche Rolle spielt das Handy dabei?",
+  "Welche App könntest du sofort löschen – und welche auf keinen Fall? Begründe deine Wahl.",
+  "Erinnere dich an einen Tag ganz ohne Internet. Wie hast du dich gefühlt: erleichtert, nervös oder gelangweilt?",
+  "Hast du schon einmal versucht, deine Bildschirmzeit zu reduzieren? Was hat funktioniert, was nicht?",
+  "In welchen Situationen greifst du automatisch zum Handy, ohne es wirklich zu wollen?",
+  "Wie hat sich dein Umgang mit dem Smartphone in den letzten fünf Jahren verändert?",
+  "Hast du dich schon einmal über die Handynutzung einer anderen Person geärgert? Was genau hat dich gestört?",
+  "Was machst du heute weniger als früher, weil du mehr Zeit online verbringst?",
+  "Wie fühlst du dich, wenn du eine Nachricht schreibst und lange keine Antwort bekommst?"
+];
+
+const Q_SOCIETY = [
+  "Ab wann ist man wirklich onlinesüchtig: ab einer bestimmten Stundenzahl oder erst, wenn das Leben darunter leidet?",
+  "Tragen Tech-Firmen eine Mitverantwortung, wenn ihre Apps bewusst so gebaut sind, dass man nicht aufhören kann?",
+  "Sollte der Staat Altersgrenzen oder Zeitlimits für soziale Medien gesetzlich festlegen? Wo endet Schutz, wo beginnt Bevormundung?",
+  "Ist es richtig, dass die WHO Computerspielsucht als Krankheit anerkannt hat? Oder werden dadurch Gamer zu Unrecht als krank bezeichnet?",
+  "Wer ist verantwortlich, wenn Jugendliche zu viel online sind: die Eltern, die Schule oder die Jugendlichen selbst?",
+  "Wie kann es sein, dass soziale Medien einsam machen, obwohl sie uns mit so vielen Menschen verbinden?",
+  "Kann man eine Online-Sucht mit einer App oder einer Online-Therapie behandeln? Ist das widersprüchlich oder gerade sinnvoll?",
+  "Ist es fair, Online-Sucht mit Alkohol- oder Glücksspielsucht zu vergleichen? Was ist ähnlich, was ist anders?",
+  "Erwarten Arbeitgeber heute zu viel, wenn sie verlangen, dass man auch abends erreichbar ist?",
+  "Wie wird unser Verhältnis zu digitalen Medien in zehn Jahren aussehen – und was sollten wir schon heute ändern?"
+];
+
+const THESES = [
+  { text: "Wer täglich mehr als vier Stunden online ist, hat ein Problem.",
+    task: "Sammelt zu zweit Situationen, in denen vier Stunden normal sind, und Situationen, in denen sie bedenklich sind.",
+    follow: "Ist die Zeit wirklich das wichtigste Kriterium?" },
+  { text: "Soziale Medien machen mehr kaputt, als sie verbinden.",
+    task: "Notiert drei Vorteile und drei Nachteile. Welche Seite wiegt schwerer?",
+    follow: "Wie würde dein Leben ganz ohne soziale Medien aussehen?" },
+  { text: "Eltern sollten die Handys ihrer Kinder kontrollieren dürfen.",
+    task: "Legt ein Alter fest, ab dem Kinder selbst entscheiden dürfen, und begründet es.",
+    follow: "Wo hört Fürsorge auf und wo beginnt Überwachung?" },
+  { text: "Online-Sucht ist keine Krankheit, sondern fehlende Disziplin.",
+    task: "Überlegt: Was unterscheidet eine schlechte Gewohnheit von einer Sucht?",
+    follow: "Wie würde sich eine betroffene Person bei dieser Aussage fühlen?" },
+  { text: "Apps sind absichtlich so gebaut, dass wir nicht mehr aufhören können.",
+    task: "Nennt Funktionen von Apps (z. B. Likes, automatisches Abspielen, Punkte), die uns länger festhalten.",
+    follow: "Sollten solche Funktionen verboten werden?" },
+  { text: "Gaming ist ein Hobby wie Fußball oder Lesen.",
+    task: "Vergleicht Gaming mit einem anderen Hobby: Was ist gleich, was ist anders?",
+    follow: "Warum bewerten viele Menschen Gaming negativer als andere Hobbys?" },
+  { text: "Ein Handyverbot in der Schule ist die beste Lösung.",
+    task: "Spielt kurz eine Lehrerkonferenz: Eine Person ist dafür, eine dagegen, eine sucht einen Kompromiss.",
+    follow: "Was lernen Kinder durch ein Verbot – und was nicht?" },
+  { text: "Wer ständig erreichbar ist, ist nie wirklich frei.",
+    task: "Beschreibt gemeinsam einen idealen Tag mit einer gesunden Handynutzung.",
+    follow: "Kann man im Beruf heute überhaupt noch auf ständige Erreichbarkeit verzichten?" }
+];
+
+const DILEMMAS = [
+  {
+    title: "Dilemma 1 · Der Bruder im Zimmer",
+    scenario: "Dein jüngerer Bruder (19) spielt jede Nacht bis vier Uhr morgens online. Er schläft bis mittags und war seit Wochen nicht mehr an der Uni. Er sagt: „Das ist mein Leben, nicht deins.“",
+    options: [
+      "Ich spreche mit unseren Eltern.",
+      "Ich spreche zuerst allein und ruhig mit ihm.",
+      "Ich halte mich raus. Er ist erwachsen."
+    ],
+    challenge: "Dein Bruder sagt: „Du hängst doch auch den ganzen Tag am Handy!“ Antworte ihm."
+  },
+  {
+    title: "Dilemma 2 · Das Smartphone für die Tochter",
+    scenario: "Eure Tochter (10) ist die Einzige in ihrer Klasse ohne Smartphone. Sie ist traurig, weil sie bei den Gruppenchats nicht mitmachen kann und sich ausgeschlossen fühlt.",
+    options: [
+      "Wir kaufen ihr ein Smartphone mit klaren Regeln.",
+      "Wir warten noch zwei Jahre.",
+      "Sie bekommt ein einfaches Handy ohne Internet."
+    ],
+    challenge: "Andere Eltern sagen: „Ihr seid altmodisch. Heute braucht jedes Kind ein Smartphone.“ Reagiere darauf."
+  },
+  {
+    title: "Dilemma 3 · Erreichbar nach Feierabend",
+    scenario: "Dein Chef schreibt dir oft abends und am Wochenende. Er erwartet keine sofortige Antwort, aber Kollegen, die schnell antworten, werden öfter gelobt. Du bist gestresst und schläfst schlecht.",
+    options: [
+      "Ich antworte weiter, weil es gut für meine Karriere ist.",
+      "Ich schalte das Diensthandy nach 19 Uhr aus.",
+      "Ich spreche das Thema offen im Team an."
+    ],
+    challenge: "Ein Kollege sagt: „Wer Karriere machen will, muss immer erreichbar sein.“ Widersprich ihm höflich."
+  },
+  {
+    title: "Dilemma 4 · Die Detox-Woche",
+    scenario: "Deine Freundesgruppe plant eine Woche Urlaub ganz ohne Handys. Du arbeitest selbstständig, und ein wichtiger Kunde könnte dich in dieser Woche brauchen.",
+    options: [
+      "Ich mache mit und informiere den Kunden vorher.",
+      "Ich nehme das Handy mit, schaue aber nur einmal am Tag darauf.",
+      "Ich fahre nicht mit."
+    ],
+    challenge: "Deine beste Freundin sagt: „Wenn du das Handy mitnimmst, ist die ganze Idee kaputt.“ Verteidige deine Entscheidung."
+  }
+];
+
+const ROLEPLAYS = [
+  {
+    title: "Rollenspiel 1 · Das Familiengespräch",
+    situation: "Ein Sohn (16) spielt jeden Tag etwa sechs Stunden online. Seine Noten werden schlechter. Die Eltern wollen mit ihm sprechen.",
+    roleA: ["Rolle A · Mutter / Vater", "Du hast Angst um die Zukunft deines Kindes und willst feste Regeln einführen."],
+    roleB: ["Rolle B · Sohn / Tochter", "Gaming ist für dich Entspannung und der wichtigste Kontakt zu deinen Freunden. Du fühlst dich nicht verstanden."],
+    goal: "Einigt euch auf eine Vereinbarung mit mindestens zwei konkreten Regeln, die beide akzeptieren."
+  },
+  {
+    title: "Rollenspiel 2 · Die Talkshow",
+    situation: "In einer Fernsehdiskussion geht es um die Frage: Sollen soziale Medien erst ab 16 Jahren erlaubt sein? Eine dritte Person moderiert.",
+    roleA: ["Rolle A · Psychologin / Psychologe", "Du siehst in deiner Praxis immer mehr Jugendliche mit Problemen durch soziale Medien."],
+    roleB: ["Rolle B · Influencerin / Influencer (22)", "Soziale Medien sind dein Beruf. Du findest, man sollte Jugendliche aufklären, statt etwas zu verbieten."],
+    goal: "Die Moderation stellt Fragen, fasst beide Positionen zusammen und formuliert am Ende einen Kompromissvorschlag."
+  },
+  {
+    title: "Rollenspiel 3 · In der Arztpraxis",
+    situation: "Eine Person kommt zur Hausärztin, weil sie schlecht schläft und sich nicht konzentrieren kann. Jeden Abend verbringt sie mehrere Stunden in sozialen Medien.",
+    roleA: ["Rolle A · Patientin / Patient", "Du glaubst nicht, dass das Handy das Problem ist. Du möchtest nur einen schnellen Tipp gegen deine Schlafprobleme."],
+    roleB: ["Rolle B · Ärztin / Arzt", "Du vermutest einen Zusammenhang mit der Handynutzung und sprichst das vorsichtig an."],
+    goal: "Die Ärztin / Der Arzt überzeugt die Person, eine Woche lang ein kleines Experiment zu machen."
+  }
+];
+
+const CHALLENGES = [
+  { title: "Ohne die Wörter", task: "Erkläre, was Online-Sucht ist, ohne die Wörter „Internet“, „Handy“ und „süchtig“ zu benutzen.", sec: 60 },
+  { title: "Die Gegenposition", task: "Ziehe eine These und verteidige sie überzeugend – auch wenn du persönlich anderer Meinung bist.", sec: 90, needsThesis: true },
+  { title: "Drei Tipps", task: "Nenne spontan drei konkrete Tipps, wie man weniger Zeit am Handy verbringen kann.", sec: 45 },
+  { title: "Überzeuge mich!", task: "Überzeuge deine Gesprächspartnerin / deinen Gesprächspartner, eine Woche lang auf eine bestimmte App zu verzichten.", sec: 120 },
+  { title: "Aktiv zuhören", task: "Fasse die Meinung deiner Partnerin / deines Partners kurz zusammen. Danach sagt sie / er, ob alles stimmt.", sec: 30 }
+];
+
+const PRES_STEPS = [
+  { num: "Schritt 1 · 20 Sek.", title: "Einleitung", desc: "Thema vorstellen & Interesse wecken (Zahl oder Frage).", starter: "„Wie oft habt ihr heute schon auf euer Handy geschaut?“" },
+  { num: "Schritt 2 · 40 Sek.", title: "Persönlich", desc: "Wie nutzt du digitale Medien? Ein konkretes Beispiel.", starter: "„Bei mir persönlich sieht das so aus: …“" },
+  { num: "Schritt 3 · 40 Sek.", title: "Gesellschaft", desc: "Familie, Schule, Tech-Firmen, Staat – mit einem Fakt.", starter: "„Laut einer Studie …“" },
+  { num: "Schritt 4 · 40 Sek.", title: "Argumente", desc: "Eigene Position + 2 Gründe + Gegenargument.", starter: "„Ein wichtiger Grund dafür ist, dass …“" },
+  { num: "Schritt 5 · 20 Sek.", title: "Fazit", desc: "Kernaussage in 1–2 Sätzen + Vorschlag oder Appell.", starter: "„Zusammenfassend lässt sich sagen, dass …“" }
+];
+
+const REFLECTION_Q = [
+  "Hat sich deine Meinung über Online-Sucht heute verändert? Wodurch?",
+  "Welche Gewohnheit möchtest du in der nächsten Woche ändern – und wie?",
+  "Welche Frage war für dich am schwierigsten zu beantworten – und warum?",
+  "Welche drei neuen Wörter oder Redemittel nimmst du aus dieser Stunde mit?"
+];
+
+const SLIDES = [];
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Titelfolie: ${TOPIC.question}`,
+  dark: true,
+  html: `
+    <div class="split-layout">
+      <div>
+        <span class="kicker">Interaktive Diskussionsstunde · ${TOPIC.level}</span>
+        <h1 class="hero-title">${TOPIC.name.toUpperCase()}</h1>
+        <div class="gold-rule"></div>
+        <p class="big-question">${TOPIC.question}</p>
+        <p class="sub-prompt">${TOPIC.intro}</p>
+        <div style="margin-top:1.6rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="go(1)">Diskussion starten →</button>
+          <button class="btn-secondary" onclick="openDrawer('redemittel')">💬 Redemittel</button>
+        </div>
+      </div>
+      <div class="art-frame">${ART.hero}</div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Einstieg: ${EIN_QUESTIONS.length} Fragen zum Nachdenken`,
+  html: `
+    <div style="max-width:980px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 1 · Einstieg</span>
+      <h2 class="slide-title">${TOPIC.einTitle}</h2>
+      <p class="sub-prompt">Klicke auf eine Karte, um die Frage aufzudecken, und tauscht euch kurz zu zweit aus.</p>
+      <div class="reveal-list" id="einRevealList">
+        ${EIN_QUESTIONS.map((q, i) => `
+          <button class="reveal-item" data-rev="${i}">
+            <span class="num">${i + 1}</span>
+            <span class="q-text">${q}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn-secondary" id="btnRevealAll">Alle Fragen aufdecken</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Bildimpuls: ${TOPIC.impulseQuestion}`,
+  html: `
+    <div style="max-width:1200px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 1 · Visuelle Reflexion</span>
+      <h2 class="slide-title">${TOPIC.impulseQuestion}</h2>
+      <div class="impulse-grid" id="impulseGrid">
+        ${IMPULSES.map((imp, i) => `
+          <button class="impulse-card" data-imp="${i}">
+            <div class="thumb">${imp.art}</div>
+            <div class="meta">
+              <h3>${imp.title}</h3>
+              <p>${imp.hint}</p>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+      <div class="impulse-prompt-bar">
+        <div>
+          <strong id="impChosenTitle" style="color:var(--gold-light);">Wähle ein Bild aus.</strong>
+          <div style="font-size:0.88rem; margin-top:0.2rem;">Erkläre deiner Partnerin / deinem Partner: Warum passt dieses Bild zu dir? Wann erlebst du diese Situation?</div>
+        </div>
+        <span style="font-style:italic; font-size:0.85rem; color:var(--gold-light); white-space:nowrap;">„Das passiert mir vor allem, wenn …“</span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Wortfeld",
+  title: "Wortfeld-Impuls: Begriffe verbinden",
+  html: `
+    <div style="max-width:1120px; margin:0 auto; width:100%;">
+      <span class="kicker">Sprachimpuls</span>
+      <h2 class="slide-title">Welche Wörter gehören zu deiner Geschichte?</h2>
+      <p class="sub-prompt">Wähle <strong>zwei Begriffe</strong> aus und erzähle in 3–4 Sätzen eine persönliche Verbindung.</p>
+      <div class="word-tabs" id="wordTabs"></div>
+      <div class="word-cloud" id="wordCloud"></div>
+      <div style="margin-top:1.3rem; font-size:0.88rem; color:var(--slate); font-weight:600;" id="pickedWordsInfo">
+        Noch keine Begriffe ausgewählt – klicke auf zwei Karten.
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 2 · Persönliche Perspektiven",
+  title: `Persönliche Perspektiven (${Q_PERSONAL.length} Fragen)`,
+  html: `
+    <div class="split-layout">
+      <div class="question-stage">
+        <span class="kicker">Teil 2 · Persönliche Perspektiven</span>
+        <div class="q-pills" id="persPills"></div>
+        <div class="spotlight-box">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate); margin-bottom:0.4rem;" id="persCounter">Frage 1 von ${Q_PERSONAL.length}</div>
+          <p class="big-question" id="persQuestion"></p>
+        </div>
+        <div class="spotlight-controls">
+          <button class="btn-secondary" id="persPrev">← Vorherige</button>
+          <button class="btn-primary" id="persNext">Nächste Frage →</button>
+          <button class="btn-secondary" id="persRand">🎲 Zufallsfrage</button>
+        </div>
+      </div>
+      <div class="art-frame">${ART.morning}</div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 3 · Gesellschaft & Verantwortung",
+  title: `Gesellschaft und Verantwortung (${Q_SOCIETY.length} Fragen)`,
+  dark: true,
+  html: `
+    <div class="split-layout reverse">
+      <div class="art-frame">${ART.society}</div>
+      <div class="question-stage">
+        <span class="kicker">Teil 3 · Gesellschaft und Verantwortung</span>
+        <div class="q-pills" id="socPills"></div>
+        <div class="spotlight-box">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--gold-light); margin-bottom:0.4rem;" id="socCounter">Frage 1 von ${Q_SOCIETY.length}</div>
+          <p class="big-question" id="socQuestion"></p>
+        </div>
+        <div class="spotlight-controls">
+          <button class="btn-secondary" id="socPrev">← Vorherige</button>
+          <button class="btn-primary" id="socNext">Nächste Frage →</button>
+          <button class="btn-secondary" id="socRand">🎲 Zufallsfrage</button>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+THESES.forEach((th, idx) => {
+  SLIDES.push({
+    part: "Teil 4 · Kontroverse Thesen",
+    title: `These ${idx + 1}: ${th.text.slice(0, 34)}…`,
+    dark: true,
+    html: `
+      <div class="thesis-stage" data-thesis="${idx}">
+        <span class="kicker">Teil 4 · Kontroverse These ${idx + 1} / ${THESES.length}</span>
+        <h2 class="thesis-quote">${th.text}</h2>
+
+        <div class="vote-panel">
+          <button class="vote-btn yes" data-v="0">✓ Zustimmung (<span class="vc0">0</span>)</button>
+          <button class="vote-btn mid" data-v="1">≈ Teilweise Zustimmung (<span class="vc1">0</span>)</button>
+          <button class="vote-btn no"  data-v="2">✕ Ablehnung (<span class="vc2">0</span>)</button>
+        </div>
+
+        <div class="vote-bar-wrap">
+          <div class="vote-bar">
+            <span class="vb0" style="width:0%; background:#4eb889;"></span>
+            <span class="vb1" style="width:0%; background:#c99a3e;"></span>
+            <span class="vb2" style="width:0%; background:#e06c6c;"></span>
+          </div>
+          <div class="vote-stats">
+            <span class="vstat">Stimmt ab und begründet eure Position!</span>
+            <button class="btn-chrome" data-vreset style="padding:0.15rem 0.5rem; font-size:0.72rem;">↺ Reset</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.9rem;">
+          <button class="btn-secondary" data-treveal>💡 Diskussionsimpuls & Nachfrage zeigen</button>
+        </div>
+
+        <div class="thesis-reveal-box" id="trev-${idx}">
+          <p style="margin-bottom:0.45rem;"><strong style="color:var(--gold-light);">Aufgabe:</strong> ${th.task}</p>
+          <p><strong style="color:var(--gold-light);">Vertiefung:</strong> ${th.follow}</p>
+        </div>
+      </div>
+    `
+  });
+});
+
+SLIDES.push({
+  part: "Teil 5 · Dilemma",
+  title: "Dilemma: Was würdest du tun?",
+  html: `
+    <div class="dilemma-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem;">
+        <span class="kicker" style="margin:0;">Teil 5 · Dilemma-Situationen</span>
+        <div style="display:flex; gap:0.4rem;" id="dilTabs">
+          ${DILEMMAS.map((_, i) => `<button class="word-tab ${i === 0 ? "active" : ""}" data-dil="${i}">Dilemma ${i + 1}</button>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="slide-title" id="dilTitle"></h2>
+      <p class="dilemma-scenario" id="dilScenario"></p>
+
+      <div class="options-row" id="dilOptions"></div>
+
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap; align-items:center; margin-bottom:0.9rem;">
+        <button class="btn-primary" id="dilRevealChallenge">🔥 Gegenfrage / Herausforderung aufdecken</button>
+      </div>
+
+      <div class="challenge-banner" id="dilChallengeBox">
+        <strong style="color:var(--navy);">Herausforderung:</strong>
+        <span id="dilChallengeText"></span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 6 · Perspektivwechsel",
+  title: "Perspektivwechsel & Rollenspiele",
+  dark: true,
+  html: `
+    <div style="max-width:1120px; margin:0 auto; width:100%;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem;">
+        <span class="kicker" style="margin:0;">Teil 6 · Perspektivwechsel & Rollenspiele</span>
+        <div style="display:flex; gap:0.4rem;" id="rpTabs">
+          ${ROLEPLAYS.map((_, i) => `<button class="btn-chrome ${i === 0 ? "active" : ""}" data-rp="${i}">Szenario ${i + 1}</button>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="slide-title" id="rpTitle"></h2>
+      <p class="sub-prompt" id="rpSituation" style="font-size:1.05rem; color:var(--cream); max-width:60ch;"></p>
+
+      <div class="roles-grid">
+        <div class="role-panel">
+          <h3 id="rpRoleATitle"></h3>
+          <p id="rpRoleADesc" style="font-size:0.92rem; color:rgba(247,244,237,0.9);"></p>
+        </div>
+        <div class="role-panel b">
+          <h3 id="rpRoleBTitle"></h3>
+          <p id="rpRoleBDesc" style="font-size:0.92rem; color:rgba(247,244,237,0.9);"></p>
+        </div>
+      </div>
+
+      <div class="goal-strip">
+        <strong style="color:var(--gold-light);">🎯 Kommunikationsziel:</strong>
+        <span id="rpGoal"></span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 7 · Sprechchallenge",
+  title: "Sprechchallenge",
+  html: `
+    <div class="challenge-center">
+      <span class="kicker">Teil 7 · Sprech-Challenge</span>
+      <div style="display:flex; justify-content:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.8rem;" id="chTabs">
+        ${CHALLENGES.map((c, i) => `<button class="word-tab ${i === 0 ? "active" : ""}" data-ch="${i}">${i + 1}. ${c.title}</button>`).join("")}
+      </div>
+
+      <h2 class="slide-title" id="chTitle"></h2>
+      <p class="big-question" id="chTask" style="margin:0 auto;"></p>
+
+      <div id="chThesisExtra" style="display:none; margin:1rem auto 0; max-width:720px; padding:0.8rem 1.2rem; background:var(--navy); color:var(--gold-light); border-radius:12px; font-family:var(--font-serif); font-size:1.25rem;">
+        <span id="chThesisText">Klicke auf „These ziehen“</span>
+        <button class="btn-chrome" id="chDrawThesis" style="margin-left:0.8rem;">🎲 These ziehen</button>
+      </div>
+
+
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-top:1.6rem;">
+        <button class="btn-primary" id="chNextBtn">Nächste Challenge →</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 8 · Abschlusspräsentation",
+  title: "Abschlusspräsentation (2–3 Minuten)",
+  html: `
+    <div style="max-width:1260px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 8 · Abschlusspräsentation</span>
+      <h2 class="slide-title">${TOPIC.presTitle}</h2>
+      <p class="sub-prompt">Sprich <strong>2–3 Minuten</strong> frei mit Stichpunkten. Danach stellt die Gruppe eine Rückfrage.</p>
+
+      <div class="steps-flow">
+        ${PRES_STEPS.map(s => `
+          <div class="step-col">
+            <div class="step-num">${s.num}</div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="starter">${s.starter}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center; margin-top:0.8rem;">
+        <button class="btn-secondary" onclick="openDrawer('redemittel')">💬 Redemittel einblenden</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 9 · Reflexion",
+  title: "Reflexion & Abschluss",
+  dark: true,
+  html: `
+    <div style="max-width:980px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 9 · Reflexion</span>
+      <h2 class="slide-title">Zum Abschluss: Ein Blick zurück</h2>
+      <p class="sub-prompt">Wählt eine Frage aus und teilt eure Gedanken in der Runde.</p>
+
+      <div class="reveal-list" style="margin-top:1.3rem;">
+        ${REFLECTION_Q.map((q, i) => `
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(201,154,62,0.3); border-radius:12px; padding:1rem 1.3rem; display:flex; align-items:center; gap:1rem;">
+            <span style="width:32px; height:32px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${i + 1}</span>
+            <span style="font-family:var(--font-serif); font-size:1.15rem; color:var(--cream);">${q}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="margin-top:1.6rem;">
+        <button class="btn-secondary" onclick="go(0)">↺ Zurück zum Anfang</button>
+      </div>
+    </div>
+  `
+});
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+
+const stage = $("#stage");
+stage.innerHTML = SLIDES.map((s, i) => `<section class="slide ${s.dark ? "dark" : ""}" id="slide-${i}">${s.html}</section>`).join("");
+
+$("#overviewBody").innerHTML = SLIDES.map((s, i) => `
+  <button class="overview-item" data-jump="${i}">
+    <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+    <div>
+      <div style="font-size:0.72rem; text-transform:uppercase; color:var(--slate); font-weight:700;">${s.part}</div>
+      <div style="font-weight:600; font-size:0.9rem;">${s.title}</div>
+    </div>
+  </button>
+`).join("");
+
+$("#redemittelBody").innerHTML = REDEMITTEL.map(([cat, items]) => `
+  <div class="rm-group">
+    <h4>${cat}</h4>
+    ${items.map(p => `<div class="rm-phrase">${p}</div>`).join("")}
+  </div>
+`).join("");
+
+let currentSlide = 0;
+const slideEls = $$("section.slide");
+
+function go(idx) {
+  currentSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  slideEls.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  $("#partLabel").textContent = SLIDES[currentSlide].part;
+  $("#slideCounter").textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+  $("#progressFill").style.width = `${((currentSlide + 1) / SLIDES.length) * 100}%`;
+  $$(".overview-item").forEach((btn, i) => btn.classList.toggle("current", i === currentSlide));
+  slideEls[currentSlide].scrollTop = 0;
+}
+
+$("#btnPrev").onclick = () => go(currentSlide - 1);
+$("#btnNext").onclick = () => go(currentSlide + 1);
+$$("[data-jump]").forEach(btn => btn.onclick = () => { go(+btn.dataset.jump); closeDrawers(); });
+
+function openDrawer(type) {
+  closeDrawers();
+  $("#backdrop").classList.add("open");
+  if (type === "redemittel") $("#drawerRedemittel").classList.add("open");
+  if (type === "overview") $("#drawerOverview").classList.add("open");
+}
+function closeDrawers() {
+  $("#backdrop").classList.remove("open");
+  $("#drawerRedemittel").classList.remove("open");
+  $("#drawerOverview").classList.remove("open");
+}
+$("#btnRedemittel").onclick = () => openDrawer("redemittel");
+$("#btnOverview").onclick = () => openDrawer("overview");
+$("#backdrop").onclick = closeDrawers;
+$$("[data-close]").forEach(b => b.onclick = closeDrawers);
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    document.body.classList.add("clean-fs");
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    document.body.classList.remove("clean-fs");
+  }
+}
+$("#btnFullscreen").onclick = toggleFullscreen;
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) document.body.classList.remove("clean-fs");
+});
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(currentSlide + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(currentSlide - 1);
+  if (e.key === "Escape") closeDrawers();
+  if (e.key.toLowerCase() === "r") {
+    $("#drawerRedemittel").classList.contains("open") ? closeDrawers() : openDrawer("redemittel");
+  }
+  if (e.key.toLowerCase() === "o") {
+    $("#drawerOverview").classList.contains("open") ? closeDrawers() : openDrawer("overview");
+  }
+  if (e.key.toLowerCase() === "f") toggleFullscreen();
+});
+
+
+$$("#einRevealList .reveal-item").forEach(btn => {
+  btn.onclick = () => btn.classList.toggle("revealed");
+});
+$("#btnRevealAll").onclick = () => {
+  $$("#einRevealList .reveal-item").forEach(btn => btn.classList.add("revealed"));
+};
+
+$$("#impulseGrid .impulse-card").forEach(card => {
+  card.onclick = () => {
+    $$("#impulseGrid .impulse-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    const chosen = IMPULSES[+card.dataset.imp];
+    $("#impChosenTitle").textContent = `Gewählter Impuls: ${chosen.title}`;
+  };
+});
+
+let activeWordCat = -1;
+const pickedWords = new Set();
+const wordTabsEl = $("#wordTabs");
+["Alle", ...WORTSCHATZ_CATS.map(c => c.name)].forEach((label, idx) => {
+  const b = document.createElement("button");
+  b.className = "word-tab" + (idx === 0 ? " active" : "");
+  b.textContent = label;
+  b.onclick = () => {
+    activeWordCat = idx - 1;
+    $$("#wordTabs .word-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    renderWords();
+  };
+  wordTabsEl.appendChild(b);
+});
+
+function renderWords() {
+  const list = activeWordCat < 0
+    ? WORTSCHATZ_CATS.flatMap(c => c.words)
+    : WORTSCHATZ_CATS[activeWordCat].words;
+  $("#wordCloud").innerHTML = list.map(w =>
+    `<button class="word-chip ${pickedWords.has(w) ? "picked" : ""}" data-w="${w}">${w}</button>`
+  ).join("");
+  $$("#wordCloud .word-chip").forEach(btn => {
+    btn.onclick = () => {
+      const w = btn.dataset.w;
+      pickedWords.has(w) ? pickedWords.delete(w) : pickedWords.add(w);
+      btn.classList.toggle("picked");
+      $("#pickedWordsInfo").textContent = pickedWords.size
+        ? `Ausgewählt (${pickedWords.size}): ${[...pickedWords].join(" · ")}`
+        : "Noch keine Begriffe ausgewählt – klicke auf zwei Karten.";
+    };
+  });
+}
+renderWords();
+
+function initQuestionSpotlight(config) {
+  let idx = 0;
+  const visited = new Set([0]);
+  const pillsEl = $(config.pills);
+  pillsEl.innerHTML = config.list.map((_, i) => `<button class="q-pill" data-qi="${i}">${i + 1}</button>`).join("");
+
+  function update() {
+    visited.add(idx);
+    $(config.question).textContent = config.list[idx];
+    $(config.counter).textContent = `Frage ${idx + 1} von ${config.list.length}`;
+    $$(`${config.pills} .q-pill`).forEach((p, i) => {
+      p.classList.toggle("active", i === idx);
+      p.classList.toggle("done", visited.has(i));
+    });
+  }
+
+  $$(`${config.pills} .q-pill`).forEach(p => p.onclick = () => { idx = +p.dataset.qi; update(); });
+  $(config.prev).onclick = () => { idx = (idx - 1 + config.list.length) % config.list.length; update(); };
+  $(config.next).onclick = () => { idx = (idx + 1) % config.list.length; update(); };
+  $(config.rand).onclick = () => {
+    if (config.list.length > 1) {
+      let next;
+      do { next = Math.floor(Math.random() * config.list.length); } while (next === idx);
+      idx = next;
+    }
+    update();
+  };
+  update();
+}
+
+initQuestionSpotlight({
+  list: Q_PERSONAL,
+  pills: "#persPills",
+  question: "#persQuestion",
+  counter: "#persCounter",
+  prev: "#persPrev",
+  next: "#persNext",
+  rand: "#persRand"
+});
+
+initQuestionSpotlight({
+  list: Q_SOCIETY,
+  pills: "#socPills",
+  question: "#socQuestion",
+  counter: "#socCounter",
+  prev: "#socPrev",
+  next: "#socNext",
+  rand: "#socRand"
+});
+
+const votes = THESES.map(() => [0, 0, 0]);
+$$(".thesis-stage").forEach(stageEl => {
+  const tIdx = +stageEl.dataset.thesis;
+  function refreshVotes() {
+    const v = votes[tIdx];
+    const total = v[0] + v[1] + v[2];
+    [0, 1, 2].forEach(k => {
+      stageEl.querySelector(`.vc${k}`).textContent = v[k];
+      stageEl.querySelector(`.vb${k}`).style.width = total ? `${(v[k] / total) * 100}%` : "0%";
+    });
+    stageEl.querySelector(".vstat").textContent = total
+      ? `${total} Stimme${total === 1 ? "" : "n"} abgegeben`
+      : "Stimmt ab und begründet eure Position!";
+  }
+  stageEl.querySelectorAll("[data-v]").forEach(btn => {
+    btn.onclick = () => { votes[tIdx][+btn.dataset.v]++; refreshVotes(); };
+  });
+  stageEl.querySelector("[data-vreset]").onclick = () => {
+    votes[tIdx] = [0, 0, 0];
+    refreshVotes();
+  };
+  stageEl.querySelector("[data-treveal]").onclick = () => {
+    $(`#trev-${tIdx}`).classList.toggle("open");
+  };
+});
+
+let curDil = 0;
+function renderDilemma(i) {
+  curDil = i;
+  const d = DILEMMAS[i];
+  $$("#dilTabs .word-tab").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#dilTitle").textContent = d.title;
+  $("#dilScenario").textContent = d.scenario;
+  $("#dilChallengeBox").classList.remove("open");
+  $("#dilChallengeText").textContent = d.challenge;
+
+  const letters = ["A", "B", "C"];
+  $("#dilOptions").innerHTML = d.options.map((opt, idx) => `
+    <button class="option-choice" data-opt="${idx}">
+      <span class="option-letter">${letters[idx]}</span>
+      <span style="font-weight:600; font-size:0.95rem;">${opt}</span>
+    </button>
+  `).join("");
+
+  $$("#dilOptions .option-choice").forEach(btn => {
+    btn.onclick = () => {
+      $$("#dilOptions .option-choice").forEach(x => x.classList.remove("chosen"));
+      btn.classList.add("chosen");
+    };
+  });
+}
+$$("#dilTabs .word-tab").forEach(b => b.onclick = () => renderDilemma(+b.dataset.dil));
+$("#dilRevealChallenge").onclick = () => $("#dilChallengeBox").classList.toggle("open");
+renderDilemma(0);
+
+function renderRoleplay(i) {
+  const r = ROLEPLAYS[i];
+  $$("#rpTabs .btn-chrome").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#rpTitle").textContent = r.title;
+  $("#rpSituation").textContent = r.situation;
+  $("#rpRoleATitle").textContent = r.roleA[0];
+  $("#rpRoleADesc").textContent = r.roleA[1];
+  $("#rpRoleBTitle").textContent = r.roleB[0];
+  $("#rpRoleBDesc").textContent = r.roleB[1];
+  $("#rpGoal").textContent = r.goal;
+}
+$$("#rpTabs .btn-chrome").forEach(b => b.onclick = () => renderRoleplay(+b.dataset.rp));
+renderRoleplay(0);
+
+let curCh = 0;
+
+function renderChallenge(i) {
+  curCh = i;
+  const c = CHALLENGES[i];
+  $$("#chTabs .word-tab").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#chTitle").textContent = c.title;
+  $("#chTask").textContent = c.task;
+  $("#chThesisExtra").style.display = c.needsThesis ? "block" : "none";
+}
+
+$("#chDrawThesis").onclick = () => {
+  const randomThesis = THESES[Math.floor(Math.random() * THESES.length)].text;
+  $("#chThesisText").textContent = `„${randomThesis}“`;
+};
+
+$("#chNextBtn").onclick = () => renderChallenge((curCh + 1) % CHALLENGES.length);
+$$("#chTabs .word-tab").forEach(b => b.onclick = () => renderChallenge(+b.dataset.ch));
+renderChallenge(0);
+
+go(0);
+
+document.title = TOPIC.name + " – Diskussionspräsentation (" + TOPIC.level + ")";
+document.getElementById("brandBadge").textContent = TOPIC.level;
+document.getElementById("brandName").textContent = TOPIC.name.toUpperCase();
+if (location.hash === "#art") {
+  stage.style.overflow = "auto";
+  stage.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px">${[...Object.entries(ART), ...Object.entries(ART_KIT_EXAMPLES)].map(([k, v]) => `<figure style="margin:0;background:#fff;border-radius:10px;overflow:hidden"><div style="background:#f3efe6">${v}</div><figcaption style="padding:6px 10px;font:600 12px sans-serif;color:#182336">${k}</figcaption></figure>`).join("")}</div>`;
+}
+</script>
+</body>
+</html>

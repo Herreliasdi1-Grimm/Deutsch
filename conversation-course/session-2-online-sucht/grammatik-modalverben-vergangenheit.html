@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hätte, hätte … – Modalverben in der Vergangenheit | Herr Elias</title>
+<style>
+:root{--navy:#0f1d33;--navy2:#1a2f50;--deep:#091220;--cream:#f7f4ed;--cream2:#efe9dc;--slate:#4a658a;--gold:#c99a3e;--goldL:#e5c378;--ink:#182232;--mute:#536073;--real:#1f8a5b;--realL:#e3f5ec;--irr:#b54545;--irrL:#fbe9e9;--hilf:#2f6fed;--hilfL:#e6efff;--mod:#c99a3e;--modL:#fbf1dc;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--deep);color:var(--ink);font-family:var(--sans);font-size:clamp(15px,1.15vw + 6px,21px);line-height:1.45}
+header{position:fixed;top:0;left:0;right:0;height:52px;background:rgba(9,18,32,.96);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:0 1rem;z-index:50;border-bottom:1px solid rgba(201,154,62,.3);font-size:.78rem;gap:.6rem}
+.brand{display:flex;gap:.6rem;align-items:center;font-weight:600;letter-spacing:.04em}
+.badge{background:rgba(201,154,62,.2);color:var(--goldL);border:1px solid rgba(201,154,62,.45);padding:.1rem .5rem;border-radius:999px;font-size:.7rem}
+#part{color:var(--goldL);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:30vw}
+.acts{display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end}
+.chrome{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(255,255,255,.16);border-radius:8px;padding:.3rem .7rem;font:inherit;font-size:.74rem;font-weight:600;cursor:pointer}
+.chrome:hover{border-color:var(--gold)}.chrome.on{background:var(--gold);color:var(--deep);border-color:var(--gold)}
+#prog{position:fixed;top:52px;left:0;right:0;height:3px;background:rgba(255,255,255,.1);z-index:51}#bar{height:100%;width:0;background:linear-gradient(90deg,var(--slate),var(--gold));transition:width .3s}
+main{position:fixed;top:55px;bottom:54px;left:0;right:0}
+section.slide{position:absolute;inset:0;display:none;overflow-y:auto;padding:clamp(1rem,2.6vw,2.4rem) clamp(1.2rem,5vw,4.5rem);background:var(--cream)}
+section.slide.on{display:flex;flex-direction:column;justify-content:center;animation:fd .3s}
+section.slide.dark{background:radial-gradient(circle at 80% 20%,#1a2f50,var(--navy) 55%,var(--deep));color:var(--cream)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+.wrap{width:100%;max-width:1180px;margin:0 auto}
+.kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;font-weight:700;color:var(--slate);display:block;margin-bottom:.5rem}.dark .kicker{color:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(2.3rem,5.4vw,4.4rem);line-height:1.05;color:var(--cream);margin-bottom:.4rem}
+h2{font-family:var(--serif);font-size:clamp(1.5rem,2.8vw,2.4rem);line-height:1.18;color:var(--navy);margin-bottom:.7rem}.dark h2{color:var(--cream)}
+h3{font-family:var(--serif);font-size:1.15rem;color:var(--navy);margin-bottom:.35rem}.dark h3{color:var(--goldL)}
+.lead{font-size:1.05rem;color:var(--mute);max-width:60ch}.dark .lead{color:rgba(247,244,237,.8)}
+.rule{width:60px;height:3px;background:var(--gold);margin:.9rem 0;border-radius:2px}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(1.2rem,3.5vw,3rem);align-items:center}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+.frame{background:#fff;border-radius:16px;overflow:hidden;border:1px solid rgba(15,29,51,.1)}.frame svg{display:block;width:100%;height:auto}
+.btn{background:var(--gold);color:var(--deep);border:0;border-radius:10px;padding:.55rem 1.1rem;font:inherit;font-weight:700;font-size:.88rem;cursor:pointer}
+.btn.alt{background:transparent;color:var(--navy);border:1.5px solid var(--slate)}.dark .btn.alt{color:var(--cream);border-color:rgba(247,244,237,.4)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;margin-top:1rem}
+.comic{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}@media(max-width:900px){.comic{grid-template-columns:repeat(2,1fr)}}
+.pnl{background:#fff;border:2px solid var(--navy);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.pnl svg{display:block;width:100%;height:auto;border-bottom:2px solid var(--navy)}
+.pnl .cap{padding:.55rem .7rem;font-size:.86rem}.pnl .say{font-family:var(--serif);font-style:italic;color:var(--navy);margin-top:.25rem}
+.ar{display:none;direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#7a4b0b;background:#fff6e2;border-radius:8px;padding:.25rem .55rem;margin-top:.35rem;font-size:.86em}
+body.showar .ar{display:block}.dark .ar{background:rgba(229,195,120,.14);color:var(--goldL)}
+.sent{display:grid;grid-template-columns:1fr auto;gap:.6rem;align-items:center;background:#fff;border:1.5px solid rgba(15,29,51,.12);border-radius:12px;padding:.7rem 1rem;margin:.45rem 0}
+.sent .de{font-family:var(--serif);font-size:1.08rem;color:var(--navy)}
+.tf{display:flex;gap:.35rem}.tf button{border:2px solid rgba(15,29,51,.18);background:#fff;border-radius:9px;padding:.3rem .6rem;font:inherit;font-weight:700;cursor:pointer;min-width:2.6rem}
+.tf .y{color:var(--real)}.tf .n{color:var(--irr)}
+.sent .fb{grid-column:1/-1;font-size:.84rem;display:none;border-radius:8px;padding:.35rem .6rem}
+.sent.done .fb{display:block}.sent.ok{border-color:var(--real)}.sent.ok .fb{background:var(--realL);color:#145c3c}.sent.bad{border-color:var(--irr)}.sent.bad .fb{background:var(--irrL);color:#7d2828}
+.tag{display:inline-block;border-radius:999px;padding:.05rem .55rem;font-size:.72rem;font-weight:700;margin-right:.35rem}.tag.r{background:var(--realL);color:#145c3c}.tag.i{background:var(--irrL);color:#7d2828}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}@media(max-width:900px){.cols{grid-template-columns:1fr}}
+.col{background:#fff;border-radius:14px;padding:1rem 1.1rem;border-top:6px solid var(--real)}.col.irr{border-top-color:var(--irr)}
+.col .ex{font-family:var(--serif);font-size:1.05rem;color:var(--navy);margin:.5rem 0}.col .note{font-size:.84rem;color:var(--mute)}
+.col svg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:.5rem}
+.v-h{background:var(--hilfL);color:#1c4fb8;border-radius:6px;padding:0 .25rem;font-weight:700}
+.v-i{background:#eef0f4;color:#3a4558;border-radius:6px;padding:0 .25rem;font-weight:700}
+.v-m{background:var(--modL);color:#7a5410;border-radius:6px;padding:0 .25rem;font-weight:700}
+.formula{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;font-size:1.15rem;margin:.8rem 0;font-weight:700}
+.formula span{padding:.4rem .8rem;border-radius:10px}.formula .p{color:var(--mute);font-weight:400}
+.blocks{display:flex;gap:.35rem;flex-wrap:wrap;margin:.35rem 0 .9rem}.blocks span{color:var(--ink);padding:.4rem .7rem;border-radius:8px;background:#fff;border:1.5px solid rgba(15,29,51,.12);font-family:var(--serif)}
+.blocks .h{background:var(--hilfL);border-color:#9bb8f5}.blocks .i{background:#eef0f4}.blocks .m{background:var(--modL);border-color:#e9cf93}.blocks .k{border-style:dashed;color:var(--mute)}
+.card{background:#fff;border-radius:14px;padding:1rem 1.2rem;border:1.5px solid rgba(15,29,51,.1)}.dark .card{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}@media(max-width:860px){.g2{grid-template-columns:1fr}}
+.flip{cursor:pointer;background:#fff;border-radius:14px;padding:.9rem 1.1rem;border:1.5px solid rgba(181,69,69,.35);text-align:left;font:inherit;width:100%}
+.flip .w{font-family:var(--serif);color:var(--irr);text-decoration:line-through;text-decoration-thickness:1px}
+.flip .r{display:none;margin-top:.45rem}.flip.on{border-color:var(--real)}.flip.on .r{display:block}.flip .r .c{font-family:var(--serif);color:var(--real);font-weight:700}.flip .r .why{font-size:.84rem;color:var(--mute);margin-top:.2rem}
+.flip .hint{font-size:.74rem;color:var(--mute);margin-top:.3rem}.flip.on .hint{display:none}
+.bank{display:flex;flex-wrap:wrap;gap:.45rem;min-height:2.6rem;margin:.5rem 0}.tok{background:#fff;border:1.5px solid var(--slate);border-radius:9px;padding:.35rem .7rem;font:inherit;font-family:var(--serif);cursor:pointer;color:var(--navy)}
+.ans{min-height:3rem;border:2px dashed rgba(15,29,51,.25);border-radius:12px;padding:.45rem;display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
+.ans .pre{font-family:var(--serif);color:var(--mute)}.ans .tok{background:var(--cream2);border-color:var(--gold)}
+.msg{font-size:.88rem;margin-top:.45rem;min-height:1.3em}.msg.ok{color:var(--real);font-weight:700}.msg.bad{color:var(--irr);font-weight:700}
+.reveal{display:none;margin-top:.4rem;font-family:var(--serif);color:var(--real);font-weight:700}.um.on .reveal{display:block}
+.um{background:#fff;border-radius:12px;padding:.75rem 1rem;border:1.5px solid rgba(15,29,51,.1);margin:.45rem 0;display:grid;grid-template-columns:1fr auto;gap:.5rem;align-items:center}
+.um .s{font-family:var(--serif);color:var(--navy)}.um .cue{color:var(--gold);font-weight:700;font-size:.9rem}.um .reveal{grid-column:1/-1}
+.draw{background:var(--navy);color:var(--cream);border-radius:16px;padding:1.1rem 1.3rem;font-family:var(--serif);font-size:1.3rem;min-height:4.5rem;border-left:6px solid var(--gold)}
+.rm li{margin:.25rem 0 .25rem 1.1rem}.rm{font-family:var(--serif)}
+.tn{display:none;margin-top:1rem;border:2px dashed var(--slate);border-radius:10px;background:#f2f6ff;padding:.6rem .9rem;font-size:.82rem;color:#2a3b57}body.showtn .tn{display:block}.dark .tn{background:rgba(255,255,255,.07);color:var(--cream);border-color:rgba(255,255,255,.3)}
+.tn b{color:var(--slate)}.dark .tn b{color:var(--goldL)}
+footer{position:fixed;bottom:0;left:0;right:0;height:54px;background:rgba(9,18,32,.97);display:flex;align-items:center;justify-content:center;gap:.8rem;z-index:50;color:var(--cream);font-size:.82rem}
+#ov{position:fixed;top:0;right:0;bottom:0;width:min(430px,92vw);background:var(--cream);z-index:100;transform:translateX(102%);transition:transform .25s;overflow-y:auto;padding:1rem;box-shadow:-10px 0 30px rgba(0,0,0,.35)}#ov.open{transform:none}
+#ov button.it{display:flex;gap:.6rem;width:100%;text-align:left;background:#fff;border:1px solid rgba(15,29,51,.12);border-radius:10px;padding:.5rem .8rem;margin:.3rem 0;font:inherit;font-size:.85rem;cursor:pointer}#ov button.it.cur{background:var(--navy);color:var(--cream)}#ov .n{color:var(--gold);font-weight:800;min-width:1.6rem}
+body.fs header,body.fs footer,body.fs #prog{opacity:0;transition:opacity .2s}body.fs:hover header,body.fs:hover footer{opacity:1}body.fs main{top:0;bottom:0}
+button:focus-visible{outline:3px solid var(--hilf);outline-offset:2px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="badge">B1 / B2</span><span>MODALVERBEN · VERGANGENHEIT</span></div>
+  <div id="part"></div>
+  <div class="acts">
+    <button class="chrome" id="bAr" title="Arabische Hilfe (A)">ع Arabisch</button>
+    <button class="chrome" id="bTn" title="Lehrerhinweise (L)">Lehrerhinweise</button>
+    <button class="chrome" id="bOv" title="Übersicht (O)">☰ Übersicht</button>
+    <button class="chrome" id="bFs" title="Vollbild (F)">⛶ Vollbild</button>
+  </div>
+</header>
+<div id="prog"><div id="bar"></div></div>
+<main id="stage"></main>
+<footer><button class="chrome" id="prev">← Zurück</button><span id="cnt"></span><button class="chrome" id="next">Weiter →</button></footer>
+<aside id="ov" aria-label="Folienübersicht"><button class="btn alt" id="ovx" style="float:right">✕</button><h3 style="margin:.3rem 0 .8rem">Ablauf</h3><div id="ovb"></div></aside>
+<script>
+const C={navy:"#0f2544",navy2:"#1b3b6f",blue:"#2563eb",blue2:"#1d4ed8",sun:"#f59e0b",sunL:"#fef3c7",mint:"#0d9488",mintL:"#ccfbf1",coral:"#e11d48",coralL:"#ffe4e6",grey:"#94a3b8",greyL:"#cbd5e1",white:"#ffffff",ink:"#1e293b",
+ skinA:"#f4b897",skinB:"#eab08a",skinC:"#c68642",skinD:"#8d5524",brown:"#7c2d12"};
+const KIT={
+  bg:(tint,ground)=>`<rect width="400" height="300" rx="16" fill="${tint}"/><ellipse cx="200" cy="268" rx="150" ry="13" fill="${ground}"/>`,
+ svg:(inner,label)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${inner}</svg>`,
+  person(o){const d=Object.assign({x:200,y:268,s:1,shirt:C.blue,pants:C.navy,skin:C.skinA,hair:C.navy,hairStyle:"short",pose:"stand",face:"smile",flip:false,blindfold:false},o);
+  const P={stand:[[[20,78],[8,104],[10,124]],[[70,78],[82,104],[80,124]]],
+   pointR:[[[20,78],[8,104],[10,124]],[[70,78],[100,74],[132,74]]],
+   armsUp:[[[20,78],[2,58],[-4,36]],[[70,78],[90,58],[96,36]]],
+   hips:[[[20,78],[2,98],[18,112]],[[70,78],[88,98],[72,112]]],
+   headHand:[[[20,78],[8,104],[10,124]],[[70,78],[92,56],[66,30]]],
+   chin:[[[20,78],[8,104],[10,124]],[[70,80],[78,64],[54,46]]],
+   present:[[[20,78],[8,104],[10,124]],[[70,78],[98,94],[122,84]]],
+   ears:[[[20,78],[-2,52],[22,28]],[[70,78],[94,52],[70,28]]],
+   pointUp:[[[20,78],[8,104],[10,124]],[[70,78],[92,50],[96,12]]],
+   shrug:[[[20,78],[-4,86],[-6,70]],[[70,78],[96,86],[98,70]]],
+   reach:[[[20,78],[8,104],[10,124]],[[70,78],[100,56],[124,36]]]}[d.pose];
+  const arm=a=>`<path d="M${a[0][0]} ${a[0][1]} L${a[1][0]} ${a[1][1]} L${a[2][0]} ${a[2][1]}" fill="none" stroke="${d.shirt}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a[2][0]}" cy="${a[2][1]}" r="6.5" fill="${d.skin}"/>`;
+  const hairSvg={short:`<path d="M24 24 C26 2, 68 2, 68 24 C58 13, 34 13, 24 24 Z" fill="${d.hair}"/>`,
+   long:`<path d="M22 28 C18 -4, 74 -4, 70 28 L70 60 L60 60 L60 22 C50 12, 36 12, 32 22 L32 60 L22 60 Z" fill="${d.hair}"/>`,
+   curly:`<g fill="${d.hair}"><circle cx="28" cy="14" r="10"/><circle cx="46" cy="8" r="11"/><circle cx="64" cy="14" r="10"/><circle cx="24" cy="28" r="7"/><circle cx="68" cy="28" r="7"/></g>`,
+   bun:`<circle cx="46" cy="-2" r="10" fill="${d.hair}"/><path d="M24 24 C26 2, 68 2, 68 24 C58 13, 34 13, 24 24 Z" fill="${d.hair}"/>`,none:""}[d.hairStyle];
+  const ink=C.ink,eye=(x,y,r=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${ink}"/>`;
+  const face={smile:eye(38,26)+eye(54,26)+`<path d="M38 36 Q46 43 54 36" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   grin:eye(38,26)+eye(54,26)+`<path d="M36 34 Q46 47 56 34 Z" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   surprised:eye(38,25,3.2)+eye(54,25,3.2)+`<circle cx="46" cy="38" r="4.5" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   angry:`<path d="M32 18 L43 23 M60 18 L49 23" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`+eye(38,28)+eye(54,28)+`<path d="M38 41 Q46 34 54 41" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   sad:`<path d="M32 22 L43 17 M60 22 L49 17" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`+eye(38,27)+eye(54,27)+`<path d="M39 40 Q46 34 53 40" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   wide:`<circle cx="37" cy="25" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="55" cy="25" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>`+eye(37,25,3)+eye(55,25,3)+`<path d="M40 39 Q46 44 52 39" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   confused:`<path d="M31 17 L43 19" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16 Q56 12 61 17" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`+eye(38,26)+eye(54,26)+`<path d="M38 39 Q42 35 46 39 T54 39" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   wink:eye(38,26)+`<path d="M49 26 Q54 21 59 26" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><path d="M36 34 Q46 47 56 34 Z" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   smirk:eye(38,26)+eye(54,26)+`<path d="M38 38 Q50 40 57 31" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`}[d.face];
+  const blind=d.blindfold?`<rect x="25" y="19" width="42" height="13" rx="6" fill="${C.navy2}"/>`:"";
+  const body=`<rect x="24" y="126" width="15" height="62" rx="7" fill="${d.pants}"/><rect x="51" y="126" width="15" height="62" rx="7" fill="${d.pants}"/><ellipse cx="31" cy="190" rx="12" ry="5" fill="${C.ink}"/><ellipse cx="59" cy="190" rx="12" ry="5" fill="${C.ink}"/>
+   <rect x="16" y="58" width="58" height="74" rx="20" fill="${d.shirt}"/>${arm(P[0])}${arm(P[1])}
+   <circle cx="46" cy="28" r="22" fill="${d.skin}"/>${hairSvg}${face}${blind}`;
+  const f=d.flip?`translate(${d.x+45*d.s},${d.y}) scale(${-d.s},${d.s}) translate(-45,-193)`:`translate(${d.x-45*d.s},${d.y}) scale(${d.s}) translate(0,-193)`;
+  return `<g transform="${f}">${body}</g>`},
+  icon(t,x,y,s=1,c){const g=(i)=>`<g transform="translate(${x},${y}) scale(${s})">${i}</g>`;
+  return {
+   check:g(`<circle r="18" fill="#10b981"/><path d="M-9 0 L-3 6 L9 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+   cross:g(`<circle r="16" fill="${c||C.coral}"/><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+   heart:g(`<path d="M0 14 C-22 -2 -14 -20 0 -9 C14 -20 22 -2 0 14 Z" fill="${c||C.coral}"/>`),
+   broken:g(`<path d="M0 14 C-22 -2 -14 -20 0 -9 C14 -20 22 -2 0 14 Z" fill="${c||C.coral}"/><path d="M0 -9 L-5 0 L4 4 L-2 14" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`),
+   bulb:g(`<circle cy="-4" r="13" fill="${C.sun}"/><rect x="-6" y="8" width="12" height="9" rx="3" fill="${C.greyL}"/><path d="M-20 -22 L-14 -16 M20 -22 L14 -16 M0 -30 L0 -22 M-26 -4 L-18 -4 M26 -4 L18 -4" stroke="${C.sun}" stroke-width="3" stroke-linecap="round"/>`),
+   question:g(`<circle r="16" fill="${c||C.blue}"/><path d="M-6 -6 Q-6 -12 0 -12 Q7 -12 7 -6 Q7 -1 0 1 L0 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cy="10" r="2.4" fill="#fff"/>`),
+   exclaim:g(`<circle r="16" fill="${c||C.coral}"/><rect x="-2.5" y="-10" width="5" height="12" rx="2.5" fill="#fff"/><circle cy="8" r="3" fill="#fff"/>`),
+   bolt:g(`<path d="M6 -16 L-8 3 L0 3 L-6 16 L10 -4 L1 -4 Z" fill="${c||C.sun}"/>`),
+   star:g(`<polygon points="0,-14 4,-5 14,-5 6,2 9,12 0,6 -9,12 -6,2 -14,-5 -4,-5" fill="${c||C.sun}"/>`),
+   laugh:g(`<circle r="15" fill="${C.sun}"/><path d="M-8 -3 Q-5 -7 -2 -3 M2 -3 Q5 -7 8 -3" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 3 Q0 14 8 3 Z" fill="#fff" stroke="${C.ink}" stroke-width="1.8"/>`),
+   sparkle:g(`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="${c||C.sun}"/>`)}[t]},
+  bubble(x,y,w,h,tail,inner="",fill="#fff",stroke="#cbd5e1"){const cx=x+w/2,cy=y+h/2;const dx=tail[0]-cx,dy=tail[1]-cy;const bx=cx+Math.max(-w/3,Math.min(w/3,dx*.3)),by=y+h-2;
+  return `<path d="M${bx-9} ${by-4} L${tail[0]} ${tail[1]} L${bx+9} ${by-4} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(22,h/2)}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="${bx-8}" y="${by-6}" width="16" height="6" fill="${fill}"/>${inner}`},
+ door:(x,y,w=76,h=166,o={})=>{const fill=o.fill||C.greyL,win=o.win||C.grey;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}"/><rect x="${x+w*.14}" y="${y+h*.08}" width="${w*.72}" height="${h*.4}" rx="5" fill="${win}"/><circle cx="${x+w*.82}" cy="${y+h*.62}" r="4.5" fill="${o.knob||"#64748b"}"/>`},
+ paper:(x,y,w=46,h=58,o={})=>`<g transform="translate(${x},${y}) rotate(${o.rot||0})"><rect width="${w}" height="${h}" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M8 ${12+i*11} q6 -6 12 0 t12 0 t10 0" fill="none" stroke="${o.ink||C.grey}" stroke-width="2.2" stroke-linecap="round"/>`).join("")}</g>`,
+ bread:(x,y,w=130,h=120)=>`<g transform="translate(${x},${y})"><path d="M${w*.12} ${h*.25} C${-w*.05} ${h*.2} ${w*.02} ${-h*.02} ${w*.25} 0 C${w*.4} ${-h*.12} ${w*.6} ${-h*.12} ${w*.75} 0 C${w*.98} ${-h*.02} ${w*1.05} ${h*.2} ${w*.88} ${h*.25} L${w*.88} ${h} L${w*.12} ${h} Z" fill="#f2c27b" stroke="#d99a4a" stroke-width="4" stroke-linejoin="round"/><rect x="${w*.2}" y="${h*.22}" width="${w*.6}" height="${h*.66}" rx="12" fill="#fde9b8"/></g>`,
+ train:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="0" width="70" height="34" rx="9" fill="${C.blue}"/><rect x="8" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="28" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="48" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="0" y="24" width="70" height="6" fill="${C.navy}"/><circle cx="16" cy="38" r="6" fill="${C.ink}"/><circle cx="54" cy="38" r="6" fill="${C.ink}"/></g>`,
+ flower:(x,y,s=1,c=C.coral)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L0 80" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/><path d="M0 52 C18 40 30 46 32 56 C20 62 8 62 0 52 Z" fill="#22c55e"/><g fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-20" rx="12" ry="19" transform="rotate(${a})"/>`).join("")}</g><circle r="11" fill="${C.sun}"/></g>`,
+ bear:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><g fill="#a16207"><circle cx="-26" cy="-34" r="12"/><circle cx="26" cy="-34" r="12"/><ellipse cx="0" cy="36" rx="38" ry="44"/><circle cx="0" cy="-12" r="32"/><ellipse cx="-36" cy="26" rx="12" ry="22" transform="rotate(25 -36 26)"/><ellipse cx="36" cy="26" rx="12" ry="22" transform="rotate(-25 36 26)"/></g><circle cx="-26" cy="-34" r="6" fill="#fcd34d"/><circle cx="26" cy="-34" r="6" fill="#fcd34d"/><ellipse cx="0" cy="-2" rx="15" ry="12" fill="#fde68a"/><circle cx="-11" cy="-16" r="3.4" fill="${C.ink}"/><circle cx="11" cy="-16" r="3.4" fill="${C.ink}"/><ellipse cx="0" cy="-6" rx="5" ry="3.5" fill="${C.ink}"/></g>`,
+ speaker:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect width="54" height="74" rx="9" fill="${C.navy}"/><circle cx="27" cy="26" r="9" fill="${C.greyL}"/><circle cx="27" cy="52" r="14" fill="${C.greyL}"/><circle cx="27" cy="52" r="6" fill="${C.navy}"/><path d="M66 22 Q76 36 66 50 M76 12 Q94 36 76 60" fill="none" stroke="${C.sun}" stroke-width="4" stroke-linecap="round"/></g>`,
+ clock:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="20" fill="#fff" stroke="${C.navy}" stroke-width="4"/><path d="M0 0 L0 -12 M0 0 L9 5" stroke="${C.navy}" stroke-width="3.5" stroke-linecap="round"/></g>`,
+ battery:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect width="44" height="24" rx="6" fill="#fff" stroke="${C.navy}" stroke-width="3.5"/><rect x="44" y="7" width="6" height="10" rx="2" fill="${C.navy}"/><rect x="5" y="5" width="8" height="14" rx="2" fill="${C.coral}"/></g>`,
+ cloud:(x,y,s=1,c="#94a3b8")=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-8" r="26"/><circle cx="56" cy="2" r="20"/><rect x="-12" y="2" width="84" height="20" rx="10"/></g>`,
+ cup:(x,y,s=1,broken=false)=>broken?`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L12 30 Q16 38 24 36 L22 0 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round"/><path d="M34 6 L44 36 Q54 40 60 32 L66 4 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round" transform="rotate(14 50 20)"/><polygon points="26,38 34,34 32,42" fill="${C.navy2}"/><polygon points="72,34 80,38 70,42" fill="${C.navy2}"/></g>`:`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L8 36 Q10 42 18 42 L38 42 Q46 42 48 36 L56 0 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round"/></g>`,
+ wave:(x,y,w=40,c=C.grey)=>`<path d="M${x} ${y} q${w/6} -10 ${w/3} 0 t${w/3} 0 t${w/3} 0" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+ rays:(x,y,r1,r2,n,c=C.sun)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<path d="M${x+Math.cos(a)*r1} ${y+Math.sin(a)*r1} L${x+Math.cos(a)*r2} ${y+Math.sin(a)*r2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}).join("")
+};
+
+Object.assign(KIT,{
+ phone:(x,y,s=1,o={})=>{const w=o.land?60:34,h=o.land?34:60;return `<g transform="translate(${x},${y}) rotate(${o.rot||0}) scale(${s})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="7" fill="${C.navy}"/><rect x="${-w/2+4}" y="${-h/2+5}" width="${w-8}" height="${h-10}" rx="3" fill="${o.screen||C.blue}"/>${o.inner||""}</g>`},
+  monitor:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-52" r="62" fill="${C.blue}" opacity=".12"/><rect x="-46" y="-84" width="92" height="60" rx="7" fill="${C.navy}"/><rect x="-40" y="-78" width="80" height="48" rx="3" fill="${C.blue}"/><rect x="-6" y="-24" width="12" height="16" fill="${C.navy}"/><rect x="-22" y="-9" width="44" height="9" rx="4" fill="${C.navy}"/></g>`,
+ table:(x,y,w=110)=>`<rect x="${x}" y="${y}" width="${w}" height="10" rx="4" fill="${C.navy2}"/><rect x="${x+10}" y="${y+10}" width="8" height="${266-y-10}" fill="${C.navy2}"/><rect x="${x+w-18}" y="${y+10}" width="8" height="${266-y-10}" fill="${C.navy2}"/>`,
+ controller:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-20" y="-9" width="40" height="18" rx="9" fill="${C.navy}"/><circle cx="-10" cy="0" r="3" fill="${C.white}"/><circle cx="9" cy="-3" r="2.6" fill="${C.sun}"/><circle cx="13" cy="3" r="2.6" fill="${C.coral}"/></g>`,
+  win:(id,x,y,w,h,sky,inner="")=>`<clipPath id="${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${sky}"/><g clip-path="url(#${id})">${inner}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="none" stroke="${C.white}" stroke-width="6"/><path d="M${x+w/2} ${y} V${y+h}" stroke="${C.white}" stroke-width="4"/>`,
+ moon:(x,y,r,cut)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${C.sun}"/><circle cx="${x+r*.45}" cy="${y-r*.3}" r="${r*.85}" fill="${cut}"/>`,
+ dots:(n,x0,y0,w,h,seed=3,c=C.white)=>{let s=seed;const r=()=>(s=(s*9301+49297)%233280)/233280;return Array.from({length:n},()=>`<circle cx="${(x0+r()*w).toFixed(0)}" cy="${(y0+r()*h).toFixed(0)}" r="${(r()*1.6+1).toFixed(1)}" fill="${c}"/>`).join("")},
+ hourglass:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-26" y="-48" width="52" height="8" rx="3" fill="${C.navy2}"/><rect x="-26" y="40" width="52" height="8" rx="3" fill="${C.navy2}"/><path d="M-20 -40 L20 -40 L3 0 L20 40 L-20 40 L-3 0 Z" fill="${C.white}" stroke="${C.greyL}" stroke-width="3" stroke-linejoin="round"/><path d="M-12 -28 L12 -28 L2 -6 L-2 -6 Z" fill="${C.sun}"/><path d="M-16 38 Q0 18 16 38 Z" fill="${C.sun}"/><path d="M0 -4 V30" stroke="${C.sun}" stroke-width="2.5" stroke-dasharray="3 4"/></g>`,
+  ostrich:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-12 -66 L-18 0 M14 -66 L20 0" stroke="${C.sun}" stroke-width="7" stroke-linecap="round"/><path d="M-26 0 h14 M12 0 h16" stroke="${C.sun}" stroke-width="7" stroke-linecap="round"/><ellipse cx="0" cy="-98" rx="60" ry="40" fill="${C.ink}"/><path d="M-58 -112 Q-84 -128 -76 -94 Q-70 -86 -56 -92" fill="${C.ink}"/><path d="M-30 -112 Q0 -132 34 -110" fill="none" stroke="${C.grey}" stroke-width="5" stroke-linecap="round"/><path d="M50 -110 C86 -120 104 -80 104 -36" fill="none" stroke="${C.greyL}" stroke-width="14" stroke-linecap="round"/><path d="M50 4 Q60 -44 108 -46 Q156 -44 166 4 Z" fill="#f2c27b"/><path d="M78 -26 Q108 -40 138 -26" fill="none" stroke="#fde9b8" stroke-width="5" stroke-linecap="round"/></g>`,
+ papers:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})">${[0,1,2].map(i=>`<g transform="translate(${i*8},${-i*10}) rotate(${(i-1)*6})"><rect width="46" height="58" rx="4" fill="#fff" stroke="${C.greyL}" stroke-width="2"/>${[0,1,2,3].map(j=>`<rect x="8" y="${10+j*11}" width="${30-j*4}" height="4" rx="2" fill="${C.greyL}"/>`).join("")}</g>`).join("")}</g>`,
+ box:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 0 Q-14 -18 0 -18 Q14 -18 14 0" fill="none" stroke="${C.navy}" stroke-width="7" stroke-linecap="round"/><rect x="-34" y="0" width="68" height="58" rx="10" fill="${C.sun}"/><rect x="-22" y="10" width="44" height="38" rx="6" fill="${C.sunL}"/></g>`,
+  glass:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-30 -86 L-22 0 L22 0 L30 -86 Z" fill="${C.mintL}" stroke="${C.mint}" stroke-width="4" stroke-linejoin="round"/><path d="M-30 -86 Q-15 -96 0 -88 Q15 -96 30 -86 L28 -76 L-28 -76 Z" fill="${C.mint}"/><path d="M-30 -86 Q-40 -70 -38 -50 M30 -86 Q42 -66 40 -44" fill="none" stroke="${C.mint}" stroke-width="6" stroke-linecap="round"/><circle cx="-38" cy="-36" r="5" fill="${C.mint}"/><circle cx="41" cy="-30" r="5" fill="${C.mint}"/><ellipse cx="0" cy="4" rx="46" ry="6" fill="${C.mint}" opacity=".5"/></g>`,
+ glue:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-34 0 Q-30 -14 -12 -12 Q0 -22 14 -12 Q32 -14 34 0 Q34 10 22 8 L20 26 Q16 32 12 26 L10 10 Q0 14 -8 10 L-10 34 Q-14 40 -18 34 L-20 8 Q-34 10 -34 0 Z" fill="#fde047" stroke="${C.sun}" stroke-width="3" stroke-linejoin="round"/></g>`,
+ motion:(x,y,n=3,len=28,c=C.grey)=>Array.from({length:n},(_,i)=>`<path d="M${x} ${y+i*12} h${-len+i*6}" stroke="${c}" stroke-width="4" stroke-linecap="round" opacity="${1-i*.25}"/>`).join(""),
+ house:(x,y,s=1,c=C.navy2)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-26 -30 L0 -52 L26 -30 Z" fill="${C.coral}"/><rect x="-20" y="-30" width="40" height="30" fill="${c}"/><rect x="-6" y="-16" width="12" height="16" fill="${C.sunL}"/></g>`
+});
+Object.assign(KIT,{
+ bike:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cx="-44" cy="0" r="28" fill="none" stroke="${C.navy}" stroke-width="6"/><circle cx="44" cy="0" r="28" fill="none" stroke="${C.navy}" stroke-width="6"/><path d="M-44 0 L-8 -44 L34 -44 L44 0 M-8 -44 L0 0 L-44 0 M0 0 L34 -44 M-20 -56 h20 M34 -44 l-6 -16 h16" fill="none" stroke="${C.sun}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="-22" cy="0" rx="26" ry="7" fill="none" stroke="${C.coral}" stroke-width="3.5" stroke-dasharray="4 3"/><circle cx="0" cy="0" r="7" fill="${C.navy}"/></g>`,
+ doc:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-30" y="-46" width="60" height="92" rx="8" fill="#fff" stroke="${C.greyL}" stroke-width="3"/><rect x="-18" y="-34" width="36" height="24" rx="4" fill="${C.coralL}"/><path d="M-6 -22 h12 M0 -28 v12" stroke="${C.coral}" stroke-width="4" stroke-linecap="round"/><rect x="-18" y="2" width="36" height="5" rx="2" fill="${C.greyL}"/><rect x="-18" y="13" width="26" height="5" rx="2" fill="${C.greyL}"/></g>`
+});
+const LENA={shirt:C.coral,hairStyle:"long",hair:C.brown,skin:C.skinB};
+const TOM={shirt:C.blue,hair:C.navy,skin:C.skinC};
+const P=(o)=>KIT.person(Object.assign({},o));
+const ART={
+ hero:KIT.svg(KIT.bg("#eef2ff","#c7d2fe")+P({...LENA,x:120,y:266,face:"sad",pose:"chin"})+KIT.bubble(200,20,180,110,[170,120],KIT.door(232,32,46,90,{fill:C.navy2,win:C.grey})+KIT.icon("cross",255,58,.8)+KIT.clock(330,72,1.1))+KIT.phone(60,250,.55,{rot:75}),"Eine traurige Person denkt an eine geschlossene Tür und eine Uhr"),
+ p1:KIT.svg(KIT.bg("#e0e7ff","#c7d2fe")+KIT.win("g1w",270,22,110,82,C.navy,KIT.dots(12,270,22,110,82,5)+KIT.moon(340,52,17,C.navy))+KIT.clock(54,58,1.05)+P({...LENA,x:160,y:266,face:"wide",pose:"present"})+KIT.phone(240,158,.62)+KIT.icon("heart",300,150,.8)+KIT.icon("star",330,190,.7),"Nachts: Eine Person schaut mit großen Augen auf ihr Handy, draußen ist der Mond"),
+ p2:KIT.svg(KIT.bg("#fff7ed","#fed7aa")+KIT.win("g2w",270,22,110,82,"#bae6fd",`<circle cx="345" cy="62" r="18" fill="${C.sun}"/>`)+KIT.clock(80,76,1.5)+KIT.icon("exclaim",130,40,.9)+P({...LENA,x:200,y:266,face:"surprised",pose:"headHand"})+KIT.icon("bolt",300,170,1),"Morgens: Die Person schaut erschrocken auf die Uhr, draußen scheint schon die Sonne"),
+ p3:KIT.svg(KIT.bg("#f1f5f9","#e2e8f0")+KIT.door(232,100,92,166,{fill:C.navy2,win:C.grey})+KIT.icon("cross",278,78,1.1)+KIT.clock(356,60,1)+P({...LENA,x:120,y:266,face:"sad",pose:"shrug"})+KIT.paper(30,214,40,50,{rot:-12}),"Die Person steht zu spät vor einer geschlossenen Tür"),
+ p4:KIT.svg(KIT.bg("#ecfdf5","#bbf7d0")+P({...TOM,x:110,y:266,face:"angry",pose:"pointR"})+KIT.bubble(24,14,140,66,[96,86],KIT.clock(66,47,.9)+KIT.icon("cross",118,47,.8))+P({...LENA,x:300,y:266,face:"sad",pose:"ears",flip:true}),"Ein Freund macht einen Vorwurf, die Person hält sich die Ohren zu"),
+ arztJa:KIT.svg(KIT.bg("#ecfdf5","#bbf7d0")+KIT.door(240,100,90,166,{fill:"#fff",win:C.mintL})+`<path d="M285 128 v26 M272 141 h26" stroke="${C.coral}" stroke-width="7" stroke-linecap="round"/>`+P({...TOM,x:150,y:266,face:"smile",pose:"present"})+KIT.icon("check",80,60,1.2),"Eine Person steht vor der Arztpraxis – sie ist hingegangen"),
+ arztNein:KIT.svg(KIT.bg("#fff1f2","#fecdd3")+KIT.door(290,100,80,166,{fill:"#fff",win:C.coralL})+`<path d="M330 128 v24 M318 140 h24" stroke="${C.coral}" stroke-width="7" stroke-linecap="round"/>`+P({...TOM,x:120,y:266,face:"sad",pose:"headHand"})+KIT.phone(205,180,.55)+KIT.icon("cross",80,60,1.2),"Eine Person bleibt weit weg von der Arztpraxis – sie ist nicht hingegangen"),
+ kette:KIT.svg(KIT.bg("#fefce8","#fef08a")+KIT.bike(270,222,1.05)+P({...LENA,x:100,y:266,face:"grin",pose:"shrug"})+KIT.icon("laugh",170,60,1.1)+KIT.icon("sparkle",370,60,.9),"Eine Person zuckt lachend mit den Schultern neben einem Fahrrad mit Kette")
+};
+
+const SORT=[
+ ["Lena musste ihre Unterlagen ausdrucken.",1,"كان لازم تطبع الورق (وطبعته)."],
+ ["Der Wecker hätte um 7 Uhr klingeln sollen.",0,"كان المفروض المنبه يرن الساعة ٧ (ومرنّش)."],
+ ["Um 9 Uhr hätte Lena bei der Firma sein müssen.",0,"كان لازم تكون في الشركة الساعة ٩ (ومكانتش)."],
+ ["Sie musste ein Taxi nehmen.",1,"كان لازم تاخد تاكسي (وخدت)."],
+ ["Herr Weber musste schon zum nächsten Termin.",1,"الأستاذ فيبر كان لازم يمشي لميعاد تاني (ومشي)."],
+ ["Ich hätte den Akku laden müssen.",0,"كان لازم أكون شحنت الموبايل (ومشحنتوش)."]
+];
+const UMFORM=[
+ ["Lena hat das Handy nicht weggelegt.","sollen","Sie hätte das Handy weglegen sollen."],
+ ["Sie hat keinen zweiten Wecker gestellt.","sollen","Sie hätte einen zweiten Wecker stellen sollen."],
+ ["Sie ist zu spät aufgestanden.","früher … müssen","Sie hätte früher aufstehen müssen."],
+ ["Du hast deinem Chef nicht Bescheid gesagt.","sollen","Du hättest deinem Chef Bescheid sagen sollen."]
+];
+const FEHLER=[
+ ["Ich habe gehen gemusst.","Ich habe gehen müssen.","Mit zweitem Verb: Modalverb im Infinitiv."],
+ ["Ich wäre gehen müssen.","Ich hätte gehen müssen.","Modalverben immer mit haben / hätte."],
+ ["…, weil ich gehen müssen hätte.","…, weil ich hätte gehen müssen.","Im Nebensatz steht hätte vor den zwei Infinitiven."]
+];
+const KARTEN=[
+ "Dein Kollege kommt schon wieder zu spät zum Meeting.",
+ "Deine Schwester hat die ganze Nacht am Handy gespielt und ist jetzt total müde.",
+ "Dein Freund hat deinen Geburtstag vergessen.",
+ "Ein Kollege hat die Präsentation nicht vorbereitet.",
+ "Dein Bruder ist auf eine falsche Gewinn-Nachricht hereingefallen.",
+ "Du hast den Zug verpasst, weil du zu lange gescrollt hast."
+];
+
+const ar=t=>`<div class="ar">${t}</div>`;
+const tn=t=>`<div class="tn"><b>Hinweis für die Lehrkraft:</b> ${t}</div>`;
+const S=[];
+S.push({part:"Einstieg",title:"Titel",dark:true,html:`<div class="wrap split"><div><span class="kicker">Grammatik · B1 / B2 · Konversationskurs</span><h1>Hätte, hätte …</h1><div class="rule"></div><p class="lead" style="font-size:1.3rem;font-family:var(--serif);color:var(--cream)">Modalverben in der Vergangenheit:<br>Ist es passiert – oder nicht?</p>${ar("الـ Modalverben في الماضي: السؤال الوحيد هو: الحاجة حصلت ولا لأ؟")}<div class="row"><button class="btn" data-go="1">Zur Geschichte →</button></div></div><div class="frame">${ART.hero}</div></div>${tn("Leitfrage: „Was hast du letzte Woche verpasst?“ Zwei, drei Antworten sammeln, noch ohne Korrektur.")}`});
+S.push({part:"Geschichte",title:"Lenas schlimmer Montag",html:`<div class="wrap"><span class="kicker">Die Geschichte</span><h2>Lenas schlimmer Montag</h2><div class="comic">
+<div class="pnl">${ART.p1}<div class="cap">Sonntag: Lena <b>musste</b> noch ihre Unterlagen ausdrucken. Danach hat sie bis zwei Uhr gescrollt.</div></div>
+<div class="pnl">${ART.p2}<div class="cap">Der Wecker <b>hätte</b> um 7 Uhr klingeln <b>sollen</b> – aber der Akku war leer. Sie wacht um 9:40 Uhr auf.</div></div>
+<div class="pnl">${ART.p3}<div class="cap">Um 9 Uhr <b>hätte</b> sie bei der Firma sein <b>müssen</b>. Sie <b>musste</b> ein Taxi nehmen. Herr Weber <b>musste</b> schon zum nächsten Termin.</div></div>
+<div class="pnl">${ART.p4}<div class="cap">Tom: <span class="say">„Du hättest früher schlafen gehen sollen! Wenn du früher schlafen gegangen wärst, hättest du den Job vielleicht bekommen.“</span><br>Lena: <span class="say">„Hätte, hätte, Fahrradkette …“</span></div></div>
+</div>${ar("لينا كان لازم تطبع الورق (وطبعته)، وقعدت على الموبايل لحد ٢. المنبه كان المفروض يرن (ومرنّش). كان لازم تكون في الشركة الساعة ٩ (ومكانتش). كان لازم تاخد تاكسي (وخدت). توم: كان المفروض تنامي بدري!")}<p class="lead" style="margin-top:.7rem">Hat Lena den Job bekommen? Warum nicht?</p></div>${tn("Geschichte Bild für Bild erzählen oder vorlesen lassen. Nur die globale Frage stellen. Die Regel wird noch nicht erklärt.")}`});
+S.push({part:"Sortieren",title:"Passiert oder nicht?",html:`<div class="wrap"><span class="kicker">Entdecken</span><h2>Passiert ✓ oder nicht passiert ✗?</h2><p class="lead">Sortiere die Sätze aus der Geschichte. Welches Wort steht in allen ✗-Sätzen?</p><div id="ent">${SORT.map(e=>`<div class="sent" data-a="${e[1]}"><div><div class="de">${e[0]}</div>${ar(e[2])}</div><div class="tf"><button class="y" data-v="1" aria-label="passiert">✓</button><button class="n" data-v="0" aria-label="nicht passiert">✗</button></div><div class="fb"></div></div>`).join("")}</div><p class="msg" id="entScore"></p></div>${tn("Paare entscheiden zuerst, dann klicken. Danach fragen: „Welches Wort steht in allen ✗-Sätzen?“ → hätte. „Wie viele Verben stehen am Ende?“ → zwei.")}`});
+S.push({part:"Regel",title:"Die Regel auf einen Blick",html:`<div class="wrap"><span class="kicker">Die Regel</span><h2>Zwei Welten</h2><div class="g2">
+<div class="col"><span class="tag r">passiert ✓</span><b>Indikativ – die reale Welt</b><div class="blocks" style="margin-top:.5rem"><span>Sie</span><span class="m">musste</span><span>ein Taxi nehmen.</span></div><div class="blocks"><span>=</span><span>Sie</span><span class="h">hat</span><span>ein Taxi</span><span class="i">nehmen</span><span class="m">müssen.</span></div><div class="note">Präteritum und Perfekt bedeuten dasselbe. Im Alltag: meistens Präteritum.</div></div>
+<div class="col irr"><span class="tag i">nicht passiert ✗</span><b>Konjunktiv II – die verpasste Welt</b><div class="formula" style="font-size:1rem"><span class="v-h">hätte</span><span class="p">+</span><span class="v-i">Infinitiv</span><span class="p">+</span><span class="v-m">müssen / sollen</span></div><div class="blocks"><span>Sie</span><span class="h">hätte</span><span>den Akku</span><span class="i">laden</span><span class="m">müssen.</span></div><div class="note"><b>müssen</b> = es war notwendig · <b>sollen</b> = es war geplant / ein guter Rat<br>„Du hättest …“ = Vorwurf · „Ich hätte …“ = Bedauern</div></div></div>
+<div class="g2" style="margin-top:.9rem"><div class="card"><h3>Auf Ägyptisch</h3><table style="width:100%;border-collapse:collapse;font-size:.92rem"><tr><td style="padding:.2rem 0" dir="rtl">كان لازم (وعملت)</td><td>→ <b>musste</b></td></tr><tr><td style="padding:.2rem 0" dir="rtl">كان المفروض (ومعملتش)</td><td>→ <b>hätte … sollen</b></td></tr><tr><td style="padding:.2rem 0" dir="rtl">كان لازم أكون عملت (ومعملتش)</td><td>→ <b>hätte … müssen</b></td></tr><tr><td style="padding:.2rem 0" dir="rtl">لو كنت … كنت …</td><td>→ <b>Wenn … wäre/hätte, hätte …</b></td></tr></table></div>
+<div class="card"><h3>Verstanden? Drei Fragen</h3><p style="font-family:var(--serif)">„Lena hätte den Akku laden müssen.“</p><ul class="rm" style="list-style:none;font-size:.95rem"><li>• Hat sie den Akku geladen? → <b>Nein.</b></li><li>• War es wichtig? → <b>Ja.</b></li><li>• Kann sie es noch ändern? → <b>Nein, zu spät.</b></li></ul></div></div></div>${tn("Erst die Bedeutung, dann die Form. Den Perfekt-Satz nur kurz zeigen („gleiche Bedeutung, länger“). Die ägyptische Brücke hilft: „كان لازم“ ist im Arabischen mehrdeutig – Deutsch unterscheidet mit musste / hätte.")}`});
+S.push({part:"Form",title:"Satzstellung & Fehler",html:`<div class="wrap"><span class="kicker">Form</span><h2>Wo steht „hätte“?</h2><div class="g2"><div>
+<h3>Hauptsatz</h3><div class="blocks"><span>Ich</span><span class="h">hätte</span><span>früher</span><span class="i">schlafen gehen</span><span class="m">sollen.</span></div>
+<h3>Nebensatz</h3><div class="blocks"><span>…, weil ich früher</span><span class="h">hätte</span><span class="i">schlafen gehen</span><span class="m">sollen.</span></div>
+<h3>Wenn-Satz</h3><div class="blocks"><span>Wenn du früher schlafen gegangen</span><span class="h">wärst</span><span>,</span><span class="h">hättest</span><span>du den Job bekommen.</span></div>
+<div class="card" style="border-left:6px solid var(--gold);border-radius:0 14px 14px 0"><b>Merke:</b> Im Nebensatz steht „hätte“ <b>vor</b> den zwei Infinitiven.${ar("في الـ Nebensatz كلمة hätte بتيجي قبل الاتنين Infinitiv.")}</div></div>
+<div><h3>Typische Fehler – klicken!</h3>${FEHLER.map(f=>`<button class="flip" style="margin-bottom:.5rem"><div class="w">${f[0]}</div><div class="hint">Was ist falsch?</div><div class="r"><div class="c">${f[1]}</div><div class="why">${f[2]}</div></div></button>`).join("")}</div></div></div>${tn("Die Nebensatz-Stellung ist der häufigste Fehler auf B1/B2. Die Fehlerkarten zuerst zu zweit lösen lassen.")}`});
+S.push({part:"Üben",title:"Was hätte Lena tun sollen?",html:`<div class="wrap"><span class="kicker">Üben · mündlich</span><h2>Was hätte man tun sollen?</h2><p class="lead">Sag den Satz mit „hätte … müssen / sollen“. Dann aufdecken.</p>${UMFORM.map(u=>`<div class="um"><div><span class="s">${u[0]}</span> <span class="cue">(${u[1]})</span></div><button class="btn alt">Lösung</button><div class="reveal">${u[2]}</div></div>`).join("")}</div>${tn("Reihum, jede Person einen Satz. Andere Lösungen sind möglich, z. B. „Sie hätte das Handy laden sollen.“")}`});
+S.push({part:"Sprechen",title:"Mein schlimmster Tag",dark:true,html:`<div class="wrap g2"><div><span class="kicker">Sprechen zu zweit</span><h2>Mein schlimmster Tag</h2><p class="lead">A erzählt kurz von einem Tag, an dem etwas schiefgelaufen ist – oder zieht eine Karte. B reagiert mit einem Vorwurf. A antwortet.</p>${ar("A يحكي عن يوم حصل فيه حاجة غلط (أو يسحب كارت)، وB يلومه، وA يرد.")}<div class="draw" id="karte" style="margin-top:.8rem">Ziehe eine Situationskarte.</div><div class="row"><button class="btn" id="ziehen">🎲 Karte ziehen</button></div></div>
+<div><div class="card"><h3>B – Vorwurf</h3><ul class="rm" style="list-style:none"><li>Du hättest … sollen / müssen!</li><li>Wenn du …, hättest du …</li></ul></div><div class="card" style="margin-top:.7rem"><h3>A – Reaktion</h3><ul class="rm" style="list-style:none"><li>Ich weiß, ich hätte … sollen, aber …</li><li>Ich musste leider …</li><li><b>Hätte, hätte, Fahrradkette!</b></li></ul><p style="font-size:.86rem;margin-top:.4rem;opacity:.85">= Es bringt nichts, über verpasste Chancen zu reden. (locker, ironisch)</p>${ar("Hätte, hätte, Fahrradkette = اللي فات مات (بهزار).")}</div></div></div>${tn("2 Minuten pro Runde, dann Partnerwechsel. Beim Feedback auf hätte vs. musste und die Stellung von hätte achten.")}`});
+
+const $=s=>document.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+$("#stage").innerHTML=S.map((s,i)=>`<section class="slide${s.dark?" dark":""}" id="s${i}">${s.html}</section>`).join("");
+$("#ovb").innerHTML=S.map((s,i)=>`<button class="it" data-j="${i}"><span class="n">${String(i+1).padStart(2,"0")}</span><span><b style="font-size:.7rem;text-transform:uppercase;opacity:.7">${s.part}</b><br>${s.title}</span></button>`).join("");
+const sl=$$("section.slide");let cur=0;
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));sl.forEach((e,i)=>e.classList.toggle("on",i===cur));$("#part").textContent=S[cur].part+" · "+S[cur].title;$("#cnt").textContent=`${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$$("#ovb .it").forEach((b,i)=>b.classList.toggle("cur",i===cur));sl[cur].scrollTop=0}
+$("#prev").onclick=()=>go(cur-1);$("#next").onclick=()=>go(cur+1);
+$$("[data-go]").forEach(b=>b.onclick=()=>go(+b.dataset.go));
+$$("#ovb .it").forEach(b=>b.onclick=()=>{go(+b.dataset.j);$("#ov").classList.remove("open")});
+$("#bOv").onclick=()=>$("#ov").classList.toggle("open");$("#ovx").onclick=()=>$("#ov").classList.remove("open");
+const tog=(cls,btn)=>{document.body.classList.toggle(cls);$(btn).classList.toggle("on",document.body.classList.contains(cls))};
+$("#bAr").onclick=()=>tog("showar","#bAr");$("#bTn").onclick=()=>tog("showtn","#bTn");
+function fs(){if(!document.fullscreenElement){document.documentElement.requestFullscreen?.().catch(()=>{});document.body.classList.add("fs")}else{document.exitFullscreen?.().catch(()=>{});document.body.classList.remove("fs")}}
+$("#bFs").onclick=fs;document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement)document.body.classList.remove("fs")});
+document.addEventListener("keydown",e=>{if(/INPUT|TEXTAREA/.test(e.target.tagName))return;const k=e.key.toLowerCase();
+ if(e.key==="ArrowRight"||e.key==="PageDown")go(cur+1);if(e.key==="ArrowLeft"||e.key==="PageUp")go(cur-1);
+ if(k==="a")$("#bAr").click();if(k==="l")$("#bTn").click();if(k==="o")$("#bOv").click();if(k==="f")fs();if(e.key==="Escape")$("#ov").classList.remove("open")});
+$$("#ent .sent").forEach((c,i)=>$$(".tf button",c).forEach(b=>b.onclick=()=>{if(c.classList.contains("done"))return;const ok=b.dataset.v===c.dataset.a;c.classList.add("done",ok?"ok":"bad");
+ c.querySelector(".fb").innerHTML=(ok?"Richtig! ":"Nicht ganz. ")+(SORT[i][1]?'<span class="tag r">passiert ✓</span>musste = reale Welt.':'<span class="tag i">nicht passiert ✗</span>hätte … müssen/sollen = verpasst.');
+ const all=$$("#ent .sent"),d=$$("#ent .sent.done").length;if(d===all.length)$("#entScore").textContent=`Ergebnis: ${$$("#ent .sent.ok").length} von ${all.length} richtig.`}));
+$$(".flip").forEach(b=>b.onclick=()=>b.classList.toggle("on"));
+$$(".um").forEach(u=>u.querySelector("button").onclick=()=>u.classList.toggle("on"));
+let lastK=-1;$("#ziehen").onclick=()=>{let k;do{k=Math.floor(Math.random()*KARTEN.length)}while(k===lastK);lastK=k;$("#karte").textContent=KARTEN[k]};
+go(0);
+</script>
+</body>
+</html>

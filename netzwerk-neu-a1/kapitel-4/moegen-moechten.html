@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mögen und möchten – A1 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 mögen & möchten · A1</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>mögen und möchten</h1>
+<p class="big"><i>„Was magst du? – Was möchtest du?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 mögen</h3>etwas gern haben – allgemein: Ich mag Pizza.</div>
+<div class="card mu"><h3>🔹 möchten</h3>einen Wunsch haben – jetzt, höflich: Ich möchte eine Pizza.</div>
+<div class="card w"><h3>🔹 möchten + Verb</h3>Das zweite Verb steht am Ende: Ich möchte eine Pizza essen.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>mögen und möchten richtig konjugieren.</li><li>sagen, was sie mögen und was sie nicht mögen.</li><li>im Café oder Restaurant höflich sagen, was sie möchten.</li><li>Sätze mit möchten + Infinitiv am Ende bilden.</li></ul>
+<h2>Einstiegsfrage: Was magst du? Was möchtest du jetzt?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich mag Pizza.</div><div class="rv">Ich mag keinen Fisch.</div><div class="rv">Ich möchte einen Kaffee.</div><div class="rv">Ich möchte jetzt etwas essen.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Beide Fragen stellen und die Antworten in zwei Spalten an der Tafel sammeln: „immer gern“ (mögen) und „jetzt“ (möchten). Fragen: „Was ist der Unterschied zwischen ‚Ich mag Kaffee‘ und ‚Ich möchte einen Kaffee‘?“ Die Lernenden sollen den Unterschied selbst finden. Übergang: „Wie bildet man die Sätze? Das sehen wir jetzt.“</div></details></section>
+
+<section class="s"><h2>Was sind mögen und möchten?</h2>
+<p>Mit <b>mögen</b> sagt man, was man gern hat. Mit <b>möchten</b> sagt man höflich, was man jetzt haben oder machen will.</p>
+<div class="g">
+<div class="card">Ich esse gern Pizza.<br><small>Ohne mögen/möchten: gern + Verb.</small></div>
+<div class="card k">Ich <span class="m">mag</span> <span class="v">Pizza</span>.<br><small>mögen + Nomen: Ich habe Pizza gern.</small></div>
+<div class="card mu">Ich <span class="m">möchte</span> eine <span class="v">Pizza</span>.<br><small>möchten + Nomen: mein Wunsch jetzt.</small></div>
+<div class="card w">Ich <span class="m">möchte</span> eine Pizza <span class="v">essen</span>.<br><small>möchten + Infinitiv: Das Verb steht am Ende.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Subjekt</th><th>mögen / möchten</th><th>Nomen / Infinitiv</th></tr><tr><td>Wer?</td><td class="d">Position 2 (konjugiert)</td><td class="d">am Ende</td></tr><tr><td>Ich</td><td class="d">mag</td><td class="d">Pizza.</td></tr><tr><td>Ich</td><td class="d">möchte</td><td class="d">eine Pizza essen.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich möchte essen eine Pizza.</span> → <span class="good">Ich möchte eine Pizza essen.</span><br>Der Infinitiv steht immer am Satzende.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Mit „gern + Verb“ beginnen (bekannt), dann mögen und möchten zeigen. Auf A1 gilt: <b>mögen</b> meistens mit Nomen (Ich mag Pizza). Für Aktivitäten besser „gern + Verb“ (Ich koche gern) – „Ich mag kochen“ hört man, aber das trainieren wir hier nicht. Hintergrund nur für Sie: „möchten“ ist eigentlich der Konjunktiv II von „mögen“; die Lernenden lernen es als eigenes Verb. Andere Bedeutungen (Vermutung usw.) sind nicht A1.</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>mögen</th><th>möchten</th></tr>
+<tr><td>ich</td><td class="d">mag</td><td class="d">möchte</td></tr><tr><td>du</td><td>magst</td><td>möchtest</td></tr><tr><td>er / sie / es</td><td class="d">mag</td><td class="d">möchte</td></tr><tr><td>wir</td><td>mögen</td><td>möchten</td></tr><tr><td>ihr</td><td>mögt</td><td>möchtet</td></tr><tr><td>sie / Sie</td><td>mögen</td><td>möchten</td></tr></table>
+<ul><li>ich und er/sie/es haben die gleiche Form: ich mag – er mag, ich möchte – er möchte.</li><li>mögen: Singular mit <b>a</b> (mag, magst), Plural mit <b>ö</b> (mögen, mögt).</li><li>möchten: immer mit <b>ö</b>.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die gelben Felder zeigen die Besonderheit: ich und er/sie/es ohne -t (nicht *er magt*, nicht *er möchtet*). Die Tabelle im Chor lesen, dann die Tabs zeigen. Typische Fehler: „du mögst“, „er möchtet“, „wir magen“. Aussprache: ö in mögen/möchten bewusst üben (Lippen rund, Zunge vorne).</div></details></section>
+
+<section class="s"><h2>mögen: Was hast du gern?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich mag Pizza.</li><li class="hl">Magst du Musik?</li><li class="hl">Anna mag Katzen.</li><li class="hl">Wir mögen den Lehrer.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>mögen</b> = etwas oder jemanden gern haben – allgemein, nicht nur jetzt.<br>mögen + Nomen: Ich mag Kaffee.<br>Für Aktivitäten: gern + Verb: Ich koche gern.</p></div></div>
+<h3>Sprechen: Was magst du?</h3><p>Ich mag … | Ich mag auch … | Magst du …?</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Kettenspiel: A: „Ich mag Pizza. Magst du Pizza?“ – B: „Ja, ich mag Pizza. / Nein, ich mag keine Pizza. Ich mag Nudeln. Magst du …?“ So üben die Lernenden ich- und du-Form zusammen. Typischer Fehler: „Ich mag gern Pizza.“ (doppelt) – entweder „Ich mag Pizza“ oder „Ich esse gern Pizza“.</div></details></section>
+
+<section class="s"><h2>Was magst du nicht?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich mag keinen Fisch.</li><li class="hl">Er mag kein Fleisch.</li><li class="hl">Wir mögen keine Tomaten.</li><li class="hl">Ich mag den Film nicht.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Nomen ohne Artikel → <b>kein / keine / keinen</b>: Ich mag keinen Fisch.<br>Nomen mit bestimmtem Artikel oder Name → <b>nicht</b> am Ende: Ich mag den Film nicht. Ich mag Tom nicht.</p></div></div>
+<h3>Sprechen: Was magst du nicht?</h3><p>Ich mag keinen … | Ich mag kein … | Ich mag keine …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Den Akkusativ aus dem Kapitel wiederholen: der Fisch → keinen Fisch. „Ich mag Fisch nicht“ ist auch richtig; im Unterricht zuerst die kein-Form trainieren. Typischer Fehler: „Ich mag nicht Fisch.“ Partnerarbeit: Jede Person nennt drei Dinge, die sie nicht mag; der Partner berichtet: „Sara mag keinen Kaffee.“</div></details></section>
+
+<section class="s"><h2>möchten: Was wünschst du dir?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich möchte einen Tee.</li><li class="hl">Möchtest du ein Eis?</li><li class="hl">Wir möchten jetzt bestellen.</li><li class="hl">Sie möchte eine Pizza essen.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>möchten</b> = einen Wunsch haben (jetzt oder bald). Es ist höflich.<br>möchten + Nomen: Ich möchte einen Tee.<br>möchten + Infinitiv: Ich möchte einen Tee <b>trinken</b>. (Infinitiv am Ende)</p></div></div>
+<h3>Sprechen: Du bist im Café. Was möchtest du?</h3><p>Ich möchte … | Ich möchte … trinken. | Möchtest du …?</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Rollenspiel Café: eine Person ist Kellner/Kellnerin („Was möchten Sie?“), die anderen bestellen. Danach Rollen tauschen. Wichtig: Mit „Sie“ höflich fragen. Typischer Fehler: Infinitiv nicht am Ende („Ich möchte trinken einen Tee“). Den Satz mit beiden Händen als „Klammer“ zeigen: möchte … trinken.</div></details></section>
+
+<section class="s"><h2>mögen oder möchten?</h2>
+<table><tr><th>Form</th><th>Bedeutung</th><th>Beispielsatz</th></tr><tr><td>mögen</td><td>allgemein gern haben</td><td>Ich mag Kaffee.</td></tr><tr><td>möchten</td><td>Wunsch jetzt, höflich</td><td>Ich möchte einen Kaffee.</td></tr><tr><td>mögen + kein</td><td>allgemein nicht gern haben</td><td>Ich mag keinen Tee.</td></tr><tr><td>möchten + kein</td><td>jetzt nicht wünschen</td><td>Ich möchte keinen Tee, danke.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich <span class="m">mag</span> <span class="v">Eis</span>.<br><small>Ich esse Eis immer gern.</small></div><div class="card mu">Ich <span class="m">möchte</span> ein <span class="v">Eis</span>.<br><small>Jetzt, bitte!</small></div><div class="card w">Ich <span class="m">möchte</span> ein Eis <span class="v">essen</span>.<br><small>Wunsch mit Verb am Ende.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Kernfrage für die Lernenden: „Allgemein oder jetzt?“ Allgemein → mögen. Jetzt / Bestellung / Bitte → möchten. Schnelles Spiel: Die Lehrkraft nennt eine Situation (Café, Lieblingsessen, Hunger, Musik), die Lernenden sagen „mögen!“ oder „möchten!“ und bilden einen Satz.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>mögen/möchten steht auf Position 2. Ein zweites Verb steht im Infinitiv am Ende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>Ich</td><td class="d">möchte</td><td>heute eine Pizza</td><td class="d">essen.</td></tr><tr><td>Heute</td><td class="d">möchte</td><td>ich eine Pizza</td><td class="d">essen.</td></tr><tr><td>Was</td><td class="d">möchtest</td><td>du</td><td class="d">trinken?</td></tr><tr><td>–</td><td class="d">Möchten</td><td>Sie jetzt</td><td class="d">bestellen?</td></tr><tr><td>Ich</td><td class="d">mag</td><td>–</td><td class="d">Pizza.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Satzklammer visuell zeigen: Position 2 und Ende sind gelb. Ja/Nein-Frage: möchten auf Position 1. Bei „Finde den Fehler“ zuerst fragen: „Ist es die Form oder die Position?“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle die richtige Form</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze mögen oder möchten</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Im Café – ergänze die Lücken</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze neu</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Von leicht nach schwer: A (Auswahl) → B (Formen schreiben) → C (Satzbau) → D (Kontext) → E (Umformen). Bei B steht das Verb in Klammern, die Lernenden schreiben nur die richtige Form. Übung C: Auch Sätze mit dem Objekt auf Position 1 zählen. Übung E hat einen Button „Lösungen anzeigen“.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Welches Essen magst du?</b><div class="rv">Ich mag Pizza und Nudeln.</div></div>
+<div class="card"><b>2. Was magst du nicht?</b><div class="rv">Ich mag keinen Fisch.</div></div>
+<div class="card"><b>3. Was möchtest du jetzt trinken?</b><div class="rv">Ich möchte einen Tee.</div></div>
+<div class="card"><b>4. Was möchtest du am Wochenende machen?</b><div class="rv">Ich möchte Freunde besuchen.</div></div>
+<div class="card"><b>5. Magst du Kaffee?</b><div class="rv">Nein, ich mag keinen Kaffee. Ich mag Tee.</div></div>
+<div class="card"><b>6. Was möchtest du im Restaurant bestellen?</b><div class="rv">Ich möchte eine Suppe und einen Salat.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich mag …</li><li>Ich mag keinen / keine / kein …</li><li>Heute möchte ich …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zuerst ohne Beispiele sprechen lassen, dann die Musterantworten aufdecken. Gesprächskarten: Eine Person zieht eine Karte und fragt, die andere antwortet in einem ganzen Satz. Danach berichten die Lernenden über den Partner (er/sie-Form): „Omar mag keinen Fisch. Er möchte einen Tee.“ Fehler nur bei mögen/möchten korrigieren.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Den Test allein machen lassen. Danach die Punkte im Chat sammeln und schwierige Fragen gemeinsam besprechen. Der Test prüft: Konjugation, Bedeutung (mögen oder möchten), Verneinung und die Position des Infinitivs.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>mögen</b> = allgemein gern haben: ich mag, du magst, er mag</div><div class="card mu"><b>möchten</b> = Wunsch jetzt, höflich: ich möchte, du möchtest, er möchte</div><div class="card w">Zweites Verb im Infinitiv am Ende: Ich möchte einen Tee trinken.</div></div>
+<p class="big"><b>Allgemein gern → mögen. Jetzt / höflich → möchten.</b></p>
+<ul class="big"><li class="hl">Ich mag Kaffee.</li><li class="hl">Ich mag keinen Tee.</li><li class="hl">Ich möchte jetzt einen Kaffee trinken.</li></ul>
+<h3>Was magst du? Was möchtest du heute noch machen?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden schreiben drei Sätze in den Chat (zwei mit mögen, einer mit möchten + Infinitiv). Gemeinsam prüfen: Form richtig? Infinitiv am Ende? Hausaufgabe: Einen kurzen Text „Mein Essen“ schreiben: Was mag ich? Was mag ich nicht? Was möchte ich am Wochenende essen?</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["mag","magst","mögen","mögt","möchte","möchtest","möchten","möchtet"];
+const names=["Einstieg und Lernziele","Was sind mögen und möchten?","Formen","mögen","mögen + Verneinung","möchten","mögen oder möchten?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["mögen + Nomen","mögen + Verneinung","möchten + Nomen","möchten + Infinitiv"];
+const PX={"ich":["Ich mag Kaffee.","Ich mag keinen Tee.","Ich möchte einen Kaffee.","Ich möchte jetzt Kaffee trinken."],
+"du":["Magst du Schokolade?","Du magst keine Tomaten.","Möchtest du ein Eis?","Möchtest du etwas essen?"],
+"er / sie / es":["Maria mag Obst.","Tom mag kein Fleisch.","Sie möchte einen Tee.","Er möchte eine Pizza bestellen."],
+"wir":["Wir mögen Musik.","Wir mögen keinen Fisch.","Wir möchten zwei Wasser.","Wir möchten im Restaurant essen."],
+"ihr":["Ihr mögt Pizza.","Ihr mögt keinen Salat.","Möchtet ihr Saft?","Möchtet ihr etwas trinken?"],
+"sie / Sie":["Sie mögen Kuchen.","Sie mögen kein Bier.","Möchten Sie einen Tee?","Möchten Sie jetzt bestellen?"]};
+const GK=["Welches Essen magst du?","Was möchtest du heute Abend essen?","Magst du Kaffee?","Was möchtest du am Wochenende machen?","Welche Musik magst du?","Was magst du nicht?","Möchtest du Deutschland besuchen?","Was möchtest du jetzt trinken?","Magst du Sport?","Was möchtest du gern lernen?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[T("Ich ___ Schokolade. (mögen)","mag","ich mag – ohne Endung."),
+    T("Du ___ ein Eis. (möchten)","möchtest","du möchtest."),
+    T("Wir ___ den Film. (mögen)","mögen","wir mögen – Plural mit ö."),
+    T("Ihr ___ Tee. (mögen)","mögt","ihr mögt."),
+    T("Er ___ einen Kaffee. (möchten)","möchte","er möchte – wie ich möchte, ohne -t."),
+    C("Paul und Lisa ___ Kuchen.",["mag","mögen","mögt"],"mögen","sie (Plural) mögen.")],
+ S1:[T("Ich ___ Kaffee. (mögen)","mag","ich mag."),
+     T("___ du Schokolade? (mögen)","Magst","du magst – in der Frage auf Position 1."),
+     T("Mein Bruder ___ Fußball. (mögen)","mag","er mag."),
+     C("Wir ___ den Lehrer.",["mag","mögen","mögt"],"mögen","wir mögen."),
+     C("Ich esse sehr gern Pizza. Das heißt:",["Ich mag Pizza.","Ich möchte Pizza."],"Ich mag Pizza.","Allgemein gern → mögen.")],
+ S2:[C("Ich mag ___ Fisch. (der Fisch)",["kein","keinen","nicht"],"keinen","der Fisch → keinen Fisch."),
+     C("Er mag ___ Milch. (die Milch)",["kein","keine","nicht"],"keine","die Milch → keine Milch."),
+     T("Wir mögen ___ Fleisch. (kein)","kein","das Fleisch → kein Fleisch."),
+     C("Ich mag den Kaffee ___.",["kein","keinen","nicht"],"nicht","Mit bestimmtem Artikel: nicht am Ende."),
+     T("Verneine den Satz: Ich mag Tomaten.","Ich mag keine Tomaten|Ich mag Tomaten nicht","Plural → keine Tomaten.")],
+ S3:[T("Ich ___ einen Kaffee. (möchten)","möchte","ich möchte."),
+     T("___ du etwas trinken? (möchten)","Möchtest","du möchtest – in der Frage auf Position 1."),
+     T("Wir ___ bezahlen. (möchten)","möchten","wir möchten."),
+     T("Ihr ___ Pizza essen. (möchten)","möchtet","ihr möchtet."),
+     C("Ich möchte ___",["einen Tee trinken.","trinken einen Tee.","einen Tee trinke."],"einen Tee trinken.","Der Infinitiv steht am Ende.")],
+ V:[C("Im Café fragt der Kellner: „Was möchten Sie?“",["Ich mag einen Tee.","Ich möchte einen Tee."],"Ich möchte einen Tee.","Bestellung → möchten."),
+    C("Deine Freundin fragt: „Was isst du gern?“",["Ich mag Nudeln.","Ich möchte Nudeln."],"Ich mag Nudeln.","Allgemein gern → mögen."),
+    C("Du hast Hunger.",["Ich mag etwas essen.","Ich möchte etwas essen."],"Ich möchte etwas essen.","Wunsch jetzt → möchten."),
+    C("Fisch schmeckt dir nicht. Du isst nie Fisch.",["Ich mag keinen Fisch.","Ich möchte keinen Fisch."],"Ich mag keinen Fisch.","Allgemein nicht gern → mögen + kein."),
+    C("Du bist bei Freunden und fragst höflich nach Wasser.",["Ich möchte ein Glas Wasser, bitte.","Ich mag ein Glas Wasser, bitte."],"Ich möchte ein Glas Wasser, bitte.","Höfliche Bitte → möchten.")],
+ F:[T("Ich möchte trinken einen Kaffee.","Ich möchte einen Kaffee trinken","Der Infinitiv steht am Ende."),
+    T("Du mögst Pizza.","Du magst Pizza","du magst – mit a."),
+    T("Er möchtet ein Eis.","Er möchte ein Eis","er möchte – ohne -t."),
+    T("Ich mag nicht Fisch.","Ich mag keinen Fisch|Ich mag Fisch nicht","Nomen ohne Artikel → keinen."),
+    T("Möchtest du essen etwas?","Möchtest du etwas essen","Der Infinitiv steht am Ende."),
+    T("Wir mag Musik.","Wir mögen Musik","wir mögen.")],
+ A:[C("Ich ___ Schokolade.",["mag","mögt","magst"],"mag","ich mag."),
+    C("___ ihr Kuchen?",["Mögt","Mögen","Magst"],"Mögt","ihr mögt."),
+    C("Sie (Plural) ___ einen Tee.",["möchte","möchten","möchtet"],"möchten","sie möchten."),
+    C("Paul ___ Musik.",["mag","mögt","mögen"],"mag","er mag."),
+    C("___ du ein Eis?",["Möchtest","Möchte","Möchtet"],"Möchtest","du möchtest."),
+    C("Wir ___ jetzt bezahlen.",["möchte","möchten","möchtest"],"möchten","wir möchten.")],
+ B:[T("Ich ___ jetzt einen Kaffee. (möchten)","möchte","ich möchte."),
+    T("Welche Musik ___ du? (mögen)","magst","du magst."),
+    T("Ihr ___ Pizza bestellen. (möchten)","möchtet","ihr möchtet."),
+    T("Anna ___ keine Milch. (mögen)","mag","sie mag."),
+    T("___ Sie etwas trinken? (möchten)","Möchten","Sie möchten."),
+    T("Wir ___ Tiere. (mögen)","mögen","wir mögen."),
+    T("Ihr ___ den Lehrer. (mögen)","mögt","ihr mögt.")],
+ C:[T("möchte / ich / einen Tee","Ich möchte einen Tee|Einen Tee möchte ich","Verb auf Position 2."),
+    T("möchtest / was / du / trinken / ?","Was möchtest du trinken","W-Frage, Infinitiv am Ende."),
+    T("mag / keinen Fisch / er","Er mag keinen Fisch|Keinen Fisch mag er","Verb auf Position 2."),
+    T("Sie / bestellen / möchten / ?","Möchten Sie bestellen","Ja/Nein-Frage: möchten auf Position 1."),
+    T("wir / möchten / eine Pizza / essen","Wir möchten eine Pizza essen|Eine Pizza möchten wir essen","Infinitiv am Ende."),
+    T("du / Schokolade / magst / ?","Magst du Schokolade","Ja/Nein-Frage: Verb auf Position 1.")],
+ D:[T("Kellner: Guten Tag! Was ___ Sie trinken? (möchten)","möchten","Sie möchten."),
+    T("Gast: Ich ___ einen Orangensaft, bitte. (möchten)","möchte","ich möchte."),
+    T("Kellner: ___ Sie auch etwas essen? (möchten)","Möchten","Sie möchten."),
+    T("Gast: Ja. Ich ___ Käse sehr. Haben Sie ein Käsebrot? (mögen)","mag","ich mag."),
+    T("Kellner: Natürlich. Und Ihre Tochter? Was ___ sie? (möchten)","möchte","sie möchte."),
+    T("Gast: Sie ___ kein Brot. Sie möchte nur ein Eis. (mögen)","mag","sie mag.")],
+ E:[T("Schreibe mit „mögen“: Ich esse gern Äpfel.","Ich mag Äpfel","gern essen → mögen."),
+    T("Schreibe mit „trinken“ am Ende: Ich möchte einen Tee.","Ich möchte einen Tee trinken","Infinitiv am Ende."),
+    T("Verneine den Satz: Ich mag Käse.","Ich mag keinen Käse|Ich mag Käse nicht","der Käse → keinen Käse."),
+    T("Mache eine Frage mit „du“: Ich möchte ein Eis.","Möchtest du ein Eis","du möchtest, Verb auf Position 1."),
+    T("Schreibe mit „wir“: Ich mag Pizza.","Wir mögen Pizza","wir mögen."),
+    T("Schreibe mit „er“: Ich möchte bezahlen.","Er möchte bezahlen","er möchte.")],
+ T:[C("Tim ___ Hunde.",["mag","magst","mögt"],"mag","er mag."),
+    T("Was ___ ihr trinken? (möchten)","möchtet","ihr möchtet."),
+    C("Im Restaurant: „Ich ___ bitte die Speisekarte.“",["mag","möchte"],"möchte","Höfliche Bitte → möchten."),
+    T("___ du Tee? Trinkst du gern Tee? (mögen)","Magst","du magst."),
+    C("Welcher Satz ist richtig?",["Wir möchten ein Taxi rufen.","Wir möchten rufen ein Taxi.","Wir möchten ein Taxi ruft."],"Wir möchten ein Taxi rufen.","Infinitiv am Ende."),
+    T("Meine Eltern ___ klassische Musik. (mögen)","mögen","sie mögen."),
+    C("Ich mag ___ Bananen.",["kein","keine","keinen"],"keine","Plural → keine."),
+    T("Lisa ___ ein Stück Kuchen. (möchten)","möchte","sie möchte."),
+    C("Du isst jeden Tag Reis, er schmeckt dir sehr gut.",["Ich mag Reis.","Ich möchte Reis."],"Ich mag Reis.","Allgemein gern → mögen."),
+    T("Ich mag den Film ___. Er ist langweilig.","nicht","Mit bestimmtem Artikel: nicht am Ende.")]
+};
+const TEST_FEEDBACK="Du kannst mögen und möchten sicher benutzen."; // wird bei 9–10 Punkten gezeigt
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
