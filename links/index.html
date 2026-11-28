@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Links – Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--mute:#5a6782}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:#f6f8fc}
+header{background:var(--navy);color:#fff;padding:1.4em 1em;text-align:center}
+header h1{margin:0;font-family:Georgia,serif;font-size:1.8em}
+header p{margin:.3em 0 0;opacity:.8}
+main{max-width:900px;margin:1.5em auto;padding:0 1em}
+section{background:#fff;border-radius:14px;padding:1em 1.2em;margin-bottom:1.2em;box-shadow:0 2px 10px rgba(11,36,71,.07)}
+h2{margin:0 0 .5em;font-family:Georgia,serif;color:var(--navy);border-bottom:3px solid var(--sun);display:inline-block}
+h3{margin:1em 0 .4em;color:var(--blue);font-size:1.05em}
+.empty{color:var(--mute);font-style:italic}
+table{width:100%;border-collapse:collapse}
+td{padding:.5em .6em;border-bottom:1px solid #e3e9f5;vertical-align:middle}
+td:last-child{text-align:right;white-space:nowrap}
+a{color:var(--blue);font-weight:600;text-decoration:none}
+a:hover{text-decoration:underline}
+.tag{font-size:.78em;font-weight:700;border-radius:99px;padding:.15em .7em}
+.s{background:#e3f6ee;color:#12805c}.t{background:var(--sky);color:var(--navy)}
+button{font:inherit;font-size:.8em;border:1px solid #c9d6ee;background:#fff;border-radius:8px;padding:.2em .6em;cursor:pointer;margin-left:.4em}
+footer{text-align:center;color:var(--mute);font-size:.85em;padding-bottom:2em}
+</style>
+</head>
+<body>
+<header><h1>Herr Elias – Deutsch</h1><p>Alle Lektionen auf einen Blick</p></header>
+<main>
+
+<section><h2>Netzwerk neu A1</h2>
+<h3>Kapitel 4 – Guten Appetit!</h3>
+<table>
+<tr><td><a href="../netzwerk-neu-a1/kapitel-4/akkusativ.html">Der Akkusativ</a></td><td><span class="tag s">Lernende</span><span class="tag t">Unterricht</span></td></tr>
+</table>
+</section>
+
+<section><h2>Netzwerk neu A2</h2><p class="empty">Noch keine Lektionen.</p></section>
+
+<section><h2>Conversation Course A2+/B1</h2>
+<h3>Session 3 – KI &amp; Roboter</h3>
+<table>
+<tr><td><a href="../conversation-course/session-3-ki-roboter/vorbereitung.html">Vorbereitung</a></td><td><span class="tag s">Lernende · vor der Stunde</span></td></tr>
+<tr><td><a href="../conversation-course/session-3-ki-roboter/redewendungen.html">Redewendungen (Bildkarten)</a></td><td><span class="tag s">Lernende · Wiederholung</span></td></tr>
+<tr><td><a href="../conversation-course/session-3-ki-roboter/praesentation.html">Präsentation</a></td><td><span class="tag t">Unterricht</span></td></tr>
+<tr><td><a href="../conversation-course/session-3-ki-roboter/diskussion.html">Diskussionsseite</a></td><td><span class="tag t">Unterricht</span></td></tr>
+</table>
+</section>
+
+<section><h2>Prüfungen</h2><p class="empty">Noch keine Materialien.</p></section>
+
+</main>
+<footer>© Herr Elias</footer>
+<script>
+document.querySelectorAll("td a").forEach(a=>{const b=document.createElement("button");b.textContent="Link kopieren";
+b.onclick=()=>{navigator.clipboard.writeText(a.href).then(()=>{b.textContent="Kopiert ✓";setTimeout(()=>b.textContent="Link kopieren",1500)})};
+a.closest("tr").lastElementChild.append(b)});
+</script>
+</body>
+</html>
