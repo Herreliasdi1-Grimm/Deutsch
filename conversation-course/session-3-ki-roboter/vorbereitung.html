@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorbereitung: KI &amp; Roboter – Konversationskurs</title>
+<style>
+:root{--navy:#1e2a4a;--blue:#2f6fed;--sun:#f5b83d;--mint:#14a37f;--coral:#e8624f;--bg:#f6f4ef;--card:#fff;--ink:#222a3a;--mute:#6b7385;--line:#e4e0d6}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:36px 20px 56px;text-align:center}
+header .tag{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+header h1{margin:14px 0 6px;font-size:clamp(30px,6vw,46px)}
+header p{margin:0 auto;max-width:620px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px}
+nav a:hover{background:#eef2fd}
+main{max-width:860px;margin:-30px auto 60px;padding:0 16px}
+section{background:var(--card);border-radius:18px;padding:26px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(30,42,74,.07)}
+h2{margin:0 0 4px;color:var(--navy);font-size:24px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:16px;margin-right:10px;vertical-align:2px}
+.intro p{margin:0 0 12px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keys span{background:#fff7e0;border:1px solid #f1dca0;border-radius:99px;padding:3px 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.w{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fcfbf8;text-align:left;font:inherit;color:inherit;width:100%}
+.w:hover{border-color:var(--blue)}
+.w b{font-size:19px;color:var(--navy)}
+.w .gram{color:var(--mute);font-size:13px;margin-left:6px}
+.w .more{display:none;margin-top:8px;font-size:15px}
+.w.open .more{display:block}
+.w .more em{color:var(--mint);font-style:normal}
+.w .hint{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.w.open .hint{display:none}
+.rm{margin-bottom:16px}
+.rm h3{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.rm ul{margin:0;padding-left:20px}
+.rm li{margin-bottom:3px}
+.q{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin-bottom:16px}
+.q p{margin:0 0 6px;font-weight:600}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.mc{margin-bottom:20px}
+.mc p{margin:0 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#e4f7f0;border-color:var(--mint)}
+.opt.no{background:#fdeceb;border-color:var(--coral)}
+.mc .fb{font-size:14px;color:var(--mute);min-height:20px}
+.score{font-weight:700;color:var(--navy)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--mint)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-bottom:30px}
+@media print{nav{display:none}.w .more{display:block!important}.w .hint{display:none}section{box-shadow:none;border:1px solid var(--line);break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag" id="tag"></span>
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+</header>
+<nav>
+  <a href="#s1">Thema</a><a href="#s2">Wortschatz</a><a href="#s3">Redemittel</a><a href="#s4">Nachdenken</a><a href="#s5">Mini-Check</a><a href="#s6">Checkliste</a>
+</nav>
+
+<main>
+  <section id="s1" class="intro"><h2><span class="num">1</span>Worum geht es?</h2><p class="sub" id="s1sub"></p><div id="introBox"></div><div class="keys" id="keys"></div></section>
+  <section id="s2"><h2><span class="num">2</span>Wichtige Wörter</h2><p class="sub">Tippe auf eine Karte. Erst raten, dann prüfen.</p><div class="grid" id="vocab"></div></section>
+  <section id="s3"><h2><span class="num">3</span>Nützliche Redemittel</h2><p class="sub">Damit kannst du in der Diskussion sofort starten.</p><div id="rm"></div></section>
+  <section id="s4"><h2><span class="num">4</span>Zum Nachdenken</h2><p class="sub">Schreibe kurze Stichworte. Sie werden nur auf deinem Gerät gespeichert.</p><div id="qs"></div></section>
+  <section id="s5"><h2><span class="num">5</span>Mini-Check</h2><p class="sub">Teste, ob du die Wörter verstehst.</p><div id="mcs"></div><p class="score" id="score"></p></section>
+  <section id="s6" class="check"><h2><span class="num">6</span>Bereit für die Stunde?</h2><p class="sub">Hake ab, was du schon gemacht hast.</p><div id="chk"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const TOPIC={
+  tag:"Konversationskurs · Session 3 · B1/B2",
+  title:"KI & Roboter",
+  lead:"Bereite dich in ca. 20 Minuten auf unsere Diskussion vor. Lies, lerne die Wörter und denke über die Fragen nach.",
+  storageKey:"prep-ki-roboter-s3",
+  foot:"Herr Elias · Konversationskurs"
+};
+const INTRO={
+  sub:"Kurz und klar: das Thema in drei Gedanken.",
+  paras:[
+    "Künstliche Intelligenz (KI) ist schon heute fast überall: im Handy, im Navi, in Übersetzungs-Apps und in Chatbots. Auch Roboter werden immer klüger. Sie arbeiten in Fabriken und sollen bald auch in der Pflege und im Haushalt helfen.",
+    "Das bringt große Chancen, aber auch viele Fragen: Verlieren Menschen ihre Arbeit? Wer ist verantwortlich, wenn eine Maschine einen Fehler macht? Und warum haben wir manchmal Mitleid mit einem Roboter, obwohl er nichts fühlt?",
+    "In der Stunde sprechen wir über unsere eigenen Erfahrungen mit KI, diskutieren Vor- und Nachteile und überlegen, wie wir in Zukunft mit Maschinen leben wollen."
+  ],
+  keys:["Chatbot","Arbeitswelt","Pflegeroboter","Datenschutz","Vertrauen","Zukunft"]
+};
+const VOCAB=[
+  {w:"die künstliche Intelligenz (KI)",g:"nur Singular",m:"Computerprogramme, die aus Daten lernen und Aufgaben lösen, für die man sonst menschliches Denken braucht",e:"Meine Bank nutzt KI, um Betrug schneller zu erkennen."},
+  {w:"der Roboter",g:"die Roboter",m:"eine Maschine, die sich bewegen und Arbeiten selbstständig erledigen kann",e:"In dieser Fabrik schweißen Roboter die Autoteile zusammen."},
+  {w:"der Chatbot",g:"die Chatbots",m:"ein Programm, mit dem man schreibt oder spricht wie mit einem Menschen",e:"Ich habe den Chatbot gefragt, wie man eine gute Bewerbung schreibt."},
+  {w:"die Automatisierung",g:"nur Singular",m:"Maschinen übernehmen Arbeit, die früher Menschen gemacht haben",e:"Durch die Automatisierung braucht das Lager weniger Personal."},
+  {w:"ersetzen",g:"ersetzt, hat ersetzt",m:"etwas Neues an die Stelle von etwas Altem oder von einer Person setzen",e:"Kann ein Roboter eine Pflegekraft wirklich ersetzen?"},
+  {w:"der Arbeitsplatz",g:"die Arbeitsplätze",m:"die Stelle, an der man arbeitet; der Job",e:"Mein Onkel hat Angst, seinen Arbeitsplatz zu verlieren."},
+  {w:"der Datenschutz",g:"nur Singular",m:"Regeln, die persönliche Informationen vor Missbrauch schützen",e:"Wegen des Datenschutzes möchte ich keinen Roboter mit Kamera im Schlafzimmer."},
+  {w:"der Deepfake",g:"die Deepfakes",m:"ein Video, Foto oder eine Stimme, die mit KI gefälscht wurden und echt wirken",e:"Das Video war ein Deepfake, aber viele Leute haben es geglaubt."},
+  {w:"die Verantwortung",g:"nur Singular",m:"die Pflicht, für etwas zu sorgen und für die Folgen von Fehlern geradezustehen",e:"Wer trägt die Verantwortung, wenn die KI einen Fehler macht?"},
+  {w:"vertrauen",g:"vertraut, hat vertraut (+ Dativ)",m:"glauben, dass man sich auf jemanden oder etwas verlassen kann",e:"Ich vertraue meinem Navi mehr als meinem eigenen Orientierungssinn."},
+  {w:"die Empathie",g:"nur Singular",m:"die Fähigkeit, die Gefühle von anderen Menschen zu verstehen und mitzufühlen",e:"Eine gute Ärztin braucht nicht nur Fachwissen, sondern auch Empathie."},
+  {w:"der Algorithmus",g:"die Algorithmen",m:"eine genaue Folge von Rechenschritten, nach der ein Computer ein Problem löst",e:"Ein Algorithmus entscheidet, welche Videos ich als Nächstes sehe."},
+  {w:"die Daten",g:"nur Plural",m:"Informationen, die ein Computer speichert und verarbeitet",e:"Für ihr Training braucht eine KI riesige Mengen an Daten."},
+  {w:"selbstständig",g:"Adjektiv",m:"ohne Hilfe oder Steuerung von anderen",e:"Unser Saugroboter fährt selbstständig durch die ganze Wohnung."},
+  {w:"der Pflegeroboter",g:"die Pflegeroboter",m:"ein Roboter, der Pflegekräfte bei der Arbeit mit alten oder kranken Menschen unterstützt",e:"Der Pflegeroboter erinnert die Bewohner an ihre Tabletten."},
+  {w:"der Fachkräftemangel",g:"nur Singular",m:"es gibt zu wenige ausgebildete Arbeitskräfte für die freien Stellen",e:"Wegen des Fachkräftemangels fehlen in vielen Krankenhäusern Pflegekräfte."},
+  {w:"sich weiterbilden",g:"bildet sich weiter, hat sich weitergebildet",m:"nach der Ausbildung Neues lernen, um im Beruf besser zu werden",e:"Meine Kollegin bildet sich gerade im Bereich KI weiter."},
+  {w:"die Überwachung",g:"nur Singular",m:"Menschen werden ständig beobachtet und kontrolliert",e:"Viele haben Angst vor Überwachung durch Kameras mit Gesichtserkennung."},
+  {w:"haften (für + Akkusativ)",g:"haftet, hat gehaftet",m:"für einen Schaden rechtlich verantwortlich sein und ihn bezahlen müssen",e:"Wer haftet für den Schaden, wenn ein Roboter etwas kaputt macht?"},
+  {w:"täuschend echt",g:"Adjektiv-Ausdruck",m:"so realistisch, dass man es kaum vom Original unterscheiden kann",e:"Die gefälschte Stimme am Telefon klang täuschend echt."},
+  {w:"vermenschlichen",g:"vermenschlicht, hat vermenschlicht",m:"einem Ding menschliche Eigenschaften geben, zum Beispiel einen Namen oder Gefühle",e:"Wir vermenschlichen unseren Saugroboter: Er hat sogar einen Namen."},
+  {w:"die Einsamkeit",g:"nur Singular",m:"das Gefühl, allein zu sein und keine Nähe zu anderen Menschen zu haben",e:"Im Alter leiden viele Menschen unter Einsamkeit."},
+  {w:"die Bequemlichkeit",g:"nur Singular",m:"der Wunsch, etwas ohne Mühe und Anstrengung zu erledigen",e:"Aus Bequemlichkeit lasse ich die KI meine E-Mails schreiben."},
+  {w:"abhängig sein (von + Dativ)",g:"Adjektiv + sein",m:"ohne etwas oder jemanden nicht mehr gut zurechtkommen",e:"Ohne Handy fühle ich mich hilflos. Bin ich schon abhängig davon?"}
+];
+const REDEMITTEL=[
+  {t:"Meinung äußern",l:["Meiner Meinung nach ist KI vor allem …","Ich finde / Ich denke, dass Roboter …","Für mich persönlich ist … wichtiger als …"]},
+  {t:"Zustimmen",l:["Da stimme ich dir zu.","Genau, das sehe ich auch so.","Das ist ein guter Punkt."]},
+  {t:"Widersprechen (höflich)",l:["Das sehe ich anders, weil …","Ich verstehe, was du meinst, aber …","Da bin ich mir nicht so sicher."]},
+  {t:"Beispiel geben",l:["Zum Beispiel …","Ein gutes Beispiel dafür ist …","Ich habe selbst erlebt, dass …"]}
+];
+const FRAGEN=[
+  "Wo benutzt du KI in deinem Alltag? Nenne drei Beispiele.",
+  "Was findest du an KI praktisch, und was stört dich daran?",
+  "Würdest du dich im Alter von einem Roboter helfen lassen? Warum (nicht)?",
+  "Welche Berufe kann KI ersetzen und welche nicht? Warum?",
+  "Kann ein Chatbot ein Freund sein? Was meinst du?",
+  "Wer sollte verantwortlich sein, wenn eine KI einen Fehler macht? Warum?"
+];
+const CHECK=[
+  {q:"Der Lagerarbeiter hat Angst um seinen ___, weil bald ein Roboter die Kisten trägt.",o:["Arbeitsplatz","Datenschutz","Deepfake"],a:0,f:"der Arbeitsplatz = die Stelle, an der man arbeitet."},
+  {q:"Das Video sieht echt aus, aber die Person hat das nie gesagt. Es ist ein ___.",o:["Chatbot","Deepfake","Roboter"],a:1,f:"Ein Deepfake ist ein Video, Foto oder eine Stimme, die mit KI gefälscht wurden."},
+  {q:"Viele Menschen ___ einer KI nicht, wenn es um ihre Gesundheit geht.",o:["ersetzen","vertrauen","schützen"],a:1,f:"vertrauen + Dativ: Ich vertraue einer KI (nicht)."},
+  {q:"Was bedeutet „die Automatisierung“?",o:["Menschen arbeiten wieder mehr mit der Hand.","Maschinen übernehmen Arbeit von Menschen.","Man repariert alte Maschinen."],a:1,f:"Automatisierung = Maschinen machen Arbeit, die früher Menschen gemacht haben."},
+  {q:"Der Roboter fährt ___ durch die Wohnung. Niemand muss ihn steuern.",o:["selbstständig","abhängig","täuschend echt"],a:0,f:"selbstständig = ohne Hilfe oder Steuerung von anderen."},
+  {q:"Wer ___ für den Schaden, wenn der Roboter einen Fehler macht?",o:["haftet","vertraut","ersetzt"],a:0,f:"haften für + Akkusativ = für einen Schaden verantwortlich sein und ihn bezahlen."},
+  {q:"Welcher Satz ist ein höflicher Widerspruch?",o:["Das ist totaler Unsinn.","Ich verstehe, was du meinst, aber …","Du hast keine Ahnung von KI."],a:1,f:"„Ich verstehe, was du meinst, aber …“ zeigt Respekt und leitet deine Meinung ein."}
+];
+const TODO=[
+  "Ich habe den Text „Worum geht es?“ gelesen.",
+  "Ich kenne mindestens 15 Wörter.",
+  "Ich habe über 3 Fragen nachgedacht.",
+  "Ich habe den Mini-Check gemacht.",
+  "Ich habe ein eigenes Beispiel für KI aus meinem Alltag vorbereitet."
+];
+
+const $=id=>document.getElementById(id);
+let store={};
+try{store=JSON.parse(localStorage.getItem(TOPIC.storageKey)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(TOPIC.storageKey,JSON.stringify(store))}catch(e){}};
+document.title="Vorbereitung: "+TOPIC.title+" – Konversationskurs";
+$("tag").textContent=TOPIC.tag;$("title").textContent=TOPIC.title;$("lead").textContent=TOPIC.lead;$("foot").textContent=TOPIC.foot;
+$("s1sub").textContent=INTRO.sub;
+$("introBox").innerHTML=INTRO.paras.map(p=>"<p>"+p+"</p>").join("");
+$("keys").innerHTML=INTRO.keys.map(k=>"<span>"+k+"</span>").join("");
+$("vocab").innerHTML=VOCAB.map(v=>`<button class="w" type="button"><b>${v.w}</b><span class="gram">${v.g}</span><span class="hint">Tippen zum Aufdecken</span><div class="more">${v.m}<br><em>${v.e}</em></div></button>`).join("");
+document.querySelectorAll(".w").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
+$("rm").innerHTML=REDEMITTEL.map(r=>`<div class="rm"><h3>${r.t}</h3><ul>${r.l.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`).join("");
+$("qs").innerHTML=FRAGEN.map((q,i)=>`<div class="q"><p>${i+1}. ${q}</p><textarea data-i="${i}" placeholder="Meine Stichworte …"></textarea></div>`).join("");
+document.querySelectorAll("textarea").forEach(t=>{t.value=(store.notes||{})[t.dataset.i]||"";t.oninput=()=>{store.notes=store.notes||{};store.notes[t.dataset.i]=t.value;save()}});
+let right=0,done=0;
+$("mcs").innerHTML=CHECK.map((c,i)=>`<div class="mc" data-i="${i}"><p>${i+1}. ${c.q}</p>${c.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join("")}<div class="fb"></div></div>`).join("");
+document.querySelectorAll(".mc").forEach(box=>{const c=CHECK[box.dataset.i];let answered=false;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const j=+b.dataset.j;
+    box.querySelectorAll(".opt")[c.a].classList.add("ok");if(j!==c.a)b.classList.add("no");else right++;done++;
+    box.querySelector(".fb").textContent=c.f;
+    if(done===CHECK.length)$("score").textContent="Ergebnis: "+right+" von "+CHECK.length+(right===CHECK.length?" – super!":right>=3?" – gut, schau die Wörter nochmal an.":" – lies Teil 2 noch einmal.");});});
+$("chk").innerHTML=TODO.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join("");
+document.querySelectorAll("#chk input").forEach(c=>{c.checked=!!(store.todo||{})[c.dataset.i];c.onchange=()=>{store.todo=store.todo||{};store.todo[c.dataset.i]=c.checked;save()}});
+</script>
+</body>
+</html>

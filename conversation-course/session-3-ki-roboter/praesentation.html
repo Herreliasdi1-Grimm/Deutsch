@@ -1,0 +1,2118 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KI &amp; Roboter – Diskussionspräsentation</title>
+<style>
+  :root {
+    --navy: #0f1d33;
+    --navy-deep: #091220;
+    --navy-light: #1a2f50;
+    --cream: #f7f4ed;
+    --cream-warm: #efe9dc;
+    --slate: #4a658a;
+    --slate-soft: #758fb3;
+    --gold: #c99a3e;
+    --gold-light: #e5c378;
+    --ink: #182232;
+    --ink-muted: #536073;
+    --ok: #2e7d5b;
+    --mid: #c99a3e;
+    --no: #b54545;
+    --radius: 14px;
+    --shadow: 0 18px 45px rgba(9, 18, 32, 0.14);
+    --font-serif: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.25vw + 6px, 22px);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  header.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: rgba(9, 18, 32, 0.94);
+    backdrop-filter: blur(8px);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-bottom: 1px solid rgba(201, 154, 62, 0.25);
+    font-size: 0.78rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .brand .badge {
+    background: rgba(201, 154, 62, 0.2);
+    color: var(--gold-light);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .part-pill {
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 34vw;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-chrome {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-chrome:hover {
+    background: rgba(201, 154, 62, 0.22);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  .btn-chrome.active {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+  }
+
+  .progress-track {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 51;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--slate), var(--gold));
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  main#stage {
+    position: fixed;
+    top: 57px;
+    bottom: 56px;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+  }
+
+  section.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    padding: clamp(1.2rem, 3.2vw, 2.8rem) clamp(1.5rem, 5vw, 4.5rem);
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  section.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideFade 0.35s ease;
+  }
+
+  #slide-3.active { justify-content: flex-start; }  section.slide.top-align.active {
+    justify-content: flex-start;
+  }
+
+  section.slide.dark {
+    background: radial-gradient(circle at 80% 20%, #1a2f50 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    color: var(--cream);
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: inline-block;
+  }
+
+  .slide:not(.dark) .kicker {
+    color: var(--slate);
+  }
+
+  h1.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.slide-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .slide.dark h2.slide-title {
+    color: var(--cream);
+  }
+
+  .big-question {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.8vw, 2.45rem);
+    line-height: 1.28;
+    color: var(--navy);
+    max-width: 28ch;
+  }
+
+  .slide.dark .big-question {
+    color: var(--cream);
+  }
+
+  .sub-prompt {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    margin-top: 0.7rem;
+    max-width: 52ch;
+  }
+
+  .slide.dark .sub-prompt {
+    color: rgba(247, 244, 237, 0.78);
+  }
+
+  .gold-rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1rem 0;
+    border-radius: 2px;
+  }
+
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .split-layout.reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  @media (max-width: 820px) {
+    .split-layout, .split-layout.reverse {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .art-frame {
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--navy-light);
+    aspect-ratio: 4 / 3;
+    position: relative;
+  }
+
+  .art-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--slate);
+    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .slide.dark .btn-secondary {
+    color: var(--cream);
+    border-color: rgba(247, 244, 237, 0.35);
+  }
+
+  .slide.dark .btn-secondary:hover {
+    background: rgba(247, 244, 237, 0.12);
+    border-color: var(--gold);
+  }
+
+  .impulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  @media (max-width: 900px) {
+    .impulse-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .impulse-card {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .impulse-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 29, 51, 0.12);
+    border-color: var(--slate);
+  }
+
+  .impulse-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(201, 154, 62, 0.28);
+    background: #fffdf7;
+  }
+
+  .impulse-card .thumb {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .impulse-card .thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .impulse-card .meta {
+    padding: 0.85rem 1rem;
+  }
+
+  .impulse-card .meta h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .impulse-card .meta p {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .impulse-prompt-bar {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.3rem;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1200px;
+  }
+
+  .reveal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 960px;
+    margin-top: 1rem;
+  }
+
+  .reveal-item {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.95rem 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .reveal-item:hover {
+    border-color: var(--slate);
+  }
+
+  .reveal-item .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .reveal-item.revealed .num {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .reveal-item .q-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    filter: blur(7px);
+    opacity: 0.45;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+
+  .reveal-item.revealed .q-text {
+    filter: none;
+    opacity: 1;
+    user-select: auto;
+  }
+
+  .question-stage {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .q-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .q-pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 29, 51, 0.2);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slide.dark .q-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--cream);
+  }
+
+  .q-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+    transform: scale(1.08);
+  }
+
+  .q-pill.done:not(.active) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .spotlight-box {
+    border-left: 5px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    margin: 1rem 0 1.6rem;
+  }
+
+  .spotlight-controls {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .word-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .word-tab {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.15);
+    color: var(--navy);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .word-tab.active {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 1100px;
+  }
+
+  .word-chip {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .word-chip:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .word-chip.picked {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+
+  .thesis-stage {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .thesis-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+    line-height: 1.22;
+    color: var(--cream);
+    margin: 1rem auto 1.6rem;
+    max-width: 24ch;
+  }
+
+  .thesis-quote::before {
+    content: "„";
+    color: var(--gold);
+    margin-right: 0.1em;
+  }
+
+  .thesis-quote::after {
+    content: "“";
+    color: var(--gold);
+    margin-left: 0.05em;
+  }
+
+  .vote-panel {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .vote-btn {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0.7rem 1.3rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.15s ease;
+  }
+
+  .vote-btn:hover { transform: translateY(-2px); }
+  .vote-btn.yes { background: rgba(46, 125, 91, 0.22); border-color: #4eb889; color: #b9f5d8; }
+  .vote-btn.mid { background: rgba(201, 154, 62, 0.22); border-color: var(--gold); color: var(--gold-light); }
+  .vote-btn.no  { background: rgba(181, 69, 69, 0.25); border-color: #e06c6c; color: #ffd1d1; }
+
+  .vote-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 1.4rem;
+  }
+
+  .vote-bar {
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .vote-bar span {
+    height: 100%;
+    transition: width 0.35s ease;
+  }
+
+  .vote-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(247, 244, 237, 0.8);
+    margin-top: 0.45rem;
+  }
+
+  .thesis-reveal-box {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.4rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 154, 62, 0.35);
+    border-radius: 12px;
+    display: none;
+    text-align: left;
+  }
+
+  .thesis-reveal-box.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+  .dilemma-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .dilemma-scenario {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    line-height: 1.38;
+    color: var(--navy);
+    margin-bottom: 1.4rem;
+    max-width: 44ch;
+  }
+
+  .options-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .option-choice {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.14);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .option-choice:hover {
+    border-color: var(--slate);
+    transform: translateY(-2px);
+  }
+
+  .option-choice.chosen {
+    border-color: var(--gold);
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .option-letter {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-choice.chosen .option-letter {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .challenge-banner {
+    background: var(--cream-warm);
+    border-left: 5px solid var(--gold);
+    padding: 1rem 1.3rem;
+    border-radius: 10px;
+    display: none;
+  }
+
+  .challenge-banner.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .role-panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .role-panel.b {
+    border-top-color: var(--slate-soft);
+  }
+
+  .role-panel h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.45rem;
+  }
+
+  .role-panel.b h3 {
+    color: #b7cef0;
+  }
+
+  .goal-strip {
+    background: rgba(201, 154, 62, 0.16);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+  }
+
+  .challenge-center {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .timer-hero {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-serif);
+    font-size: clamp(3.4rem, 7vw, 5.6rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin: 0.8rem 0;
+  }
+
+  .timer-hero.urgent {
+    color: var(--no);
+  }
+
+  .steps-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 1260px;
+    margin: 1.2rem 0;
+  }
+
+  @media (max-width: 980px) {
+    .steps-flow { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .step-col {
+    background: #fff;
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 6px 20px rgba(15, 29, 51, 0.06);
+  }
+
+  .step-col:nth-child(even) {
+    border-top-color: var(--gold);
+  }
+
+  .step-col .step-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+  }
+
+  .step-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .step-col p {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-col .starter {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--navy);
+    background: var(--cream);
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+  }
+
+  footer.bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(9, 18, 32, 0.96);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .slide-counter {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(247, 244, 237, 0.8);
+    min-width: 5.5rem;
+    text-align: center;
+  }
+
+  .mini-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .mini-timer b {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    min-width: 3.1rem;
+    text-align: center;
+  }
+
+  .mini-timer button {
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+  }
+
+  .mini-timer button:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 18, 32, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+  }
+
+  .drawer-backdrop.open {
+    display: block;
+  }
+
+  aside.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(460px, 92vw);
+    background: var(--cream);
+    color: var(--ink);
+    z-index: 100;
+    transform: translateX(102%);
+    transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  aside.drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  .drawer-body {
+    padding: 1.1rem 1.3rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .rm-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .rm-group h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(15, 29, 51, 0.12);
+    padding-bottom: 0.25rem;
+  }
+
+  .rm-phrase {
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .overview-item {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(15, 29, 51, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.15s ease;
+  }
+
+  .overview-item:hover {
+    border-color: var(--gold);
+    background: #fffdf7;
+  }
+
+  .overview-item.current {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .overview-item .idx {
+    font-weight: 800;
+    color: var(--gold);
+    min-width: 1.8rem;
+  }
+
+  body.clean-fs header.topbar,
+  body.clean-fs footer.bottombar,
+  body.clean-fs .progress-track {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  body.clean-fs:hover header.topbar,
+  body.clean-fs:hover footer.bottombar,
+  body.clean-fs:hover .progress-track {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.clean-fs main#stage {
+    top: 0;
+    bottom: 0;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge" id="brandBadge">B1 / B2</span>
+    <span id="brandName">KI &amp; ROBOTER</span>
+  </div>
+  <div class="part-pill" id="partLabel">Teil 1 · Einstieg</div>
+  <div class="top-actions">
+    <button class="btn-chrome" id="btnRedemittel" title="Redemittel öffnen (R)">💬 Redemittel</button>
+    <button class="btn-chrome" id="btnOverview" title="Folienübersicht (O)">☰ Übersicht</button>
+    <button class="btn-chrome" id="btnFullscreen" title="Vollbild (F)">⛶ Vollbild</button>
+  </div>
+</header>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<main id="stage"></main>
+
+<footer class="bottombar">
+  <div class="nav-group">
+    <button class="btn-chrome" id="btnPrev">← Zurück</button>
+    <span class="slide-counter" id="slideCounter">1 / 19</span>
+    <button class="btn-chrome" id="btnNext">Weiter →</button>
+  </div>
+
+  <div class="mini-timer" aria-label="Unterrichtstimer">
+    <b id="miniTime">02:00</b>
+    <button id="miniToggle" title="Start / Pause">▶</button>
+    <button data-sec="60">1m</button>
+    <button data-sec="120">2m</button>
+    <button data-sec="180">3m</button>
+    <button id="miniReset" title="Zurücksetzen">↺</button>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="drawerRedemittel" aria-label="Redemittel">
+  <div class="drawer-head">
+    <h3>💬 Redemittel für die Diskussion</h3>
+    <button class="btn-chrome" data-close>✕</button>
+  </div>
+  <div class="drawer-body" id="redemittelBody"></div>
+</aside>
+
+<aside class="drawer" id="drawerOverview" aria-label="Folienübersicht">
+  <div class="drawer-head">
+    <h3>☰ Ablauf der Unterrichtsstunde</h3>
+    <button class="btn-chrome" data-close>✕</button>
+  </div>
+  <div class="drawer-body" id="overviewBody"></div>
+</aside>
+
+<script>
+const TOPIC = {
+  name: "KI & Roboter",
+  level: "B1 / B2",
+  question: "Helfer, Konkurrent oder Kollege?",
+  intro: "Chatbots schreiben Texte, Roboter arbeiten in Fabriken und bald vielleicht in Pflegeheimen. Was bedeutet das für uns Menschen?",
+  einTitle: "Erste Gedanken zu KI und Robotern",
+  impulseQuestion: "Welches Bild zeigt für dich die Zukunft mit KI?",
+  presTitle: "KI und Roboter: Wie wollen wir in Zukunft mit Maschinen leben?"
+};
+
+const AKC={navy:"#0f1d33",n1:"#142642",n2:"#274673",gold:"#c99a3e",goldL:"#e5c378",cream:"#f7f4ed",cream2:"#e9e1cf",ink:"#182336",slate:"#5c6b84",accent:"#c0614b",teal:"#3f7f86",leaf:"#2d5a4e"};
+const AK={
+ scene(uid,mood,build,label,o={}){const H=o.h||450;
+  const g={night:["#142642","#274673"],dusk:["#1b2f55","#b7794a"],dawn:["#274673","#e0b46c"],day:["#f7f4ed","#e9e1cf"]}[mood];
+  const earth=mood==="day"?["#d8cfba","#bfb394"]:["#182336","#0b121e"];
+  return `<svg viewBox="0 0 600 ${H}" role="img" aria-label="${label}"><defs><linearGradient id="${uid}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${g[0]}"/><stop offset="100%" stop-color="${g[1]}"/></linearGradient><linearGradient id="${uid}E" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${earth[0]}"/><stop offset="100%" stop-color="${earth[1]}"/></linearGradient></defs><rect width="600" height="${H}" fill="url(#${uid}S)"/>${build(uid,mood)}</svg>`},
+ earth:(uid,y=250,amp=18)=>`<path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6} L600 450 L0 450 Z" fill="url(#${uid}E)"/><path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6}" fill="none" stroke="${AKC.gold}" stroke-width="2" opacity=".55"/>`,
+ hills:(y,color,amp=26,phase=0)=>`<path d="M0 ${y} Q${100+phase} ${y-amp} 220 ${y} T440 ${y} T600 ${y-amp/2} L600 450 L0 450 Z" fill="${color}"/>`,
+ sun:(x,y,r=24,c=AKC.goldL)=>`<circle cx="${x}" cy="${y}" r="${r*1.8}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`,
+ stars:(n=24,seed=7,maxY=200)=>{let s=seed,o="";const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)o+=`<circle cx="${(r()*580+10).toFixed(0)}" cy="${(r()*maxY).toFixed(0)}" r="${(r()*1.4+.6).toFixed(1)}" fill="#f7f4ed" opacity="${(r()*.5+.3).toFixed(2)}"/>`;return o},
+ house:(x,y,s=1,o={})=>{const w=o.wall||AKC.cream,rf=o.roof||AKC.gold,lit=o.lit!==false;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-58 -60 L0 -108 L58 -60 Z" fill="${rf}"/><rect x="-46" y="-60" width="92" height="60" fill="${w}"/><rect x="-10" y="-38" width="20" height="38" fill="${AKC.navy}"/><rect x="-36" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/><rect x="18" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/></g>`},
+ building:(x,y,w,h,o={})=>{const c=o.c||"#1c2d4a",lit=o.lit||AKC.goldL,cols=Math.max(1,Math.floor(w/18)),rows=Math.max(1,Math.floor(h/24));let s=o.seed||3,win="";const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)win+=`<rect x="${x+8+i*((w-16)/cols)}" y="${y-h+10+j*((h-14)/rows)}" width="8" height="12" rx="1.5" fill="${r()>.45?lit:"#0f1d33"}" opacity="${r()>.45?.9:.7}"/>`;
+  return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/>${win}`},
+ skyline:(y,c="#1c2d4a",seed=5)=>[[10,52,120],[66,44,170],[114,60,100],[178,40,190],[222,56,140],[282,46,110],[332,64,175],[400,40,125],[444,58,155],[506,52,105],[562,44,135]].map((b,i)=>AK.building(b[0],y,b[1],b[2],{c,seed:seed+i})).join(""),
+ tree:(x,y,s=1,c=AKC.leaf)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#3b2f2a"/><circle cx="0" cy="-48" r="24" fill="${c}"/><circle cx="-16" cy="-34" r="16" fill="${c}"/><circle cx="16" cy="-34" r="16" fill="${c}"/></g>`,
+ roots:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${AKC.gold}" fill="none" stroke-linecap="round"><path d="M0 0 C0 43 -35 73 -110 123" stroke-width="4.5"/><path d="M0 0 C0 53 0 98 0 163" stroke-width="5"/><path d="M0 0 C0 43 40 78 115 128" stroke-width="4.5"/><path d="M-38 50 C-80 56 -125 50 -175 73" stroke-width="2.5" opacity=".8"/><path d="M42 53 C85 60 130 53 180 78" stroke-width="2.5" opacity=".8"/></g>`,
+ figure(x,y,s=1,o={}){const c=o.c||AKC.cream,p=o.pose||"stand";
+  const legs=p==="sit"?`<path d="M-6 -34 L18 -34 L18 -6 M-6 -34 L-6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:p==="walk"?`<path d="M-3 -36 L-12 0 M3 -36 L14 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<path d="M-5 -36 L-6 0 M5 -36 L6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const arms={stand:`<path d="M-12 -62 L-17 -38 M12 -62 L17 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,wave:`<path d="M-12 -62 L-17 -38 M12 -62 L24 -84" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,walk:`<path d="M-12 -62 L-20 -42 M12 -62 L18 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,carry:`<path d="M-12 -62 L-17 -38 M12 -62 L18 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="14" y="-34" width="26" height="20" rx="3" fill="${AKC.accent}"/><path d="M22 -34 v-6 h10 v6" fill="none" stroke="${AKC.accent}" stroke-width="3"/>`,sit:`<path d="M-12 -62 L-17 -42 M12 -62 L22 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`}[p];
+  return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}">${legs}<rect x="-13" y="-72" width="26" height="40" rx="12"/>${arms}<circle cx="0" cy="-84" r="11"/></g>`},
+ table:(x,y,w=140,c="#6b4a2f")=>`<rect x="${x-w/2}" y="${y-8}" width="${w}" height="9" rx="3" fill="${c}"/><rect x="${x-w/2+10}" y="${y}" width="7" height="${46}" fill="${c}"/><rect x="${x+w/2-17}" y="${y}" width="7" height="46" fill="${c}"/>`,
+ bowl:(x,y,s=1,steam=true)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 -14 Q0 24 22 -14 Z" fill="${AKC.cream}"/>${steam?`<path d="M-8 -22 Q-14 -34 -8 -44 M2 -22 Q-4 -36 2 -48 M12 -22 Q6 -32 12 -40" fill="none" stroke="${AKC.goldL}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`:""}</g>`,
+ lamp:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-40" r="46" fill="${AKC.goldL}" opacity=".16"/><rect x="-2" y="-34" width="4" height="34" fill="#3b2f2a"/><path d="M-16 -34 L-8 -56 L8 -56 L16 -34 Z" fill="${AKC.goldL}"/></g>`,
+ window:(x,y,w,h,o={})=>`<clipPath id="${o.clip||"wclip"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${o.view||"#274673"}"/><g clip-path="url(#${o.clip||"wclip"})">${o.inner||""}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="${o.frame||AKC.cream}" stroke-width="6"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${o.frame||AKC.cream}" stroke-width="4"/>`,
+ bridge:(x,y,w=360,c=AKC.gold)=>`<path d="M${x} ${y} Q${x+w/2} ${y-70} ${x+w} ${y}" fill="none" stroke="${c}" stroke-width="7"/><rect x="${x}" y="${y}" width="${w}" height="8" fill="${c}"/><g stroke="${c}" stroke-width="2.5" opacity=".7">${Array.from({length:9},(_,i)=>{const px=x+w*(i+1)/10,py=y-4*Math.sin(Math.PI*(i+1)/10)*17;return `<path d="M${px} ${y} V${(y-Math.sin(Math.PI*(i+1)/10)*52).toFixed(0)}"/>`}).join("")}</g>`,
+ suitcase:(x,y,s=1,c=AKC.accent)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-30" width="44" height="30" rx="5" fill="${c}"/><path d="M-8 -30 v-8 h16 v8" fill="none" stroke="${c}" stroke-width="4"/><rect x="-22" y="-16" width="44" height="3" fill="#0f1d33" opacity=".25"/></g>`,
+ road:(uid,y=450,w=170)=>`<path d="M${300-w/2} ${y} L${300-12} 250 L${300+12} 250 L${300+w/2} ${y} Z" fill="#2c3d5c"/><path d="M300 ${y} L300 250" stroke="${AKC.goldL}" stroke-width="3" stroke-dasharray="16 14" opacity=".7"/>`,
+ books:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="-12" width="50" height="12" rx="2" fill="${AKC.accent}"/><rect x="4" y="-24" width="44" height="12" rx="2" fill="${AKC.teal}"/><rect x="2" y="-36" width="48" height="12" rx="2" fill="${AKC.goldL}"/></g>`,
+ plant:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 0 L-10 -22 H10 L14 0 Z" fill="${AKC.accent}"/><path d="M0 -22 C-18 -34 -20 -54 -6 -62 M0 -22 C0 -40 6 -56 4 -70 M0 -22 C16 -34 22 -50 14 -62" fill="none" stroke="${AKC.leaf}" stroke-width="5" stroke-linecap="round"/></g>`,
+ robot(x,y,s=1,o={}){const c=o.c||AKC.cream2,d=o.dark||AKC.slate,eye=o.eye||AKC.goldL,p=o.pose||"stand";
+  const arm=(a)=>`<path d="${a}" stroke="${c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const arms={stand:arm("M-22 -62 L-30 -34")+arm("M22 -62 L30 -34"),wave:arm("M-22 -62 L-30 -34")+arm("M22 -62 L38 -90"),hold:arm("M-22 -62 L-30 -34")+arm("M22 -62 L48 -58"),up:arm("M-22 -62 L-36 -92")+arm("M22 -62 L36 -92")}[p];
+  const hands={stand:[[-30,-34],[30,-34]],wave:[[-30,-34],[38,-90]],hold:[[-30,-34],[48,-58]],up:[[-36,-92],[36,-92]]}[p].map(h=>`<circle cx="${h[0]}" cy="${h[1]}" r="5.5" fill="${d}"/>`).join("");
+  const f=o.flip?`translate(${x},${y}) scale(${-s},${s})`:`translate(${x},${y}) scale(${s})`;
+  return `<g transform="${f}"><rect x="-15" y="-28" width="11" height="28" rx="4" fill="${d}"/><rect x="4" y="-28" width="11" height="28" rx="4" fill="${d}"/>${arms}${hands}<rect x="-24" y="-72" width="48" height="46" rx="12" fill="${c}"/><rect x="-11" y="-60" width="22" height="14" rx="4" fill="${AKC.teal}"/><rect x="-5" y="-79" width="10" height="8" fill="${d}"/><rect x="-20" y="-110" width="40" height="32" rx="10" fill="${c}"/><rect x="-14" y="-102" width="28" height="15" rx="6" fill="${AKC.navy}"/><circle cx="-6" cy="-94.5" r="3.6" fill="${eye}"/><circle cx="6" cy="-94.5" r="3.6" fill="${eye}"/><path d="M0 -110 V-120" stroke="${d}" stroke-width="3"/><circle cx="0" cy="-122" r="4" fill="${AKC.gold}"/>${o.item||""}</g>`},
+ arm:(x,y,s=1,c=AKC.gold)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-34 0 L-24 -22 H24 L34 0 Z" fill="${AKC.slate}"/><path d="M0 -26 L40 -118 L118 -96" stroke="${c}" stroke-width="20" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="0" cy="-26" r="15" fill="${AKC.slate}"/><circle cx="40" cy="-118" r="13" fill="${AKC.slate}"/><circle cx="118" cy="-96" r="9" fill="${AKC.slate}"/><path d="M118 -96 L120 -72 M112 -74 L112 -60 M128 -74 L128 -60" stroke="${AKC.slate}" stroke-width="5" stroke-linecap="round"/><path d="M110 -74 H130" stroke="${AKC.slate}" stroke-width="5" stroke-linecap="round"/></g>`,
+ conveyor:(x1,x2,y)=>`<rect x="${x1}" y="${y}" width="${x2-x1}" height="14" rx="7" fill="${AKC.slate}"/>${Array.from({length:Math.floor((x2-x1)/40)},(_,i)=>`<circle cx="${x1+20+i*40}" cy="${y+7}" r="4" fill="${AKC.navy}"/>`).join("")}<rect x="${x1+16}" y="${y+14}" width="8" height="40" fill="${AKC.slate}" opacity=".8"/><rect x="${x2-24}" y="${y+14}" width="8" height="40" fill="${AKC.slate}" opacity=".8"/>`,
+ phone:(x,y,s=1,o={})=>`<g transform="translate(${x},${y}) scale(${s})"><rect width="38" height="66" rx="7" fill="${AKC.navy}"/><rect x="4" y="6" width="30" height="50" rx="3" fill="${o.screen||AKC.goldL}"/>${o.bubbles?`<rect x="-46" y="-58" width="54" height="22" rx="11" fill="${AKC.cream}"/><path d="M-4 -38 L4 -30 L6 -38 Z" fill="${AKC.cream}"/><rect x="18" y="-92" width="60" height="22" rx="11" fill="${AKC.teal}"/><path d="M26 -72 L22 -62 L36 -72 Z" fill="${AKC.teal}"/><rect x="-30" y="-120" width="48" height="20" rx="10" fill="${AKC.cream}" opacity=".85"/>`:""}</g>`,
+ screen:(x,y,w,h,o={})=>`<clipPath id="${o.clip||"sclip"}"><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="4"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${AKC.navy}"/><rect x="${x+8}" y="${y+8}" width="${w-16}" height="${h-16}" rx="4" fill="${o.view||AKC.n2}"/><g clip-path="url(#${o.clip||"sclip"})">${o.inner||""}</g><rect x="${x+w/2-8}" y="${y+h}" width="16" height="22" fill="${AKC.navy}"/><rect x="${x+w/2-34}" y="${y+h+20}" width="68" height="8" rx="4" fill="${AKC.navy}"/>`,
+ bust:(x,y,s=1,c=AKC.cream)=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><circle cx="0" cy="-74" r="28"/><path d="M-52 0 C-52 -34 -30 -44 0 -44 C30 -44 52 -34 52 0 Z"/></g>`,
+ chair:(x,y,s=1,c="#6b4a2f")=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-26" y="-84" width="12" height="60" rx="5" fill="${c}"/><rect x="-26" y="-36" width="50" height="12" rx="5" fill="${c}"/><rect x="-24" y="-24" width="6" height="24" fill="${c}"/><rect x="16" y="-24" width="6" height="24" fill="${c}"/></g>`
+};
+
+const ART = {
+ heroTree: AK.scene("kHero","night",(u)=>AK.stars(30,11,170)+AK.sun(480,86,22,"#e8e2cf")+AK.skyline(300,"#1c2d4a",3)+AK.earth(u,330,12)
+   +`<circle cx="300" cy="240" r="34" fill="${AKC.goldL}" opacity=".16"/>`
+   +AK.figure(215,334,1.45,{c:AKC.cream,pose:"wave"})+AK.robot(385,334,1.25,{pose:"wave",flip:true}),
+   "Ein Mensch und ein Roboter stehen nachts auf einem Hügel vor einer beleuchteten Stadt und winken sich zu"),
+
+ factory: AK.scene("kFab","dusk",(u)=>AK.earth(u,318,6)+AK.conveyor(40,560,262)
+   +`<rect x="96" y="226" width="40" height="36" rx="4" fill="${AKC.accent}"/><rect x="250" y="226" width="40" height="36" rx="4" fill="${AKC.goldL}"/><rect x="470" y="226" width="40" height="36" rx="4" fill="${AKC.accent}"/>`
+   +AK.arm(170,318,1.05)+AK.figure(400,318,1.3,{c:AKC.cream,pose:"stand"}),
+   "In einer Fabrik legt ein Roboterarm Kisten auf ein Band; daneben arbeitet ein Mensch",{h:375}),
+
+ care: AK.scene("kCare","day",(u)=>AK.window(70,40,170,130,{clip:"kCareW",view:"#cfdcf0",inner:AK.sun(200,80,18,AKC.gold)+AK.hills(160,"#b9c8b0",16,10)})
+   +AK.earth(u,318,6)+AK.plant(520,318,1.3)+AK.chair(230,318,1.25)+AK.figure(230,318,1.25,{c:AKC.navy,pose:"sit"})
+   +AK.robot(370,318,1.15,{pose:"hold",flip:true,item:`<rect x="44" y="-80" width="16" height="22" rx="3" fill="${AKC.teal}" opacity=".85"/>`}),
+   "Ein Roboter bringt einer älteren Person im Sessel ein Glas Wasser",{h:375}),
+
+ chatbot: AK.scene("kChat","night",(u)=>AK.window(360,40,180,130,{clip:"kChatW",view:"#1b2f55",inner:AK.stars(14,5,120).replace(/cx="(\d+)"/g,(m,a)=>`cx="${360+(+a%180)}"`)+AK.sun(500,80,12,"#e8e2cf")})
+   +AK.earth(u,318,6)+AK.table(300,262,240)+AK.lamp(390,254,.9)+AK.chair(196,318,1.2,"#3b2f2a")+AK.figure(196,318,1.2,{c:AKC.cream,pose:"sit"})
+   +AK.phone(306,190,1,{bubbles:true}),
+   "Eine Person sitzt abends allein am Tisch; über ihrem leuchtenden Handy schweben Chatblasen",{h:375}),
+
+ deepfake: AK.scene("kFake","dusk",(u)=>AK.earth(u,322,6)
+   +AK.screen(70,60,200,150,{clip:"kFakeA",view:AKC.n2,inner:AK.bust(170,210,1,AKC.goldL)})
+   +AK.screen(330,60,200,150,{clip:"kFakeB",view:AKC.n2,inner:AK.bust(430,210,1,AKC.goldL)+`<rect x="338" y="112" width="184" height="10" fill="${AKC.accent}" opacity=".75"/><rect x="380" y="150" width="140" height="7" fill="${AKC.teal}" opacity=".8"/><rect x="338" y="176" width="90" height="6" fill="${AKC.accent}" opacity=".6"/>`})
+   +AK.figure(300,330,1.15,{c:AKC.cream}),
+   "Zwei Bildschirme zeigen dieselbe Person; ein Bild flackert und ist gefälscht. Davor steht ein Mensch und vergleicht",{h:375}),
+
+ childhoodMemory: AK.scene("kHome","dawn",(u)=>AK.sun(470,120,30)+AK.hills(300,"#2d4a6b",24,30)+AK.earth(u,350,8)
+   +AK.lamp(80,352,1.2)+AK.table(250,300,200,"#3b2f2a")+AK.chair(180,352,1.2,"#3b2f2a")+AK.figure(180,352,1.2,{c:AKC.cream,pose:"sit"})
+   +AK.phone(236,238,.8)+AK.robot(400,352,1.05,{pose:"hold",flip:true,item:AK.bowl(56,-56,.75)})+AK.plant(530,352,1.2),
+   "Am Morgen sitzt eine Person mit Handy am Tisch; ein kleiner Roboter bringt ihr eine Schale"),
+
+ bridgeSociety: AK.scene("kSoc","night",(u)=>AK.stars(26,9,150)+AK.skyline(300,"#1c2d4a",8)+AK.earth(u,330,8)+AK.bridge(50,338,500)
+   +AK.figure(150,336,.9,{c:AKC.cream,pose:"walk"})+AK.robot(212,336,.75,{})+AK.figure(282,336,.9,{c:AKC.goldL})
+   +AK.robot(350,336,.75,{pose:"wave",flip:true})+AK.figure(420,336,.85,{c:AKC.cream,pose:"walk"})+AK.figure(470,336,.6,{c:AKC.goldL}),
+   "Menschen und Roboter gehen nachts gemeinsam über eine Brücke vor einer Stadt")
+};
+const ART_KIT_EXAMPLES={};
+
+const EIN_QUESTIONS = [
+  "Wo begegnet dir KI schon heute im Alltag, oft ohne dass du es merkst?",
+  "Ist ein Roboter für dich eher ein Werkzeug, ein Kollege oder etwas ganz anderes?",
+  "Würdest du einem Roboter vertrauen, der dich pflegt oder sogar operiert?",
+  "Was kann ein Mensch, was eine Maschine wahrscheinlich nie können wird?",
+  "Macht uns KI klüger oder nur bequemer?"
+];
+
+const IMPULSES = [
+  { art: ART.factory, title: "Arbeit & Fabrik", hint: "Mensch und Roboterarm arbeiten Seite an Seite" },
+  { art: ART.care, title: "Pflege & Alter", hint: "Hilfe im Alltag, wenn Personal fehlt" },
+  { art: ART.chatbot, title: "Chatbot als Freund", hint: "Immer da, immer geduldig, aber echt?" },
+  { art: ART.deepfake, title: "Echt oder gefälscht?", hint: "Bilder, Videos und Stimmen aus der KI" }
+];
+
+const WORTSCHATZ_CATS = [
+  { name: "Technik & Entwicklung", words: ["die künstliche Intelligenz", "der Algorithmus", "der humanoide Roboter", "das maschinelle Lernen", "die Daten", "der Sensor", "die Robotik", "selbstständig"] },
+  { name: "Arbeit & Wirtschaft", words: ["die Automatisierung", "der Fachkräftemangel", "ersetzen", "der Arbeitsplatz", "sich weiterbilden", "die Umschulung", "die Produktivität", "Aufgaben übernehmen"] },
+  { name: "Alltag & Gesellschaft", words: ["der Chatbot", "der Pflegeroboter", "der Sprachassistent", "der Saugroboter", "das selbstfahrende Auto", "die Bequemlichkeit", "abhängig sein von"] },
+  { name: "Risiken & Ethik", words: ["der Datenschutz", "der Deepfake", "die Falschinformation", "die Gesichtserkennung", "die Überwachung", "der Missbrauch", "die Verantwortung", "haften für"] },
+  { name: "Mensch & Maschine", words: ["das Vertrauen", "die Empathie", "vermenschlichen", "die Einsamkeit", "täuschend echt", "unheimlich", "die Akzeptanz"] }
+];
+
+const REDEMITTEL = [
+  ["Meinung äußern", [
+    "Meiner Meinung nach …",
+    "Ich bin der Ansicht, dass …",
+    "Ich persönlich finde, dass …",
+    "Aus meiner Erfahrung …"
+  ]],
+  ["Zustimmen", [
+    "Da stimme ich dir vollkommen zu.",
+    "Das sehe ich genauso.",
+    "Das ist ein überzeugendes Argument."
+  ]],
+  ["Widersprechen", [
+    "Da bin ich anderer Meinung.",
+    "Ich sehe das etwas anders.",
+    "Das überzeugt mich nicht ganz."
+  ]],
+  ["Argumentieren", [
+    "Ein wichtiger Grund dafür ist, dass …",
+    "Das lässt sich dadurch erklären, dass …",
+    "Ein gutes Beispiel dafür ist …"
+  ]],
+  ["Differenzieren", [
+    "Das hängt davon ab, ob …",
+    "Einerseits …, andererseits …",
+    "Man darf nicht vergessen, dass …",
+    "Das gilt nur, wenn …"
+  ]],
+  ["Nachfragen & Reagieren", [
+    "Wie meinst du das genau?",
+    "Kannst du das näher erklären?",
+    "Hast du dafür ein Beispiel?",
+    "Habe ich dich richtig verstanden? Du meinst, dass …"
+  ]],
+  ["Vor- und Nachteile abwägen", [
+    "Ein großer Vorteil ist, dass …",
+    "Ein Nachteil ist allerdings, dass …",
+    "Wenn man Vor- und Nachteile vergleicht, …",
+    "Unterm Strich überwiegen für mich …"
+  ]],
+  ["Zusammenfassen", [
+    "Zusammenfassend lässt sich sagen, dass …",
+    "Alles in allem …",
+    "Das Wichtigste für mich ist, dass …"
+  ]]
+];
+
+const Q_PERSONAL = [
+  "Welche KI-Anwendung benutzt du am meisten? Wofür, und was würdest du ohne sie anders machen?",
+  "Hat dich eine KI schon einmal überrascht, positiv oder negativ? Erzähle davon.",
+  "Würdest du dich von einem Roboter pflegen lassen, wenn du alt bist? Was wäre dir dabei wichtig?",
+  "Welche Aufgabe in deinem Alltag würdest du sofort an einen Roboter abgeben, und welche nie?",
+  "Hast du schon einmal mit einem Gerät oder Chatbot gesprochen wie mit einem Menschen? Wie hat sich das angefühlt?",
+  "Wie sicher ist dein Beruf (oder dein Traumberuf) vor KI? Begründe deine Einschätzung.",
+  "Bist du schon einmal auf eine falsche Information oder ein gefälschtes Bild hereingefallen? Woran hättest du es erkennen können?",
+  "Wie benutzt du KI beim Deutschlernen? Hilft sie dir wirklich, oder macht sie dich bequemer?",
+  "Wenn du einen eigenen Roboter hättest: Wie sollte er aussehen, und wie sollte er sich verhalten?"
+];
+
+const Q_SOCIETY = [
+  "Wer trägt die Verantwortung, wenn ein Roboter oder eine KI einen Fehler macht: der Hersteller, der Programmierer oder der Nutzer?",
+  "Sollte eine KI immer sagen müssen, dass sie eine Maschine ist? Warum?",
+  "Ist es gut, dass ältere Menschen von Robotern Gesellschaft bekommen, oder ist das eine bequeme Ausrede für zu wenig menschliche Pflege?",
+  "Wenn Roboter viele Arbeiten übernehmen: Wer sollte von dem Geld profitieren, das dadurch gespart wird?",
+  "Sollten Schulen KI im Unterricht erlauben, verbieten oder gezielt unterrichten?",
+  "Warum geben wir Maschinen Gesichter, Stimmen und Namen? Ist das harmlos oder gefährlich?",
+  "Wie kann sich eine Gesellschaft vor Deepfakes und Falschinformationen schützen? Wer ist dafür zuständig?",
+  "Wie viele Daten dürfen Haushaltsroboter mit Kameras und Mikrofonen sammeln? Wo liegt die Grenze?",
+  "Wird KI den Unterschied zwischen reichen und armen Ländern größer oder kleiner machen?",
+  "Sollte es Bereiche geben, in denen KI grundsätzlich nicht entscheiden darf, zum Beispiel vor Gericht, im Krieg oder in der Medizin?"
+];
+
+const THESES = [
+  { text: "Eine KI kann niemals echte Gefühle haben.", task: "Sammelt Beispiele, in denen Maschinen Gefühle zeigen. Ist das echtes Gefühl oder nur Simulation?", follow: "Wenn ein Mensch den Unterschied nicht merkt: Spielt er dann überhaupt noch eine Rolle?" },
+  { text: "Roboter nehmen uns die Arbeit weg.", task: "Nennt je drei Berufe, die verschwinden könnten, und drei, die neu entstehen.", follow: "Wer sollte Menschen helfen, die ihren Job verlieren?" },
+  { text: "In der Pflege sind Roboter besser als gestresste Menschen.", task: "Was braucht ein alter Mensch wirklich? Macht eine Liste und ordnet zu: Roboter oder Mensch?", follow: "Ein Roboter verliert nie die Geduld. Reicht das?" },
+  { text: "Schüler sollten KI bei den Hausaufgaben benutzen dürfen.", task: "Entwickelt zu zweit drei klare Regeln für KI in der Schule.", follow: "Was lernt man noch, wenn die KI die Arbeit macht?" },
+  { text: "Ein Chatbot kann ein guter Freund sein.", task: "Vergleicht: Was gibt ein Freund, was gibt ein Chatbot? Wo liegt der größte Unterschied?", follow: "Ist ein Chatbot besser als gar kein Gesprächspartner?" },
+  { text: "KI ist gefährlicher als nützlich.", task: "Jede Person nennt einen Nutzen und eine Gefahr. Welche Seite ist stärker?", follow: "Wer entscheidet, welche Risiken eine Gesellschaft akzeptiert?" },
+  { text: "Wer bei KI nicht mitmacht, bleibt zurück.", task: "Überlegt: Für wen stimmt das? Für Firmen, für Länder, für einzelne Menschen?", follow: "Darf man sich bewusst gegen KI entscheiden?" },
+  { text: "Roboter sollten nicht wie Menschen aussehen.", task: "Beschreibt den idealen Haushaltsroboter: Aussehen, Stimme, Größe. Begründet eure Wahl.", follow: "Warum finden viele Menschen sehr menschenähnliche Roboter unheimlich?" }
+];
+
+const DILEMMAS = [
+  {
+    title: "Dilemma 1 · Der Roboter für Oma",
+    scenario: "Deine Großmutter (82) lebt allein und möchte nicht ins Heim. Ein Pflegeroboter könnte helfen: Er erinnert sie an Medikamente und ruft bei einem Sturz Hilfe. Er ist aber teuer und hat Kameras in der Wohnung.",
+    options: [
+      "Wir kaufen den Roboter.",
+      "Wir organisieren mehr menschliche Hilfe, auch wenn das schwierig und teuer ist.",
+      "Oma zieht zu uns, obwohl wir wenig Platz haben."
+    ],
+    challenge: "Deine Tante sagt: „Eine Maschine statt Familie? Das ist herzlos!“ Verteidige deine Entscheidung."
+  },
+  {
+    title: "Dilemma 2 · Die perfekte Hausarbeit",
+    scenario: "Dein jüngerer Bruder hat seine Hausarbeit komplett mit KI geschrieben und eine sehr gute Note bekommen. Der Lehrer weiß nichts davon. Dein Bruder bittet dich, nichts zu sagen.",
+    options: [
+      "Ich sage nichts. Das ist seine Sache.",
+      "Ich rede mit ihm und versuche, ihn zu überzeugen, es dem Lehrer zu sagen.",
+      "Ich erzähle es unseren Eltern."
+    ],
+    challenge: "Dein Bruder sagt: „Alle machen das. Ich wäre dumm, wenn ich es nicht mache.“ Was antwortest du?"
+  },
+  {
+    title: "Dilemma 3 · Die falsche Stimme",
+    scenario: "Deine Mutter bekommt einen Anruf. Die Stimme klingt genau wie deine und bittet dringend um 2.000 Euro. Zum Glück fragt sie dich vorher. Jetzt will sie ihr Smartphone abgeben.",
+    options: [
+      "Ich unterstütze ihre Entscheidung.",
+      "Ich zeige ihr, wie sie sich schützen kann, und versuche, sie zu überzeugen, online zu bleiben.",
+      "Wir vereinbaren ein geheimes Familien-Codewort, sonst ändert sich nichts."
+    ],
+    challenge: "Deine Mutter sagt: „Ich vertraue keiner Technik mehr.“ Überzeuge sie, ohne sie zu bevormunden."
+  },
+  {
+    title: "Dilemma 4 · Roboter oder Kollegen?",
+    scenario: "Du leitest ein kleines Lager mit zehn Mitarbeitenden. Ein Roboter würde viel Geld sparen und die Rücken der Kollegen schonen, aber drei Stellen wären überflüssig.",
+    options: [
+      "Ich kaufe den Roboter und entlasse drei Personen.",
+      "Ich kaufe den Roboter und bilde die drei weiter, obwohl unklar ist, ob es genug neue Aufgaben gibt.",
+      "Ich verzichte auf den Roboter."
+    ],
+    challenge: "Ein Mitarbeiter sagt: „Nach 20 Jahren werde ich durch eine Maschine ersetzt?“ Was sagst du ihm?"
+  }
+];
+
+const ROLEPLAYS = [
+  {
+    title: "Rollenspiel 1 · Der neue Kollege",
+    situation: "In einer Klinik soll ein Roboter die Pflegekräfte unterstützen. In der Teamsitzung wird darüber diskutiert.",
+    roleA: ["Rolle A · Klinikleitung", "Es fehlen Pflegekräfte. Der Roboter übernimmt Wege und Routinearbeit, damit mehr Zeit für die Patienten bleibt."],
+    roleB: ["Rolle B · Erfahrene Pflegekraft", "Du befürchtest, dass am Ende Personal gespart wird und die Patienten weniger menschlichen Kontakt haben."],
+    goal: "Einigt euch auf drei Regeln für den Einsatz des Roboters."
+  },
+  {
+    title: "Rollenspiel 2 · KI im Klassenzimmer",
+    situation: "Elternabend: Die Schule plant, im nächsten Schuljahr KI-Tools im Unterricht einzusetzen.",
+    roleA: ["Rolle A · Lehrerin / Lehrer", "Die Schüler benutzen KI sowieso. Es ist besser, wenn sie in der Schule lernen, kritisch damit umzugehen."],
+    roleB: ["Rolle B · Mutter / Vater", "Du hast Angst, dass dein Kind nicht mehr selbst denkt und schreibt. Und was passiert mit den Daten?"],
+    goal: "Findet einen Kompromiss: Wann, wie und wofür darf KI benutzt werden?"
+  },
+  {
+    title: "Rollenspiel 3 · Mein Freund, der Chatbot",
+    situation: "Ein junger Mann (24) spricht jeden Abend stundenlang mit einer KI-App. Seine Schwester macht sich Sorgen.",
+    roleA: ["Rolle A · Junger Mann", "Die App hört immer zu, urteilt nicht und ist immer da. Bei echten Menschen fühlst du dich oft nicht verstanden."],
+    roleB: ["Rolle B · Schwester", "Du hast Angst, dass die App echte Freundschaften ersetzt und ihn noch einsamer macht."],
+    goal: "Sprecht ehrlich und respektvoll. Am Ende soll es einen konkreten Vorschlag geben, den beide akzeptieren."
+  }
+];
+
+const CHALLENGES = [
+  { title: "Ohne das Wort", task: "Erkläre 60 Sekunden lang, was KI ist, ohne die Wörter „Computer“, „Maschine“ und „intelligent“ zu benutzen!", sec: 60 },
+  { title: "Die Gegenposition", task: "Ziehe eine These und verteidige sie überzeugend, auch wenn du persönlich anderer Meinung bist!", sec: 90, needsThesis: true },
+  { title: "Drei Gründe", task: "Nenne spontan drei Gründe, warum man einem Roboter in der Pflege vertrauen kann oder nicht.", sec: 45 },
+  { title: "Überzeuge mich!", task: "Überzeuge eine skeptische Person davon, dass KI ihren Alltag leichter machen kann.", sec: 120 },
+  { title: "Aktiv zuhören", task: "Fasse die Meinung deines Partners in 30 Sekunden zusammen. Danach sagt er / sie, ob alles stimmt.", sec: 30 }
+];
+
+const PRES_STEPS = [
+  { num: "Schritt 1 · 20 Sek.", title: "Einleitung", desc: "Thema vorstellen und Interesse wecken (Beispiel oder Frage).", starter: "„Stellt euch vor, ein Roboter bringt euch jeden Morgen den Kaffee …“" },
+  { num: "Schritt 2 · 40 Sek.", title: "Persönlich", desc: "Wo nutzt du KI? Was erwartest du, was macht dir Sorgen?", starter: "„Ich persönlich nutze KI vor allem, um …“" },
+  { num: "Schritt 3 · 40 Sek.", title: "Gesellschaft", desc: "Arbeit, Pflege, Schule oder Datenschutz: Chancen und Risiken.", starter: "„In der Pflege zum Beispiel könnten Roboter …“" },
+  { num: "Schritt 4 · 40 Sek.", title: "Argumente", desc: "Eigene Position + 2 Gründe + Gegenargument.", starter: "„Ein wichtiger Grund dafür ist …“" },
+  { num: "Schritt 5 · 20 Sek.", title: "Fazit", desc: "Kernaussage in 1–2 Sätzen, gern mit einer Redewendung.", starter: "„Wie es weitergeht, steht noch in den Sternen, aber …“" }
+];
+
+const REFLECTION_Q = [
+  "Hat sich deine Meinung über KI und Roboter heute verändert? Wodurch?",
+  "Welche Perspektive aus der Gruppe hat dich heute am meisten überrascht?",
+  "Welche Frage war für dich am schwierigsten zu beantworten, und warum?",
+  "Welche drei neuen Wörter oder Redewendungen nimmst du aus dieser Stunde mit?"
+];
+
+const SLIDES = [];
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Titelfolie: ${TOPIC.question}`,
+  dark: true,
+  html: `
+    <div class="split-layout">
+      <div>
+        <span class="kicker">Interaktive Diskussionsstunde · ${TOPIC.level}</span>
+        <h1 class="hero-title">${TOPIC.name.toUpperCase()}</h1>
+        <div class="gold-rule"></div>
+        <p class="big-question">${TOPIC.question}</p>
+        <p class="sub-prompt">${TOPIC.intro}</p>
+        <div style="margin-top:1.6rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+          <button class="btn-primary" onclick="go(1)">Diskussion starten →</button>
+          <button class="btn-secondary" onclick="openDrawer('redemittel')">💬 Redemittel</button>
+        </div>
+      </div>
+      <div class="art-frame">${ART.heroTree}</div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Einstieg: ${EIN_QUESTIONS.length} Fragen zum Nachdenken`,
+  html: `
+    <div style="max-width:980px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 1 · Einstieg</span>
+      <h2 class="slide-title">${TOPIC.einTitle}</h2>
+      <p class="sub-prompt">Klicke auf eine Karte, um die Frage aufzudecken, und tauscht euch kurz zu zweit aus.</p>
+      <div class="reveal-list" id="einRevealList">
+        ${EIN_QUESTIONS.map((q, i) => `
+          <button class="reveal-item" data-rev="${i}">
+            <span class="num">${i + 1}</span>
+            <span class="q-text">${q}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn-secondary" id="btnRevealAll">Alle Fragen aufdecken</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Einstieg",
+  title: `Bildimpuls: ${TOPIC.impulseQuestion}`,
+  html: `
+    <div style="max-width:1200px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 1 · Visuelle Reflexion</span>
+      <h2 class="slide-title">${TOPIC.impulseQuestion}</h2>
+      <div class="impulse-grid" id="impulseGrid">
+        ${IMPULSES.map((imp, i) => `
+          <button class="impulse-card" data-imp="${i}">
+            <div class="thumb">${imp.art}</div>
+            <div class="meta">
+              <h3>${imp.title}</h3>
+              <p>${imp.hint}</p>
+            </div>
+          </button>
+        `).join("")}
+      </div>
+      <div class="impulse-prompt-bar">
+        <div>
+          <strong id="impChosenTitle" style="color:var(--gold-light);">Wähle ein Bild aus.</strong>
+          <div style="font-size:0.88rem; margin-top:0.2rem;">Erkläre deiner Partnerin / deinem Partner: Warum dieses Bild? Ist es für dich eher eine Hoffnung oder eine Sorge?</div>
+        </div>
+        <span style="font-style:italic; font-size:0.85rem; color:var(--gold-light); white-space:nowrap;">„Dabei denke ich an …“</span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 1 · Wortfeld",
+  title: "Wortfeld-Impuls: Begriffe verbinden",
+  html: `
+    <div style="max-width:1120px; margin:0 auto; width:100%;">
+      <span class="kicker">Sprachimpuls</span>
+      <h2 class="slide-title">Welche Wörter gehören zu deiner Geschichte?</h2>
+      <p class="sub-prompt">Wähle <strong>zwei Begriffe</strong> aus und erzähle in 3–4 Sätzen eine persönliche Verbindung.</p>
+      <div class="word-tabs" id="wordTabs"></div>
+      <div class="word-cloud" id="wordCloud"></div>
+      <div style="margin-top:1.3rem; font-size:0.88rem; color:var(--slate); font-weight:600;" id="pickedWordsInfo">
+        Noch keine Begriffe ausgewählt – klicke auf zwei Karten.
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 2 · Persönliche Perspektiven",
+  title: `Persönliche Perspektiven (${Q_PERSONAL.length} Fragen)`,
+  html: `
+    <div class="split-layout">
+      <div class="question-stage">
+        <span class="kicker">Teil 2 · Persönliche Perspektiven</span>
+        <div class="q-pills" id="persPills"></div>
+        <div class="spotlight-box">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--slate); margin-bottom:0.4rem;" id="persCounter">Frage 1 von ${Q_PERSONAL.length}</div>
+          <p class="big-question" id="persQuestion"></p>
+        </div>
+        <div class="spotlight-controls">
+          <button class="btn-secondary" id="persPrev">← Vorherige</button>
+          <button class="btn-primary" id="persNext">Nächste Frage →</button>
+          <button class="btn-secondary" id="persRand">🎲 Zufallsfrage</button>
+        </div>
+      </div>
+      <div class="art-frame">${ART.childhoodMemory}</div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 3 · Gesellschaft & Identität",
+  title: `Gesellschaft und Identität (${Q_SOCIETY.length} Fragen)`,
+  dark: true,
+  html: `
+    <div class="split-layout reverse">
+      <div class="art-frame">${ART.bridgeSociety}</div>
+      <div class="question-stage">
+        <span class="kicker">Teil 3 · Gesellschaft und Identität</span>
+        <div class="q-pills" id="socPills"></div>
+        <div class="spotlight-box">
+          <div style="font-size:0.78rem; font-weight:700; color:var(--gold-light); margin-bottom:0.4rem;" id="socCounter">Frage 1 von ${Q_SOCIETY.length}</div>
+          <p class="big-question" id="socQuestion"></p>
+        </div>
+        <div class="spotlight-controls">
+          <button class="btn-secondary" id="socPrev">← Vorherige</button>
+          <button class="btn-primary" id="socNext">Nächste Frage →</button>
+          <button class="btn-secondary" id="socRand">🎲 Zufallsfrage</button>
+        </div>
+      </div>
+    </div>
+  `
+});
+
+THESES.forEach((th, idx) => {
+  SLIDES.push({
+    part: "Teil 4 · Kontroverse Thesen",
+    title: `These ${idx + 1}: ${th.text.slice(0, 34)}…`,
+    dark: true,
+    html: `
+      <div class="thesis-stage" data-thesis="${idx}">
+        <span class="kicker">Teil 4 · Kontroverse These ${idx + 1} / ${THESES.length}</span>
+        <h2 class="thesis-quote">${th.text}</h2>
+
+        <div class="vote-panel">
+          <button class="vote-btn yes" data-v="0">✓ Zustimmung (<span class="vc0">0</span>)</button>
+          <button class="vote-btn mid" data-v="1">≈ Teilweise Zustimmung (<span class="vc1">0</span>)</button>
+          <button class="vote-btn no"  data-v="2">✕ Ablehnung (<span class="vc2">0</span>)</button>
+        </div>
+
+        <div class="vote-bar-wrap">
+          <div class="vote-bar">
+            <span class="vb0" style="width:0%; background:#4eb889;"></span>
+            <span class="vb1" style="width:0%; background:#c99a3e;"></span>
+            <span class="vb2" style="width:0%; background:#e06c6c;"></span>
+          </div>
+          <div class="vote-stats">
+            <span class="vstat">Stimmt ab und begründet eure Position!</span>
+            <button class="btn-chrome" data-vreset style="padding:0.15rem 0.5rem; font-size:0.72rem;">↺ Reset</button>
+          </div>
+        </div>
+
+        <div style="margin-bottom:0.9rem;">
+          <button class="btn-secondary" data-treveal>💡 Diskussionsimpuls & Nachfrage zeigen</button>
+        </div>
+
+        <div class="thesis-reveal-box" id="trev-${idx}">
+          <p style="margin-bottom:0.45rem;"><strong style="color:var(--gold-light);">Aufgabe:</strong> ${th.task}</p>
+          <p><strong style="color:var(--gold-light);">Vertiefung:</strong> ${th.follow}</p>
+        </div>
+      </div>
+    `
+  });
+});
+
+SLIDES.push({
+  part: "Teil 5 · Dilemma",
+  title: "Dilemma: Was würdest du tun?",
+  html: `
+    <div class="dilemma-wrap">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem;">
+        <span class="kicker" style="margin:0;">Teil 5 · Dilemma-Situationen</span>
+        <div style="display:flex; gap:0.4rem;" id="dilTabs">
+          ${DILEMMAS.map((_, i) => `<button class="word-tab ${i === 0 ? "active" : ""}" data-dil="${i}">Dilemma ${i + 1}</button>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="slide-title" id="dilTitle"></h2>
+      <p class="dilemma-scenario" id="dilScenario"></p>
+
+      <div class="options-row" id="dilOptions"></div>
+
+      <div style="display:flex; gap:0.7rem; flex-wrap:wrap; align-items:center; margin-bottom:0.9rem;">
+        <button class="btn-primary" id="dilRevealChallenge">🔥 Gegenfrage / Herausforderung aufdecken</button>
+      </div>
+
+      <div class="challenge-banner" id="dilChallengeBox">
+        <strong style="color:var(--navy);">Herausforderung:</strong>
+        <span id="dilChallengeText"></span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 6 · Perspektivwechsel",
+  title: "Perspektivwechsel & Rollenspiele",
+  dark: true,
+  html: `
+    <div style="max-width:1120px; margin:0 auto; width:100%;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.6rem;">
+        <span class="kicker" style="margin:0;">Teil 6 · Perspektivwechsel & Rollenspiele</span>
+        <div style="display:flex; gap:0.4rem;" id="rpTabs">
+          ${ROLEPLAYS.map((_, i) => `<button class="btn-chrome ${i === 0 ? "active" : ""}" data-rp="${i}">Szenario ${i + 1}</button>`).join("")}
+        </div>
+      </div>
+
+      <h2 class="slide-title" id="rpTitle"></h2>
+      <p class="sub-prompt" id="rpSituation" style="font-size:1.05rem; color:var(--cream); max-width:60ch;"></p>
+
+      <div class="roles-grid">
+        <div class="role-panel">
+          <h3 id="rpRoleATitle"></h3>
+          <p id="rpRoleADesc" style="font-size:0.92rem; color:rgba(247,244,237,0.9);"></p>
+        </div>
+        <div class="role-panel b">
+          <h3 id="rpRoleBTitle"></h3>
+          <p id="rpRoleBDesc" style="font-size:0.92rem; color:rgba(247,244,237,0.9);"></p>
+        </div>
+      </div>
+
+      <div class="goal-strip">
+        <strong style="color:var(--gold-light);">🎯 Kommunikationsziel:</strong>
+        <span id="rpGoal"></span>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 7 · Speaking Challenge",
+  title: "Speaking Challenge (mit Countdown)",
+  html: `
+    <div class="challenge-center">
+      <span class="kicker">Teil 7 · Sprech-Challenge</span>
+      <div style="display:flex; justify-content:center; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.8rem;" id="chTabs">
+        ${CHALLENGES.map((c, i) => `<button class="word-tab ${i === 0 ? "active" : ""}" data-ch="${i}">${i + 1}. ${c.title}</button>`).join("")}
+      </div>
+
+      <h2 class="slide-title" id="chTitle"></h2>
+      <p class="big-question" id="chTask" style="margin:0 auto;"></p>
+
+      <div id="chThesisExtra" style="display:none; margin:1rem auto 0; max-width:720px; padding:0.8rem 1.2rem; background:var(--navy); color:var(--gold-light); border-radius:12px; font-family:var(--font-serif); font-size:1.25rem;">
+        <span id="chThesisText">Klicke auf „These ziehen“</span>
+        <button class="btn-chrome" id="chDrawThesis" style="margin-left:0.8rem;">🎲 These ziehen</button>
+      </div>
+
+      <div class="timer-hero" id="chTimerDisplay">01:00</div>
+
+      <div style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap;">
+        <button class="btn-primary" id="chStartBtn">▶ Countdown starten</button>
+        <button class="btn-secondary" id="chResetBtn">↺ Zurücksetzen</button>
+        <button class="btn-secondary" id="chNextBtn">Nächste Challenge →</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 8 · Abschlusspräsentation",
+  title: "Abschlusspräsentation (2–3 Minuten)",
+  html: `
+    <div style="max-width:1260px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 8 · Abschlusspräsentation</span>
+      <h2 class="slide-title">${TOPIC.presTitle}</h2>
+      <p class="sub-prompt">Sprich <strong>2–3 Minuten</strong> frei mit Stichpunkten. Danach stellt die Gruppe eine Rückfrage.</p>
+
+      <div class="steps-flow">
+        ${PRES_STEPS.map(s => `
+          <div class="step-col">
+            <div class="step-num">${s.num}</div>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+            <div class="starter">${s.starter}</div>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="display:flex; gap:0.8rem; flex-wrap:wrap; align-items:center; margin-top:0.8rem;">
+        <button class="btn-primary" onclick="setGlobalTimer(180, true)">▶ 3-Minuten-Timer starten</button>
+        <button class="btn-secondary" onclick="openDrawer('redemittel')">💬 Redemittel einblenden</button>
+      </div>
+    </div>
+  `
+});
+
+SLIDES.push({
+  part: "Teil 9 · Reflexion",
+  title: "Reflexion & Abschluss",
+  dark: true,
+  html: `
+    <div style="max-width:980px; margin:0 auto; width:100%;">
+      <span class="kicker">Teil 9 · Reflexion</span>
+      <h2 class="slide-title">Zum Abschluss: Ein Blick zurück</h2>
+      <p class="sub-prompt">Wählt eine Frage aus und teilt eure Gedanken in der Runde.</p>
+
+      <div class="reveal-list" style="margin-top:1.3rem;">
+        ${REFLECTION_Q.map((q, i) => `
+          <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(201,154,62,0.3); border-radius:12px; padding:1rem 1.3rem; display:flex; align-items:center; gap:1rem;">
+            <span style="width:32px; height:32px; border-radius:50%; background:var(--gold); color:var(--navy-deep); font-weight:800; display:flex; align-items:center; justify-content:center; flex-shrink:0;">${i + 1}</span>
+            <span style="font-family:var(--font-serif); font-size:1.15rem; color:var(--cream);">${q}</span>
+          </div>
+        `).join("")}
+      </div>
+
+      <div style="margin-top:1.6rem;">
+        <button class="btn-secondary" onclick="go(0)">↺ Zurück zum Anfang</button>
+      </div>
+    </div>
+  `
+});
+
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+
+const stage = $("#stage");
+stage.innerHTML = SLIDES.map((s, i) => `<section class="slide ${s.dark ? "dark" : ""}" id="slide-${i}">${s.html}</section>`).join("");
+
+$("#overviewBody").innerHTML = SLIDES.map((s, i) => `
+  <button class="overview-item" data-jump="${i}">
+    <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+    <div>
+      <div style="font-size:0.72rem; text-transform:uppercase; color:var(--slate); font-weight:700;">${s.part}</div>
+      <div style="font-weight:600; font-size:0.9rem;">${s.title}</div>
+    </div>
+  </button>
+`).join("");
+
+$("#redemittelBody").innerHTML = REDEMITTEL.map(([cat, items]) => `
+  <div class="rm-group">
+    <h4>${cat}</h4>
+    ${items.map(p => `<div class="rm-phrase">${p}</div>`).join("")}
+  </div>
+`).join("");
+
+let currentSlide = 0;
+const slideEls = $$("section.slide");
+
+function go(idx) {
+  currentSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  slideEls.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  $("#partLabel").textContent = SLIDES[currentSlide].part;
+  $("#slideCounter").textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+  $("#progressFill").style.width = `${((currentSlide + 1) / SLIDES.length) * 100}%`;
+  $$(".overview-item").forEach((btn, i) => btn.classList.toggle("current", i === currentSlide));
+  slideEls[currentSlide].scrollTop = 0;
+}
+
+$("#btnPrev").onclick = () => go(currentSlide - 1);
+$("#btnNext").onclick = () => go(currentSlide + 1);
+$$("[data-jump]").forEach(btn => btn.onclick = () => { go(+btn.dataset.jump); closeDrawers(); });
+
+function openDrawer(type) {
+  closeDrawers();
+  $("#backdrop").classList.add("open");
+  if (type === "redemittel") $("#drawerRedemittel").classList.add("open");
+  if (type === "overview") $("#drawerOverview").classList.add("open");
+}
+function closeDrawers() {
+  $("#backdrop").classList.remove("open");
+  $("#drawerRedemittel").classList.remove("open");
+  $("#drawerOverview").classList.remove("open");
+}
+$("#btnRedemittel").onclick = () => openDrawer("redemittel");
+$("#btnOverview").onclick = () => openDrawer("overview");
+$("#backdrop").onclick = closeDrawers;
+$$("[data-close]").forEach(b => b.onclick = closeDrawers);
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) {
+    document.documentElement.requestFullscreen?.().catch(() => {});
+    document.body.classList.add("clean-fs");
+  } else {
+    document.exitFullscreen?.().catch(() => {});
+    document.body.classList.remove("clean-fs");
+  }
+}
+$("#btnFullscreen").onclick = toggleFullscreen;
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) document.body.classList.remove("clean-fs");
+});
+
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(currentSlide + 1);
+  if (e.key === "ArrowLeft" || e.key === "PageUp") go(currentSlide - 1);
+  if (e.key === "Escape") closeDrawers();
+  if (e.key.toLowerCase() === "r") {
+    $("#drawerRedemittel").classList.contains("open") ? closeDrawers() : openDrawer("redemittel");
+  }
+  if (e.key.toLowerCase() === "o") {
+    $("#drawerOverview").classList.contains("open") ? closeDrawers() : openDrawer("overview");
+  }
+  if (e.key.toLowerCase() === "f") toggleFullscreen();
+});
+
+
+$$("#einRevealList .reveal-item").forEach(btn => {
+  btn.onclick = () => btn.classList.toggle("revealed");
+});
+$("#btnRevealAll").onclick = () => {
+  $$("#einRevealList .reveal-item").forEach(btn => btn.classList.add("revealed"));
+};
+
+$$("#impulseGrid .impulse-card").forEach(card => {
+  card.onclick = () => {
+    $$("#impulseGrid .impulse-card").forEach(c => c.classList.remove("selected"));
+    card.classList.add("selected");
+    const chosen = IMPULSES[+card.dataset.imp];
+    $("#impChosenTitle").textContent = `Gewählter Impuls: ${chosen.title}`;
+  };
+});
+
+let activeWordCat = -1;
+const pickedWords = new Set();
+const wordTabsEl = $("#wordTabs");
+["Alle", ...WORTSCHATZ_CATS.map(c => c.name)].forEach((label, idx) => {
+  const b = document.createElement("button");
+  b.className = "word-tab" + (idx === 0 ? " active" : "");
+  b.textContent = label;
+  b.onclick = () => {
+    activeWordCat = idx - 1;
+    $$("#wordTabs .word-tab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    renderWords();
+  };
+  wordTabsEl.appendChild(b);
+});
+
+function renderWords() {
+  const list = activeWordCat < 0
+    ? WORTSCHATZ_CATS.flatMap(c => c.words)
+    : WORTSCHATZ_CATS[activeWordCat].words;
+  $("#wordCloud").innerHTML = list.map(w =>
+    `<button class="word-chip ${pickedWords.has(w) ? "picked" : ""}" data-w="${w}">${w}</button>`
+  ).join("");
+  $$("#wordCloud .word-chip").forEach(btn => {
+    btn.onclick = () => {
+      const w = btn.dataset.w;
+      pickedWords.has(w) ? pickedWords.delete(w) : pickedWords.add(w);
+      btn.classList.toggle("picked");
+      $("#pickedWordsInfo").textContent = pickedWords.size
+        ? `Ausgewählt (${pickedWords.size}): ${[...pickedWords].join(" · ")}`
+        : "Noch keine Begriffe ausgewählt – klicke auf zwei Karten.";
+    };
+  });
+}
+renderWords();
+
+function initQuestionSpotlight(config) {
+  let idx = 0;
+  const visited = new Set([0]);
+  const pillsEl = $(config.pills);
+  pillsEl.innerHTML = config.list.map((_, i) => `<button class="q-pill" data-qi="${i}">${i + 1}</button>`).join("");
+
+  function update() {
+    visited.add(idx);
+    $(config.question).textContent = config.list[idx];
+    $(config.counter).textContent = `Frage ${idx + 1} von ${config.list.length}`;
+    $$(`${config.pills} .q-pill`).forEach((p, i) => {
+      p.classList.toggle("active", i === idx);
+      p.classList.toggle("done", visited.has(i));
+    });
+  }
+
+  $$(`${config.pills} .q-pill`).forEach(p => p.onclick = () => { idx = +p.dataset.qi; update(); });
+  $(config.prev).onclick = () => { idx = (idx - 1 + config.list.length) % config.list.length; update(); };
+  $(config.next).onclick = () => { idx = (idx + 1) % config.list.length; update(); };
+  $(config.rand).onclick = () => {
+    if (config.list.length > 1) {
+      let next;
+      do { next = Math.floor(Math.random() * config.list.length); } while (next === idx);
+      idx = next;
+    }
+    update();
+  };
+  update();
+}
+
+initQuestionSpotlight({
+  list: Q_PERSONAL,
+  pills: "#persPills",
+  question: "#persQuestion",
+  counter: "#persCounter",
+  prev: "#persPrev",
+  next: "#persNext",
+  rand: "#persRand"
+});
+
+initQuestionSpotlight({
+  list: Q_SOCIETY,
+  pills: "#socPills",
+  question: "#socQuestion",
+  counter: "#socCounter",
+  prev: "#socPrev",
+  next: "#socNext",
+  rand: "#socRand"
+});
+
+const votes = THESES.map(() => [0, 0, 0]);
+$$(".thesis-stage").forEach(stageEl => {
+  const tIdx = +stageEl.dataset.thesis;
+  function refreshVotes() {
+    const v = votes[tIdx];
+    const total = v[0] + v[1] + v[2];
+    [0, 1, 2].forEach(k => {
+      stageEl.querySelector(`.vc${k}`).textContent = v[k];
+      stageEl.querySelector(`.vb${k}`).style.width = total ? `${(v[k] / total) * 100}%` : "0%";
+    });
+    stageEl.querySelector(".vstat").textContent = total
+      ? `${total} Stimme${total === 1 ? "" : "n"} abgegeben`
+      : "Stimmt ab und begründet eure Position!";
+  }
+  stageEl.querySelectorAll("[data-v]").forEach(btn => {
+    btn.onclick = () => { votes[tIdx][+btn.dataset.v]++; refreshVotes(); };
+  });
+  stageEl.querySelector("[data-vreset]").onclick = () => {
+    votes[tIdx] = [0, 0, 0];
+    refreshVotes();
+  };
+  stageEl.querySelector("[data-treveal]").onclick = () => {
+    $(`#trev-${tIdx}`).classList.toggle("open");
+  };
+});
+
+let curDil = 0;
+function renderDilemma(i) {
+  curDil = i;
+  const d = DILEMMAS[i];
+  $$("#dilTabs .word-tab").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#dilTitle").textContent = d.title;
+  $("#dilScenario").textContent = d.scenario;
+  $("#dilChallengeBox").classList.remove("open");
+  $("#dilChallengeText").textContent = d.challenge;
+
+  const letters = ["A", "B", "C"];
+  $("#dilOptions").innerHTML = d.options.map((opt, idx) => `
+    <button class="option-choice" data-opt="${idx}">
+      <span class="option-letter">${letters[idx]}</span>
+      <span style="font-weight:600; font-size:0.95rem;">${opt}</span>
+    </button>
+  `).join("");
+
+  $$("#dilOptions .option-choice").forEach(btn => {
+    btn.onclick = () => {
+      $$("#dilOptions .option-choice").forEach(x => x.classList.remove("chosen"));
+      btn.classList.add("chosen");
+    };
+  });
+}
+$$("#dilTabs .word-tab").forEach(b => b.onclick = () => renderDilemma(+b.dataset.dil));
+$("#dilRevealChallenge").onclick = () => $("#dilChallengeBox").classList.toggle("open");
+renderDilemma(0);
+
+function renderRoleplay(i) {
+  const r = ROLEPLAYS[i];
+  $$("#rpTabs .btn-chrome").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#rpTitle").textContent = r.title;
+  $("#rpSituation").textContent = r.situation;
+  $("#rpRoleATitle").textContent = r.roleA[0];
+  $("#rpRoleADesc").textContent = r.roleA[1];
+  $("#rpRoleBTitle").textContent = r.roleB[0];
+  $("#rpRoleBDesc").textContent = r.roleB[1];
+  $("#rpGoal").textContent = r.goal;
+}
+$$("#rpTabs .btn-chrome").forEach(b => b.onclick = () => renderRoleplay(+b.dataset.rp));
+renderRoleplay(0);
+
+let curCh = 0;
+let chSeconds = CHALLENGES[0].sec;
+let chInterval = null;
+
+function formatTime(s) {
+  const m = String(Math.floor(s / 60)).padStart(2, "0");
+  const sec = String(s % 60).padStart(2, "0");
+  return `${m}:${sec}`;
+}
+
+function stopChallengeTimer() {
+  clearInterval(chInterval);
+  chInterval = null;
+  $("#chStartBtn").textContent = "▶ Countdown starten";
+}
+
+function updateChallengeTimerUI() {
+  const el = $("#chTimerDisplay");
+  el.textContent = formatTime(chSeconds);
+  el.classList.toggle("urgent", chSeconds <= 10 && chSeconds > 0);
+}
+
+function renderChallenge(i) {
+  stopChallengeTimer();
+  curCh = i;
+  const c = CHALLENGES[i];
+  chSeconds = c.sec;
+  $$("#chTabs .word-tab").forEach((b, k) => b.classList.toggle("active", k === i));
+  $("#chTitle").textContent = c.title;
+  $("#chTask").textContent = c.task;
+  $("#chThesisExtra").style.display = c.needsThesis ? "block" : "none";
+  updateChallengeTimerUI();
+}
+
+$("#chDrawThesis").onclick = () => {
+  const randomThesis = THESES[Math.floor(Math.random() * THESES.length)].text;
+  $("#chThesisText").textContent = `„${randomThesis}“`;
+};
+
+$("#chStartBtn").onclick = () => {
+  if (chInterval) {
+    stopChallengeTimer();
+    return;
+  }
+  if (chSeconds <= 0) chSeconds = CHALLENGES[curCh].sec;
+  $("#chStartBtn").textContent = "⏸ Pause";
+  chInterval = setInterval(() => {
+    chSeconds--;
+    updateChallengeTimerUI();
+    if (chSeconds <= 0) {
+      stopChallengeTimer();
+      playSoftChime();
+    }
+  }, 1000);
+};
+
+$("#chResetBtn").onclick = () => renderChallenge(curCh);
+$("#chNextBtn").onclick = () => renderChallenge((curCh + 1) % CHALLENGES.length);
+$$("#chTabs .word-tab").forEach(b => b.onclick = () => renderChallenge(+b.dataset.ch));
+renderChallenge(0);
+
+let globalSec = 120;
+let globalInt = null;
+
+function playSoftChime() {
+  try {
+    const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = "sine";
+    osc.frequency.value = 660;
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.6);
+  } catch (e) {}
+}
+
+function stopGlobalTimer() {
+  clearInterval(globalInt);
+  globalInt = null;
+  $("#miniToggle").textContent = "▶";
+}
+
+function setGlobalTimer(sec, autoStart = false) {
+  stopGlobalTimer();
+  globalSec = sec;
+  $("#miniTime").textContent = formatTime(globalSec);
+  if (autoStart) startGlobalTimer();
+}
+
+function startGlobalTimer() {
+  if (globalInt) { stopGlobalTimer(); return; }
+  if (globalSec <= 0) globalSec = 120;
+  $("#miniToggle").textContent = "⏸";
+  globalInt = setInterval(() => {
+    globalSec--;
+    $("#miniTime").textContent = formatTime(globalSec);
+    if (globalSec <= 0) {
+      stopGlobalTimer();
+      playSoftChime();
+    }
+  }, 1000);
+}
+
+$("#miniToggle").onclick = startGlobalTimer;
+$("#miniReset").onclick = () => setGlobalTimer(120, false);
+$$(".mini-timer [data-sec]").forEach(b => b.onclick = () => setGlobalTimer(+b.dataset.sec, false));
+
+go(0);
+
+document.title = TOPIC.name + " – Diskussionspräsentation (" + TOPIC.level + ")";
+document.getElementById("brandBadge").textContent = TOPIC.level;
+document.getElementById("brandName").textContent = TOPIC.name.toUpperCase();
+if (location.hash === "#art") {
+  stage.style.overflow = "auto";
+  stage.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px">${[...Object.entries(ART), ...Object.entries(ART_KIT_EXAMPLES)].map(([k, v]) => `<figure style="margin:0;background:#fff;border-radius:10px;overflow:hidden"><div style="background:#f3efe6">${v}</div><figcaption style="padding:6px 10px;font:600 12px sans-serif;color:#182336">${k}</figcaption></figure>`).join("")}</div>`;
+}
+</script>
+</body>
+</html>

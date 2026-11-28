@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KI &amp; Roboter – Diskussionsseite</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.6em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select,textarea{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.rv:focus-visible,.fl:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 5em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}*{transition:none!important}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(21em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+ul,ol{padding-left:1.2em}li{margin:.25em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.4em .8em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.sm{font-size:.85em}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2em;align-items:center;min-height:60%}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.lvl{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;border-radius:20px;padding:.1em .8em}
+.nav{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
+.fl{cursor:pointer;text-align:left;width:100%;border:2px solid #cfdcf5;border-radius:14px;background:#fff;padding:.7em 1em;color:inherit}
+.fl .w1{font-family:Georgia,serif;font-size:1.15em;color:var(--navy);font-weight:700}
+.fl .more{display:none;margin-top:.4em;font-size:.88em;border-top:1px dashed #bcd0f2;padding-top:.4em}.fl.on .more{display:block}
+.fl.on{background:#f4f8ff}
+.q{border:2px solid #cfdcf5;border-radius:14px;padding:.6em 1em;margin:.5em 0;cursor:pointer;background:#fff;transition:background .2s}
+.q.foc{background:#fff3c4;border-color:var(--sun);font-size:1.2em}
+.big-card{background:var(--navy);color:#fff;border-radius:16px;padding:1em 1.3em;min-height:5em;margin:.7em 0;font-size:1.25em}
+.big-card small{display:block;color:#ffd978;margin-top:.5em;font-size:.7em}
+.pick{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.pick button{border:3px solid #cfdcf5;background:#fff;border-radius:14px;padding:.6em;font-size:1em;color:var(--ink);text-align:center}
+.pick button.on{border-color:var(--blue);background:var(--sky)}
+.pick .em{display:block;font-size:2.6em;line-height:1.1}
+textarea{width:100%;min-height:4.5em;border:2px solid #bcd0f2;border-radius:8px;padding:.4em .6em;cursor:text}
+.vote{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin-top:.4em}
+.vote button{font-size:.85em}.vb{height:10px;border-radius:5px;display:flex;overflow:hidden;background:#e6ecf7;margin-top:.4em}
+.vb i{display:block;height:100%;transition:width .3s}
+details.card summary{cursor:pointer;font-weight:700;color:var(--navy);font-family:Georgia,serif;font-size:1.1em}
+details.card[open]{background:#fbfdff}
+.tag{font-size:.8em;font-weight:700;color:var(--blue)}
+#dock{position:fixed;right:.8em;bottom:3.6em;background:var(--navy);color:#fff;border-radius:14px;padding:.4em .7em;display:flex;gap:.4em;align-items:center;z-index:5;flex-wrap:wrap;max-width:94vw;box-shadow:0 4px 18px #0005}
+#dock b{font-size:1.4em;font-variant-numeric:tabular-nums;min-width:2.6em}#dock button{font-size:.75em;padding:.2em .6em;background:var(--sky);color:var(--navy);border:0;border-radius:6px;font-weight:700}
+#dock.end{background:var(--no);animation:bl .5s 6}@keyframes bl{50%{background:var(--sun);color:var(--navy)}}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(27em,92vw);background:#fff;border-left:4px solid var(--sun);z-index:9;overflow-y:auto;padding:1em;transform:translateX(105%);transition:transform .25s;font-size:.85em}
+#dr.open{transform:none}#dr h3{margin-top:.8em}#dr li{margin:.1em 0}
+#exitp{display:none;position:fixed;top:.5em;right:.5em;z-index:20}
+body.pres header,body.pres footer,body.pres #prog{display:none}body.pres #exitp{display:block}body.pres{font-size:clamp(18px,1.7vw+8px,30px)}body.pres .tn-box{display:none!important}
+body.pres main{min-height:100%}
+</style></head>
+<body>
+<header><b id="hb"></b><span id="cnt"></span>
+<select id="sel" aria-label="Aktivität wählen"></select>
+<button id="rd">Redemittel</button><button id="tnb">Lehrerhinweise</button><button id="pm">Präsentationsmodus</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main id="main"></main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff" id="vis"></span><button id="nx">Weiter →</button></footer>
+<button id="exitp" class="b">Präsentation beenden (Esc)</button>
+<div id="dock" aria-label="Timer"><b id="tm" role="timer">02:00</b>
+<button data-s="60">1 Min</button><button data-s="120">2 Min</button><button data-s="180">3 Min</button><button id="tgo">▶ Start</button><button id="trs">↺</button></div>
+<aside id="dr" aria-label="Redemittel"></aside>
+
+<script>
+const TOPIC={
+ name:`KI & Roboter`, emoji:`🤖`, levelLabel:`B1 / B2`, levelShort:`B1/B2`,
+ subtitle:`Helfer, Konkurrent oder Kollege?`,
+ intro:`Chatbots schreiben Texte, Roboter arbeiten in Fabriken und bald vielleicht auch in Pflegeheimen. Viele sind begeistert, andere haben Angst um ihren Job. Und manche fragen sich: Kann eine Maschine fühlen? Genau darum geht es heute: nachdenken, widersprechen, überzeugen.`,
+ einstiegTitle:`Einstieg: Was ist KI für uns?`,
+ bildTitle:`Bildimpuls: Welches Bild zeigt für dich die Zukunft mit KI?`,
+ bildQuestion:`Erkläre deiner Partnerin / deinem Partner: Warum hast du dieses Bild gewählt? Ist das für dich eher eine Hoffnung oder eine Sorge?`,
+ bildSentence:`Dieses Bild finde ich spannend, weil … / Dabei denke ich an …`,
+ vocabTitle:`Wortschatz: KI, Roboter und Gesellschaft`,
+ presTitle:`KI und Roboter: Wie wollen wir in Zukunft mit Maschinen leben?`,
+ heroSvg:`<svg viewBox="0 0 360 320" role="img" aria-label="Ein Mensch und ein Roboter stehen sich gegenüber; zwischen ihnen leuchtet eine Glühbirne"><circle cx="180" cy="140" r="125" fill="#e6f0ff"/><rect x="0" y="262" width="360" height="58" fill="#cfdcf5" opacity=".6"/>
+<g fill="#0b2447"><rect x="200" y="96" width="76" height="62" rx="14"/><rect x="235" y="74" width="6" height="22"/><circle cx="238" cy="70" r="9" fill="#ffc83d"/><rect x="192" y="166" width="92" height="78" rx="18"/><rect x="206" y="244" width="22" height="22" rx="5"/><rect x="248" y="244" width="22" height="22" rx="5"/><path d="M194 180 L160 206" stroke="#0b2447" stroke-width="14" stroke-linecap="round"/><path d="M282 180 L300 226" stroke="#0b2447" stroke-width="14" stroke-linecap="round"/></g>
+<circle cx="222" cy="124" r="9" fill="#ffc83d"/><circle cx="254" cy="124" r="9" fill="#ffc83d"/><rect x="216" y="140" width="44" height="6" rx="3" fill="#cfdcf5"/><rect x="214" y="184" width="48" height="30" rx="8" fill="#1f6feb"/>
+<g fill="#1f6feb"><circle cx="96" cy="104" r="26"/><rect x="66" y="136" width="60" height="96" rx="24"/><rect x="72" y="226" width="18" height="40" rx="8"/><rect x="102" y="226" width="18" height="40" rx="8"/><path d="M120 156 L152 198" stroke="#1f6feb" stroke-width="14" stroke-linecap="round"/></g>
+<circle cx="156" cy="204" r="9" fill="#f4b897"/><circle cx="156" cy="70" r="16" fill="#ffc83d"/><rect x="149" y="88" width="14" height="10" rx="3" fill="#0b2447"/><g stroke="#ffc83d" stroke-width="4" stroke-linecap="round"><path d="M156 38 V46"/><path d="M128 54 L134 59"/><path d="M184 54 L178 59"/></g></svg>`
+};
+const names=[TOPIC.name,"Einstieg","Wortschatz","Redemittel","Zufallskarten","Runde 1: Persönliche Perspektiven","Runde 2: Gesellschaft und Identität","Kontroverse Thesen","Dilemma: Was würdest du tun?","Perspektivwechsel & Rollenspiele","Sprechchallenge","Abschlusspräsentation","Reflexion"];
+const IMG=[["🏭","Roboter in der Fabrik","Ein Roboterarm und eine Arbeiterin bauen zusammen ein Auto."],["🧓","Pflege mit Robotern","Ein Roboter bringt einer älteren Frau ein Glas Wasser und erinnert sie an ihre Tabletten."],["💬","Ein Chatbot als Freund","Ein junger Mann erzählt einer KI-App jeden Abend von seinem Tag."],["🎭","Deepfake","Ein Video zeigt eine bekannte Person, die diese Sätze nie gesagt hat."]];
+const EIN=["Wo begegnet dir KI schon heute im Alltag, oft ohne dass du es merkst?","Ist ein Roboter für dich eher ein Werkzeug, ein Kollege oder etwas ganz anderes?","Würdest du einem Roboter vertrauen, der dich pflegt oder sogar operiert?","Was kann ein Mensch, was eine Maschine wahrscheinlich nie können wird?","Macht uns KI klüger oder nur bequemer?"];
+const CAT=["Technik und Entwicklung","Arbeit und Wirtschaft","Alltag und Gesellschaft","Risiken und Ethik","Mensch und Maschine"];
+const VOC=[
+["die künstliche Intelligenz (KI)",0,"Computerprogramme, die aus Daten lernen und Aufgaben lösen, für die man sonst menschliches Denken braucht.","Künstliche Intelligenz erkennt heute Gesichter und übersetzt Texte in Sekunden.","KI einsetzen; KI-gestützt arbeiten"],
+["der Algorithmus (Pl. die Algorithmen)",0,"Eine genaue Folge von Rechenschritten, nach der ein Computer ein Problem löst.","Ein Algorithmus entscheidet, welche Videos ich als Nächstes sehe.","ein Algorithmus berechnet / empfiehlt etwas"],
+["der humanoide Roboter",0,"Ein Roboter, der wie ein Mensch gebaut ist: mit Kopf, Armen und oft auch Beinen.","Humanoide Roboter können schon tanzen, aber sie greifen noch ziemlich ungeschickt.","einen humanoiden Roboter entwickeln / bauen"],
+["das maschinelle Lernen",0,"Eine Methode, bei der ein Computer aus sehr vielen Beispielen selbst Muster erkennt.","Durch maschinelles Lernen hat der Roboter gelernt, nicht umzufallen.","durch maschinelles Lernen trainiert werden"],
+["die Daten (Pl.)",0,"Informationen, die ein Computer speichert und verarbeitet.","Ein Roboter braucht sehr viele Daten, um eine neue Bewegung zu lernen.","Daten sammeln / auswerten / schützen"],
+["die Automatisierung",1,"Maschinen übernehmen Arbeit, die vorher Menschen gemacht haben.","Die Automatisierung spart Zeit, kann aber auch Arbeitsplätze kosten.","die Automatisierung vorantreiben"],
+["der Fachkräftemangel",1,"Es gibt zu wenige ausgebildete Arbeitskräfte für die freien Stellen.","Wegen des Fachkräftemangels testen manche Pflegeheime Roboter.","unter Fachkräftemangel leiden"],
+["ersetzen",1,"Etwas Neues an die Stelle von etwas Altem oder von einer Person setzen.","Kann KI eines Tages eine Lehrerin ersetzen?","jemanden durch eine Maschine ersetzen"],
+["der Arbeitsplatz (Pl. die Arbeitsplätze)",1,"Die Stelle, an der jemand arbeitet; der Job.","Viele haben Angst, ihren Arbeitsplatz an eine Maschine zu verlieren.","Arbeitsplätze schaffen / abbauen"],
+["sich weiterbilden",1,"Nach der Ausbildung Neues lernen, um im Beruf besser zu werden.","Wer sich regelmäßig weiterbildet, hat weniger Angst vor KI.","sich beruflich weiterbilden"],
+["der Chatbot (Pl. die Chatbots)",2,"Ein Programm, mit dem man schreibt oder spricht wie mit einem Menschen.","Der Chatbot beantwortet meine Fragen sofort, auch nachts.","einen Chatbot fragen / benutzen"],
+["der Pflegeroboter",2,"Ein Roboter, der Pflegekräfte bei der Arbeit mit älteren oder kranken Menschen unterstützt.","Der Pflegeroboter bringt den Bewohnern Getränke und erinnert sie an Termine.","einen Pflegeroboter einsetzen"],
+["die Bequemlichkeit",2,"Der Wunsch, etwas ohne Mühe und Anstrengung zu erledigen.","Aus Bequemlichkeit lasse ich die KI meine E-Mails schreiben.","aus Bequemlichkeit"],
+["abhängig sein (von + Dat.)",2,"Ohne etwas oder jemanden nicht mehr gut zurechtkommen.","Viele Schüler sind schon sehr abhängig von KI-Tools.","von der Technik abhängig sein"],
+["der Datenschutz",3,"Regeln, die persönliche Informationen vor Missbrauch schützen.","Ein Roboter mit Kamera im Wohnzimmer ist ein Thema für den Datenschutz.","den Datenschutz beachten / verletzen"],
+["der Deepfake (Pl. die Deepfakes)",3,"Ein Video, Bild oder eine Stimme, die mit KI gefälscht wurden und echt wirken.","Der Deepfake zeigte einen Politiker bei einer Rede, die er nie gehalten hat.","einen Deepfake erkennen / verbreiten"],
+["die Verantwortung",3,"Die Pflicht, für etwas zu sorgen und für die Folgen von Fehlern geradezustehen.","Wer trägt die Verantwortung, wenn ein selbstfahrendes Auto einen Unfall baut?","Verantwortung tragen / übernehmen"],
+["haften (für + Akk.)",3,"Für einen Schaden rechtlich verantwortlich sein und ihn bezahlen müssen.","Wer haftet für einen Fehler des Roboters: der Hersteller oder der Besitzer?","für einen Schaden haften"],
+["die Überwachung",3,"Menschen werden ständig beobachtet und kontrolliert.","Kameras mit Gesichtserkennung machen Überwachung sehr einfach.","unter Überwachung stehen"],
+["das Vertrauen",4,"Das Gefühl, dass man sich auf jemanden oder etwas verlassen kann.","Ich habe noch kein Vertrauen in selbstfahrende Autos.","Vertrauen in + Akk. haben; Vertrauen gewinnen"],
+["die Empathie",4,"Die Fähigkeit, die Gefühle anderer zu verstehen und mitzufühlen.","Eine Maschine kann Empathie zeigen, aber nicht wirklich fühlen.","Empathie zeigen / empfinden"],
+["vermenschlichen",4,"Einem Ding oder Tier menschliche Eigenschaften geben.","Wir vermenschlichen Roboter, wenn wir ihnen einen Namen und ein Gesicht geben.","eine Maschine vermenschlichen"],
+["die Einsamkeit",4,"Das Gefühl, allein zu sein und keine Nähe zu anderen Menschen zu haben.","Können Roboter älteren Menschen gegen die Einsamkeit helfen?","unter Einsamkeit leiden"],
+["täuschend echt",4,"So realistisch, dass man es kaum vom Original unterscheiden kann.","Die KI-Stimme am Telefon klang täuschend echt.","täuschend echt aussehen / klingen"]];
+const RM=[
+["Meinung äußern",[["Meiner Meinung nach …","… ist KI vor allem ein Werkzeug."],["Ich bin der Ansicht, dass …","… Roboter in der Pflege helfen können."],["Ich persönlich finde, dass …","… ein Chatbot kein echter Freund sein kann."],["Aus meiner Erfahrung …","… macht KI noch viele Fehler bei Fakten."]]],
+["Zustimmen",[["Da stimme ich dir vollkommen zu.","Genau das habe ich auch erlebt."],["Das sehe ich genauso.","Besonders beim Thema Datenschutz."],["Das ist ein überzeugendes Argument.","Darüber habe ich noch nicht nachgedacht."]]],
+["Widersprechen",[["Da bin ich anderer Meinung.","Für mich ist eine Maschine kein Kollege."],["Ich sehe das etwas anders.","Ich glaube, dass KI auch neue Jobs schafft."],["Das überzeugt mich nicht ganz.","Gilt das wirklich für alle Berufe?"]]],
+["Argumentieren",[["Ein wichtiger Grund dafür ist, dass …","… in der Pflege Personal fehlt."],["Das lässt sich dadurch erklären, dass …","… Roboter keine Pausen brauchen."],["Ein gutes Beispiel dafür ist …","… ein Chatbot, der Quellen einfach erfindet."]]],
+["Einschränken und abwägen",[["Das hängt davon ab, ob …","… am Ende ein Mensch kontrolliert."],["Einerseits …, andererseits …","Einerseits spart KI Zeit, andererseits macht sie uns bequem."],["Ein großer Vorteil ist …, ein Nachteil ist allerdings …","Nenne immer beide Seiten, bevor du dich entscheidest."],["Das gilt nur, wenn …","… die Daten wirklich geschützt sind."]]],
+["Nachfragen und reagieren",[["Wie meinst du das genau?","Frage nach, wenn etwas unklar ist."],["Kannst du das näher erklären?","Bitte um mehr Details."],["Warum denkst du so?","Frage nach dem Grund."],["Hast du dafür ein Beispiel?","Bitte um ein konkretes Beispiel."],["Habe ich dich richtig verstanden? Du meinst, dass …","Wiederhole die Meinung mit eigenen Worten."]]],
+["Zusammenfassen",[["Zusammenfassend lässt sich sagen, dass …","Für das Fazit am Ende."],["Alles in allem …","Kurz und natürlich."],["Das Wichtigste für mich ist, dass …","Zeigt deine Hauptidee."]]]];
+const Q1=["Welche KI-Anwendung benutzt du am meisten? Wofür, und was würdest du ohne sie anders machen?","Hat dich eine KI schon einmal überrascht, positiv oder negativ? Erzähle davon.","Würdest du dich von einem Roboter pflegen lassen, wenn du alt bist? Was wäre dir dabei wichtig?","Welche Aufgabe in deinem Alltag würdest du sofort an einen Roboter abgeben, und welche nie?","Hast du schon einmal mit einem Gerät oder Chatbot gesprochen wie mit einem Menschen? Wie hat sich das angefühlt?","Wie sicher ist dein Beruf (oder dein Traumberuf) vor KI? Begründe deine Einschätzung.","Bist du schon einmal auf eine falsche Information oder ein gefälschtes Bild hereingefallen? Woran hättest du es erkennen können?","Wie benutzt du KI beim Deutschlernen? Hilft sie dir wirklich, oder macht sie dich bequemer?","Wenn du einen eigenen Roboter hättest: Wie sollte er aussehen, und wie sollte er sich verhalten?"];
+const Q2=["Wer trägt die Verantwortung, wenn ein Roboter oder eine KI einen Fehler macht: der Hersteller, der Programmierer oder der Nutzer?","Sollte eine KI immer sagen müssen, dass sie eine Maschine ist? Warum?","Ist es gut, dass ältere Menschen von Robotern Gesellschaft bekommen, oder ist das eine bequeme Ausrede für zu wenig menschliche Pflege?","Wenn Roboter viele Arbeiten übernehmen: Wer sollte von dem Geld profitieren, das dadurch gespart wird?","Sollten Schulen KI im Unterricht erlauben, verbieten oder gezielt unterrichten?","Warum geben wir Maschinen Gesichter, Stimmen und Namen? Ist das harmlos oder gefährlich?","Wie kann sich eine Gesellschaft vor Deepfakes und Falschinformationen schützen? Wer ist dafür zuständig?","Wie viele Daten dürfen Haushaltsroboter mit Kameras und Mikrofonen sammeln? Wo liegt die Grenze?","Wird KI den Unterschied zwischen reichen und armen Ländern größer oder kleiner machen?","Sollte es Bereiche geben, in denen KI grundsätzlich nicht entscheiden darf, zum Beispiel vor Gericht, im Krieg oder in der Medizin?"];
+const TH=[
+["Eine KI kann niemals echte Gefühle haben.","Sammelt Beispiele, in denen Maschinen Gefühle zeigen. Ist das echtes Gefühl oder nur Simulation?","Wenn ein Mensch den Unterschied nicht merkt: Spielt er dann überhaupt noch eine Rolle?","Das wirkt zwar …, aber in Wirklichkeit …"],
+["Roboter nehmen uns die Arbeit weg.","Nennt je drei Berufe, die verschwinden könnten, und drei, die neu entstehen.","Wer sollte Menschen helfen, die ihren Job verlieren?","Ein großer Vorteil ist … / Ein Nachteil ist allerdings …"],
+["In der Pflege sind Roboter besser als gestresste Menschen.","Was braucht ein alter Mensch wirklich? Macht eine Liste und ordnet zu: Roboter oder Mensch?","Ein Roboter verliert nie die Geduld. Reicht das?","Das gilt nur, wenn …"],
+["Schüler sollten KI bei den Hausaufgaben benutzen dürfen.","Entwickelt zu zweit drei klare Regeln für KI in der Schule.","Was lernt man noch, wenn die KI die Arbeit macht?","Einerseits …, andererseits …"],
+["Ein Chatbot kann ein guter Freund sein.","Vergleicht: Was gibt ein Freund, was gibt ein Chatbot? Wo liegt der größte Unterschied?","Ist ein Chatbot besser als gar kein Gesprächspartner?","Im Vergleich zu … / Der größte Unterschied ist, dass …"],
+["KI ist gefährlicher als nützlich.","Jede Person nennt einen Nutzen und eine Gefahr. Welche Seite ist stärker?","Wer entscheidet, welche Risiken eine Gesellschaft akzeptiert?","Wenn man Vor- und Nachteile vergleicht, …"],
+["Wer bei KI nicht mitmacht, bleibt zurück.","Überlegt: Für wen stimmt das? Für Firmen, für Länder, für einzelne Menschen?","Darf man sich bewusst gegen KI entscheiden?","Das hängt davon ab, ob …"],
+["Roboter sollten nicht wie Menschen aussehen.","Beschreibt den idealen Haushaltsroboter: Aussehen, Stimme, Größe. Begründet eure Wahl.","Warum finden viele Menschen sehr menschenähnliche Roboter unheimlich?","Mir wäre wichtig, dass … / Unheimlich finde ich, wenn …"]];
+const DI=[
+["Der Roboter für Oma","Deine Großmutter (82) lebt allein und möchte nicht ins Heim. Ein Pflegeroboter könnte helfen: Er erinnert sie an Medikamente, ruft bei einem Sturz Hilfe und unterhält sich mit ihr. Er ist aber teuer und hat Kameras in der Wohnung. Eine Pflegekraft kann nur zweimal pro Woche kommen.",["Wir kaufen den Roboter.","Wir organisieren mehr menschliche Hilfe, auch wenn das schwierig und teuer ist.","Oma zieht zu uns, obwohl wir wenig Platz haben."],["Was ist für Oma am wichtigsten: Sicherheit, Freiheit oder Gesellschaft?","Wie viel Überwachung ist in Ordnung, wenn es um Sicherheit geht?","Wer sollte entscheiden: Oma selbst oder die Familie?"],"Deine Tante sagt: „Eine Maschine statt Familie? Das ist herzlos!“ Verteidige deine Entscheidung."],
+["Die perfekte Hausarbeit","Dein jüngerer Bruder hat seine Hausarbeit komplett mit KI geschrieben und eine sehr gute Note bekommen. Der Lehrer weiß nichts davon. Dein Bruder bittet dich, nichts zu sagen.",["Ich sage nichts. Das ist seine Sache.","Ich rede mit ihm und versuche, ihn zu überzeugen, es dem Lehrer zu sagen.","Ich erzähle es unseren Eltern."],["Ist das Betrug oder einfach modernes Arbeiten?","Wer verliert hier wirklich etwas?","Was müsste die Schule ändern?"],"Dein Bruder sagt: „Alle machen das. Ich wäre dumm, wenn ich es nicht mache.“ Was antwortest du?"],
+["Die falsche Stimme","Deine Mutter bekommt einen Anruf. Die Stimme klingt genau wie deine und bittet dringend um 2.000 Euro. Zum Glück fragt sie dich vorher. Jetzt will sie ihr Smartphone abgeben und nur noch ein altes Telefon benutzen.",["Ich unterstütze ihre Entscheidung.","Ich zeige ihr, wie sie sich schützen kann, und versuche, sie zu überzeugen, online zu bleiben.","Wir vereinbaren ein geheimes Familien-Codewort, sonst ändert sich nichts."],["Was verliert sie, wenn sie offline geht?","Woran kann man gefälschte Anrufe erkennen?","Wer sollte ältere Menschen besser schützen: die Familie, die Banken oder der Staat?"],"Deine Mutter sagt: „Ich vertraue keiner Technik mehr.“ Überzeuge sie, ohne sie zu bevormunden."],
+["Roboter oder Kollegen?","Du leitest ein kleines Lager mit zehn Mitarbeitenden. Ein Roboter könnte die schwere Arbeit übernehmen. Die Firma würde viel Geld sparen und die Rücken der Kollegen schonen, aber drei Stellen wären überflüssig.",["Ich kaufe den Roboter und entlasse drei Personen.","Ich kaufe den Roboter und bilde die drei Personen weiter, obwohl das teuer ist und unklar ist, ob es genug neue Aufgaben gibt.","Ich verzichte auf den Roboter."],["Was bist du deinen Mitarbeitenden schuldig?","Was passiert, wenn die Konkurrenz den Roboter kauft und du nicht?","Gibt es eine Lösung ohne Verlierer?"],"Ein Mitarbeiter sagt: „Nach 20 Jahren werde ich durch eine Maschine ersetzt?“ Was sagst du ihm?"]];
+const RP=[
+["Der neue Kollege","In einer Klinik soll ein Roboter die Pflegekräfte unterstützen. In der Teamsitzung wird darüber diskutiert.",[["Klinikleitung","Es fehlen Pflegekräfte. Der Roboter übernimmt Wege und Routinearbeit, damit mehr Zeit für die Patienten bleibt."],["Erfahrene Pflegekraft","Du befürchtest, dass am Ende Personal gespart wird und die Patienten weniger menschlichen Kontakt haben."],["Patientenvertreterin / Patientenvertreter (Moderation)","Du stellst Nachfragen, fasst zusammen und achtest darauf, was für die Patienten gut ist."]],"Einigt euch auf drei Regeln für den Einsatz des Roboters.",["Welche Sorge war am besten begründet?","Was hat die Moderation zur Lösung beigetragen?"]],
+["KI im Klassenzimmer","Elternabend: Die Schule plant, im nächsten Schuljahr KI-Tools im Unterricht einzusetzen.",[["Lehrerin / Lehrer","Die Schüler benutzen KI sowieso. Es ist besser, wenn sie in der Schule lernen, kritisch damit umzugehen."],["Mutter / Vater","Du hast Angst, dass dein Kind nicht mehr selbst denkt und schreibt. Außerdem fragst du dich: Was passiert mit den Daten?"]],"Findet einen Kompromiss: Wann, wie und wofür darf KI benutzt werden?",["Welches Argument hat dich überrascht?","Wäre diese Diskussion vor zehn Jahren anders verlaufen?"]],
+["Mein Freund, der Chatbot","Ein junger Mann (24) spricht jeden Abend stundenlang mit einer KI-App. Seine Schwester macht sich Sorgen.",[["Junger Mann","Die App hört immer zu, urteilt nicht und ist immer da. Bei echten Menschen fühlst du dich oft nicht verstanden."],["Schwester","Du hast Angst, dass die App echte Freundschaften ersetzt und ihn noch einsamer macht."]],"Sprecht ehrlich und respektvoll. Am Ende soll es einen konkreten Vorschlag geben, den beide akzeptieren.",["Konnte die Schwester ihren Bruder verstehen?","Wo liegt die Grenze zwischen Hilfe und Abhängigkeit?"]]];
+const CH=[
+["Ohne das Wort","Erkläre, was KI ist, ohne die Wörter „Computer“, „Maschine“ und „intelligent“ zu benutzen.",60],
+["Gegenposition","Ziehe eine These und verteidige sie, auch wenn du sie nicht teilst.",90],
+["Drei Gründe","Nenne drei Gründe, warum man einem Roboter in der Pflege vertrauen kann oder nicht.",45],
+["Überzeuge mich","Überzeuge eine skeptische Person davon, dass KI ihren Alltag leichter machen kann.",120],
+["Ich habe dich verstanden","Fasse die Meinung deiner Partnerin / deines Partners in 30 Sekunden zusammen. Dann darf sie / er sagen, ob du richtig liegst.",30]];
+const PR=[["Einleitung (ca. 20 Sek.)","Stelle das Thema vor und mache neugierig, z. B. mit einer Frage oder einem Beispiel aus dem Alltag.","Stellt euch vor, ein Roboter bringt euch jeden Morgen den Kaffee …"],["Persönliche Perspektive (ca. 40 Sek.)","Wo nutzt du KI? Was erwartest du von ihr, und was macht dir Sorgen? Erzähle ein konkretes Beispiel.","Ich persönlich nutze KI vor allem, um …"],["Gesellschaftliche Perspektive (ca. 40 Sek.)","Wähle einen Bereich (Arbeit, Pflege, Schule oder Datenschutz) und zeige Chancen und Risiken.","In der Pflege zum Beispiel könnten Roboter …"],["Eigene Argumente und Beispiele (ca. 40 Sek.)","Gib deine Position und mindestens zwei Argumente mit Beispielen. Beziehe eine Gegenposition ein.","Ein wichtiger Grund dafür ist … / Man könnte einwenden, dass …"],["Fazit (ca. 20 Sek.)","Fasse deine Hauptidee in ein bis zwei Sätzen zusammen. Tipp: Benutze eine Redewendung aus der Stunde.","Zusammenfassend lässt sich sagen, dass … Wie es weitergeht, steht noch in den Sternen."]];
+const AQ=["Welches Argument hat dich am meisten überzeugt, und warum?","Wo siehst du es anders als die Sprecherin / der Sprecher?","Welches Beispiel war besonders gut? Kannst du ein eigenes dazu nennen?","Welche Frage zu KI würdest du als Nächstes diskutieren wollen?"];
+const RF=["Hat sich deine Meinung über KI und Roboter heute verändert? Wodurch?","Welche Perspektive fandest du besonders interessant?","Welche Frage war für dich am schwierigsten, und warum?","Was hast du heute sprachlich dazugelernt? Nenne drei Wörter oder Redewendungen."];
+const NOTES=["Leitfrage stellen und Lernende spontan antworten lassen: Helfer, Konkurrent oder Kollege? Kurz per Handzeichen abstimmen. Über das Menü oben springen Sie direkt zu jeder Folie.","Bild wählen lassen, dann in Zweiergruppen begründen (ca. 3 Min.). Die fünf Fragen eignen sich für Murmelgruppen. Fragen sind verdeckt: Ein Klick deckt jeweils eine auf.","Kategorien auf Gruppen verteilen. Jede Gruppe erklärt ihre Wörter mit einem eigenen Beispielsatz aus dem Alltag. Auf Rektion achten: vertrauen + Dat., haften für + Akk., abhängig von + Dat.","Das Panel „Redemittel“ oben bleibt auf jeder Folie abrufbar. Lernende wählen pro Gespräch zwei Redemittel, die sie aktiv benutzen wollen. Besonders wichtig heute: „Einschränken und abwägen“.","Der Zufall entscheidet Frage, Redemittel und Rolle. So sprechen auch zurückhaltende Lernende; es gibt keine richtige Antwort.","Zeit: 20–30 Min. Ablauf: 1 Min. allein nachdenken, 4 Min. Zweiergespräch, dann Austausch im Plenum. Nach jeder Frage wechseln die Partner.","Anspruchsvoller. Gruppen von 3–4 Personen; eine Person beobachtet und notiert benutzte Redemittel und Redewendungen. Fehler erst nach dem Gespräch besprechen.","Die Abstimmung ist ein Sprechanlass, nicht das Ziel. Fordern Sie Lernende auf, jemanden zu fragen, der anders abgestimmt hat. Zähler lassen sich zurücksetzen.","Es gibt keine richtige Lösung. Jede Person entscheidet sich allein und begründet. Danach die Herausforderung mit Partnerwechsel durchführen.","Rollen zuweisen, auch gegen die eigene Meinung. 5 Min. Vorbereitung, 5 Min. Spiel, 5 Min. Reflexion. Rollenspiel 3 berührt Einsamkeit: respektvollen Ton vorgeben.","Timer unten rechts nutzen. Der Start-Button der Aufgabe stellt die Dauer automatisch ein. Feedback zuerst zu Inhalt und Struktur, Fehler später sammeln.","Vorbereitung ca. 10 Min. Ziel: mindestens eine Redewendung aus der Stunde einbauen. Das Publikum stellt mindestens eine Frage. Kriterien: Struktur, Argumente, Redemittel, Verständlichkeit.","Reflexion schriftlich (Textfelder) oder im Gespräch. Hier lassen sich typische Fehler und Fortschritte aus den Gesprächen ansprechen."];
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const col=i=>["k","mu","w"][i%3],ri=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const slide=(h,i)=>`<section class="s">${h}<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>${NOTES[i]}</div></details></section>`;
+const qlist=(arr,id)=>`<div id="${id}">`+arr.map((q,i)=>`<div class="q" tabindex="0" role="button" aria-pressed="false"><b>${i+1}.</b> ${q}</div>`).join("")+`</div>`;
+const parts=[];
+parts.push(`<div class="hero"><div><span class="lvl">${TOPIC.levelLabel}</span><h1>${TOPIC.name.toUpperCase()}</h1><p class="big"><i>${TOPIC.subtitle}</i></p>
+<p>${TOPIC.intro}</p>
+<div class="nav" id="hnav"></div></div>
+${TOPIC.heroSvg}</div>`);
+parts.push(`<h2>${TOPIC.einstiegTitle}</h2><p class="hint">Klicke auf eine Frage, um sie aufzudecken.</p><div class="g g2">${EIN.map(q=>`<div class="rv">${q}</div>`).join("")}</div>
+<h3>${TOPIC.bildTitle}</h3><div class="pick" id="pick">${IMG.map((x,i)=>`<button data-i="${i}"><span class="em" aria-hidden="true">${x[0]}</span><b>${x[1]}</b><br><span class="sm">${x[2]}</span></button>`).join("")}</div>
+<div class="card k" style="margin-top:1em"><b id="pickT">Wähle ein Bild.</b><p class="sm">${TOPIC.bildQuestion}</p><p class="sm"><i>${TOPIC.bildSentence}</i></p></div>`);
+parts.push(`<h2>${TOPIC.vocabTitle}</h2><p class="hint">Klicke auf eine Karte: Erklärung, Beispiel und typische Wortverbindung erscheinen.</p>
+<div class="tabs" id="vt"></div><div class="bar2"><button class="b alt" id="vall">Alle aufdecken</button> <button class="b alt" id="vnone">Alle zudecken</button></div><div class="g" id="vg"></div>`);
+parts.push(`<h2>Redemittel: Meine Meinung ausdrücken</h2><p class="hint">Klicke auf ein Redemittel, um ein Beispiel oder einen Tipp zu sehen. Die Sammlung bleibt über den Button „Redemittel“ oben immer erreichbar.</p>
+<div class="g">${RM.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3>${c[1].map(r=>`<div class="fl" tabindex="0" role="button" style="margin:.3em 0;padding:.4em .7em"><b>${r[0]}</b><div class="more">${r[1]}</div></div>`).join("")}</div>`).join("")}</div>`);
+parts.push(`<h2>Zufallskarten</h2><p>Wähle ein Thema und ziehe eine Frage oder eine komplette Gesprächskarte.</p>
+<div class="tabs" id="gf"></div><div class="bar2"><button class="b" id="g1">Frage ziehen</button> <button class="b alt" id="g2">Gesprächskarte ziehen</button></div>
+<div class="big-card" id="gout" aria-live="polite">Klicke auf „Frage ziehen“.</div>`);
+parts.push(`<h2>Diskussionsrunde 1: Persönliche Perspektiven</h2><p class="hint">Sprecht zu zweit oder in Dreiergruppen. Klicke auf eine Frage, um sie groß zu markieren. Wechselt nach jeder Frage den Partner.</p><button class="b alt" id="r1">Zufällige Frage markieren</button>${qlist(Q1,"q1")}`);
+parts.push(`<h2>Diskussionsrunde 2: Gesellschaft und Identität</h2><p class="hint">Hier gibt es keine einfachen Antworten. Argumentiert, fragt nach und widersprecht höflich.</p><button class="b alt" id="r2">Zufällige Frage markieren</button>${qlist(Q2,"q2")}`);
+parts.push(`<h2>Kontroverse Thesen</h2><p>Wie stehst du dazu? Stimme ab, dann begründe deine Meinung.</p><div class="bar2"><button class="b alt" id="tr">Zufällige These</button> <button class="b alt" id="vr">Abstimmung zurücksetzen</button></div><div class="g g2" id="thg">${TH.map((t,i)=>`<details class="card ${col(i)}" data-i="${i}"><summary>${i+1}. ${t[0]}</summary>
+<p><b>Aufgabe:</b> ${t[1]}</p><p><b>Weiterdenken:</b> ${t[2]}</p><p class="sm"><i>Sprachhilfe: ${t[3]}</i></p>
+<div class="vote"><button class="b alt" data-v="0">Stimme zu</button><button class="b alt" data-v="1">Stimme teilweise zu</button><button class="b alt" data-v="2">Stimme nicht zu</button></div><div class="vb"><i style="background:#12805c"></i><i style="background:#ffc83d"></i><i style="background:#c0262d"></i></div><div class="sm cn"></div></details>`).join("")}</div>`);
+parts.push(`<h2>Dilemma: Was würdest du tun?</h2><p class="hint">Entscheide dich zuerst allein. Dann verteidige deine Entscheidung vor der Gruppe.</p><div class="g g2">${DI.map((d,i)=>`<details class="card ${col(i)}"><summary>${d[0]}</summary><p>${d[1]}</p><p><b>Deine Möglichkeiten:</b></p><ol type="A">${d[2].map(o=>`<li>${o}</li>`).join("")}</ol><p><b>Diskutiert:</b></p><ul>${d[3].map(o=>`<li>${o}</li>`).join("")}</ul><p class="m" style="display:block;padding:.3em .6em">Herausforderung: ${d[4]}</p></details>`).join("")}</div>`);
+parts.push(`<h2>Perspektivwechsel & Rollenspiele</h2><p class="hint">Vertritt deine Rolle überzeugend, auch wenn du persönlich anderer Meinung bist.</p><div class="g g2">${RP.map((r,i)=>`<details class="card ${col(i)}"><summary>${r[0]}</summary><p>${r[1]}</p>${r[2].map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join("")}<p><span class="m">Ziel</span> ${r[3]}</p><p><b>Danach besprechen:</b></p><ul>${r[4].map(o=>`<li>${o}</li>`).join("")}</ul></details>`).join("")}</div>`);
+parts.push(`<h2>Sprechchallenge: Meine Position verteidigen</h2><p class="hint">Der Start-Button stellt den Timer unten rechts ein und startet ihn.</p><div class="g g2">${CH.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3><p>${c[1]}</p>${i==1?'<div class="big-card" id="cth" style="font-size:1em;min-height:2em">Noch keine These gezogen.</div><button class="b alt" id="ctb">These ziehen</button> ':""}<button class="b" data-t="${c[2]}">▶ ${c[2]} Sekunden starten</button></div>`).join("")}</div>`);
+parts.push(`<h2>Abschlusspräsentation</h2><p class="big"><i>${TOPIC.presTitle}</i></p><p>Sprich 2–3 Minuten. Nutze nur Stichwörter, keinen vollständigen Text.</p><div class="g">${PR.map((p,i)=>`<div class="card ${col(i)}"><h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p><p class="sm"><i>${p[2]}</i></p></div>`).join("")}</div>
+<h3>Fragen an das Publikum</h3><ul>${AQ.map(q=>`<li>${q}</li>`).join("")}</ul><button class="b" data-t="180">▶ 3 Minuten starten</button>`);
+parts.push(`<h2>Reflexion</h2><p>Nimm dir fünf Minuten. Schreibe Stichpunkte oder besprich die Fragen mit deinem Partner.</p><div class="g g2">${RF.map((q,i)=>`<div class="card ${col(i)}"><h3>${q}</h3><textarea aria-label="Antwort ${i+1}" placeholder="Deine Gedanken …"></textarea></div>`).join("")}</div><div class="bar2"><button class="b" id="again">Zurück zum Anfang</button></div>`);
+$("#main").innerHTML=parts.map(slide).map((h,i)=>h).join("");
+document.title=TOPIC.name+" – Diskussionsseite "+TOPIC.levelShort;$("#hb").textContent=TOPIC.emoji+" "+TOPIC.name+" · "+TOPIC.levelShort;
+const S=$$(".s");let cur=0;const seen=new Set();
+$("#hnav").innerHTML=[1,2,3,4,7,8,9,10].map(i=>`<button class="b alt" data-g="${i}">${names[i].split(":")[0]}</button>`).join("");
+$$("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));seen.add(cur);S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";
+ [...$("#sel").options].forEach((o,i)=>o.textContent=(seen.has(i)?"✓ ":"")+(i+1)+". "+names[i]);$("#sel").value=cur;
+ $("#vis").textContent=`Besucht: ${seen.size} von ${S.length}`;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+function pres(on){document.body.classList.toggle("pres",on);if(on){document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}
+$("#pm").onclick=()=>pres(true);$("#exitp").onclick=()=>pres(false);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1);if(e.key=="Escape"){pres(false);$("#dr").classList.remove("open")}};
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+$$(".fl,.q").forEach(e=>e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}});
+$$(".fl").forEach(e=>e.onclick=()=>e.classList.toggle("on"));
+$$(".q").forEach(e=>e.onclick=()=>{const on=!e.classList.contains("foc");$$(".q.foc",e.parentNode).forEach(x=>{x.classList.remove("foc");x.setAttribute("aria-pressed","false")});if(on){e.classList.add("foc");e.setAttribute("aria-pressed","true")}});
+["1","2"].forEach(n=>$("#r"+n).onclick=()=>{const l=$$("#q"+n+" .q");l.forEach(x=>x.classList.remove("foc"));const q=ri(l);q.classList.add("foc");q.scrollIntoView({block:"center",behavior:"smooth"})});
+$$("#pick button").forEach(b=>b.onclick=()=>{$$("#pick button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#pickT").textContent="Dein Bild: "+IMG[b.dataset.i][1]});
+let vf=-1;const vt=$("#vt");["Alle",...CAT].forEach((c,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=c;b.onclick=()=>{vf=i-1;$$("#vt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");vdraw()};vt.append(b)});
+function vdraw(){$("#vg").innerHTML=VOC.filter(v=>vf<0||v[1]==vf).map(v=>`<button class="fl ${col(v[1])} k" style="border-top-width:8px" aria-expanded="false"><span class="w1">${v[0]}</span><div class="sm hint">${CAT[v[1]]}</div><div class="more"><p><b>Bedeutung:</b> ${v[2]}</p><p><b>Beispiel:</b> <i>${v[3]}</i></p><p><b>Typisch:</b> ${v[4]}</p></div></button>`).join("");
+ $$("#vg .fl").forEach(e=>e.onclick=()=>{e.classList.toggle("on");e.setAttribute("aria-expanded",e.classList.contains("on"))})}
+$("#vall").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.add("on"));$("#vnone").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.remove("on"));vdraw();
+const POOL={"Alle":[...Q1,...Q2,...TH.map(t=>t[0]),...DI.map(d=>d[3][0])],"Persönlich":Q1,"Gesellschaft":Q2,"Thesen":TH.map(t=>"These: "+t[0]+" – "+t[2]),"Dilemma":DI.map(d=>d[0]+": "+d[3][0])};
+let gf="Alle",last="";
+Object.keys(POOL).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=k;b.onclick=()=>{gf=k;$$("#gf button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("#gf").append(b)});
+function pick(){let q;do{q=ri(POOL[gf])}while(q==last&&POOL[gf].length>1);last=q;return q}
+const ROLLEN=["Du stimmst teilweise zu und nennst ein Beispiel.","Du bist skeptisch und fragst nach Gründen.","Du erzählst eine eigene Erfahrung dazu.","Du vertrittst bewusst die Gegenposition.","Du fasst die Antwort deines Partners zusammen und stellst eine neue Frage."];
+$("#g1").onclick=()=>$("#gout").textContent=pick();
+$("#g2").onclick=()=>{const r=ri(RM)[1];const x=ri(ri(RM)[1]);$("#gout").innerHTML=`${pick()}<small>Benutze: ${x[0]}</small><small>Deine Rolle: ${ri(ROLLEN)}</small>`};
+const V=TH.map(()=>[0,0,0]);
+function vup(d){const i=+d.dataset.i,v=V[i],n=v[0]+v[1]+v[2],bs=d.querySelectorAll(".vb i");bs.forEach((b,j)=>b.style.width=n?v[j]/n*100+"%":"0");d.querySelector(".cn").textContent=n?`Zustimmung: ${v[0]} · teilweise: ${v[1]} · Ablehnung: ${v[2]}`:""}
+$$("#thg details").forEach(d=>d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V[+d.dataset.i][+b.dataset.v]++;vup(d)}));
+$("#vr").onclick=()=>{V.forEach((v,i)=>V[i]=[0,0,0]);$$("#thg details").forEach(vup)};
+$("#tr").onclick=()=>{const d=ri($$("#thg details"));$$("#thg details").forEach(x=>x.open=false);d.open=true;d.scrollIntoView({block:"center",behavior:"smooth"})};
+$("#ctb").onclick=()=>$("#cth").textContent=ri(TH)[0];
+$("#dr").innerHTML=`<button class="b" id="drc" style="float:right">Schließen</button><h2>Redemittel</h2>`+RM.map(c=>`<h3>${c[0]}</h3><ul>${c[1].map(r=>`<li>${r[0]}</li>`).join("")}</ul>`).join("");
+$("#rd").onclick=()=>$("#dr").classList.toggle("open");$("#drc").onclick=()=>$("#dr").classList.remove("open");
+let left=120,tid=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const show=()=>$("#tm").textContent=fmt(left);
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},600)}catch(e){}}
+function stop(){clearInterval(tid);tid=null;$("#tgo").textContent="▶ Start"}
+function run(){if(tid)return stop();if(left<=0)return;$("#dock").classList.remove("end");$("#tgo").textContent="⏸ Pause";tid=setInterval(()=>{left--;show();if(left<=0){stop();$("#dock").classList.add("end");beep()}},1000)}
+function setT(s,go){stop();left=s;$("#dock").classList.remove("end");show();if(go)run()}
+$$("#dock [data-s]").forEach(b=>b.onclick=()=>setT(+b.dataset.s));$("#tgo").onclick=run;$("#trs").onclick=()=>setT(120);
+$$("[data-t]").forEach(b=>b.onclick=()=>setT(+b.dataset.t,true));
+show();go(0);
+</script></body></html>
