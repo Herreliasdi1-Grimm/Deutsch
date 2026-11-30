@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Der Akkusativ – A1 | Herr Elias</title>
+<style>
+:root{
+  --bg:#f4f5fc; --ink:#1c2340; --muted:#5a6285; --primary:#3a3f9e; --primary-d:#2b2f7a;
+  --nom:#1c5bcc; --nom-bg:#e3edff; --akk:#a84a05; --akk-bg:#ffe9d3;
+  --ok:#17733e; --ok-bg:#dcf5e6; --bad:#c0262d; --bad-bg:#fde3e4; --warn-bg:#fff6d6;
+  --card:#fff; --line:#e1e4f2; --shadow:0 6px 22px rgba(40,45,120,.09);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-size:18px;line-height:1.6}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px 60px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.4rem);color:var(--primary-d)}
+h2{font-size:clamp(1.6rem,4vw,2.1rem);color:var(--primary-d)}
+h3{font-size:1.25rem}
+p{margin:.4em 0 .8em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+.card{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:clamp(18px,4vw,34px);margin:22px 0;border:1px solid var(--line);scroll-margin-top:76px}
+.topbar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topbar .in{max-width:980px;margin:0 auto;padding:10px 16px;display:flex;gap:12px;align-items:center;font-size:.9rem}
+.topbar strong{white-space:nowrap;color:var(--primary-d)}
+.bar{flex:1;height:12px;background:#e6e8f6;border-radius:99px;overflow:hidden}
+.gfill,.fill{display:block;height:100%;width:0;background:linear-gradient(90deg,#5a60d6,#8a5cf0);border-radius:99px;transition:width .5s ease}
+.pct{min-width:3.2em;text-align:right;font-weight:700;color:var(--primary-d)}
+.hero{background:linear-gradient(135deg,#ffffff 0%,#eef0ff 55%,#f3ebff 100%);text-align:center;margin-top:28px}
+.hero .sub{font-size:1.3rem;color:var(--muted);margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0 20px}
+.chip{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:600;font-size:.95rem}
+.goals{list-style:none;padding:0;margin:0 auto 22px;max-width:560px;text-align:left}
+.goals li{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 16px;margin:8px 0}
+.goals li::before{content:"🎯 "}
+.btn{border:2px solid var(--primary);background:#fff;color:var(--primary-d);padding:10px 20px;border-radius:12px;font-weight:700;transition:transform .15s,box-shadow .15s,background .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(58,63,158,.2)}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-d)}
+.btn.small{padding:6px 12px;font-size:.9rem}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.nom{color:var(--nom);background:var(--nom-bg);border-radius:8px;padding:0 6px}
+.akk{color:var(--akk);background:var(--akk-bg);border-radius:8px;padding:0 6px;font-weight:600}
+.verb{color:var(--primary-d);background:#ebe8fa;border-radius:8px;padding:0 6px}
+.sentence{font-size:1.6rem;margin:12px 0;line-height:2}
+.part{font:inherit;border:2px solid transparent;border-radius:10px;padding:2px 10px;cursor:pointer;transition:transform .15s,border-color .15s}
+.part:hover{transform:translateY(-2px);border-color:currentColor}
+.part.nom{background:var(--nom-bg);color:var(--nom)}
+.part.akk{background:var(--akk-bg);color:var(--akk)}
+.part.verb{background:#ebe8fa;color:var(--primary-d)}
+.explain{background:#f7f8ff;border-left:5px solid var(--primary);border-radius:10px;padding:10px 14px;min-height:3.2em;margin:6px 0 12px}
+.qa{margin:6px 0 0;padding-left:0;list-style:none}
+.qa li{margin:4px 0}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;justify-content:center;gap:10px;margin:18px 0}
+.flow .box{flex:1 1 180px;border-radius:16px;padding:14px;text-align:center;font-weight:700;animation:pop .6s ease both}
+.flow .box small{display:block;font-weight:500;margin-top:4px}
+.flow .arrow{align-self:center;font-size:1.8rem;color:var(--muted)}
+.flow .b1{background:var(--nom-bg);color:var(--nom)}
+.flow .b2{background:#ebe8fa;color:var(--primary-d)}
+.flow .b3{background:var(--akk-bg);color:var(--akk)}
+@keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+.note{background:var(--warn-bg);border-radius:14px;padding:12px 16px;margin:14px 0}
+.tablewrap{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;width:100%;min-width:480px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{padding:10px 14px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:#f0f1fb;color:var(--primary-d)}
+tr:last-child td{border-bottom:0}
+td.n{color:var(--nom);font-weight:700}
+td.a{color:var(--akk);font-weight:700}
+.chg{background:var(--akk-bg);border-radius:8px;padding:2px 8px;font-weight:800;animation:glow 2s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 0 5px rgba(217,101,11,.18)}}
+.toggle{display:inline-flex;background:#eceefa;border-radius:14px;padding:4px;margin:6px 0 14px;gap:4px}
+.toggle button{border:0;background:transparent;padding:8px 16px;border-radius:10px;font-weight:700;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--primary);color:#fff}
+.exlist{list-style:none;padding:0;margin:8px 0}
+.exlist li{padding:8px 14px;background:#f8f9ff;border-radius:12px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:14px}
+.vcard{background:#fafaff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;transition:transform .2s,box-shadow .2s}
+.vcard:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.vcard b{display:block;color:var(--primary-d);font-size:1.1rem}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+.tab{border:2px solid var(--line);background:#fff;border-radius:12px;padding:6px 12px;font-weight:700;color:var(--muted);font-size:.92rem}
+.tab small{display:block;font-weight:500;font-size:.75rem}
+.tab.on{border-color:var(--primary);color:var(--primary-d);background:#eef0ff}
+.stats{display:flex;flex-wrap:wrap;gap:14px;font-weight:600;color:var(--muted);margin-bottom:8px;font-size:.95rem}
+.taskhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;color:var(--muted);font-weight:600}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--line);background:#fff;font-weight:700;color:var(--muted);font-size:.85rem;padding:0}
+.dot.cur{border-color:var(--primary);color:var(--primary-d)}
+.dot.ok{background:var(--ok-bg);border-color:var(--ok);color:var(--ok)}
+.dot.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.prompt{font-size:1.45rem;margin:14px 0;font-weight:600}
+.prompt small{font-weight:400;color:var(--muted);font-size:.95rem}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+.opts{display:grid;gap:10px;margin:10px 0}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;background:#fff;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--primary)}
+.opt:has(input:checked){border-color:var(--primary);background:#eef0ff}
+.opt input{width:20px;height:20px;accent-color:var(--primary)}
+.txt{font:inherit;width:100%;max-width:420px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;margin:8px 0}
+.txt:focus{border-color:var(--primary);outline:none}
+.chunks{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0}
+.chunk{border:2px solid var(--line);background:#fff;border-radius:12px;padding:8px 16px;font-size:1.2rem;font-weight:600}
+.chunk:hover{border-color:var(--akk)}
+.chunk[aria-pressed=true]{background:var(--akk-bg);border-color:var(--akk);color:var(--akk)}
+.pool,.answer{display:flex;flex-wrap:wrap;gap:10px;min-height:56px;padding:10px;border-radius:14px}
+.pool{background:#f4f5fc}
+.answer{border:2px dashed var(--primary);background:#fff;margin:10px 0}
+.answer .ph{color:var(--muted);font-size:.95rem;align-self:center}
+.card-w{border:2px solid var(--primary);background:#fff;border-radius:10px;padding:6px 14px;font-weight:700;font-size:1.1rem;color:var(--primary-d)}
+.card-w:hover{background:#eef0ff}
+.fb{margin-top:14px;padding:12px 16px;border-radius:14px;display:none}
+.fb.show{display:block}
+.fb.ok{background:var(--ok-bg);border-left:6px solid var(--ok);color:#0f4f2a}
+.fb.bad{background:var(--bad-bg);border-left:6px solid var(--bad);color:#7d1419}
+.fb.warn{background:var(--warn-bg);border-left:6px solid #e0a800;color:#5a4500}
+.solved{background:#f4f5fc;border-radius:12px;padding:10px 14px;margin:8px 0}
+.sum{text-align:center}
+.sum .big{font-size:2rem;font-weight:800;color:var(--primary-d)}
+.sollist{text-align:left;background:#f8f9ff;border-radius:14px;padding:10px 14px 10px 36px;margin-top:14px}
+.qbar{height:10px;background:#e6e8f6;border-radius:99px;overflow:hidden;margin:6px 0 14px}
+.qopt{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;margin:8px 0;font-weight:600;transition:border-color .15s,background .15s}
+.qopt:hover:not(:disabled){border-color:var(--primary);background:#f3f4ff}
+.qopt.ok{background:var(--ok-bg);border-color:var(--ok);color:#0f4f2a}
+.qopt.bad{background:var(--bad-bg);border-color:var(--bad);color:#7d1419}
+.qopt:disabled{cursor:default}
+ol.rules li{margin:8px 0}
+dl.gloss dt{font-weight:800;color:var(--primary-d);margin-top:10px}
+dl.gloss dd{margin:0 0 6px}
+.done-msg{margin-top:16px;padding:16px;border-radius:14px;background:var(--ok-bg);border-left:6px solid var(--ok);font-weight:600}
+footer{text-align:center;color:var(--muted);font-size:.9rem;margin-top:30px}
+#printsheet{display:none}
+@media (max-width:560px){body{font-size:17px}.sentence{font-size:1.3rem}.topbar strong{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media print{
+  .app{display:none!important}
+  #printsheet{display:block;font-size:12pt;color:#000}
+  body{background:#fff}
+  #printsheet table{min-width:0;font-size:11pt}
+  #printsheet th,#printsheet td{border:1px solid #999;padding:4px 8px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar" role="status">
+    <div class="in">
+      <strong>Der Akkusativ · A1</strong>
+      <div class="bar" role="progressbar" aria-label="Gesamtfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gbar"><span class="gfill"></span></div>
+      <span class="pct gpct">0 %</span>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+        <header class="card hero" id="start">
+      <p class="chip" style="display:inline-block">📘 Deutsch A1</p>
+      <h1>Der Akkusativ</h1>
+      <p class="sub">Wen oder was? – Grammatik einfach verstehen</p>
+      <div class="chips">
+        <span class="chip">Niveau: A1</span>
+        <span class="chip">⏱️ Lernzeit: 15–20 Minuten</span>
+      </div>
+      <h3>Das lernst du heute:</h3>
+      <ul class="goals">
+        <li>Ich erkenne das Akkusativ-Objekt.</li>
+        <li>Ich kann nach Personen und Sachen fragen.</li>
+        <li>Ich benutze die richtigen Artikel im Akkusativ.</li>
+      </ul>
+      <div class="btns" style="justify-content:center">
+        <button class="btn primary" id="startBtn" type="button">Lektion starten ▶</button>
+        <button class="btn" id="printBtn" type="button">🖨️ Druckansicht</button>
+      </div>
+      <p style="margin-top:18px;font-size:.95rem;color:var(--muted)">Dein Fortschritt: <b class="gpct">0 %</b> · <a href="#gloss">Glossar</a></p>
+    </header>
+
+    <main>
+        <section class="card" id="secB" aria-labelledby="hB">
+      <h2 id="hB">1. Was ist der Akkusativ?</h2>
+      <p>In einem Satz gibt es oft ein <span class="nom">Subjekt</span>, ein <span class="verb">Verb</span> und ein <span class="akk">Akkusativ-Objekt</span>. Das Akkusativ-Objekt antwortet auf die Fragen <b>Wen?</b> oder <b>Was?</b></p>
+      <p><b>Klicke auf die farbigen Satzteile!</b></p>
+
+      <div class="exwrap">
+        <p class="sentence">
+          <button type="button" class="part nom" data-e="„Der Mann“ ist das Subjekt (Nominativ). Frage: Wer kauft einen Apfel? → Der Mann.">Der Mann</button>
+          <button type="button" class="part verb" data-e="„kauft“ ist das Verb. Es sagt, was der Mann macht.">kauft</button>
+          <button type="button" class="part akk" data-e="„einen Apfel“ ist das Akkusativ-Objekt. Frage: Was kauft der Mann? → Einen Apfel.">einen Apfel</button>.
+        </p>
+        <div class="explain" aria-live="polite">Klicke auf einen Satzteil. Dann siehst du hier die Erklärung.</div>
+        <ul class="qa">
+          <li>❓ <b>Wer</b> kauft einen Apfel? → <span class="nom">Der Mann.</span></li>
+          <li>❓ <b>Was</b> kauft der Mann? → <span class="akk">Einen Apfel.</span></li>
+        </ul>
+      </div>
+
+      <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
+
+      <div class="exwrap">
+        <p class="sentence">
+          <button type="button" class="part nom" data-e="„Lisa“ ist das Subjekt (Nominativ). Frage: Wer sieht den Hund? → Lisa.">Lisa</button>
+          <button type="button" class="part verb" data-e="„sieht“ ist das Verb.">sieht</button>
+          <button type="button" class="part akk" data-e="„den Hund“ ist das Akkusativ-Objekt. Frage: Wen sieht Lisa? → Den Hund.">den Hund</button>.
+        </p>
+        <div class="explain" aria-live="polite">Klicke auf einen Satzteil.</div>
+        <ul class="qa">
+          <li>❓ <b>Wen</b> sieht Lisa? → <span class="akk">Den Hund.</span></li>
+        </ul>
+      </div>
+
+      <h3 style="margin-top:22px">So sieht der Satz aus:</h3>
+      <div class="flow" aria-label="Satzstruktur">
+        <div class="box b1">SUBJEKT<small>Wer? / Was?</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box b2">VERB<small>Was passiert?</small></div>
+        <div class="arrow" aria-hidden="true">→</div>
+        <div class="box b3">AKKUSATIV<small>Wen? / Was?</small></div>
+      </div>
+      <div class="note">💡 <b>Wichtig:</b> Viele Verben können ein Akkusativ-Objekt haben (zum Beispiel: kaufen, sehen, haben). Aber nicht jeder Satz hat eins. Beispiel: „Ich schlafe.“ – hier gibt es kein Akkusativ-Objekt.</div>
+    </section>
+
+        <section class="card" id="secC" aria-labelledby="hC">
+      <h2 id="hC">2. Die wichtigste Regel: der → den</h2>
+      <p>Im Akkusativ verändert sich der bestimmte Artikel bei <b>maskulinen</b> Nomen: <span class="chg">der → den</span></p>
+      <div class="toggle" role="group" aria-label="Artikelart wählen">
+        <button type="button" id="tgDef" aria-pressed="true">Bestimmte Artikel</button>
+        <button type="button" id="tgIndef" aria-pressed="false">Unbestimmte Artikel</button>
+      </div>
+
+      <div id="panelDef">
+        <div class="tablewrap"><table>
+          <thead><tr><th>Nominativ</th><th>Akkusativ</th><th>Beispiel</th></tr></thead>
+          <tbody>
+            <tr><td class="n">der Mann</td><td class="a"><span class="chg">den</span> Mann</td><td>Ich sehe <span class="akk">den Mann</span>.</td></tr>
+            <tr><td class="n">die Frau</td><td class="a">die Frau</td><td>Ich sehe <span class="akk">die Frau</span>.</td></tr>
+            <tr><td class="n">das Kind</td><td class="a">das Kind</td><td>Ich sehe <span class="akk">das Kind</span>.</td></tr>
+            <tr><td class="n">die Kinder</td><td class="a">die Kinder</td><td>Ich sehe <span class="akk">die Kinder</span>.</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:12px">Bei femininen, neutralen und Plural-Nomen bleibt der Artikel in diesen Beispielen gleich.</p>
+      </div>
+
+      <div id="panelIndef" hidden>
+        <div class="tablewrap"><table>
+          <thead><tr><th>Nominativ</th><th>Akkusativ</th><th>Beispiel</th></tr></thead>
+          <tbody>
+            <tr><td class="n">ein Mann</td><td class="a"><span class="chg">einen</span> Mann</td><td>Ich sehe <span class="akk">einen Mann</span>.</td></tr>
+            <tr><td class="n">eine Frau</td><td class="a">eine Frau</td><td>Ich sehe <span class="akk">eine Frau</span>.</td></tr>
+            <tr><td class="n">ein Kind</td><td class="a">ein Kind</td><td>Ich sehe <span class="akk">ein Kind</span>.</td></tr>
+            <tr><td class="n">–</td><td class="a">–</td><td>Es gibt keinen unbestimmten Pluralartikel „ein“.</td></tr>
+          </tbody>
+        </table></div>
+        <p style="margin-top:12px">Bei maskulinen Nomen wird <b>ein</b> zu <b>einen</b>.</p>
+      </div>
+
+      <h3 style="margin-top:18px">Weitere Beispiele</h3>
+      <ul class="exlist">
+        <li>Ich habe <span class="akk">einen Bruder</span>.</li>
+        <li>Du kaufst <span class="akk">einen Computer</span>.</li>
+        <li>Er braucht <span class="akk">einen Stift</span>.</li>
+        <li>Sie hat <span class="akk">eine Tasche</span>.</li>
+        <li>Wir lesen <span class="akk">ein Buch</span>.</li>
+      </ul>
+    </section>
+
+        <section class="card" id="secD" aria-labelledby="hD">
+      <h2 id="hD">3. Personalpronomen im Akkusativ</h2>
+      <p>Auch die Pronomen verändern sich. Merke besonders: <span class="chg">er → ihn</span></p>
+      <div class="tablewrap"><table style="min-width:320px">
+        <thead><tr><th>Nominativ</th><th>Akkusativ</th></tr></thead>
+        <tbody>
+          <tr><td class="n">ich</td><td class="a">mich</td></tr>
+          <tr><td class="n">du</td><td class="a">dich</td></tr>
+          <tr><td class="n">er</td><td class="a"><span class="chg">ihn</span></td></tr>
+          <tr><td class="n">sie</td><td class="a">sie</td></tr>
+          <tr><td class="n">es</td><td class="a">es</td></tr>
+          <tr><td class="n">wir</td><td class="a">uns</td></tr>
+          <tr><td class="n">ihr</td><td class="a">euch</td></tr>
+          <tr><td class="n">sie / Sie</td><td class="a">sie / Sie</td></tr>
+        </tbody>
+      </table></div>
+      <h3 style="margin-top:18px">Beispiele</h3>
+      <ul class="exlist">
+        <li>Ich sehe <span class="akk">dich</span>.</li>
+        <li>Du kennst <span class="akk">mich</span>.</li>
+        <li>Er besucht <span class="akk">sie</span>.</li>
+        <li>Sie ruft <span class="akk">ihn</span> an.</li>
+        <li>Wir hören <span class="akk">euch</span>.</li>
+        <li>Kennst du das Kind? – Ja, ich kenne <span class="akk">es</span>.</li>
+      </ul>
+    </section>
+
+        <section class="card" id="secE" aria-labelledby="hE">
+      <h2 id="hE">4. Verben mit Akkusativ</h2>
+      <p>Diese Verben hörst du oft. Das <span class="akk">Akkusativ-Objekt</span> ist orange markiert.</p>
+      <div class="grid">
+        <div class="vcard"><b>haben</b>Ich habe <span class="akk">einen Hund</span>.</div>
+        <div class="vcard"><b>sehen</b>Ich sehe <span class="akk">den Lehrer</span>.</div>
+        <div class="vcard"><b>kaufen</b>Ich kaufe <span class="akk">einen Apfel</span>.</div>
+        <div class="vcard"><b>brauchen</b>Ich brauche <span class="akk">einen Stift</span>.</div>
+        <div class="vcard"><b>suchen</b>Ich suche <span class="akk">meine Tasche</span>.</div>
+        <div class="vcard"><b>lesen</b>Ich lese <span class="akk">ein Buch</span>.</div>
+        <div class="vcard"><b>essen</b>Ich esse <span class="akk">einen Salat</span>.</div>
+        <div class="vcard"><b>trinken</b>Ich trinke <span class="akk">einen Kaffee</span>.</div>
+        <div class="vcard"><b>hören</b>Ich höre <span class="akk">die Musik</span>.</div>
+        <div class="vcard"><b>besuchen</b>Ich besuche <span class="akk">meine Freundin</span>.</div>
+        <div class="vcard"><b>lieben</b>Ich liebe <span class="akk">meine Familie</span>.</div>
+        <div class="vcard"><b>fragen</b>Ich frage <span class="akk">den Lehrer</span>.</div>
+      </div>
+    </section>
+
+        <section class="card" id="secF" aria-labelledby="hF">
+      <h2 id="hF">5. Übungen</h2>
+      <div class="stats" aria-live="polite">
+        <span>✏️ Beantwortet: <b id="exCount">0</b> von <b id="exTotal">0</b></span>
+        <span>⭐ Punkte: <b id="exScore">0</b></span>
+      </div>
+      <div class="tabs" id="exTabs" role="tablist" aria-label="Übungen"></div>
+      <h3 id="exTitle"></h3>
+      <div id="exArea"></div>
+    </section>
+
+        <section class="card" id="secG" aria-labelledby="hG">
+      <h2 id="hG">6. Abschlussquiz</h2>
+      <div id="quizArea"></div>
+    </section>
+
+        <section class="card" id="secH" aria-labelledby="hH">
+      <h2 id="hH">7. Zusammenfassung</h2>
+      <h3>Das musst du dir merken:</h3>
+      <ol class="rules">
+        <li>Der Akkusativ antwortet oft auf die Fragen <b>„Wen?“</b> oder <b>„Was?“</b></li>
+        <li>Das Subjekt steht normalerweise im <b>Nominativ</b>.</li>
+        <li>Bei maskulinen Nomen wird <b>„der“</b> zu <b>„den“</b>.</li>
+        <li><b>„Ein“</b> wird bei maskulinen Nomen im Akkusativ zu <b>„einen“</b>.</li>
+        <li>Feminine und neutrale Artikel bleiben in diesen Beispielen gleich.</li>
+        <li>Personalpronomen verändern sich ebenfalls: <b>ich → mich, du → dich, er → ihn</b>.</li>
+      </ol>
+      <div class="btns">
+        <button type="button" class="btn primary" id="finishBtn">Ich bin fertig! ✅</button>
+        <button type="button" class="btn" id="printBtn2">🖨️ Druckansicht</button>
+      </div>
+      <div class="done-msg" id="doneMsg" hidden role="status"></div>
+    </section>
+
+    <section class="card" id="gloss" aria-labelledby="hG2">
+      <h2 id="hG2">Kleines Glossar</h2>
+      <dl class="gloss">
+        <dt><span class="nom">Subjekt</span></dt>
+        <dd>Die Person oder Sache, die etwas macht. Beispiel: <b>Der Mann</b> kauft einen Apfel.</dd>
+        <dt><span class="verb">Verb</span></dt>
+        <dd>Das Wort für eine Handlung. Beispiel: Der Mann <b>kauft</b> einen Apfel.</dd>
+        <dt><span class="nom">Nominativ</span></dt>
+        <dd>Die Grundform. Das Subjekt steht im Nominativ. Frage: Wer? / Was?</dd>
+        <dt><span class="akk">Akkusativ</span></dt>
+        <dd>Die Form für das Objekt. Frage: Wen? / Was? Beispiel: Der Mann kauft <b>einen Apfel</b>.</dd>
+      </dl>
+    </section>
+    </main>
+
+    <footer>
+      <button type="button" class="btn small" id="resetBtn">Fortschritt zurücksetzen</button>
+      <p>Der Akkusativ – A1 · funktioniert offline</p>
+    </footer>
+  </div>
+</div>
+
+<div id="printsheet">
+  <h1>Der Akkusativ – A1</h1>
+  <p><b>Wen oder was?</b> Das Akkusativ-Objekt antwortet auf „Wen?“ oder „Was?“. Das Subjekt steht im Nominativ („Wer? / Was?“).</p>
+  <h2>Artikel</h2>
+  <table>
+    <tr><th>Nominativ</th><th>Akkusativ</th><th>Beispiel</th></tr>
+    <tr><td>der Mann</td><td>den Mann</td><td>Ich sehe den Mann.</td></tr>
+    <tr><td>die Frau</td><td>die Frau</td><td>Ich sehe die Frau.</td></tr>
+    <tr><td>das Kind</td><td>das Kind</td><td>Ich sehe das Kind.</td></tr>
+    <tr><td>die Kinder</td><td>die Kinder</td><td>Ich sehe die Kinder.</td></tr>
+    <tr><td>ein Mann</td><td>einen Mann</td><td>Ich sehe einen Mann.</td></tr>
+    <tr><td>eine Frau</td><td>eine Frau</td><td>Ich sehe eine Frau.</td></tr>
+    <tr><td>ein Kind</td><td>ein Kind</td><td>Ich sehe ein Kind.</td></tr>
+  </table>
+  <h2>Personalpronomen</h2>
+  <table>
+    <tr><th>Nominativ</th><td>ich</td><td>du</td><td>er</td><td>sie</td><td>es</td><td>wir</td><td>ihr</td><td>sie / Sie</td></tr>
+    <tr><th>Akkusativ</th><td>mich</td><td>dich</td><td>ihn</td><td>sie</td><td>es</td><td>uns</td><td>euch</td><td>sie / Sie</td></tr>
+  </table>
+  <h2>Beispiele</h2>
+  <ul>
+    <li>Der Mann kauft einen Apfel. – Was kauft der Mann?</li>
+    <li>Lisa sieht den Hund. – Wen sieht Lisa?</li>
+    <li>Ich habe einen Bruder. / Sie hat eine Tasche. / Wir lesen ein Buch.</li>
+    <li>Ich sehe dich. / Er besucht sie. / Sie ruft ihn an. / Wir hören euch.</li>
+  </ul>
+  <h2>Merke</h2>
+  <ol>
+    <li>der → den, ein → einen (nur maskulin).</li>
+    <li>die, das, die (Plural), eine, ein bleiben gleich.</li>
+    <li>ich → mich, du → dich, er → ihn.</li>
+  </ol>
+</div>
+
+<script>
+(function(){
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var KEY='akkusativ_a1_v1';
+
+var state={viewed:{},ex:{},quiz:{done:false,best:null}};
+try{
+  var raw=localStorage.getItem(KEY);
+  if(raw){var p=JSON.parse(raw);
+    if(p&&typeof p==='object'){
+      state.viewed=p.viewed||{}; state.ex=p.ex||{};
+      state.quiz=p.quiz||state.quiz;
+    }}
+}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+
+function norm(s){return String(s).toLowerCase().replace(/[.,!?„“"]/g,'').replace(/\s+/g,' ').trim()}
+function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
+
+var TIP='Tipp: der → den, ein → einen (nur maskulin). Bei Pronomen: er → ihn.';
+function mc(q,o,a,sol,ex){return {t:'mc',q:q,o:o,a:a,sol:sol,lsol:sol,ex:ex}}
+function tx(q,acc,sol,ex){return {t:'text',q:q,acc:acc,sol:sol,lsol:sol,ex:ex}}
+function cl(chunks,a,ex){
+  var obj=chunks[a];
+  return {t:'click',q:'Klicke auf das Akkusativ-Objekt:',chunks:chunks,a:a,sol:obj,
+    lsol:chunks.map(function(c,k){return k===a?'<span class="akk">'+c+'</span>':c}).join(' ')+'.',ex:ex};
+}
+function er(sent,ok,acc,fix,ex){
+  return {t:'err',q:'<span>„'+sent+'“</span>',okSentence:ok,acc:acc,
+    sol:ok?'Der Satz ist richtig.':fix,
+    lsol:sent+' → '+(ok?'richtig':fix),ex:ex};
+}
+function od(w,acc,sol,ex){return {t:'order',q:'Bilde einen Satz:',w:w,acc:acc,sol:sol,lsol:sol,ex:ex}}
+
+var GROUPS=[
+ {short:'Ü1 Artikel',title:'Übung 1 · Artikel auswählen',intro:'Wähle den richtigen Artikel.',tasks:[
+  mc('Ich sehe ___ Mann.',['der','den','dem'],1,'Ich sehe den Mann.','„Mann“ ist maskulin. Im Akkusativ wird „der“ zu „den“. Wen sehe ich? Den Mann.'),
+  mc('Sie kauft ___ Tasche.',['eine','einen','einer'],0,'Sie kauft eine Tasche.','„Tasche“ ist feminin. „eine“ bleibt im Akkusativ gleich.'),
+  mc('Er hat ___ Auto.',['ein','einen','einem'],0,'Er hat ein Auto.','„Auto“ ist neutral. „ein“ bleibt im Akkusativ gleich.'),
+  mc('Wir besuchen ___ Lehrer.',['der','den','dem'],1,'Wir besuchen den Lehrer.','„Lehrer“ ist maskulin. Wen besuchen wir? Den Lehrer.'),
+  mc('Ich brauche ___ Computer.',['einen','eine','ein'],0,'Ich brauche einen Computer.','„Computer“ ist maskulin. Im Akkusativ wird „ein“ zu „einen“.')
+ ]},
+ {short:'Ü2 Lücken',title:'Übung 2 · Lückentext',intro:'Schreibe den Artikel in die Lücke.',tasks:[
+  tx('Ich habe ___ Bruder. <small>(unbestimmter Artikel)</small>',['einen'],'Ich habe einen Bruder.','„Bruder“ ist maskulin: ein → einen.'),
+  tx('Maria liest ___ Buch. <small>(unbestimmter Artikel)</small>',['ein'],'Maria liest ein Buch.','„Buch“ ist neutral. „ein“ bleibt gleich.'),
+  tx('Wir sehen ___ Kinder. <small>(bestimmter Artikel)</small>',['die'],'Wir sehen die Kinder.','„Kinder“ ist Plural. „die“ bleibt gleich.'),
+  tx('Er kauft ___ Apfel. <small>(unbestimmter Artikel)</small>',['einen'],'Er kauft einen Apfel.','„Apfel“ ist maskulin: ein → einen.'),
+  tx('Sie besucht ___ Freundin. <small>(unbestimmter Artikel)</small>',['eine'],'Sie besucht eine Freundin.','„Freundin“ ist feminin. „eine“ bleibt gleich.')
+ ]},
+ {short:'Ü3 Fragen',title:'Übung 3 · Wer? Wen? Was?',intro:'Welche Frage fragt nach dem Akkusativ-Objekt?',tasks:[
+  mc('Paul besucht seinen Vater.',['Wer besucht Paul?','Wen besucht Paul?','Was besucht Paul?'],1,'Wen besucht Paul?','Der Vater ist eine Person. Wir fragen: Wen?'),
+  mc('Anna kauft einen Pullover.',['Was kauft Anna?','Wen kauft Anna?','Wer kauft Anna?'],0,'Was kauft Anna?','Ein Pullover ist eine Sache. Wir fragen: Was?'),
+  mc('Der Lehrer fragt den Schüler.',['Wer fragt der Lehrer?','Was fragt der Lehrer?','Wen fragt der Lehrer?'],2,'Wen fragt der Lehrer?','Der Schüler ist eine Person. Wir fragen: Wen?'),
+  mc('Ich lese ein Buch.',['Wen lese ich?','Was lese ich?','Wer liest ein Buch?'],1,'Was lese ich?','Ein Buch ist eine Sache. Wir fragen: Was?')
+ ]},
+ {short:'Ü4 Markieren',title:'Übung 4 · Satzteile markieren',intro:'Wo steht das Akkusativ-Objekt?',tasks:[
+  cl(['Der Junge','spielt','Fußball'],2,'Was spielt der Junge? Fußball. Ein Akkusativ-Objekt hat nicht immer einen Artikel.'),
+  cl(['Lisa','liest','ein Buch'],2,'Was liest Lisa? Ein Buch.'),
+  cl(['Meine Mutter','kauft','einen Kuchen'],2,'Was kauft meine Mutter? Einen Kuchen.'),
+  cl(['Heute','besuchen','wir','unseren Opa'],3,'Wen besuchen wir? Unseren Opa. „Heute“ sagt nur, wann.')
+ ]},
+ {short:'Ü5 Fehler',title:'Übung 5 · Fehler korrigieren',intro:'Ist der Satz richtig oder falsch? Korrigiere falsche Sätze.',tasks:[
+  er('Ich sehe der Mann.',false,['ich sehe den mann','den mann'],'Ich sehe den Mann.','„Mann“ ist maskulin. Im Akkusativ: der → den.'),
+  er('Er kauft ein Apfel.',false,['er kauft einen apfel','einen apfel'],'Er kauft einen Apfel.','„Apfel“ ist maskulin. Im Akkusativ: ein → einen.'),
+  er('Sie besucht ihren Bruder.',true,[],'','Das ist richtig. Wen besucht sie? Ihren Bruder.'),
+  er('Wir haben einen Hund.',true,[],'','Das ist richtig. „Hund“ ist maskulin: einen Hund.'),
+  er('Ich brauche einen Stift.',true,[],'','Das ist richtig. „Stift“ ist maskulin: einen Stift.')
+ ]},
+ {short:'Ü6 Pronomen',title:'Übung 6 · Personalpronomen',intro:'Schreibe das richtige Pronomen. Du kannst auch den ganzen Satz schreiben.',tasks:[
+  tx('Falsch: „Ich sehe du.“<br><small>Schreibe den Satz richtig.</small>',['ich sehe dich','dich'],'Ich sehe dich.','Im Akkusativ: du → dich.'),
+  tx('Falsch: „Er kennt ich.“<br><small>Schreibe den Satz richtig.</small>',['er kennt mich','mich'],'Er kennt mich.','Im Akkusativ: ich → mich.'),
+  tx('Falsch: „Ich besuche er.“<br><small>Schreibe den Satz richtig.</small>',['ich besuche ihn','ihn'],'Ich besuche ihn.','Im Akkusativ: er → ihn.'),
+  tx('Falsch: „Wir hören ihr.“<br><small>Schreibe den Satz richtig.</small>',['wir hören euch','euch'],'Wir hören euch.','Im Akkusativ: ihr → euch.')
+ ]},
+ {short:'Ü7 Sätze',title:'Übung 7 · Sätze bilden',intro:'Klicke die Wörter in der richtigen Reihenfolge an.',tasks:[
+  od(['einen','ich','Apfel','kaufe'],['ich kaufe einen apfel','einen apfel kaufe ich'],'Ich kaufe einen Apfel.','Subjekt – Verb – Akkusativ. Das Verb steht an Position 2. (Auch möglich: Einen Apfel kaufe ich.)'),
+  od(['sieht','den Hund','Lisa'],['lisa sieht den hund','den hund sieht lisa'],'Lisa sieht den Hund.','Subjekt – Verb – Akkusativ: Lisa – sieht – den Hund.'),
+  od(['ein Buch','liest','er'],['er liest ein buch','ein buch liest er'],'Er liest ein Buch.','Subjekt – Verb – Akkusativ: Er – liest – ein Buch.')
+ ]}
+];
+var TOTAL_EX=GROUPS.reduce(function(a,g){return a+g.tasks.length},0);
+
+var QUIZ=[
+ {q:'Ich sehe ___ Lehrer.',o:['der','dem','den','des'],a:2,ex:'„Lehrer“ ist maskulin. Im Akkusativ: der → den.'},
+ {q:'Anna kauft einen Hut. Welche Frage fragt nach dem Akkusativ-Objekt?',o:['Wer kauft einen Hut?','Was kauft Anna?','Wo kauft Anna?','Wann kauft Anna?'],a:1,ex:'Ein Hut ist eine Sache. Wir fragen: Was kauft Anna?'},
+ {q:'Er hat ___ Schwester.',o:['eine','einen','einer','ein'],a:0,ex:'„Schwester“ ist feminin. „eine“ bleibt gleich.'},
+ {q:'Du bist mein Freund. Ich besuche ___ morgen.',o:['du','ihn','mich','dich'],a:3,ex:'Du → dich im Akkusativ.'},
+ {q:'Meine Mutter trinkt einen Tee. Was ist das Akkusativ-Objekt?',o:['Meine Mutter','trinkt','einen Tee','Meine Mutter trinkt'],a:2,ex:'Was trinkt die Mutter? Einen Tee.'},
+ {q:'Was ist der Akkusativ von „der Hund“?',o:['der Hund','den Hund','die Hund','dem Hund'],a:1,ex:'Maskulin: der → den.'},
+ {q:'Welcher Satz ist richtig?',o:['Ich habe ein Stift.','Ich habe eine Stift.','Ich habe einen Stift.','Ich habe der Stift.'],a:2,ex:'„Stift“ ist maskulin: ein → einen.'},
+ {q:'Kennst du das Kind? Ja, ich kenne ___.',o:['mich','ihn','es','euch'],a:2,ex:'„das Kind“ ist neutral. Das Pronomen ist „es“.'},
+ {q:'Welcher Artikel ändert sich im Akkusativ NICHT?',o:['der (der Mann)','ein (ein Mann)','die (die Frau)','der (der Hund)'],a:2,ex:'Nur maskuline Artikel ändern sich. „die Frau“ bleibt „die Frau“.'},
+ {q:'Paul besucht seine Oma. Welche Frage fragt nach der Person im Akkusativ?',o:['Was besucht Paul?','Wer besucht Paul?','Wo besucht Paul?','Wen besucht Paul?'],a:3,ex:'Die Oma ist eine Person. Wir fragen: Wen besucht Paul?'}
+];
+
+var VIEW_IDS=['secB','secC','secD','secE'];
+var qAnswered=0;
+function stOf(g,i){return (state.ex[g]&&state.ex[g][i])||null}
+function exDone(){var c=0;GROUPS.forEach(function(G,g){G.tasks.forEach(function(t,i){var s=stOf(g,i);if(s&&s.done)c++})});return c}
+function exPoints(){var c=0;GROUPS.forEach(function(G,g){G.tasks.forEach(function(t,i){var s=stOf(g,i);if(s&&s.correct)c++})});return c}
+function updateProgress(){
+  var qu=state.quiz.done?QUIZ.length:qAnswered;
+  var done=Object.keys(state.viewed).length+exDone()+qu;
+  var total=VIEW_IDS.length+TOTAL_EX+QUIZ.length;
+  var pct=Math.min(100,Math.round(done/total*100));
+  $$('.gfill').forEach(function(f){f.style.width=pct+'%'});
+  $$('.gpct').forEach(function(f){f.textContent=pct+' %'});
+  $('#gbar').setAttribute('aria-valuenow',pct);
+  $('#exCount').textContent=exDone();
+  $('#exTotal').textContent=TOTAL_EX;
+  $('#exScore').textContent=exPoints()+' / '+TOTAL_EX;
+}
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting&&!state.viewed[en.target.id]){state.viewed[en.target.id]=1;save();updateProgress();}
+    });
+  },{threshold:0.35});
+  VIEW_IDS.forEach(function(id){io.observe($('#'+id))});
+}else{
+  VIEW_IDS.forEach(function(id){state.viewed[id]=1});
+}
+
+$('#startBtn').addEventListener('click',function(){
+  var s=$('#secB');s.setAttribute('tabindex','-1');
+  s.scrollIntoView({behavior:'smooth',block:'start'});
+  try{s.focus({preventScroll:true})}catch(e){}
+});
+function doPrint(){window.print()}
+$('#printBtn').addEventListener('click',doPrint);
+$('#printBtn2').addEventListener('click',doPrint);
+
+$$('.part').forEach(function(b){
+  b.addEventListener('click',function(){
+    var box=b.closest('.exwrap').querySelector('.explain');
+    box.textContent=b.getAttribute('data-e');
+  });
+});
+
+function setArt(def){
+  $('#panelDef').hidden=!def;$('#panelIndef').hidden=def;
+  $('#tgDef').setAttribute('aria-pressed',def);
+  $('#tgIndef').setAttribute('aria-pressed',!def);
+}
+$('#tgDef').addEventListener('click',function(){setArt(true)});
+$('#tgIndef').addEventListener('click',function(){setArt(false)});
+
+var curG=0,sel=null;
+var pos=GROUPS.map(function(){return 0});
+function firstOpen(g){
+  var n=GROUPS[g].tasks.length;
+  for(var i=0;i<n;i++){var s=stOf(g,i);if(!s||!s.done)return i}
+  return n;
+}
+pos=GROUPS.map(function(G,g){return firstOpen(g)});
+if(pos[0]>=GROUPS[0].tasks.length&&exDone()<TOTAL_EX){
+  for(var gg=0;gg<GROUPS.length;gg++){if(firstOpen(gg)<GROUPS[gg].tasks.length){curG=gg;break}}
+}
+
+function groupDone(g){var c=0;GROUPS[g].tasks.forEach(function(t,i){var s=stOf(g,i);if(s&&s.done)c++});return c}
+
+function renderTabs(){
+  $('#exTabs').innerHTML=GROUPS.map(function(G,g){
+    var n=G.tasks.length,d=groupDone(g);
+    return '<button type="button" role="tab" class="tab'+(g===curG?' on':'')+'" aria-selected="'+(g===curG)+'" data-g="'+g+'">'+G.short+(d===n?' ✓':'')+'<small>'+d+'/'+n+'</small></button>';
+  }).join('');
+}
+$('#exTabs').addEventListener('click',function(e){
+  var b=e.target.closest('.tab');if(!b)return;
+  curG=+b.getAttribute('data-g');
+  var n=GROUPS[curG].tasks.length;
+  if(pos[curG]>=n&&firstOpen(curG)<n)pos[curG]=firstOpen(curG);
+  renderEx();
+});
+
+function inputHTML(t,locked){
+  if(locked){
+    if(t.t==='order')return '<div class="solved">Lösung: <b>'+t.sol+'</b></div>';
+    return '<div class="solved">Lösung: <b>'+t.sol+'</b></div>';
+  }
+  if(t.t==='mc'){
+    return '<div class="opts">'+t.o.map(function(o,k){
+      return '<label class="opt"><input type="radio" name="mc" value="'+k+'"><span>'+o+'</span></label>';
+    }).join('')+'</div>';
+  }
+  if(t.t==='text'){
+    return '<label for="txt" class="sr" style="position:absolute;left:-9999px">Deine Antwort</label><input class="txt" id="txt" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Deine Antwort">';
+  }
+  if(t.t==='click'){
+    return '<div class="chunks">'+t.chunks.map(function(c,k){
+      return '<button type="button" class="chunk" data-k="'+k+'" aria-pressed="false">'+c+'</button>';
+    }).join('')+'</div>';
+  }
+  if(t.t==='err'){
+    var h='<div class="opts"><label class="opt"><input type="radio" name="er" value="r"><span>Der Satz ist richtig.</span></label>'+
+      '<label class="opt"><input type="radio" name="er" value="f"><span>Der Satz ist falsch.</span></label></div>';
+    if(!t.okSentence){
+      h+='<div id="fixWrap" hidden><label for="txt2">Schreibe den Satz (oder den Satzteil) richtig:</label><br><input class="txt" id="txt2" type="text" autocomplete="off" autocapitalize="off" spellcheck="false"></div>';
+    }else{
+      h+='<div id="fixWrap" hidden><label for="txt2">Schreibe den Satz richtig:</label><br><input class="txt" id="txt2" type="text" autocomplete="off"></div>';
+    }
+    return h;
+  }
+  if(t.t==='order'){
+    return '<div class="answer" id="ans" aria-label="Dein Satz"></div><div class="pool" id="pool" aria-label="Wörter"></div>'+
+      '<button type="button" class="btn small" id="bClear" style="margin-top:8px">Zurücksetzen</button>';
+  }
+  return '';
+}
+
+function drawOrder(t){
+  var pool=$('#pool'),ans=$('#ans');
+  pool.innerHTML=t.w.map(function(w,k){
+    return sel.indexOf(k)===-1?'<button type="button" class="card-w" data-k="'+k+'">'+w+'</button>':'';
+  }).join('');
+  ans.innerHTML=sel.length?sel.map(function(k,idx){
+    return '<button type="button" class="card-w" data-pos="'+idx+'" title="Entfernen">'+t.w[k]+'</button>';
+  }).join(''):'<span class="ph">Klicke die Wörter in der richtigen Reihenfolge an.</span>';
+}
+
+function evaluate(t){
+  if(t.t==='mc'){
+    var r=$('input[name=mc]:checked');
+    if(!r)return {msg:'Bitte wähle zuerst eine Antwort.'};
+    return {ok:+r.value===t.a};
+  }
+  if(t.t==='text'){
+    var v=$('#txt').value;
+    if(!v.trim())return {msg:'Bitte schreibe zuerst eine Antwort.'};
+    return {ok:t.acc.indexOf(norm(v))!==-1};
+  }
+  if(t.t==='click'){
+    if(sel===null)return {msg:'Bitte klicke zuerst auf einen Satzteil.'};
+    return {ok:sel===t.a};
+  }
+  if(t.t==='err'){
+    var c=$('input[name=er]:checked');
+    if(!c)return {msg:'Bitte wähle: richtig oder falsch?'};
+    if(t.okSentence)return {ok:c.value==='r'};
+    if(c.value==='r')return {ok:false};
+    var f=$('#txt2').value;
+    if(!f.trim())return {msg:'Bitte schreibe den Satz richtig auf.'};
+    return {ok:t.acc.indexOf(norm(f))!==-1};
+  }
+  if(t.t==='order'){
+    if(sel.length<t.w.length)return {msg:'Bitte benutze alle Wörter.'};
+    return {ok:t.acc.indexOf(norm(sel.map(function(k){return t.w[k]}).join(' ')))!==-1};
+  }
+}
+
+function setFb(html,cls){
+  var fb=$('#fb');fb.className='fb show '+cls;fb.innerHTML=html;
+}
+function finalFb(t,s){
+  if(s.correct)setFb('<strong>Richtig!</strong> '+t.ex,'ok');
+  else setFb('<strong>Leider nicht richtig.</strong> Die richtige Lösung: <b>'+t.sol+'</b><br>'+t.ex,'bad');
+}
+
+function renderEx(){
+  renderTabs();
+  var G=GROUPS[curG],n=G.tasks.length,i=pos[curG],area=$('#exArea');
+  $('#exTitle').textContent=G.title;
+  if(i>=n){renderSummary(G,n);updateProgress();return}
+  var t=G.tasks[i],s=stOf(curG,i),locked=!!(s&&s.done);
+  sel=(t.t==='order')?[]:null;
+  var dots=G.tasks.map(function(tt,k){
+    var ss=stOf(curG,k),c=ss&&ss.done?(ss.correct?' ok':' bad'):'';
+    return '<button type="button" class="dot'+(k===i?' cur':'')+c+'" data-i="'+k+'" aria-label="Aufgabe '+(k+1)+'">'+(k+1)+'</button>';
+  }).join('');
+  area.innerHTML=
+    '<div class="taskhead"><span>Aufgabe '+(i+1)+' von '+n+'</span><div class="dots">'+dots+'</div></div>'+
+    '<p>'+G.intro+'</p>'+
+    '<div class="prompt">'+t.q+'</div>'+
+    (s&&!s.done&&s.attempts===1?'<p class="note">Zweiter Versuch – du schaffst das!</p>':'')+
+    '<fieldset id="fs">'+inputHTML(t,locked)+'</fieldset>'+
+    '<div id="fb" class="fb" role="status" aria-live="polite"></div>'+
+    '<div class="btns">'+
+      '<button type="button" class="btn primary" id="bCheck"'+(locked?' hidden':'')+'>Prüfen</button>'+
+      '<button type="button" class="btn" id="bRetry" hidden>Noch einmal versuchen</button>'+
+      '<button type="button" class="btn primary" id="bNext"'+(locked?'':' hidden')+'>'+(i===n-1?'Zum Ergebnis':'Nächste Aufgabe')+'</button>'+
+    '</div>';
+  if(locked)finalFb(t,s);
+  if(!locked&&t.t==='order')drawOrder(t);
+  updateProgress();
+  if(!locked){var f=$('#txt')||$('.opt input');}
+}
+
+$('#exArea').addEventListener('click',function(e){
+  var G=GROUPS[curG],n=G.tasks.length,i=pos[curG],t=G.tasks[i];
+  var dot=e.target.closest('.dot');
+  if(dot){pos[curG]=+dot.getAttribute('data-i');renderEx();return}
+  if(e.target.id==='bCheck'){doCheck();return}
+  if(e.target.id==='bRetry'){renderEx();return}
+  if(e.target.id==='bNext'){
+    pos[curG]=i+1;
+    if(pos[curG]>=n&&firstOpen(curG)<n)pos[curG]=firstOpen(curG);
+    renderEx();return;
+  }
+  if(e.target.id==='bClear'&&t&&t.t==='order'){sel=[];drawOrder(t);return}
+  if(e.target.id==='bSol'){var l=$('#solList');l.hidden=!l.hidden;e.target.textContent=l.hidden?'Lösungen anzeigen':'Lösungen verbergen';return}
+  if(e.target.id==='bRestart'){delete state.ex[curG];pos[curG]=0;save();renderEx();return}
+  if(e.target.id==='bNextG'){
+    curG=(curG+1)%GROUPS.length;
+    var nn=GROUPS[curG].tasks.length;
+    if(pos[curG]>=nn&&firstOpen(curG)<nn)pos[curG]=firstOpen(curG);
+    renderEx();return;
+  }
+  var ch=e.target.closest('.chunk');
+  if(ch&&t&&t.t==='click'){
+    sel=+ch.getAttribute('data-k');
+    $$('.chunk').forEach(function(c){c.setAttribute('aria-pressed',c===ch?'true':'false')});
+    return;
+  }
+  var cw=e.target.closest('.card-w');
+  if(cw&&t&&t.t==='order'){
+    if(cw.hasAttribute('data-k')){sel.push(+cw.getAttribute('data-k'))}
+    else if(cw.hasAttribute('data-pos')){sel.splice(+cw.getAttribute('data-pos'),1)}
+    drawOrder(t);
+    var f=$('#pool .card-w')||$('#bCheck');if(f)f.focus();
+  }
+});
+$('#exArea').addEventListener('change',function(e){
+  if(e.target.name==='er'){
+    var wrap=$('#fixWrap');if(wrap)wrap.hidden=(e.target.value!=='f');
+  }
+});
+$('#exArea').addEventListener('keydown',function(e){
+  if(e.key==='Enter'&&(e.target.id==='txt'||e.target.id==='txt2')){e.preventDefault();doCheck()}
+});
+
+function doCheck(){
+  var G=GROUPS[curG],i=pos[curG],t=G.tasks[i];
+  var s=stOf(curG,i)||{attempts:0,done:false,correct:false};
+  if(s.done)return;   var r=evaluate(t);
+  if(r.msg){setFb(r.msg,'warn');return}
+  s.attempts++;
+  if(r.ok){s.done=true;s.correct=true}
+  else if(s.attempts>=2){s.done=true;s.correct=false}
+  if(!state.ex[curG])state.ex[curG]={};
+  state.ex[curG][i]=s;save();
+  if(s.done){renderEx();var nb=$('#bNext');if(nb)nb.focus();return}
+  setFb('<strong>Leider nicht richtig.</strong> Versuche es noch einmal.<br>'+TIP,'bad');
+  $('#fs').disabled=true;
+  $('#bCheck').hidden=true;
+  $('#bRetry').hidden=false;$('#bRetry').focus();
+  updateProgress();renderTabs();
+}
+
+function renderSummary(G,n){
+  var pts=0;G.tasks.forEach(function(t,i){var s=stOf(curG,i);if(s&&s.correct)pts++});
+  var msg=pts===n?'Perfekt! Alles richtig. 🎉':(pts>=n/2?'Gut gemacht! Schau dir die Lösungen noch einmal an.':'Wiederhole die Übung und lies die Regeln noch einmal.');
+  $('#exArea').innerHTML=
+    '<div class="sum"><h3>Übung abgeschlossen ✅</h3>'+
+    '<p class="big">'+pts+' von '+n+' Punkten</p><p>'+msg+'</p>'+
+    '<div class="btns" style="justify-content:center">'+
+    '<button type="button" class="btn" id="bSol">Lösungen anzeigen</button>'+
+    '<button type="button" class="btn" id="bRestart">Übung neu starten</button>'+
+    '<button type="button" class="btn primary" id="bNextG">Nächste Übung ▶</button></div>'+
+    '<ol class="sollist" id="solList" hidden>'+G.tasks.map(function(t){return '<li>'+t.lsol+'</li>'}).join('')+'</ol></div>';
+}
+
+var qi=0,qScore=0,qLocked=false,qSkipped=0;
+function renderQuiz(){
+  var area=$('#quizArea');
+  if(qi>=QUIZ.length){
+    var pct=Math.round(qScore/QUIZ.length*100);
+    var msg=pct>=90?'Ausgezeichnet! Du hast den Akkusativ sehr gut verstanden.':
+            pct>=70?'Sehr gut! Wiederhole noch ein paar Beispiele.':
+            pct>=50?'Gute Arbeit! Übe die Artikel noch einmal.':
+            'Wiederhole die Lektion und versuche es erneut.';
+    state.quiz.done=true;
+    if(state.quiz.best===null||pct>state.quiz.best)state.quiz.best=pct;
+    save();updateProgress();
+    area.innerHTML='<div class="sum"><h3>Dein Ergebnis</h3><p class="big">'+pct+' %</p>'+
+      '<p><b>'+qScore+' von '+QUIZ.length+'</b> Fragen richtig'+(qSkipped?' · '+qSkipped+' übersprungen':'')+'</p>'+
+      '<p>'+msg+'</p>'+
+      '<div class="btns" style="justify-content:center"><button type="button" class="btn primary" id="qRepeat">Test wiederholen</button>'+
+      '<button type="button" class="btn" id="qBack">Zur Lektion zurück</button></div></div>';
+    return;
+  }
+  var q=QUIZ[qi];qLocked=false;
+  area.innerHTML=
+    '<div class="taskhead"><span>Frage '+(qi+1)+' von '+QUIZ.length+'</span><span>⭐ Punkte: '+qScore+'</span></div>'+
+    '<div class="qbar" aria-hidden="true"><span class="fill" style="width:'+(qi/QUIZ.length*100)+'%"></span></div>'+
+    '<div class="prompt">'+q.q+'</div>'+
+    '<div id="qopts">'+q.o.map(function(o,k){return '<button type="button" class="qopt" data-k="'+k+'">'+String.fromCharCode(65+k)+') '+o+'</button>'}).join('')+'</div>'+
+    '<div id="qfb" class="fb" role="status" aria-live="polite"></div>'+
+    '<div class="btns"><button type="button" class="btn" id="qNext">Überspringen</button></div>';
+}
+$('#quizArea').addEventListener('click',function(e){
+  var o=e.target.closest('.qopt');
+  if(o&&!qLocked){
+    qLocked=true;qAnswered++;
+    var q=QUIZ[qi],k=+o.getAttribute('data-k');
+    var ok=(k===q.a);
+    if(ok)qScore++;
+    $$('.qopt').forEach(function(b,idx){
+      b.disabled=true;
+      if(idx===q.a)b.classList.add('ok');
+      else if(idx===k)b.classList.add('bad');
+    });
+    var fb=$('#qfb');fb.className='fb show '+(ok?'ok':'bad');
+    fb.innerHTML=(ok?'<strong>Richtig!</strong> ':'<strong>Leider nicht richtig.</strong> ')+q.ex;
+    var nx=$('#qNext');nx.textContent=(qi===QUIZ.length-1)?'Ergebnis anzeigen':'Nächste Frage';nx.classList.add('primary');nx.focus();
+    updateProgress();
+    return;
+  }
+  if(e.target.id==='qNext'){
+    if(!qLocked)qSkipped++;
+    qi++;renderQuiz();return;
+  }
+  if(e.target.id==='qRepeat'){qi=0;qScore=0;qSkipped=0;qAnswered=0;renderQuiz();return}
+  if(e.target.id==='qBack'){
+    var s=$('#start');s.scrollIntoView({behavior:'smooth',block:'start'});return;
+  }
+});
+
+$('#finishBtn').addEventListener('click',function(){
+  var m=$('#doneMsg');
+  m.hidden=false;
+  m.innerHTML='🎉 Super gemacht! Du hast die Lektion „Der Akkusativ – A1“ beendet.<br>Du kannst jetzt sagen: „Ich sehe den Mann.“, „Ich kaufe einen Apfel.“ und „Ich besuche dich.“<br>Übe jeden Tag ein bisschen – dann wird es leicht. Weiter so!';
+});
+$('#resetBtn').addEventListener('click',function(){
+  if(!window.confirm('Möchtest du deinen Fortschritt wirklich zurücksetzen?'))return;
+  state={viewed:{},ex:{},quiz:{done:false,best:null}};
+  save();
+  for(var g=0;g<GROUPS.length;g++)pos[g]=0;
+  curG=0;qi=0;qScore=0;qSkipped=0;qAnswered=0;
+  $('#doneMsg').hidden=true;
+  renderEx();renderQuiz();updateProgress();
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+renderEx();renderQuiz();updateProgress();
+})();
+</script>
+</body>
+</html>

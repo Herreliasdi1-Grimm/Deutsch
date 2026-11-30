@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Possessivartikel im Nominativ und Akkusativ | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Possessivartikel</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Possessivartikel: mein, dein, sein … im Nominativ und Akkusativ</h1>
+<p class="big"><i>„Wem gehört das? Das ist mein Buch. Ich habe meinen Hund.“</i></p>
+<div class="g">
+<div class="card k"><h3>🏷️ Besitz</h3>Possessivartikel zeigen, wem etwas gehört.</div>
+<div class="card mu"><h3>1️⃣ Nominativ</h3>Das ist mein Bruder.</div>
+<div class="card w"><h3>2️⃣ Akkusativ</h3>Ich besuche meinen Bruder.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>verstehen, was Possessivartikel ausdrücken.</li><li>alle Possessivartikel für ich, du, er, sie, es, wir, ihr, sie und Sie nennen.</li><li>die Endungen im Nominativ richtig verwenden.</li><li>die Endungen im Akkusativ richtig verwenden.</li><li>Nominativ und Akkusativ unterscheiden.</li><li>über Familie und Besitz sprechen.</li></ul>
+<h2>Einstiegsfrage: Wem gehört das?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Das ist mein Handy.</div><div class="rv">Das ist meine Tasche.</div><div class="rv">Das ist mein Buch.</div><div class="rv">Das sind meine Schlüssel.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Halte Gegenstände der Lernenden hoch und frage: „Wem gehört das?“ Lass die Lernenden zuerst antworten. Typischer Fehler: „Das ist ich Buch.“ Richtig: „Das ist mein Buch.“ Übergang: „Heute lernen wir alle Formen.“</div></details></section>
+
+<section class="s"><h2>Was sind Possessivartikel?</h2>
+<p>Possessivartikel stehen vor einem Nomen, wie ein Artikel. Sie zeigen Besitz oder Zugehörigkeit.</p>
+<div class="g">
+<div class="card">Das ist <span class="v">der Hund</span>.<br><small>Artikel: der</small></div>
+<div class="card k">Das ist <span class="m">mein</span> <span class="v">Hund</span>.<br><small>Der Hund gehört mir.</small></div>
+<div class="card mu">Das ist <span class="m">dein</span> <span class="v">Hund</span>.<br><small>Der Hund gehört dir.</small></div>
+<div class="card w">Das ist <span class="m">sein</span> <span class="v">Hund</span>.<br><small>Der Hund gehört ihm.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Das ist</th><th>meine</th><th>Katze.</th></tr><tr><td>Satzanfang</td><td class="d">Possessivartikel mit Endung</td><td class="d">Nomen</td></tr></table>
+<p>Der Possessivartikel richtet sich nach dem Nomen: <b>maskulin, neutrum, feminin oder Plural</b>.</p>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Das ist mein Katze.</span> → <span class="good">Das ist meine Katze.</span><br>„Die Katze“ ist feminin. Darum steht die Endung -e.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Wiederhole die Artikel der, das, die an einigen Nomen. Frage: „Ist ‚Katze‘ maskulin, neutrum oder feminin?“ Betone: Der Possessivartikel passt zum Nomen, nicht zur Person. Übergang: „Wie heißen alle Formen?“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>Nominativ maskulin / neutrum</th><th>Nominativ feminin / Plural (-e)</th><th>Akkusativ maskulin (-en)</th></tr>
+<tr><td>ich</td><td>mein</td><td class="d">meine</td><td class="d">meinen</td></tr><tr><td>du</td><td>dein</td><td class="d">deine</td><td class="d">deinen</td></tr>
+<tr><td>er</td><td>sein</td><td class="d">seine</td><td class="d">seinen</td></tr><tr><td>sie</td><td>ihr</td><td class="d">ihre</td><td class="d">ihren</td></tr>
+<tr><td>es</td><td>sein</td><td class="d">seine</td><td class="d">seinen</td></tr><tr><td>wir</td><td>unser</td><td class="d">unsere</td><td class="d">unseren</td></tr>
+<tr><td>ihr</td><td>euer</td><td class="d">eure</td><td class="d">euren</td></tr><tr><td>sie (Plural)</td><td>ihr</td><td class="d">ihre</td><td class="d">ihren</td></tr><tr><td>Sie (höflich)</td><td>Ihr</td><td class="d">Ihre</td><td class="d">Ihren</td></tr></table>
+<ul><li>Maskulin und Neutrum haben im Nominativ keine Endung.</li><li>Feminin und Plural haben immer die Endung -e.</li><li>Nur maskulin ändert sich im Akkusativ: -en.</li><li>Bei „euer“ fällt das e weg: eure, euren.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden die Tabelle laut lesen. Frage: „Welche Person gehört zu ‚unser‘?“ Typische Fehler: „Das ist ich Tasche“, „eure/euer“ verwechseln, „ihr/Ihr“ verwechseln. Übergang: „Jetzt üben wir den Nominativ.“</div></details></section>
+
+<section class="s"><h2>NOMINATIV – Das ist …</h2>
+<p>Im Nominativ steht der Possessivartikel nach „sein“ oder am Satzanfang. Frage: <b>Wer oder was?</b></p>
+<table><tr><th>Maskulin</th><th>Neutrum</th><th>Feminin</th><th>Plural</th></tr><tr><td>der Hund → mein Hund</td><td>das Buch → mein Buch</td><td class="d">die Katze → meine Katze</td><td class="d">die Bücher → meine Bücher</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card mu"><ul><li class="hl">Das ist mein Buch.</li><li class="hl">Ist das deine Tasche?</li><li class="hl">Unser Hund spielt gerne.</li><li class="hl">Meine Frau arbeitet als Ärztin.</li><li class="hl">Wo steht Ihr Fahrrad?</li><li class="hl">Unsere Nachbarn sind sehr nett.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Maskulin und Neutrum: <span class="m">mein</span> (keine Endung)</p><p>Feminin und Plural: <span class="m">meine</span> (-e)</p></div></div>
+<h3>Sprechen: Wer ist das?</h3><p>Das ist mein … | Das ist meine … | Das sind meine … | Mein … heißt …</p>
+<h3>Übung zum Nominativ</h3><div id="exN"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeige Fotos von Familie oder Gegenständen. Frage: „Wer ist das? Wem gehört das?“ Musterantwort: „Das ist meine Schwester.“ Typischer Fehler: „mein Schwester“. Übergang: „Was passiert beim Akkusativ?“</div></details></section>
+
+<section class="s"><h2>AKKUSATIV – Ich habe …</h2>
+<p>Nach Verben wie haben, brauchen, suchen, kaufen, lieben, besuchen steht der Akkusativ. Frage: <b>Wen oder was?</b></p>
+<table><tr><th>Maskulin</th><th>Neutrum</th><th>Feminin</th><th>Plural</th></tr><tr><td class="d">der Hund → meinen Hund</td><td>das Buch → mein Buch</td><td>die Katze → meine Katze</td><td>die Bücher → meine Bücher</td></tr></table>
+<p><b>Nur maskulin ändert sich: -en.</b> Alle anderen Formen bleiben wie im Nominativ.</p>
+<div class="g"><div class="card w"><ul><li class="hl">Ich habe meinen Schlüssel vergessen.</li><li class="hl">Ich brauche mein Buch.</li><li class="hl">Sie lässt ihren Laptop im Büro.</li><li class="hl">Wir besuchen unsere Großmutter.</li><li class="hl">Haben Sie Ihr Ticket?</li><li class="hl">Die Eltern lieben ihre Kinder.</li></ul></div>
+<div class="card"><h3>Vergleich</h3><p class="hl">Das ist mein Hund.</p><p class="hl">Ich habe meinen Hund.</p><p><small>Nominativ: mein. Akkusativ: meinen.</small></p></div></div>
+<h3>Sprechen: Was hast du?</h3><p>Ich habe meinen … | Ich habe mein … | Ich habe meine … | Ich suche meinen …</p>
+<h3>Übung zum Akkusativ</h3><div id="exAk"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Stelle die Frage „Wen oder was?“ an der Tafel. Zeige maskuline Nomen zuerst (Hund, Schlüssel, Bruder). Typischer Fehler: „Ich habe mein Hund.“ Richtig: „Ich habe meinen Hund.“ Übergang: „Wir vergleichen beide Fälle.“</div></details></section>
+
+<section class="s"><h2>Nominativ oder Akkusativ?</h2>
+<table><tr><th>Fall</th><th>Frage</th><th>Beispiel</th></tr><tr><td>Nominativ</td><td>Wer oder was?</td><td>Mein Bruder arbeitet. / Das ist mein Bruder.</td></tr><tr><td>Akkusativ</td><td>Wen oder was?</td><td>Ich besuche meinen Bruder.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card mu">Das ist <span class="m">mein</span> Bruder.<br><small>Nominativ maskulin</small></div><div class="card w">Ich besuche <span class="m">meinen</span> Bruder.<br><small>Akkusativ maskulin</small></div></div>
+<p>Bei feminin, neutrum und Plural sieht man den Unterschied nicht. Nur maskulin hat im Akkusativ ein -en.</p>
+<h3>Nominativ oder Akkusativ?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Frage: „Was ist das Subjekt? Was ist das Objekt?“ Lass die Lernenden die Verben unterstreichen. Achte darauf: „ist“ + Nominativ, „haben“ + Akkusativ. Übergang: „Jetzt suchen wir Fehler.“</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>Der Possessivartikel steht direkt vor dem Nomen. Das Verb steht auf Position 2.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Possessivartikel + Nomen</th></tr>
+<tr><td>Das</td><td>ist</td><td class="d">mein Bruder.</td></tr><tr><td>Ich</td><td>habe</td><td class="d">meinen Schlüssel.</td></tr><tr><td>Wir</td><td>besuchen</td><td class="d">unsere Oma.</td></tr><tr><td>Heute</td><td>besuche</td><td class="d">ich meine Oma.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Frage bei jedem Fehler: „Welches Genus hat das Nomen? Nominativ oder Akkusativ?“ Typische Fehler: -en bei Nominativ, keine Endung bei feminin. Übergang: „Jetzt übt ihr alles.“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle den richtigen Possessivartikel</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze die richtige Form</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze nach dem Kontext</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz mit einer anderen Person</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass die Lernenden zuerst allein oder zu zweit antworten, dann prüfen. Typische Fehler: -en bei feminin, ihr/seine verwechseln, keine Endung bei Plural. Übergang: „Jetzt sprecht ihr miteinander.“</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wie heißt dein Vater?</b><div class="rv">Mein Vater heißt Ahmed.</div></div>
+<div class="card"><b>2. Wie heißt deine Mutter?</b><div class="rv">Meine Mutter heißt Sara.</div></div>
+<div class="card"><b>3. Wo ist dein Handy?</b><div class="rv">Mein Handy ist hier.</div></div>
+<div class="card"><b>4. Hast du einen Bruder oder eine Schwester?</b><div class="rv">Ich habe einen Bruder. Mein Bruder heißt Omar.</div></div>
+<div class="card"><b>5. Was ist dein Lieblingsessen?</b><div class="rv">Mein Lieblingsessen ist Pizza.</div></div>
+<div class="card"><b>6. Wen besuchst du am Wochenende?</b><div class="rv">Ich besuche meine Oma.</div></div></div>
+<h3>Drei Sätze über mich</h3>
+<ul><li>Das ist mein … / meine …</li><li>Ich habe meinen … / mein … / meine …</li><li>Mein … heißt …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Partnerarbeit, etwa 2 Minuten pro Frage. Gehe herum und höre zu. Korrigiere erst am Ende. Achte auf die Endungen bei maskulin im Akkusativ. Frage danach: „Wie heißt sein Vater?“ (Sein Vater heißt …)</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test dauert etwa 5 Minuten. Besprecht danach die häufigsten Fehler. Wer weniger als 5 Punkte hat, wiederholt die Folien Formen, Nominativ und Akkusativ.</div></details></section>
+
+<section class="s"><h2>Zeitplan: 60 Minuten</h2><p class="hint">Klicke auf „Zur Folie“, um zu wechseln.</p><div id="tp" class="g"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Zeitplan ist ein Vorschlag. Kürze bei Zeitmangel die Übungen A–E auf zwei Aufgabentypen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card mu"><b>Nominativ</b>: mein (maskulin, neutrum), meine (feminin, Plural)</div><div class="card w"><b>Akkusativ</b>: meinen (maskulin), sonst wie im Nominativ</div></div>
+<p class="big"><b>Der Possessivartikel richtet sich nach dem Nomen. Nur maskulin ändert sich im Akkusativ: -en.</b></p>
+<ul class="big"><li class="hl">Das ist mein Hund.</li><li class="hl">Ich habe meinen Hund.</li><li class="hl">Das ist meine Katze.</li></ul>
+<h3>Wem gehört das? Wen oder was hast du?</h3><p>Formuliere drei eigene Sätze mit Possessivartikeln.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lass zwei oder drei Lernende ihre Sätze vorlesen. Lobe gelungene Sätze. Hausaufgabe: Beschreibe deine Familie in fünf Sätzen.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const MV="mein meine meinen dein deine deinen sein seine seinen ihr ihre ihren unser unsere unseren euer eure euren".split(" ");
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+
+const S=$$(".s");let cur=0;
+const names=["Einstieg und Lernziele","Was sind Possessivartikel?","Formen im Überblick","Nominativ","Akkusativ","Nominativ oder Akkusativ?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zeitplan","Zusammenfassung"];
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+
+[["Einstieg und Lernziele",5,0],["Einführung der Possessivartikel",5,1],["Formen im Überblick",10,2],["Nominativ und Akkusativ erklären",15,3],["Vergleich, Satzstellung und angeleitete Übungen",10,5],["Sprechtraining",10,8],["Abschlusstest und Zusammenfassung",5,9]]
+.forEach(p=>$("#tp").insertAdjacentHTML("beforeend",`<div class="card"><div class="ph"><b>${p[0]}</b><span class="m">${p[1]} Min.</span></div><button class="b alt" onclick="go(${p[2]})">Zur Folie ${p[2]+1}</button></div>`));
+
+const PX={ich:["Das ist mein Hund.","Das ist meine Katze.","Ich habe meinen Hund.","Ich liebe meine Katze."],du:["Das ist dein Bruder.","Das ist deine Tasche.","Du hast deinen Schlüssel.","Du suchst deine Tasche."],er:["Das ist sein Vater.","Das ist seine Frau.","Er besucht seinen Vater.","Er liebt seine Frau."],"sie (Singular)":["Das ist ihr Vater.","Das ist ihre Tasche.","Sie besucht ihren Vater.","Sie hat ihre Tasche."],"es (das Kind)":["Das ist sein Ball.","Das ist seine Puppe.","Das Kind sucht seinen Ball.","Das Kind liebt seine Puppe."],wir:["Das ist unser Lehrer.","Das ist unsere Schule.","Wir besuchen unseren Lehrer.","Wir lieben unsere Schule."],ihr:["Das ist euer Lehrer.","Das ist eure Schule.","Ihr braucht euren Stift.","Ihr habt eure Bücher."],"sie (Plural)":["Das ist ihr Haus.","Das ist ihre Wohnung.","Sie suchen ihren Schlüssel.","Sie lieben ihre Stadt."],"Sie (höflich)":["Ist das Ihr Koffer?","Ist das Ihre Tasche?","Haben Sie Ihren Koffer?","Haben Sie Ihre Tasche?"]};
+const LB=["Nominativ maskulin/neutrum","Nominativ feminin","Akkusativ maskulin","Akkusativ feminin"];
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+
+const GK=["Wie heißt dein Vater?","Wie heißt deine Mutter?","Hast du einen Bruder? Wie heißt er?","Hast du eine Schwester? Wie heißt sie?","Wo ist dein Handy?","Was ist dein Lieblingsessen?","Wen besuchst du am Wochenende?","Was brauchst du heute? (Ich brauche meinen …)","Wie heißt dein Lehrer oder deine Lehrerin?"];
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! Du hast die Possessivartikel verstanden.":pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe die Endungen noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+const M=["mein","meine","meinen"],D=["dein","deine","deinen"],U=["unser","unsere","unseren"],NK=["Nominativ","Akkusativ"];
+mk("exK",[C("Das ist ___ Tasche. (die Tasche; du)",D,"deine","Feminin: Endung -e."),C("Ich suche ___ Schlüssel. (der Schlüssel; ich)",M,"meinen","Maskulin im Akkusativ: -en."),C("Wir haben ___ Auto. (das Auto; wir)",U,"unser","Neutrum: keine Endung.")]);
+mk("exN",[C("Das ist ___ Vater. (der Vater; ich)",M,"mein","Maskulin im Nominativ: keine Endung."),C("Das ist ___ Schwester. (die Schwester; du)",D,"deine","Feminin: -e."),C("Ist das ___ Handy? (das Handy; er)",["sein","seine","seinen"],"sein","Neutrum: keine Endung."),T("Das sind ___ Bücher. (die Bücher; wir)","unsere","Plural: -e."),T("Ist das ___ Tasche? (die Tasche; Sie, höflich)","Ihre","Feminin: -e.")]);
+mk("exAk",[C("Ich habe ___ Schlüssel. (der Schlüssel; ich)",M,"meinen","Maskulin im Akkusativ: -en."),C("Er liebt ___ Frau. (die Frau; er)",["sein","seine","seinen"],"seine","Feminin: -e, wie im Nominativ."),C("Wir brauchen ___ Auto. (das Auto; wir)",U,"unser","Neutrum: keine Endung."),T("Du suchst ___ Bruder. (der Bruder; du)","deinen","Maskulin im Akkusativ: -en."),T("Ihr besucht ___ Eltern. (die Eltern; ihr)","eure","Plural: -e. Bei „euer“ fällt das e weg.")]);
+mk("exV",[C("Das ist mein Bruder.",NK,"Nominativ","Nach „ist“ steht der Nominativ."),C("Ich besuche meinen Bruder.",NK,"Akkusativ","Nach „besuchen“ steht der Akkusativ. Das -en zeigt es."),C("Meine Mutter arbeitet heute.",NK,"Nominativ","„Meine Mutter“ ist das Subjekt."),C("Er sucht seine Brille.",NK,"Akkusativ","„Seine Brille“ ist das Objekt von „suchen“."),C("Wo ist dein Handy?",NK,"Nominativ","„Dein Handy“ ist das Subjekt."),C("Wir lieben unsere Stadt.",NK,"Akkusativ","„Unsere Stadt“ ist das Objekt von „lieben“.")]);
+mk("exF",[T("Ich habe mein Hund.","Ich habe meinen Hund.","Maskulin im Akkusativ: -en."),T("Das ist meinen Bruder.","Das ist mein Bruder.","Nach „ist“ steht der Nominativ: mein."),T("Wir besuchen unser Oma.","Wir besuchen unsere Oma.","„Die Oma“ ist feminin: -e."),T("Meinen Vater arbeitet heute.","Mein Vater arbeitet heute.","Der Vater ist das Subjekt: Nominativ."),T("Sie hat ihr Tasche.","Sie hat ihre Tasche.","„Die Tasche“ ist feminin: -e.")]);
+const EX={A:["exA",[C("Das ist ___ Freundin. (die Freundin; ich)",M,"meine","Feminin: -e."),C("Ich liebe ___ Hund. (der Hund; ich)",M,"meinen","Maskulin im Akkusativ: -en."),C("Das ist ___ Haus. (das Haus; wir)",U,"unser","Neutrum: keine Endung."),C("Du brauchst ___ Stift. (der Stift; du)",D,"deinen","Maskulin im Akkusativ: -en."),C("Anna hat einen Bruder. Das ist ___ Bruder.",["sein","ihr","ihre"],"ihr","Anna = sie → ihr. Maskulin im Nominativ: keine Endung."),C("Peter hat eine Katze. Er liebt ___ Katze.",["seine","seinen","ihre"],"seine","Peter = er → sein-. Feminin: -e."),C("Wir haben ein Kind. ___ Kind ist vier Jahre alt.",["Unser","Unsere","Unseren"],"Unser","Neutrum im Nominativ: keine Endung.")]],
+B:["exB",[T("Das ist ___ Tasche. (die Tasche; ich)","meine","Feminin: -e."),T("Ich habe ___ Schlüssel. (der Schlüssel; ich)","meinen","Maskulin Akkusativ: -en."),T("Du hast ___ Buch. (das Buch; du)","dein","Neutrum: keine Endung."),T("Er sucht ___ Brille. (die Brille; er)","seine","Feminin: -e."),T("Sie liebt ___ Hund. (der Hund; sie, Singular)","ihren","Maskulin Akkusativ: -en."),T("Wir besuchen ___ Eltern. (die Eltern; wir)","unsere","Plural: -e."),T("Ihr braucht ___ Auto. (das Auto; ihr)","euer","Neutrum: keine Endung."),T("Das ist ___ Lehrer. (der Lehrer; wir)","unser","Maskulin im Nominativ: keine Endung."),T("Haben Sie ___ Pass? (der Pass; Sie, höflich)","Ihren","Maskulin Akkusativ: -en.")]],
+C:["exC",[T("mein / ist / das / Bruder","Das ist mein Bruder.","Das ist + Possessivartikel + Nomen."),T("meine / Lehrerin / heißt / Anna","Meine Lehrerin heißt Anna.","Das Verb steht auf Position 2."),T("ich / meinen / Hund / liebe","Ich liebe meinen Hund.","Subjekt, Verb, Akkusativ."),T("unser / wir / Auto / haben","Wir haben unser Auto.","Subjekt, Verb, Akkusativ."),T("seinen / Schlüssel / er / sucht","Er sucht seinen Schlüssel.","Das Verb steht auf Position 2."),T("heute / besuche / ich / meine Oma","Heute besuche ich meine Oma.|Ich besuche heute meine Oma.","Beide Varianten sind richtig.")]],
+D:["exD",[T("Maria hat einen Sohn. ___ Sohn ist fünf Jahre alt.","Ihr","Maria = sie → ihr. Maskulin: keine Endung."),T("Tom hat eine Schwester. ___ Schwester heißt Lea.","Seine","Tom = er → seine. Feminin: -e."),T("Du hast ein Fahrrad. Wo ist ___ Fahrrad?","dein","du → dein. Neutrum: keine Endung."),T("Meine Eltern haben ein Haus. ___ Haus ist groß.","Ihr","Die Eltern = sie (Plural) → ihr. Neutrum: keine Endung."),T("Wir haben einen Hund. Wir lieben ___ Hund.","unseren","wir → unser-. Maskulin im Akkusativ: -en.")]],
+E:["exE",[T("Mit „du“: Das ist mein Buch.","Das ist dein Buch.","du → dein"),T("Mit „er“: Ich liebe meine Mutter.","Er liebt seine Mutter.","er → seine, Verb: liebt"),T("Mit „wir“: Das ist mein Auto.","Das ist unser Auto.","wir → unser"),T("Mit „sie“ (Singular): Ich besuche meinen Vater.","Sie besucht ihren Vater.","sie → ihren, Verb: besucht"),T("Mit „ihr“: Das ist meine Tasche.","Das ist eure Tasche.","ihr → eure"),T("Mit „ich“: Du suchst deinen Schlüssel.","Ich suche meinen Schlüssel.","ich → meinen, Verb: suche")],{sol:1}]};
+Object.keys(EX).forEach((k,i)=>{mk(EX[k][0],EX[k][1],EX[k][2]||{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",[C("Das ist ___ Handy. (das Handy; du)",D,"dein","Neutrum: keine Endung."),T("Ich besuche ___ Großvater. (der Großvater; ich)","meinen","Maskulin im Akkusativ: -en."),C("Welcher Satz ist richtig?",["Er liebt seine Frau.","Er liebt sein Frau.","Er liebt seinen Frau."],"Er liebt seine Frau.","„Die Frau“ ist feminin: -e."),T("Korrigiere: Wir haben unseren Auto.","Wir haben unser Auto.","„Das Auto“ ist neutrum: keine Endung."),T("Ordne: Schlüssel / sucht / ihren / Anna","Anna sucht ihren Schlüssel.","Subjekt, Verb, Akkusativ mit -en."),C("Welche Form ist Akkusativ maskulin?",M,"meinen","Nur maskulin ändert sich im Akkusativ."),T("Ihr habt ___ Hausaufgaben gemacht. (die Hausaufgaben; ihr)","eure","Plural: -e. Bei „euer“ fällt das e weg."),C("Lea hat ein Fahrrad. Das ist ___ Fahrrad.",["sein","ihr","ihre"],"ihr","Lea = sie → ihr. Neutrum: keine Endung."),C("„Mein“, „dein“, „sein“ zeigen:",["Besitz","Ort","Zeit"],"Besitz","Possessivartikel zeigen, wem etwas gehört."),T("Wir lieben ___ Stadt. (die Stadt; wir)","unsere","Feminin: -e.")],{test:1});
+go(0);
+</script></body></html>
