@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herr Elias – Redewendungen: Online kaufen | B1/B1+</title>
+<style>
+  :root {
+    --navy: #0f2544;
+    --navy-light: #1b3b6f;
+    --blue: #2563eb;
+    --sky: #eff6ff;
+    --sun: #f59e0b;
+    --sun-light: #fef3c7;
+    --mint: #0d9488;
+    --mint-light: #ccfbf1;
+    --coral: #e11d48;
+    --coral-light: #ffe4e6;
+    --bg: #f8fafc;
+    --card-bg: #ffffff;
+    --ink: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --shadow-sm: 0 2px 8px rgba(15, 37, 68, 0.06);
+    --shadow-md: 0 12px 32px rgba(15, 37, 68, 0.09);
+    --shadow-lg: 0 20px 44px rgba(15, 37, 68, 0.13);
+    --radius: 20px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background-color: var(--navy);
+    color: #ffffff;
+    padding: 1rem 2rem;
+    box-shadow: var(--shadow-sm);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header-inner {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--sun), #fbbf24);
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    line-height: 1.2;
+  }
+
+  .brand-text span {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+    display: block;
+    letter-spacing: 0.03em;
+  }
+
+  nav.modes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 0.3rem;
+    border-radius: 12px;
+  }
+
+  .mode-btn {
+    background: transparent;
+    border: none;
+    color: #e2e8f0;
+    padding: 0.45rem 0.9rem;
+    border-radius: 9px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .mode-btn:hover {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .mode-btn.active {
+    background: #ffffff;
+    color: var(--navy);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  main {
+    flex: 1;
+    max-width: 1040px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 2rem 1.25rem 3.5rem;
+  }
+
+  .mode-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .mode-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section-header {
+    text-align: center;
+    margin-bottom: 1.75rem;
+  }
+
+  .section-header h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    color: var(--navy);
+    margin-bottom: 0.3rem;
+  }
+
+  .section-header p {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: 11px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border: 1.5px solid transparent;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    font-family: inherit;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background-color: var(--navy);
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background-color: var(--navy-light);
+  }
+
+  .btn-accent {
+    background-color: var(--blue);
+    color: #ffffff;
+  }
+
+  .btn-accent:hover {
+    background-color: #1d4ed8;
+  }
+
+  .btn-secondary {
+    background-color: #ffffff;
+    color: var(--navy);
+    border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--sky);
+    border-color: #bfdbfe;
+  }
+
+  .btn-sun {
+    background-color: var(--sun);
+    color: var(--navy);
+  }
+
+  .btn-sun:hover {
+    background-color: #d97706;
+    color: #ffffff;
+  }
+
+  .flashcard-stage {
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.9rem;
+    gap: 1rem;
+  }
+
+  .counter-pill {
+    background: var(--sky);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid #dbeafe;
+  }
+
+  .progress-track {
+    flex: 1;
+    height: 7px;
+    background: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--blue);
+    width: 10%;
+    transition: width 0.3s ease;
+  }
+
+  .card-scene {
+    perspective: 1400px;
+    width: 100%;
+    height: 540px;
+    cursor: pointer;
+    margin-bottom: 1.35rem;
+  }
+
+  .card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+    transform-style: preserve-3d;
+  }
+
+  .card-scene.is-flipped .card-inner {
+    transform: rotateY(180deg);
+  }
+
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-front {
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: #ffffff;
+  }
+
+  .card-front { flex-direction: column; gap: 0.6rem; }
+  .front-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.6rem;
+    color: var(--navy);
+    line-height: 1.25;
+    text-align: center;
+    margin: 0.2rem 0 0;
+    flex: 0 0 auto;
+  }
+  .art-container { flex: 1; min-height: 0; }
+
+  .art-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art-container svg {
+    width: 100%;
+    height: 100%;
+    max-width: 480px;
+    max-height: 360px;
+    display: block;
+  }
+
+  .card-front, .card-back {
+    visibility: hidden;
+    transition: visibility 0s linear 0.3s;
+  }
+  .card-front { visibility: visible; }
+  .card-scene.is-flipped .card-front { visibility: hidden; }
+  .card-scene.is-flipped .card-back { visibility: visible; }
+
+  .flip-cue {
+    position: absolute;
+    bottom: 14px;
+    right: 18px;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: #f1f5f9;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    pointer-events: none;
+    opacity: 0.85;
+  }
+
+  .card-back {
+    transform: rotateY(180deg);
+    padding: 2rem 2.2rem;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+    border-top: 6px solid var(--navy);
+  }
+
+  .back-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .register-tag {
+    font-size: 0.76rem;
+    font-weight: 700;
+    text-transform: lowercase;
+    background: var(--sun-light);
+    color: #92400e;
+    padding: 0.2rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid #fde68a;
+  }
+
+  .level-tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .idiom-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.7rem;
+    color: var(--navy);
+    line-height: 1.25;
+    margin-bottom: 1rem;
+  }
+
+  .info-block {
+    margin-bottom: 0.95rem;
+  }
+
+  .info-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--blue);
+    margin-bottom: 0.2rem;
+  }
+
+  .info-meaning {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .info-example {
+    background: var(--sky);
+    border-left: 3.5px solid var(--blue);
+    padding: 0.7rem 0.95rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 0.94rem;
+    color: var(--navy);
+    font-style: italic;
+  }
+
+  .ex-list { list-style: none; margin: 0; padding: 0; counter-reset: ex; display: flex; flex-direction: column; gap: 0.5rem; }
+  .ex-list li { counter-increment: ex; position: relative; padding-left: 2rem; line-height: 1.5; }
+  .ex-list li::before { content: counter(ex); position: absolute; left: 0; top: 0.1rem; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--blue); color: #fff; font-style: normal; font-weight: 700; font-size: 0.75rem; display: flex; align-items: center; justify-content: center; }
+  .ex-list li + li { border-top: 1px dashed #bfdbfe; padding-top: 0.5rem; }
+  .ex-list li + li::before { top: 0.6rem; }
+  .info-example .ex-list { font-size: 0.92rem; }
+  .mini-revealed .ex-list { gap: 0.35rem; }
+  .mini-revealed .ex-list li { padding-left: 1.6rem; font-size: 0.78rem; color: var(--muted); font-style: italic; }
+  .mini-revealed .ex-list li::before { width: 1.15rem; height: 1.15rem; font-size: 0.66rem; }
+  .mini-revealed .ex-list li + li::before { top: 0.5rem; }
+  .card-back { overflow-y: auto; }
+  .info-hint {
+    background: #f1f5f9;
+    padding: 0.6rem 0.9rem;
+    border-radius: 10px;
+    font-size: 0.86rem;
+    color: #334155;
+  }
+
+  .controls-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .controls-group {
+    display: flex;
+    gap: 0.6rem;
+  }
+
+  .guess-box {
+    max-width: 680px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 1.75rem;
+  }
+
+  .guess-art {
+    background: #ffffff;
+    border: 1px solid #f1f5f9;
+    border-radius: 14px;
+    padding: 1rem;
+    height: 310px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1.25rem;
+  }
+
+  .guess-art svg {
+    width: 100%;
+    height: 100%;
+    max-width: 440px;
+  }
+
+  .reveal-panel {
+    display: none;
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+    animation: fadeIn 0.25s ease;
+  }
+
+  .reveal-panel.visible {
+    display: block;
+  }
+
+  .step-box {
+    background: var(--sky);
+    border-radius: 12px;
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.9rem;
+  }
+
+  .step-box.details-box {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+
+  .mini-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mini-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+    border-color: #cbd5e1;
+  }
+
+  .mini-art {
+    height: 195px;
+    padding: 0.85rem;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #f1f5f9;
+    position: relative;
+  }
+
+  .mini-art svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .mini-num {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--muted);
+    background: #f8fafc;
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+
+  .mini-body {
+    padding: 1rem 1.1rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .mini-hidden-prompt {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-weight: 500;
+    padding: 0.5rem 0;
+  }
+
+  .mini-revealed {
+    display: none;
+  }
+
+  .mini-card.revealed .mini-hidden-prompt {
+    display: none;
+  }
+
+  .mini-card.revealed .mini-revealed {
+    display: block;
+    animation: fadeIn 0.2s ease;
+  }
+
+  .mini-revealed h4 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--navy);
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .mini-revealed p {
+    font-size: 0.84rem;
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+  }
+
+  .mini-revealed small {
+    display: block;
+    font-size: 0.78rem;
+    color: var(--muted);
+    font-style: italic;
+  }
+
+  .recall-box {
+    max-width: 660px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-md);
+    padding: 1.75rem;
+  }
+
+  .recall-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    font-size: 0.88rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  .recall-form {
+    display: flex;
+    gap: 0.65rem;
+    margin-top: 1rem;
+  }
+
+  .recall-input {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 11px;
+    font-family: inherit;
+    color: var(--ink);
+    transition: border-color 0.2s ease;
+  }
+
+  .recall-input:focus {
+    outline: none;
+    border-color: var(--blue);
+  }
+
+  .feedback-card {
+    display: none;
+    margin-top: 1.25rem;
+    border-radius: 14px;
+    padding: 1.15rem 1.3rem;
+    animation: fadeIn 0.25s ease;
+  }
+
+  .feedback-card.visible {
+    display: block;
+  }
+
+  .feedback-card.correct {
+    background: var(--mint-light);
+    border: 1.5px solid #5eead4;
+  }
+
+  .feedback-card.incorrect {
+    background: var(--coral-light);
+    border: 1.5px solid #fda4af;
+  }
+
+  .feedback-status {
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 0.35rem;
+  }
+
+  .feedback-card.correct .feedback-status {
+    color: #0f766e;
+  }
+
+  .feedback-card.incorrect .feedback-status {
+    color: #be123c;
+  }
+
+  .feedback-card h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.35rem;
+    color: var(--navy);
+    margin-bottom: 0.45rem;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1.25rem;
+    color: var(--muted);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  @media (max-width: 640px) {
+    header {
+      padding: 0.85rem 1rem;
+    }
+    .card-scene {
+      height: 660px;
+    }
+    .card-back {
+      padding: 1.35rem 1.25rem;
+    }
+    .idiom-title {
+      font-size: 1.38rem;
+    }
+    .recall-form {
+      flex-direction: column;
+    }
+    .controls-bar {
+      justify-content: center;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <div class="brand-mark">HE</div>
+      <div class="brand-text">
+        <h1>Herr Elias – Deutsch lernen mit System</h1>
+        <span id="brand-sub">Redewendungen rund ums Online-Kaufen (Niveau B1/B1+)</span>
+      </div>
+    </div>
+    <nav class="modes decks" aria-label="Teil wählen">
+      <button class="mode-btn" id="btn-full" title="Vollbild (Taste F)">⛶ Vollbild</button>
+    </nav>
+    <nav class="modes" aria-label="Lernmodi">
+      <button class="mode-btn active" data-mode="mode-a">Lernkarten</button>
+      <button class="mode-btn" data-mode="mode-b">Bilderrätsel</button>
+      <button class="mode-btn" data-mode="mode-c">Schnellübersicht</button>
+      <button class="mode-btn" data-mode="mode-d">Aktiver Abruf</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+  
+  <section id="mode-a" class="mode-section active">
+    <div class="section-header">
+      <h2>Visuelle Lernkarten</h2>
+      <p>Betrachte die Illustration, rufe die passende Redewendung ab und klicke zum Umdrehen auf die Karte.</p>
+    </div>
+
+    <div class="flashcard-stage">
+      <div class="progress-bar-wrap">
+        <span class="counter-pill" id="fc-counter">1 / 10</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="fc-progress"></div>
+        </div>
+      </div>
+
+      <div class="card-scene" id="fc-scene" tabindex="0" role="button" aria-label="Lernkarte umdrehen">
+        <div class="card-inner">
+          <div class="card-face card-front">
+            <h3 class="front-title" id="fc-front-title"></h3>
+            <div class="art-container" id="fc-art"></div>
+            <span class="flip-cue">Klicken zum Umdrehen</span>
+          </div>
+          <div class="card-face card-back">
+            <div>
+              <div class="back-top">
+                <span class="register-tag" id="fc-reg">ugs.</span>
+                <span class="level-tag" id="fc-level">B1/B1+ · Online kaufen</span>
+              </div>
+              <h3 class="idiom-title" id="fc-idiom"></h3>
+
+              <div class="info-block">
+                <div class="info-label">Bedeutung</div>
+                <div class="info-meaning" id="fc-meaning"></div>
+              </div>
+
+              <div class="info-block">
+                <div class="info-label">Beispiel aus dem Kontext</div>
+                <div class="info-example" id="fc-example"></div>
+              </div>
+            </div>
+
+            <div class="info-hint" id="fc-hint"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-bar">
+        <div class="controls-group">
+          <button class="btn btn-secondary" id="fc-prev">← Zurück</button>
+          <button class="btn btn-primary" id="fc-next">Weiter →</button>
+        </div>
+        <div class="controls-group">
+          <button class="btn btn-secondary" id="fc-shuffle">Mischen</button>
+          <button class="btn btn-secondary" id="fc-restart">Neustart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mode-b" class="mode-section">
+    <div class="section-header">
+      <h2>Redewendung erraten</h2>
+      <p>Analysiere das Bildmotiv zuerst selbst, bevor du die Redewendung und danach ihre Bedeutung aufdeckst.</p>
+    </div>
+
+    <div class="guess-box">
+      <div class="progress-bar-wrap">
+        <span class="counter-pill" id="guess-counter">Karte 1 von 10</span>
+        <button class="btn btn-secondary" id="guess-shuffle" style="padding: 0.35rem 0.8rem; font-size: 0.82rem;">Zufällige Reihenfolge</button>
+      </div>
+
+      <div class="guess-art" id="guess-art"></div>
+
+      <div class="controls-bar" style="justify-content: center;">
+        <button class="btn btn-sun" id="guess-reveal-idiom">Redewendung aufdecken</button>
+        <button class="btn btn-secondary" id="guess-reveal-details" style="display: none;">Bedeutung & Beispiel zeigen</button>
+        <button class="btn btn-primary" id="guess-next">Nächste Karte →</button>
+      </div>
+
+      <div class="reveal-panel" id="guess-panel">
+        <div class="step-box" id="guess-idiom-box">
+          <div class="info-label">Gesuchte Redewendung</div>
+          <h3 class="idiom-title" id="guess-idiom" style="margin-bottom: 0;"></h3>
+        </div>
+
+        <div class="step-box details-box" id="guess-details-box" style="display: none;">
+          <div class="info-block">
+            <div class="info-label">Bedeutung</div>
+            <div class="info-meaning" id="guess-meaning"></div>
+          </div>
+          <div class="info-block" style="margin-bottom: 0.65rem;">
+            <div class="info-label">Beispiel</div>
+            <div class="info-example" id="guess-example"></div>
+          </div>
+          <div class="info-hint" id="guess-hint"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mode-c" class="mode-section">
+    <div class="section-header">
+      <h2>Schnellübersicht (<span id="gal-count">Alle 10 Redewendungen</span>)</h2>
+      <p>Klicke auf eine Karte, um die Redewendung und ihre Bedeutung sichtbar zu machen.</p>
+      <div style="margin-top: 0.9rem; display: flex; justify-content: center; gap: 0.6rem;">
+        <button class="btn btn-secondary" id="gallery-show-all">Alle aufdecken</button>
+        <button class="btn btn-secondary" id="gallery-hide-all">Alle verdecken</button>
+      </div>
+    </div>
+
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </section>
+
+  <section id="mode-d" class="mode-section">
+    <div class="section-header">
+      <h2>Aktiver Abruf (Schreibtraining)</h2>
+      <p>Schreibe die passende Redewendung zur Illustration aus dem Gedächtnis auf.</p>
+    </div>
+
+    <div class="recall-box">
+      <div class="recall-stats">
+        <span id="recall-round">Aufgabe 1</span>
+        <span id="recall-score">Richtig gelöst: 0</span>
+      </div>
+
+      <div class="guess-art" id="recall-art"></div>
+
+      <form class="recall-form" id="recall-form" autocomplete="off">
+        <input type="text" class="recall-input" id="recall-input" placeholder="Redewendung eingeben …" aria-label="Redewendung eingeben" required>
+        <button type="submit" class="btn btn-primary">Prüfen</button>
+      </form>
+
+      <div class="feedback-card" id="recall-feedback">
+        <div class="feedback-status" id="recall-status"></div>
+        <h3 id="recall-correct-idiom"></h3>
+        <p style="margin-bottom: 0.6rem;"><strong>Bedeutung:</strong> <span id="recall-meaning"></span></p>
+        <div class="info-example" id="recall-example" style="margin-bottom: 0.9rem;"></div>
+        <button type="button" class="btn btn-primary" id="recall-next">Nächste Illustration →</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Herr Elias – Deutsch lernen mit System · Visuelles Wortschatztraining B1/B1+ (Redewendungen: Online kaufen)
+</footer>
+
+<script>
+
+const C={navy:"#0f2544",navy2:"#1b3b6f",blue:"#2563eb",blue2:"#1d4ed8",sun:"#f59e0b",sunL:"#fef3c7",mint:"#0d9488",mintL:"#ccfbf1",coral:"#e11d48",coralL:"#ffe4e6",grey:"#94a3b8",greyL:"#cbd5e1",white:"#ffffff",ink:"#1e293b",
+ skinA:"#f4b897",skinB:"#eab08a",skinC:"#c68642",skinD:"#8d5524",brown:"#7c2d12"};
+const KIT={
+ 
+ bg:(tint,ground)=>`<rect width="400" height="300" rx="16" fill="${tint}"/><ellipse cx="200" cy="268" rx="150" ry="13" fill="${ground}"/>`,
+ svg:(inner,label)=>`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}">${inner}</svg>`,
+ 
+ person(o){const d=Object.assign({x:200,y:268,s:1,shirt:C.blue,pants:C.navy,skin:C.skinA,hair:C.navy,hairStyle:"short",pose:"stand",face:"smile",flip:false,blindfold:false},o);
+  const P={stand:[[[20,78],[8,104],[10,124]],[[70,78],[82,104],[80,124]]],
+   pointR:[[[20,78],[8,104],[10,124]],[[70,78],[100,74],[132,74]]],
+   armsUp:[[[20,78],[2,58],[-4,36]],[[70,78],[90,58],[96,36]]],
+   hips:[[[20,78],[2,98],[18,112]],[[70,78],[88,98],[72,112]]],
+   headHand:[[[20,78],[8,104],[10,124]],[[70,78],[92,56],[66,30]]],
+   chin:[[[20,78],[8,104],[10,124]],[[70,80],[78,64],[54,46]]],
+   present:[[[20,78],[8,104],[10,124]],[[70,78],[98,94],[122,84]]],
+   ears:[[[20,78],[-2,52],[22,28]],[[70,78],[94,52],[70,28]]],
+   pointUp:[[[20,78],[8,104],[10,124]],[[70,78],[92,50],[96,12]]],
+   shrug:[[[20,78],[-4,86],[-6,70]],[[70,78],[96,86],[98,70]]],
+   reach:[[[20,78],[8,104],[10,124]],[[70,78],[100,56],[124,36]]]}[d.pose];
+  const arm=a=>`<path d="M${a[0][0]} ${a[0][1]} L${a[1][0]} ${a[1][1]} L${a[2][0]} ${a[2][1]}" fill="none" stroke="${d.shirt}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${a[2][0]}" cy="${a[2][1]}" r="6.5" fill="${d.skin}"/>`;
+  const hairSvg={short:`<path d="M24 24 C26 2, 68 2, 68 24 C58 13, 34 13, 24 24 Z" fill="${d.hair}"/>`,
+   long:`<path d="M22 28 C18 -4, 74 -4, 70 28 L70 60 L60 60 L60 22 C50 12, 36 12, 32 22 L32 60 L22 60 Z" fill="${d.hair}"/>`,
+   curly:`<g fill="${d.hair}"><circle cx="28" cy="14" r="10"/><circle cx="46" cy="8" r="11"/><circle cx="64" cy="14" r="10"/><circle cx="24" cy="28" r="7"/><circle cx="68" cy="28" r="7"/></g>`,
+   bun:`<circle cx="46" cy="-2" r="10" fill="${d.hair}"/><path d="M24 24 C26 2, 68 2, 68 24 C58 13, 34 13, 24 24 Z" fill="${d.hair}"/>`,none:""}[d.hairStyle];
+  const ink=C.ink,eye=(x,y,r=2.6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${ink}"/>`;
+  const face={smile:eye(38,26)+eye(54,26)+`<path d="M38 36 Q46 43 54 36" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   grin:eye(38,26)+eye(54,26)+`<path d="M36 34 Q46 47 56 34 Z" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   surprised:eye(38,25,3.2)+eye(54,25,3.2)+`<circle cx="46" cy="38" r="4.5" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   angry:`<path d="M32 18 L43 23 M60 18 L49 23" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`+eye(38,28)+eye(54,28)+`<path d="M38 41 Q46 34 54 41" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   sad:`<path d="M32 22 L43 17 M60 22 L49 17" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`+eye(38,27)+eye(54,27)+`<path d="M39 40 Q46 34 53 40" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   wide:`<circle cx="37" cy="25" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/><circle cx="55" cy="25" r="7" fill="#fff" stroke="${ink}" stroke-width="2"/>`+eye(37,25,3)+eye(55,25,3)+`<path d="M40 39 Q46 44 52 39" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   confused:`<path d="M31 17 L43 19" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><path d="M50 16 Q56 12 61 17" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`+eye(38,26)+eye(54,26)+`<path d="M38 39 Q42 35 46 39 T54 39" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`,
+   wink:eye(38,26)+`<path d="M49 26 Q54 21 59 26" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/><path d="M36 34 Q46 47 56 34 Z" fill="#fff" stroke="${ink}" stroke-width="2"/>`,
+   smirk:eye(38,26)+eye(54,26)+`<path d="M38 38 Q50 40 57 31" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`}[d.face];
+  const blind=d.blindfold?`<rect x="25" y="19" width="42" height="13" rx="6" fill="${C.navy2}"/>`:"";
+  const body=`<rect x="24" y="126" width="15" height="62" rx="7" fill="${d.pants}"/><rect x="51" y="126" width="15" height="62" rx="7" fill="${d.pants}"/><ellipse cx="31" cy="190" rx="12" ry="5" fill="${C.ink}"/><ellipse cx="59" cy="190" rx="12" ry="5" fill="${C.ink}"/>
+   <rect x="16" y="58" width="58" height="74" rx="20" fill="${d.shirt}"/>${arm(P[0])}${arm(P[1])}
+   <circle cx="46" cy="28" r="22" fill="${d.skin}"/>${hairSvg}${face}${blind}`;
+  const f=d.flip?`translate(${d.x+45*d.s},${d.y}) scale(${-d.s},${d.s}) translate(-45,-193)`:`translate(${d.x-45*d.s},${d.y}) scale(${d.s}) translate(0,-193)`;
+  return `<g transform="${f}">${body}</g>`},
+ 
+ icon(t,x,y,s=1,c){const g=(i)=>`<g transform="translate(${x},${y}) scale(${s})">${i}</g>`;
+  return {
+   check:g(`<circle r="18" fill="#10b981"/><path d="M-9 0 L-3 6 L9 -7" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+   cross:g(`<circle r="16" fill="${c||C.coral}"/><path d="M-7 -7 L7 7 M7 -7 L-7 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>`),
+   heart:g(`<path d="M0 14 C-22 -2 -14 -20 0 -9 C14 -20 22 -2 0 14 Z" fill="${c||C.coral}"/>`),
+   broken:g(`<path d="M0 14 C-22 -2 -14 -20 0 -9 C14 -20 22 -2 0 14 Z" fill="${c||C.coral}"/><path d="M0 -9 L-5 0 L4 4 L-2 14" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`),
+   bulb:g(`<circle cy="-4" r="13" fill="${C.sun}"/><rect x="-6" y="8" width="12" height="9" rx="3" fill="${C.greyL}"/><path d="M-20 -22 L-14 -16 M20 -22 L14 -16 M0 -30 L0 -22 M-26 -4 L-18 -4 M26 -4 L18 -4" stroke="${C.sun}" stroke-width="3" stroke-linecap="round"/>`),
+   question:g(`<circle r="16" fill="${c||C.blue}"/><path d="M-6 -6 Q-6 -12 0 -12 Q7 -12 7 -6 Q7 -1 0 1 L0 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cy="10" r="2.4" fill="#fff"/>`),
+   exclaim:g(`<circle r="16" fill="${c||C.coral}"/><rect x="-2.5" y="-10" width="5" height="12" rx="2.5" fill="#fff"/><circle cy="8" r="3" fill="#fff"/>`),
+   bolt:g(`<path d="M6 -16 L-8 3 L0 3 L-6 16 L10 -4 L1 -4 Z" fill="${c||C.sun}"/>`),
+   star:g(`<polygon points="0,-14 4,-5 14,-5 6,2 9,12 0,6 -9,12 -6,2 -14,-5 -4,-5" fill="${c||C.sun}"/>`),
+   laugh:g(`<circle r="15" fill="${C.sun}"/><path d="M-8 -3 Q-5 -7 -2 -3 M2 -3 Q5 -7 8 -3" fill="none" stroke="${C.ink}" stroke-width="2.2" stroke-linecap="round"/><path d="M-8 3 Q0 14 8 3 Z" fill="#fff" stroke="${C.ink}" stroke-width="1.8"/>`),
+   sparkle:g(`<path d="M0 -12 L3 -3 L12 0 L3 3 L0 12 L-3 3 L-12 0 L-3 -3 Z" fill="${c||C.sun}"/>`)}[t]},
+ 
+ bubble(x,y,w,h,tail,inner="",fill="#fff",stroke="#cbd5e1"){const cx=x+w/2,cy=y+h/2;const dx=tail[0]-cx,dy=tail[1]-cy;const bx=cx+Math.max(-w/3,Math.min(w/3,dx*.3)),by=y+h-2;
+  return `<path d="M${bx-9} ${by-4} L${tail[0]} ${tail[1]} L${bx+9} ${by-4} Z" fill="${fill}" stroke="${stroke}" stroke-width="2" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(22,h/2)}" fill="${fill}" stroke="${stroke}" stroke-width="2"/><rect x="${bx-8}" y="${by-6}" width="16" height="6" fill="${fill}"/>${inner}`},
+ door:(x,y,w=76,h=166,o={})=>{const fill=o.fill||C.greyL,win=o.win||C.grey;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${fill}"/><rect x="${x+w*.14}" y="${y+h*.08}" width="${w*.72}" height="${h*.4}" rx="5" fill="${win}"/><circle cx="${x+w*.82}" cy="${y+h*.62}" r="4.5" fill="${o.knob||"#64748b"}"/>`},
+ paper:(x,y,w=46,h=58,o={})=>`<g transform="translate(${x},${y}) rotate(${o.rot||0})"><rect width="${w}" height="${h}" rx="4" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>${[0,1,2,3].map(i=>`<path d="M8 ${12+i*11} q6 -6 12 0 t12 0 t10 0" fill="none" stroke="${o.ink||C.grey}" stroke-width="2.2" stroke-linecap="round"/>`).join("")}</g>`,
+ bread:(x,y,w=130,h=120)=>`<g transform="translate(${x},${y})"><path d="M${w*.12} ${h*.25} C${-w*.05} ${h*.2} ${w*.02} ${-h*.02} ${w*.25} 0 C${w*.4} ${-h*.12} ${w*.6} ${-h*.12} ${w*.75} 0 C${w*.98} ${-h*.02} ${w*1.05} ${h*.2} ${w*.88} ${h*.25} L${w*.88} ${h} L${w*.12} ${h} Z" fill="#f2c27b" stroke="#d99a4a" stroke-width="4" stroke-linejoin="round"/><rect x="${w*.2}" y="${h*.22}" width="${w*.6}" height="${h*.66}" rx="12" fill="#fde9b8"/></g>`,
+ train:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="0" width="70" height="34" rx="9" fill="${C.blue}"/><rect x="8" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="28" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="48" y="7" width="14" height="12" rx="3" fill="#dbeafe"/><rect x="0" y="24" width="70" height="6" fill="${C.navy}"/><circle cx="16" cy="38" r="6" fill="${C.ink}"/><circle cx="54" cy="38" r="6" fill="${C.ink}"/></g>`,
+ flower:(x,y,s=1,c=C.coral)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L0 80" stroke="#16a34a" stroke-width="7" stroke-linecap="round"/><path d="M0 52 C18 40 30 46 32 56 C20 62 8 62 0 52 Z" fill="#22c55e"/><g fill="${c}">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-20" rx="12" ry="19" transform="rotate(${a})"/>`).join("")}</g><circle r="11" fill="${C.sun}"/></g>`,
+ bear:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><g fill="#a16207"><circle cx="-26" cy="-34" r="12"/><circle cx="26" cy="-34" r="12"/><ellipse cx="0" cy="36" rx="38" ry="44"/><circle cx="0" cy="-12" r="32"/><ellipse cx="-36" cy="26" rx="12" ry="22" transform="rotate(25 -36 26)"/><ellipse cx="36" cy="26" rx="12" ry="22" transform="rotate(-25 36 26)"/></g><circle cx="-26" cy="-34" r="6" fill="#fcd34d"/><circle cx="26" cy="-34" r="6" fill="#fcd34d"/><ellipse cx="0" cy="-2" rx="15" ry="12" fill="#fde68a"/><circle cx="-11" cy="-16" r="3.4" fill="${C.ink}"/><circle cx="11" cy="-16" r="3.4" fill="${C.ink}"/><ellipse cx="0" cy="-6" rx="5" ry="3.5" fill="${C.ink}"/></g>`,
+ speaker:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect width="54" height="74" rx="9" fill="${C.navy}"/><circle cx="27" cy="26" r="9" fill="${C.greyL}"/><circle cx="27" cy="52" r="14" fill="${C.greyL}"/><circle cx="27" cy="52" r="6" fill="${C.navy}"/><path d="M66 22 Q76 36 66 50 M76 12 Q94 36 76 60" fill="none" stroke="${C.sun}" stroke-width="4" stroke-linecap="round"/></g>`,
+ clock:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="20" fill="#fff" stroke="${C.navy}" stroke-width="4"/><path d="M0 0 L0 -12 M0 0 L9 5" stroke="${C.navy}" stroke-width="3.5" stroke-linecap="round"/></g>`,
+ battery:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect width="44" height="24" rx="6" fill="#fff" stroke="${C.navy}" stroke-width="3.5"/><rect x="44" y="7" width="6" height="10" rx="2" fill="${C.navy}"/><rect x="5" y="5" width="8" height="14" rx="2" fill="${C.coral}"/></g>`,
+ cloud:(x,y,s=1,c="#94a3b8")=>`<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><circle cx="0" cy="0" r="22"/><circle cx="26" cy="-8" r="26"/><circle cx="56" cy="2" r="20"/><rect x="-12" y="2" width="84" height="20" rx="10"/></g>`,
+ cup:(x,y,s=1,broken=false)=>broken?`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L12 30 Q16 38 24 36 L22 0 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round"/><path d="M34 6 L44 36 Q54 40 60 32 L66 4 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round" transform="rotate(14 50 20)"/><polygon points="26,38 34,34 32,42" fill="${C.navy2}"/><polygon points="72,34 80,38 70,42" fill="${C.navy2}"/></g>`:`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 0 L8 36 Q10 42 18 42 L38 42 Q46 42 48 36 L56 0 Z" fill="#fff" stroke="${C.navy2}" stroke-width="3" stroke-linejoin="round"/></g>`,
+ wave:(x,y,w=40,c=C.grey)=>`<path d="M${x} ${y} q${w/6} -10 ${w/3} 0 t${w/3} 0 t${w/3} 0" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+ rays:(x,y,r1,r2,n,c=C.sun)=>Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2;return `<path d="M${x+Math.cos(a)*r1} ${y+Math.sin(a)*r1} L${x+Math.cos(a)*r2} ${y+Math.sin(a)*r2}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`}).join("")
+};
+
+Object.assign(KIT,{
+ box:(x,y,w=56,h=44,o={})=>{const f=o.fill||"#f6d9a8",s=o.stroke||"#d99a4a";return o.open
+  ?`<g><path d="M${x} ${y} L${x-w*.22} ${y-h*.32} L${x+w*.3} ${y-h*.32} L${x+w*.42} ${y} Z" fill="${f}" stroke="${s}" stroke-width="3" stroke-linejoin="round"/><path d="M${x+w} ${y} L${x+w*1.22} ${y-h*.32} L${x+w*.7} ${y-h*.32} L${x+w*.58} ${y} Z" fill="${f}" stroke="${s}" stroke-width="3" stroke-linejoin="round"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${f}" stroke="${s}" stroke-width="3"/><rect x="${x+5}" y="${y+3}" width="${w-10}" height="${h*.3}" rx="3" fill="#b9773a" opacity=".45"/></g>`
+  :`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${f}" stroke="${s}" stroke-width="3"/><path d="M${x+w/2} ${y} L${x+w/2} ${y+h}" stroke="${o.tape||s}" stroke-width="${o.tape?6:3}"/>${o.bow?`<path d="M${x+w/2} ${y} q-14 -14 -18 -2 q4 8 18 2 q14 -14 18 -2 q-4 8 -18 2" fill="${o.tape}" stroke="${o.tape}" stroke-width="2" stroke-linejoin="round"/>`:""}</g>`},
+ sack:(x,y,s=1,tail=true)=>`<g transform="translate(${x},${y}) scale(${s})">${tail?`<path d="M54 92 C80 98 92 86 88 70 C85 60 94 54 100 60" fill="none" stroke="${C.grey}" stroke-width="7" stroke-linecap="round"/>`:""}<path d="M14 10 L46 10 L42 24 C66 34 74 70 66 96 Q30 108 -6 96 C-14 70 -6 34 18 24 Z" fill="#e8b96a" stroke="#b9773a" stroke-width="4" stroke-linejoin="round"/><rect x="12" y="19" width="36" height="8" rx="4" fill="${C.brown}"/><path d="M8 54 q10 6 20 0 M34 70 q10 6 20 0" fill="none" stroke="#b9773a" stroke-width="3" stroke-linecap="round"/></g>`,
+ apple:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 -14 Q2 -22 6 -26" stroke="${C.brown}" stroke-width="3.5" stroke-linecap="round" fill="none"/><path d="M4 -18 Q14 -26 20 -18 Q12 -12 4 -18 Z" fill="#22c55e"/><path d="M0 -12 C-10 -20 -24 -12 -22 4 C-20 20 -8 24 0 18 C8 24 20 20 22 4 C24 -12 10 -20 0 -12 Z" fill="${C.coral}"/><ellipse cx="-10" cy="-4" rx="4" ry="6" fill="#fff" opacity=".45"/></g>`,
+ egg:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M0 -20 C12 -20 18 2 16 10 C14 20 -14 20 -16 10 C-18 2 -12 -20 0 -20 Z" fill="#fff" stroke="${C.greyL}" stroke-width="3"/></g>`,
+ hook:(x,y,len=120,s=1)=>`<g><path d="M${x} 0 L${x} ${y}" stroke="${C.grey}" stroke-width="3"/><path d="M${x} ${y} L${x} ${y+18*s} Q${x} ${y+36*s} ${x-14*s} ${y+36*s} Q${x-26*s} ${y+36*s} ${x-26*s} ${y+22*s} L${x-20*s} ${y+28*s}" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="5" fill="${C.navy}"/></g>`,
+ table:(x,y,w=120)=>`<g><rect x="${x}" y="${y}" width="${w}" height="12" rx="5" fill="${C.navy2}"/><rect x="${x+12}" y="${y+10}" width="10" height="${262-y-10}" rx="4" fill="${C.navy}"/><rect x="${x+w-22}" y="${y+10}" width="10" height="${262-y-10}" rx="4" fill="${C.navy}"/></g>`,
+ coin:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle r="11" fill="${C.sun}" stroke="#d97706" stroke-width="3"/><circle r="5" fill="none" stroke="#fde68a" stroke-width="2.5"/></g>`,
+ bill:(x,y,s=1,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot}) scale(${s})"><rect x="-22" y="-12" width="44" height="24" rx="4" fill="#86efac" stroke="#16a34a" stroke-width="3"/><circle r="6" fill="none" stroke="#16a34a" stroke-width="2.5"/></g>`,
+ mushroom:(x,y,s=1,c=C.coral)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-9" y="-30" width="18" height="30" rx="7" fill="#fff7ed" stroke="#fdba74" stroke-width="3"/><path d="M-30 -26 C-30 -62 30 -62 30 -26 Z" fill="${c}"/><circle cx="-12" cy="-40" r="5" fill="#fff"/><circle cx="8" cy="-46" r="4" fill="#fff"/><circle cx="16" cy="-33" r="3.5" fill="#fff"/></g>`,
+ window:(x,y,w=120,h=130)=>`<g><rect x="${x-8}" y="${y-8}" width="${w+16}" height="${h+16}" rx="8" fill="${C.navy2}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="#bfdbfe"/>${KIT.cloud(x+w*.32,y+h*.34,.55,"#fff")}<rect x="${x}" y="${y+h-14}" width="${w}" height="14" fill="#93c5fd"/><rect x="${x+w/2-3}" y="${y}" width="6" height="${h}" fill="${C.navy2}" opacity=".35"/></g>`,
+ glue:(x,y,w=150)=>`<g><ellipse cx="${x}" cy="${y}" rx="${w/2}" ry="16" fill="#fde047" stroke="#eab308" stroke-width="3"/><ellipse cx="${x-w*.18}" cy="${y-3}" rx="${w*.12}" ry="5" fill="#fef9c3"/><circle cx="${x+w*.3}" cy="${y+2}" r="4" fill="#fef9c3"/></g>`,
+ strings:(x,y,c="#eab308")=>`<path d="M${x-14} ${y} q-4 -16 2 -34 M${x+14} ${y} q4 -16 -2 -34 M${x} ${y} q2 -10 0 -22" fill="none" stroke="${c}" stroke-width="3.5" stroke-linecap="round"/>`,
+ cart:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-16 -4 L0 -4 L14 52 L86 52 L98 8 L4 8" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M10 30 L92 30" stroke="${C.navy}" stroke-width="3"/><circle cx="24" cy="66" r="8" fill="${C.ink}"/><circle cx="76" cy="66" r="8" fill="${C.ink}"/></g>`,
+ fridge:(x,y,w=58,h=92)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#e2e8f0" stroke="${C.grey}" stroke-width="3"/><rect x="${x+6}" y="${y+8}" width="${w-12}" height="${h-16}" rx="4" fill="#f8fafc"/><path d="M${x+6} ${y+h*.42} L${x+w-6} ${y+h*.42} M${x+6} ${y+h*.7} L${x+w-6} ${y+h*.7}" stroke="${C.greyL}" stroke-width="3"/><path d="M${x+w} ${y+2} L${x+w+20} ${y+12} L${x+w+20} ${y+h-6} L${x+w} ${y+h-2} Z" fill="#cbd5e1" stroke="${C.grey}" stroke-width="3" stroke-linejoin="round"/></g>`,
+ bag:(x,y,w=70,h=96)=>`<g><path d="M${x+w*.22} ${y} Q${x+w*.22} ${y-34} ${x+w/2} ${y-34} Q${x+w*.78} ${y-34} ${x+w*.78} ${y}" fill="none" stroke="${C.navy}" stroke-width="6" stroke-linecap="round"/><path d="M${x} ${y} L${x+w} ${y} L${x+w+8} ${y+h} L${x-8} ${y+h} Z" fill="${C.navy2}" stroke="${C.navy}" stroke-width="3" stroke-linejoin="round"/><path d="M${x+4} ${y+6} L${x+w-4} ${y+6}" stroke="${C.navy}" stroke-width="6" stroke-linecap="round"/></g>`,
+ pedestal:(x,y,w=80)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${262-y}" rx="6" fill="#e2e8f0" stroke="${C.greyL}" stroke-width="3"/><rect x="${x-8}" y="${y-8}" width="${w+16}" height="12" rx="5" fill="${C.greyL}"/></g>`,
+ motion:(pts,c=C.grey)=>pts.map(p=>`<path d="M${p[0]} ${p[1]} L${p[2]} ${p[3]}" stroke="${c}" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9"/>`).join("")
+});
+
+const SVGS={
+1:KIT.svg(KIT.bg("#fef9ee","#fde7b0")+KIT.person({x:96,y:264,s:.95,shirt:C.navy2,face:"smirk",pose:"present",hair:C.brown,skin:C.skinB})+KIT.sack(138,150,1.05,true)+KIT.person({x:272,y:264,s:.95,shirt:C.mint,face:"confused",pose:"shrug",flip:true,hairStyle:"long",hair:C.navy})+KIT.icon("question",330,52,1,C.blue)+KIT.icon("question",250,96,.7,C.blue),"Eine Person übergibt grinsend einen zugebundenen Sack, aus dem ein Schwanz herausschaut; die andere Person ist ratlos"),
+2:KIT.svg(KIT.bg("#f7fee7","#d9f99d")+KIT.person({x:84,y:264,s:.95,shirt:C.blue,face:"grin",pose:"present"})+KIT.apple(154,152,1.05)+KIT.egg(182,150,.95)+KIT.person({x:282,y:264,s:.95,shirt:C.sun,face:"smile",pose:"present",flip:true,hairStyle:"bun",hair:C.brown,skin:C.skinC})+KIT.box(214,136,52,42,{tape:C.coral,fill:"#fff",stroke:C.greyL,bow:true})+KIT.icon("sparkle",206,100,.9)+KIT.icon("sparkle",282,106,.7)+KIT.icon("star",240,70,1.1),"Eine Person tauscht einen Apfel und ein Ei gegen ein schön verpacktes Paket und freut sich"),
+3:KIT.svg(KIT.bg("#eff6ff","#dbeafe")+KIT.hook(214,104,0,1)+KIT.pedestal(162,206,76)+KIT.box(172,152,56,46,{tape:C.coral,fill:C.sunL,stroke:C.sun,bow:true})+KIT.icon("sparkle",150,140,.9)+KIT.icon("sparkle",254,128,.8)+KIT.person({x:84,y:264,s:.95,shirt:C.coral,face:"grin",pose:"reach",hairStyle:"curly",hair:C.brown,skin:C.skinB})+KIT.person({x:278,y:264,s:.95,shirt:C.mint,face:"surprised",pose:"pointUp",flip:true})+KIT.icon("exclaim",352,64,1,C.coral),"Eine Person greift nach einem glänzenden Geschenk; ein Angelhaken hängt daran, eine andere Person warnt"),
+4:KIT.svg(KIT.bg("#fff1f2","#fecdd3")+KIT.table(134,198,132)+KIT.coin(160,186,1)+KIT.coin(178,186,1)+KIT.motion([[226,150,206,124],[214,166,196,146]],C.coral)+KIT.coin(214,104,1)+KIT.coin(188,126,.9)+KIT.coin(232,128,.8)+KIT.box(198,168,34,28,{open:true})+KIT.person({x:80,y:264,s:.95,shirt:C.navy2,face:"grin",pose:"reach",hair:C.navy})+KIT.person({x:280,y:264,s:.95,shirt:C.sun,face:"sad",pose:"shrug",flip:true,hairStyle:"long",hair:C.brown,skin:C.skinC})+KIT.icon("cross",338,52,1),"Über einen Tisch fliegen Münzen zu einer grinsenden Person; die andere bleibt mit einer leeren Schachtel traurig zurück"),
+5:KIT.svg(KIT.bg("#f0fdfa","#99f6e4")+KIT.mushroom(150,262,.6,C.coral)+KIT.mushroom(178,262,1,C.coral)+KIT.mushroom(214,262,.75,C.sun)+KIT.mushroom(244,262,1.1,C.coral)+KIT.mushroom(272,262,.55,C.sun)+KIT.mushroom(200,214,.5,C.coral)+KIT.mushroom(162,206,.4,C.sun)+KIT.mushroom(258,196,.45,C.sun)+KIT.motion([[178,150,178,128],[214,170,214,146],[244,142,244,118]],C.mint)+KIT.person({x:70,y:264,s:.82,shirt:C.blue,face:"surprised",pose:"pointR"})+KIT.person({x:294,y:264,s:.82,shirt:C.coral,face:"wide",pose:"armsUp",flip:true,hairStyle:"bun",hair:C.navy,skin:C.skinB})+KIT.icon("sparkle",136,104,.8)+KIT.icon("sparkle",290,90,.9),"Viele Pilze wachsen plötzlich überall aus dem Boden; zwei Personen staunen"),
+6:KIT.svg(KIT.bg("#f1f5f9","#e2e8f0")+KIT.window(256,50,110,128)+KIT.person({x:184,y:264,s:1,shirt:C.sun,face:"grin",pose:"armsUp",hair:C.brown,skin:C.skinB})+KIT.bill(250,72,.8,-18)+KIT.bill(300,96,.8,14)+KIT.bill(338,62,.7,-30)+KIT.coin(318,140,.9)+KIT.coin(280,128,.8)+KIT.coin(352,118,.8)+KIT.person({x:62,y:264,s:.8,shirt:C.mint,face:"wide",pose:"headHand",hairStyle:"long",hair:C.navy})+KIT.icon("exclaim",44,80,.9,C.coral),"Eine Person wirft fröhlich Geldscheine und Münzen durch ein offenes Fenster; eine andere Person ist entsetzt"),
+7:KIT.svg(KIT.bg("#fdf4ff","#f5d0fe")+KIT.pedestal(168,214,64)+KIT.icon("sparkle",200,190,.9,C.greyL)+KIT.person({x:110,y:264,s:.95,shirt:C.blue,face:"grin",pose:"reach",hairStyle:"curly",hair:C.navy,skin:C.skinC})+KIT.box(184,88,40,32,{tape:C.coral,fill:C.sunL,stroke:C.sun})+KIT.icon("sparkle",234,78,.7)+KIT.person({x:300,y:264,s:.95,shirt:C.coral,face:"angry",pose:"pointR",flip:true,hair:C.brown})+KIT.icon("exclaim",326,48,.9,C.coral),"Eine Person schnappt sich das letzte Paket von einem Sockel; die andere Person kommt zu spät und ärgert sich"),
+8:KIT.svg(KIT.bg("#fffbeb","#fde68a")+KIT.glue(236,262,150)+KIT.person({x:236,y:264,s:.95,shirt:C.mint,face:"wide",pose:"pointR",hair:C.navy,skin:C.skinB})+KIT.strings(222,262)+KIT.strings(250,262)+KIT.box(336,222,40,40,{tape:C.coral,fill:C.sunL,stroke:C.sun,bow:true})+KIT.icon("sparkle",376,196,.8)+KIT.icon("star",356,170,.8)+KIT.person({x:78,y:264,s:.88,shirt:C.navy2,face:"smirk",pose:"hips",hair:C.brown})+KIT.icon("exclaim",236,40,.9,C.coral),"Eine Person will ein glänzendes Geschenk holen und klebt mit den Füßen in einer gelben Pfütze fest; eine andere Person grinst"),
+9:KIT.svg(KIT.bg("#fff7ed","#fed7aa")+KIT.box(146,152,42,34,{})+KIT.box(184,146,42,40,{tape:C.coral,fill:C.sunL,stroke:C.sun})+KIT.box(160,116,40,32,{fill:"#fff",stroke:C.greyL,tape:C.blue})+KIT.box(196,112,34,30,{})+KIT.box(176,84,34,28,{tape:C.mint,fill:C.mintL,stroke:C.mint})+KIT.cart(136,186,1.02)+KIT.person({x:86,y:264,s:.92,shirt:C.blue,face:"wide",pose:"present",hairStyle:"long",hair:C.brown,skin:C.skinB})+KIT.fridge(244,176,46,86)+KIT.person({x:320,y:264,s:.76,shirt:C.mint,face:"grin",pose:"shrug",flip:true})+KIT.icon("cross",268,152,.8),"Eine Person mit riesigen Augen schiebt einen überfüllten Einkaufswagen; der kleine Kühlschrank daneben ist zu klein"),
+10:KIT.svg(KIT.bg("#f5f3ff","#ddd6fe")+KIT.person({x:68,y:264,s:.95,shirt:C.coral,face:"sad",pose:"stand",hair:C.navy,skin:C.skinA})+KIT.bag(98,188,64,74)+KIT.coin(150,170,.8)+KIT.coin(168,152,.7)+KIT.person({x:278,y:264,s:.95,shirt:C.mint,face:"smile",pose:"present",flip:true,hairStyle:"bun",hair:C.brown,skin:C.skinC})+KIT.box(212,140,46,40,{tape:C.sun,fill:C.navy2,stroke:C.navy,bow:true})+KIT.icon("star",234,104,.9)+KIT.icon("sparkle",270,114,.7)+KIT.icon("sparkle",204,112,.6),"Eine Person greift mit dem Arm tief in eine große Tasche; gegenüber zeigt eine andere Person ein edles Geschenk")
+};
+
+const CARDS1 = [
+  { id: 1, idiom: "die Katze im Sack kaufen", register: "", meaning: "etwas kaufen, ohne seine Qualität zu kennen",
+    example: "Im Internet kauft man oft die Katze im Sack, weil man die Kleidung vorher nicht anprobieren kann.\nLies unbedingt die Kundenbewertungen, damit du bei diesem teuren Laptop nicht die Katze im Sack kaufst.\nOhne echte Fotos vom Verkäufer würde ich das gebrauchte Smartphone nicht bestellen – sonst kaufe ich noch die Katze im Sack.",
+    hint: "Typisch beim Online-Kauf: Man sieht die Ware nicht. Oft als Warnung: „Ich will nicht die Katze im Sack kaufen.“" },
+  { id: 2, idiom: "(etwas) für einen Apfel und ein Ei (kaufen)", register: "", meaning: "etwas sehr billig kaufen",
+    example: "Am Black Friday habe ich diese Designerjacke im Onlineshop für einen Apfel und ein Ei bekommen.\nAuf Online-Flohmärkten findet man manchmal tolle Möbel für einen Apfel und ein Ei.\nMit dem Rabattcode hat sie die neuen Laufschuhe praktisch für einen Apfel und ein Ei gekauft.",
+    hint: "Positiv und locker: ein echtes Schnäppchen. Geht auch mit „bekommen“ oder „verkaufen“. Gegenteil: tief in die Tasche greifen." },
+  { id: 3, idiom: "einen Haken haben", register: "", meaning: "einen versteckten Nachteil haben",
+    example: "Ein neues Tablet für nur 30 Euro? Das Angebot hat bestimmt einen Haken!\nDer Rabatt im Onlineshop klingt super, aber die Sache hat einen Haken: Der Rückversand kostet 20 Euro.\nWenn man beim Online-Shopping das Kleingedruckte nicht liest, übersieht man leicht, dass der Vertrag einen Haken hat.",
+    hint: "Subjekt ist eine Sache (das Angebot, die Sache). Typische Frage: „Wo ist der Haken?“" },
+  { id: 4, idiom: "jemanden über den Tisch ziehen", register: "", meaning: "jemanden betrügen oder ihm zu viel Geld abnehmen",
+    example: "Pass bei unbekannten Webseiten auf, sonst bezahlst du, bekommst aber keine Ware und wirst komplett über den Tisch gezogen.\nDer Verkäufer hat behauptet, die Uhr sei original, aber er wollte mich nur über den Tisch ziehen.\nViele Verbraucher vergleichen vor dem Kauf die Preise, damit Onlineshops sie nicht über den Tisch ziehen.",
+    hint: "Hier handelt der Betrüger (Akkusativ: „jemanden“). Oft im Passiv: „Ich bin über den Tisch gezogen worden.“ Vergleiche: jemandem auf den Leim gehen." },
+  { id: 5, idiom: "wie Pilze aus dem Boden schießen", register: "", meaning: "in kurzer Zeit in großer Zahl entstehen",
+    example: "In den letzten Jahren sind neue Lieferdienste und Shopping-Apps wie Pilze aus dem Boden geschossen.\nVor Weihnachten schießen im Internet wieder unzählige Fake-Shops wie Pilze aus dem Boden.\nSeit immer mehr Menschen bequem von zu Hause bestellen, schießen Paketstationen in der Stadt wie Pilze aus dem Boden.",
+    hint: "Das Subjekt steht im Plural (Shops, Apps …). Perfekt mit „sein“: „Sie sind wie Pilze aus dem Boden geschossen.“" },
+  { id: 6, idiom: "sein Geld zum Fenster hinauswerfen", register: "", meaning: "sein Geld unvernünftig verschwenden",
+    example: "Wenn ich abends gelangweilt durch Shopping-Apps scrolle, werfe ich oft mein Geld zum Fenster hinaus.\nDu hast schon zehn ähnliche T-Shirts im Schrank – bestell nicht noch mehr, sonst wirfst du dein Geld zum Fenster hinaus!\nDurch spontane „Ein-Klick-Käufe“ werfen viele Leute im Internet jeden Monat viel Geld zum Fenster hinaus.",
+    hint: "Kritik: Das Geld ist für unnötige Dinge weg. Trennbares Verb: „Ich werfe mein Geld zum Fenster hinaus.“ Anders als „tief in die Tasche greifen“ (viel, aber nicht unbedingt sinnlos)." },
+  { id: 7, idiom: "jemandem etwas vor der Nase wegschnappen", register: "", meaning: "jemandem etwas wegnehmen, kurz bevor er es selbst bekommen kann",
+    example: "Ich hatte die Konzerttickets schon im Warenkorb, aber dann hat sie mir jemand vor der Nase weggeschnappt.\nBei beliebten Schnäppchen muss man schnell klicken, sonst schnappt einem ein anderer Käufer das letzte Stück vor der Nase weg.\nGerade als ich auf „Jetzt kaufen“ drücken wollte, war die Kamera ausverkauft – jemand hat sie mir vor der Nase weggeschnappt!",
+    hint: "Die Person, die verliert, steht im Dativ (mir, dir, einem). Klingt oft ärgerlich, typisch bei Angeboten und Tickets." },
+  { id: 8, idiom: "jemandem auf den Leim gehen", register: "", meaning: "auf einen Trick oder eine Täuschung hereinfallen",
+    example: "Leider bin ich einer gefälschten E-Mail auf den Leim gegangen und habe auf einen Betrugslink geklickt.\nViele Käufer gehen professionell gemachten Fake-Shops auf den Leim, weil die Preise so verlockend sind.\nPrüfe immer das Impressum eines Onlineshops, damit du Betrügern nicht auf den Leim gehst.",
+    hint: "Hier ist das Opfer das Subjekt; der Trick steht im Dativ. Perfekt mit „sein“. Gegenstück: jemanden über den Tisch ziehen (dort handelt der Betrüger)." },
+  { id: 9, idiom: "jemandes Augen sind größer als der Magen", register: "", meaning: "viel mehr nehmen oder haben wollen, als man wirklich braucht oder schafft",
+    example: "Beim Online-Lebensmitteleinkauf sind meine Augen oft größer als der Magen, und am Ende passt nicht alles in den Kühlschrank.\nAls das große Paket mit zehn Paar Schuhen ankam, merkte Lisa, dass ihre Augen beim Bestellen größer als der Magen waren.\nIm Ausverkauf packt man schnell zu viel in den digitalen Einkaufswagen, weil die Augen größer sind als der Magen.",
+    hint: "Ursprünglich beim Essen, hier beim Bestellen. Mit Possessivartikel: „Meine Augen waren größer als der Magen.“ Eher selbstironisch." },
+  { id: 10, idiom: "tief in die Tasche greifen müssen", register: "", meaning: "viel Geld ausgeben müssen",
+    example: "Wenn man nachhaltige und fair produzierte Mode online bestellt, muss man meistens etwas tiefer in die Tasche greifen.\nFür die Expresslieferung am nächsten Tag musste ich noch einmal tief in die Tasche greifen.\nWer nicht rechtzeitig vor den Feiertagen bestellt, muss oft tief in die Tasche greifen, weil die günstigen Artikel schon weg sind.",
+    hint: "Neutral: Etwas ist teuer, kann aber trotzdem sinnvoll sein. Steigerung möglich: „etwas tiefer in die Tasche greifen“." }
+];
+const DECKS = {
+  1: { cards: CARDS1, sub: "Redewendungen rund ums Online-Kaufen (Niveau B1/B1+)", level: "B1/B1+ · Online kaufen", count: "Alle " + CARDS1.length + " Redewendungen" }
+};
+let CARDS = CARDS1;
+
+function exampleHTML(ex) {
+  const items = String(ex).split("\n").map(t => t.trim()).filter(Boolean);
+  return `<ol class="ex-list">${items.map(t => `<li>${t}</li>`).join("")}</ol>`;
+}
+
+function shuffled(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+const modeBtns = document.querySelectorAll(".mode-btn[data-mode]");
+const modeSections = document.querySelectorAll(".mode-section");
+
+modeBtns.forEach(btn => {
+  btn.addEventListener("click", () => {
+    const target = btn.dataset.mode;
+    modeBtns.forEach(b => b.classList.remove("active"));
+    modeSections.forEach(s => s.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(target).classList.add("active");
+  });
+});
+
+let fcDeck = [...CARDS];
+let fcIndex = 0;
+
+const fcScene = document.getElementById("fc-scene");
+const fcCounter = document.getElementById("fc-counter");
+const fcProgress = document.getElementById("fc-progress");
+const fcArt = document.getElementById("fc-art");
+const fcReg = document.getElementById("fc-reg");
+const fcIdiom = document.getElementById("fc-idiom");
+const fcMeaning = document.getElementById("fc-meaning");
+const fcExample = document.getElementById("fc-example");
+const fcHint = document.getElementById("fc-hint");
+
+function renderFlashcard() {
+  fcScene.classList.remove("is-flipped");
+  const card = fcDeck[fcIndex];
+  fcCounter.textContent = `${fcIndex + 1} / ${fcDeck.length}`;
+  fcProgress.style.width = `${((fcIndex + 1) / fcDeck.length) * 100}%`;
+  fcArt.innerHTML = SVGS[card.id];
+  document.getElementById("fc-front-title").textContent = card.idiom;
+  fcReg.textContent = card.register;
+  fcReg.style.display = card.register ? "" : "none";
+  fcIdiom.textContent = card.idiom;
+  fcMeaning.textContent = card.meaning;
+  fcExample.innerHTML = exampleHTML(card.example);
+  fcHint.textContent = card.hint;
+}
+
+fcScene.addEventListener("click", () => {
+  fcScene.classList.toggle("is-flipped");
+});
+
+fcScene.addEventListener("keydown", e => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    fcScene.classList.toggle("is-flipped");
+  } else if (e.key === "ArrowRight") {
+    document.getElementById("fc-next").click();
+  } else if (e.key === "ArrowLeft") {
+    document.getElementById("fc-prev").click();
+  }
+});
+
+document.getElementById("fc-next").addEventListener("click", () => {
+  fcIndex = (fcIndex + 1) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("fc-prev").addEventListener("click", () => {
+  fcIndex = (fcIndex - 1 + fcDeck.length) % fcDeck.length;
+  renderFlashcard();
+});
+
+document.getElementById("fc-shuffle").addEventListener("click", () => {
+  fcDeck = shuffled(CARDS);
+  fcIndex = 0;
+  renderFlashcard();
+});
+
+document.getElementById("fc-restart").addEventListener("click", () => {
+  fcDeck = [...CARDS];
+  fcIndex = 0;
+  renderFlashcard();
+});
+
+let guessDeck = [...CARDS];
+let guessIndex = 0;
+
+const guessCounter = document.getElementById("guess-counter");
+const guessArt = document.getElementById("guess-art");
+const guessPanel = document.getElementById("guess-panel");
+const guessIdiom = document.getElementById("guess-idiom");
+const guessDetailsBox = document.getElementById("guess-details-box");
+const guessMeaning = document.getElementById("guess-meaning");
+const guessExample = document.getElementById("guess-example");
+const guessHint = document.getElementById("guess-hint");
+const btnRevealIdiom = document.getElementById("guess-reveal-idiom");
+const btnRevealDetails = document.getElementById("guess-reveal-details");
+
+function renderGuess() {
+  const card = guessDeck[guessIndex];
+  guessCounter.textContent = `Karte ${guessIndex + 1} von ${guessDeck.length}`;
+  guessArt.innerHTML = SVGS[card.id];
+  guessIdiom.textContent = card.idiom;
+  guessMeaning.textContent = card.meaning;
+  guessExample.innerHTML = exampleHTML(card.example);
+  guessHint.textContent = card.hint;
+
+  guessPanel.classList.remove("visible");
+  guessDetailsBox.style.display = "none";
+  btnRevealIdiom.style.display = "inline-flex";
+  btnRevealDetails.style.display = "none";
+}
+
+btnRevealIdiom.addEventListener("click", () => {
+  guessPanel.classList.add("visible");
+  btnRevealIdiom.style.display = "none";
+  btnRevealDetails.style.display = "inline-flex";
+});
+
+btnRevealDetails.addEventListener("click", () => {
+  guessDetailsBox.style.display = "block";
+  btnRevealDetails.style.display = "none";
+});
+
+document.getElementById("guess-next").addEventListener("click", () => {
+  guessIndex = (guessIndex + 1) % guessDeck.length;
+  renderGuess();
+});
+
+document.getElementById("guess-shuffle").addEventListener("click", () => {
+  guessDeck = shuffled(CARDS);
+  guessIndex = 0;
+  renderGuess();
+});
+
+const galleryGrid = document.getElementById("gallery-grid");
+
+function buildGallery() {
+  galleryGrid.innerHTML = CARDS.map((card, idx) => `
+    <article class="mini-card" tabindex="0" role="button" aria-label="Karte ${idx + 1} aufdecken">
+      <div class="mini-art">
+        <span class="mini-num">${idx + 1} / ${CARDS.length}</span>
+        ${SVGS[card.id]}
+      </div>
+      <div class="mini-body">
+        <div class="mini-hidden-prompt">Klicken zum Aufdecken</div>
+        <div class="mini-revealed">
+          <h4>${card.idiom}</h4>
+          <p>${card.meaning}</p>
+          ${exampleHTML(card.example)}
+        </div>
+      </div>
+    </article>
+  `).join("");
+
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => {
+    el.addEventListener("click", () => el.classList.toggle("revealed"));
+    el.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        el.classList.toggle("revealed");
+      }
+    });
+  });
+}
+
+document.getElementById("gallery-show-all").addEventListener("click", () => {
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => el.classList.add("revealed"));
+});
+
+document.getElementById("gallery-hide-all").addEventListener("click", () => {
+  galleryGrid.querySelectorAll(".mini-card").forEach(el => el.classList.remove("revealed"));
+});
+
+let recallQueue = shuffled(CARDS);
+let recallPos = 0;
+let recallRound = 1;
+let recallScore = 0;
+let recallAnswered = false;
+
+const recallArt = document.getElementById("recall-art");
+const recallInput = document.getElementById("recall-input");
+const recallFeedback = document.getElementById("recall-feedback");
+const recallStatus = document.getElementById("recall-status");
+const recallCorrectIdiom = document.getElementById("recall-correct-idiom");
+const recallMeaning = document.getElementById("recall-meaning");
+const recallExample = document.getElementById("recall-example");
+const recallRoundEl = document.getElementById("recall-round");
+const recallScoreEl = document.getElementById("recall-score");
+
+function normalizeGerman(str) {
+  return str
+    .toLowerCase()
+    .replace(/[().,!?;:„“"'–—-]/g, " ")
+    .replace(/\b(jemanden|jemandem|jemandes|etwas|an etwas)\b/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+const PRONOUNS = /\b(mir|dir|ihm|ihr|uns|euch|ihnen|mich|dich|ihn|sie|es|das|mein|meine|dein|deine|sein|seine|ihre|die)\b/g;
+function stripPronouns(s) { return s.replace(PRONOUNS, " ").replace(/\s+/g, " ").trim(); }
+function idiomVariants(target) {
+  const withParts = target.replace(/[()]/g, "");
+  const withoutParts = target.replace(/\([^)]*\)/g, " ");
+  return [...new Set([withParts, withoutParts].map(normalizeGerman))];
+}
+function levenshtein(a, b) {
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length];
+}
+function checkRecallAnswer(userRaw, targetIdiom) {
+  const userNorm = normalizeGerman(userRaw);
+  if (!userNorm) return false;
+  const userCore = stripPronouns(userNorm);
+  for (const v of idiomVariants(targetIdiom)) {
+    const vCore = stripPronouns(v);
+    if (userNorm === v || (userCore === vCore && vCore.length >= 6)) return "exact";
+  }
+  for (const v of idiomVariants(targetIdiom)) {
+    const vCore = stripPronouns(v);
+    const tol = vCore.length >= 20 ? 3 : vCore.length >= 10 ? 2 : 1;
+    if (levenshtein(userCore, vCore) <= tol) return "typo";
+  }
+  return false;
+}
+
+function renderRecall() {
+  if (recallPos >= recallQueue.length) {
+    recallQueue = shuffled(CARDS);
+    recallPos = 0;
+  }
+  const card = recallQueue[recallPos];
+  recallArt.innerHTML = SVGS[card.id];
+  recallInput.value = "";
+  recallInput.disabled = false;
+  recallFeedback.classList.remove("visible", "correct", "incorrect");
+  recallRoundEl.textContent = `Aufgabe ${recallRound}`;
+  recallScoreEl.textContent = `Richtig gelöst: ${recallScore}`;
+  recallAnswered = false;
+  recallInput.focus();
+}
+
+document.getElementById("recall-form").addEventListener("submit", e => {
+  e.preventDefault();
+  if (recallAnswered) return;
+
+  const card = recallQueue[recallPos];
+  const userVal = recallInput.value.trim();
+  if (!userVal) return;
+
+  recallAnswered = true;
+  recallInput.disabled = true;
+
+  const isCorrect = checkRecallAnswer(userVal, card.idiom);
+  if (isCorrect) {
+    recallScore++;
+    recallFeedback.classList.add("visible", "correct");
+    recallStatus.textContent = isCorrect === "typo" ? "Fast perfekt – kleiner Tippfehler. Vergleiche die Schreibweise:" : "Richtig abgerufen!";
+  } else {
+    recallFeedback.classList.add("visible", "incorrect");
+    recallStatus.textContent = `Deine Eingabe: „${userVal}“ – Vergleiche mit der Standardform:`;
+  }
+
+  recallScoreEl.textContent = `Richtig gelöst: ${recallScore}`;
+  recallCorrectIdiom.textContent = card.idiom;
+  recallMeaning.textContent = card.meaning;
+  recallExample.innerHTML = exampleHTML(card.example);
+});
+
+document.getElementById("recall-next").addEventListener("click", () => {
+  recallPos++;
+  recallRound++;
+  renderRecall();
+});
+
+function setDeck(n) {
+  const d = DECKS[n];
+  CARDS = d.cards;
+  fcDeck = [...CARDS]; fcIndex = 0;
+  guessDeck = [...CARDS]; guessIndex = 0;
+  recallQueue = shuffled(CARDS); recallPos = 0; recallRound = 1; recallScore = 0;
+  document.getElementById("brand-sub").textContent = d.sub;
+  document.getElementById("fc-level").textContent = d.level;
+  document.getElementById("gal-count").textContent = d.count;
+  document.querySelectorAll(".deck-btn").forEach(b => b.classList.toggle("active", b.dataset.deck === String(n)));
+  renderFlashcard(); renderGuess(); buildGallery(); renderRecall();
+}
+document.querySelectorAll(".deck-btn").forEach(b => b.addEventListener("click", () => setDeck(+b.dataset.deck)));
+document.getElementById("btn-full").addEventListener("click", () => {
+  if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+});
+document.addEventListener("keydown", e => {
+  if (/INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  const mode = document.querySelector(".mode-section.active").id;
+  if (e.key === "f" || e.key === "F") document.getElementById("btn-full").click();
+  if (mode === "mode-a") {
+    if (e.key === "ArrowRight") document.getElementById("fc-next").click();
+    if (e.key === "ArrowLeft") document.getElementById("fc-prev").click();
+    if (e.key === " " && e.target === document.body) { e.preventDefault(); fcScene.classList.toggle("is-flipped"); }
+  } else if (mode === "mode-b") {
+    if (e.key === "ArrowRight") document.getElementById("guess-next").click();
+    if (e.key === " ") { e.preventDefault(); if (btnRevealIdiom.style.display !== "none") btnRevealIdiom.click(); else if (btnRevealDetails.style.display !== "none") btnRevealDetails.click(); else document.getElementById("guess-next").click(); }
+  }
+});
+
+renderFlashcard();
+renderGuess();
+buildGallery();
+renderRecall();
+</script>
+</body>
+</html>

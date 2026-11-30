@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorbereitung: Online kaufen – Konversationskurs | Herr Elias</title>
+<style>
+:root{--navy:#1e2a4a;--blue:#2f6fed;--sun:#f5b83d;--mint:#14a37f;--coral:#e8624f;--bg:#f6f4ef;--card:#fff;--ink:#222a3a;--mute:#6b7385;--line:#e4e0d6}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:36px 20px 56px;text-align:center}
+header .tag{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+header h1{margin:14px 0 6px;font-size:clamp(30px,6vw,46px)}
+header p{margin:0 auto;max-width:620px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px}
+nav a:hover{background:#eef2fd}
+main{max-width:860px;margin:-30px auto 60px;padding:0 16px}
+section{background:var(--card);border-radius:18px;padding:26px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(30,42,74,.07)}
+h2{margin:0 0 4px;color:var(--navy);font-size:24px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:16px;margin-right:10px;vertical-align:2px}
+.intro p{margin:0 0 12px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keys span{background:#fff7e0;border:1px solid #f1dca0;border-radius:99px;padding:3px 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.w{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fcfbf8;text-align:left;font:inherit;color:inherit;width:100%}
+.w:hover{border-color:var(--blue)}
+.w b{font-size:19px;color:var(--navy)}
+.w .gram{color:var(--mute);font-size:13px;margin-left:6px}
+.w .more{display:none;margin-top:8px;font-size:15px}
+.w.open .more{display:block}
+.w .more em{color:var(--mint);font-style:normal}
+.w .hint{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.w.open .hint{display:none}
+.rm{margin-bottom:16px}
+.rm h3{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.rm ul{margin:0;padding-left:20px}
+.rm li{margin-bottom:3px}
+.q{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin-bottom:16px}
+.q p{margin:0 0 6px;font-weight:600}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.mc{margin-bottom:20px}
+.mc p{margin:0 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#e4f7f0;border-color:var(--mint)}
+.opt.no{background:#fdeceb;border-color:var(--coral)}
+.mc .fb{font-size:14px;color:var(--mute);min-height:20px}
+.score{font-weight:700;color:var(--navy)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--mint)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-bottom:30px}
+@media print{nav{display:none}.w .more{display:block!important}.w .hint{display:none}section{box-shadow:none;border:1px solid var(--line);break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag" id="tag"></span>
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+</header>
+<nav>
+  <a href="#s1">Thema</a><a href="#s2">Wortschatz</a><a href="#s3">Redemittel</a><a href="#s4">Nachdenken</a><a href="#s5">Mini-Check</a><a href="#s6">Checkliste</a>
+</nav>
+
+<main>
+  <section id="s1" class="intro"><h2><span class="num">1</span>Worum geht es?</h2><p class="sub" id="s1sub"></p><div id="introBox"></div><div class="keys" id="keys"></div></section>
+  <section id="s2"><h2><span class="num">2</span>Wichtige Wörter</h2><p class="sub">Tippe auf eine Karte. Erst raten, dann prüfen. Lerne zuerst die Wörter, die du für deine eigene Erfahrung brauchst.</p><div class="grid" id="vocab"></div></section>
+  <section id="s3"><h2><span class="num">3</span>Nützliche Redemittel</h2><p class="sub">Damit kannst du in der Diskussion sofort starten.</p><div id="rm"></div></section>
+  <section id="s4"><h2><span class="num">4</span>Zum Nachdenken</h2><p class="sub">Schreibe kurze Stichworte. Sie werden nur auf deinem Gerät gespeichert.</p><div id="qs"></div></section>
+  <section id="s5"><h2><span class="num">5</span>Mini-Check</h2><p class="sub">Teste, ob du die Wörter verstehst.</p><div id="mcs"></div><p class="score" id="score"></p></section>
+  <section id="s6" class="check"><h2><span class="num">6</span>Bereit für die Stunde?</h2><p class="sub">Hake ab, was du schon gemacht hast.</p><div id="chk"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+
+const TOPIC={
+  tag:"Konversationskurs · Online kaufen · B1/B1+",
+  title:"Online kaufen",
+  lead:"Bereite dich in ca. 20 Minuten auf unsere Diskussion vor. Lies, lerne die Wörter und denke über die Fragen nach.",
+  storageKey:"prep-online-kaufen-b1",
+  foot:"Herr Elias · Konversationskurs"
+};
+const INTRO={
+  sub:"Kurz und klar: das Thema in drei Gedanken.",
+  paras:[
+    "Online kaufen gehört für viele Menschen zum Alltag. Mit wenigen Klicks bestellt man Kleidung, Elektronik oder sogar Lebensmittel, und das Paket kommt nach Hause. Auch gebrauchte Sachen kann man im Internet schnell verkaufen.",
+    "Das ist bequem und spart oft Zeit und Geld. Aber es gibt auch Probleme: Man kann die Ware vorher nicht anfassen, viele Pakete gehen zurück, und manche Shops arbeiten mit Tricks oder sind sogar Betrug. Gleichzeitig haben es die Geschäfte in der Innenstadt immer schwerer.",
+    "In der Stunde erzählen wir von eigenen Erfahrungen, vergleichen das Einkaufen online und im Laden und diskutieren: Wann lohnt sich ein Online-Kauf, und wann nicht?"
+  ],
+  keys:["bestellen","liefern","zurückschicken","Bewertungen","Schnäppchen","Fake-Shop","im Laden"]
+};
+const VOCAB=[
+  {"w": "die Bestellung", "g": "die Bestellungen", "m": "das, was man in einem Shop kaufen möchte und bestellt hat", "e": "Meine Bestellung ist heute endlich angekommen."},
+  {"w": "bestellen", "g": "bestellt, hat bestellt", "m": "sagen, dass man etwas kaufen und geschickt bekommen möchte", "e": "Gestern Abend habe ich im Bett noch neue Kopfhörer bestellt."},
+  {"w": "der Warenkorb", "g": "die Warenkörbe", "m": "die Liste im Onlineshop mit den Produkten, die man kaufen möchte", "e": "Die Jacke liegt schon im Warenkorb, aber ich habe noch nicht bezahlt."},
+  {"w": "das Kundenkonto", "g": "die Kundenkonten", "m": "ein persönlicher Bereich im Shop mit Name, Adresse und Passwort", "e": "Ich bestelle lieber als Gast und lege kein Kundenkonto an."},
+  {"w": "die Zahlungsart", "g": "die Zahlungsarten", "m": "wie man bezahlt: mit Karte, mit PayPal, auf Rechnung …", "e": "Welche Zahlungsart wählst du am liebsten?"},
+  {"w": "auf Rechnung kaufen", "g": "kauft auf Rechnung, hat auf Rechnung gekauft", "m": "zuerst die Ware bekommen und erst danach bezahlen", "e": "Bei neuen Shops kaufe ich lieber auf Rechnung."},
+  {"w": "die Vorkasse", "g": "nur Singular", "m": "man bezahlt, bevor die Ware geschickt wird", "e": "Bei Vorkasse trägt der Kunde das ganze Risiko."},
+  {"w": "liefern", "g": "liefert, hat geliefert", "m": "die Ware zum Kunden bringen", "e": "Dieser Shop liefert auch am Samstag."},
+  {"w": "die Lieferung", "g": "die Lieferungen", "m": "die Ware wird zu dir gebracht, zum Beispiel nach Hause", "e": "Die Lieferung dauert bei diesem Shop leider eine ganze Woche."},
+  {"w": "die Versandkosten", "g": "nur Plural", "m": "das Geld, das man für das Schicken eines Pakets bezahlt", "e": "Ab 50 Euro gibt es keine Versandkosten, also habe ich noch Socken dazugenommen."},
+  {"w": "die Sendungsverfolgung", "g": "nur Singular", "m": "ein Service: Man sieht online, wo das Paket gerade ist", "e": "Laut Sendungsverfolgung kommt mein Paket morgen."},
+  {"w": "der Paketbote / die Paketbotin", "g": "die Paketboten / die Paketbotinnen", "m": "eine Person, die Pakete zu den Kunden bringt", "e": "Der Paketbote hat das Paket bei meinem Nachbarn abgegeben."},
+  {"w": "zurückschicken", "g": "schickt zurück, hat zurückgeschickt", "m": "die Ware wieder an den Händler senden", "e": "Die Hose war zu eng, deshalb habe ich sie zurückgeschickt."},
+  {"w": "die Rücksendung", "g": "die Rücksendungen", "m": "ein Paket, das man an den Shop zurückschickt (auch: die Retoure)", "e": "Bei diesem Shop ist die Rücksendung kostenlos – das finde ich fair."},
+  {"w": "umtauschen", "g": "tauscht um, hat umgetauscht", "m": "etwas zurückgeben und dafür etwas anderes bekommen", "e": "Ich habe die Schuhe in eine größere Größe umgetauscht."},
+  {"w": "das Widerrufsrecht", "g": "nur Singular", "m": "das Recht, online gekaufte Ware in 14 Tagen ohne Grund zurückzugeben", "e": "Das Handy gefällt mir nicht, aber zum Glück habe ich ein Widerrufsrecht."},
+  {"w": "die Kundenbewertung", "g": "die Kundenbewertungen", "m": "die Meinung von Käufern über ein Produkt, oft mit Sternen", "e": "Vor dem Kauf lese ich immer zuerst die schlechten Kundenbewertungen."},
+  {"w": "der Rabatt", "g": "die Rabatte", "m": "ein Preisnachlass: Man bezahlt weniger als normal", "e": "Heute gibt es 20 Prozent Rabatt auf alle Schuhe."},
+  {"w": "der Rabattcode", "g": "die Rabattcodes", "m": "ein Code, mit dem der Preis beim Bezahlen sinkt", "e": "Ich habe den Rabattcode vergessen und den vollen Preis bezahlt."},
+  {"w": "das Angebot", "g": "die Angebote", "m": "ein Produkt zu einem besonderen Preis", "e": "Das Angebot gilt nur noch bis Sonntag."},
+  {"w": "das Schnäppchen", "g": "die Schnäppchen", "m": "etwas, das man sehr günstig kauft", "e": "Die gebrauchte Kamera für 80 Euro war ein echtes Schnäppchen."},
+  {"w": "günstig", "g": "Adjektiv", "m": "nicht teuer, preiswert", "e": "Gebrauchte Bücher sind im Internet oft sehr günstig."},
+  {"w": "vergleichen", "g": "vergleicht, hat verglichen", "m": "schauen, was gleich und was anders ist, zum Beispiel bei Preisen", "e": "Bevor ich etwas Teures kaufe, vergleiche ich die Preise auf mehreren Seiten."},
+  {"w": "seriös", "g": "Adjektiv", "m": "ehrlich und zuverlässig", "e": "Ein seriöser Shop hat ein Impressum und klare Regeln für die Rückgabe."},
+  {"w": "das Impressum", "g": "nur Singular", "m": "eine Seite mit Name und Adresse der Firma hinter dem Shop", "e": "Im Impressum sehe ich, wer den Shop betreibt."},
+  {"w": "der Fake-Shop", "g": "die Fake-Shops", "m": "eine falsche Internetseite, die nur das Geld nimmt und keine Ware schickt", "e": "Kein Impressum und nur Vorkasse? Das ist bestimmt ein Fake-Shop."},
+  {"w": "betrügen", "g": "betrügt, hat betrogen", "m": "jemanden absichtlich täuschen, um Geld zu bekommen", "e": "Der Verkäufer hat mich betrogen: Im Paket war nur ein Stein."},
+  {"w": "das Geschäft / der Laden", "g": "die Geschäfte / die Läden", "m": "ein Ort, an dem man persönlich einkauft", "e": "Im Laden kann ich alles sofort mitnehmen."},
+  {"w": "anprobieren", "g": "probiert an, hat anprobiert", "m": "Kleidung anziehen, um zu sehen, ob sie passt", "e": "Online kann man die Jacke leider nicht anprobieren."},
+  {"w": "die Beratung", "g": "die Beratungen", "m": "Hilfe und Tipps von einer Fachperson, zum Beispiel im Geschäft", "e": "Im Laden hat mir die Verkäuferin bei der Beratung viel Zeit gegeben."},
+  {"w": "verkaufen", "g": "verkauft, hat verkauft", "m": "etwas gegen Geld abgeben", "e": "Mein altes Fahrrad habe ich in zwei Tagen im Internet verkauft."},
+  {"w": "die Anzeige", "g": "die Anzeigen", "m": "ein kurzer Text mit Fotos, in dem man etwas zum Kauf anbietet", "e": "Ich habe eine Anzeige für meine alte Kamera ins Internet gestellt."}
+];
+const REDEMITTEL=[
+  {t:"Meinung äußern",l:["Meiner Meinung nach ist Online-Shopping …","Ich finde es praktisch / problematisch, dass …","Für mich ist … wichtiger als …"]},
+  {t:"Zustimmen",l:["Da stimme ich dir zu.","Genau, das habe ich auch schon erlebt.","Das ist ein guter Punkt."]},
+  {t:"Widersprechen (höflich)",l:["Das sehe ich anders, weil …","Ich verstehe, was du meinst, aber im Laden …","Da bin ich mir nicht so sicher."]},
+  {t:"Beispiel geben",l:["Zum Beispiel …","Ein Beispiel dafür ist …","Bei mir war das so: Letzte Woche habe ich …"]}
+];
+const FRAGEN=[
+  "Was kaufst du online, was lieber im Laden? Nenne je zwei Beispiele.",
+  "Erzähle von einem Online-Kauf, der gut oder schlecht gelaufen ist. Was ist passiert?",
+  "Worauf achtest du, bevor du in einem neuen Onlineshop bestellst?",
+  "Wie kaufen die Menschen in deinem Heimatland ein? Was ist anders als in Deutschland?",
+  "Was sind für dich die zwei größten Vorteile und die zwei größten Nachteile des Online-Kaufens?",
+  "Was passiert mit den Geschäften in der Stadt, wenn immer mehr Menschen online kaufen? Was denkst du darüber?"
+];
+const CHECK=[
+  {q:"Die Hose passt nicht. Ich möchte sie ___.",o:["bestellen","zurückschicken","vergleichen"],a:1,f:"zurückschicken = die Ware wieder an den Shop senden."},
+  {q:"Ab 50 Euro bezahlt man keine ___.",o:["Versandkosten","Beratung","Kundenbewertung"],a:0,f:"Versandkosten = das Geld für das Schicken eines Pakets."},
+  {q:"Was ist ein Schnäppchen?",o:["eine lange Lieferzeit","ein sehr günstiger Kauf","ein kaputtes Paket"],a:1,f:"Schnäppchen = etwas, das man sehr günstig kauft."},
+  {q:"Ich habe die Schuhe gestern ___.",o:["zurückschickt","zurückgeschicken","zurückgeschickt"],a:2,f:"Perfekt: hat zurückgeschickt (trennbares Verb: zurück + ge + schickt)."},
+  {q:"Kein Impressum, nur Vorkasse, extrem niedrige Preise – das ist wahrscheinlich ___.",o:["ein Warenkorb","ein Fake-Shop","eine Beratung"],a:1,f:"Fake-Shop = eine falsche Seite, die Geld nimmt und keine Ware schickt."},
+  {q:"Ich bezahle erst, wenn die Ware da ist. Ich kaufe ___.",o:["auf Rechnung","mit Vorkasse","im Angebot"],a:0,f:"auf Rechnung kaufen = zuerst die Ware, dann bezahlen. Bei Vorkasse bezahlt man vorher."},
+  {q:"Die Jacke ist zu klein. Ich möchte sie in Größe L ___.",o:["verkaufen","umtauschen","liefern"],a:1,f:"umtauschen = etwas zurückgeben und dafür etwas anderes bekommen."},
+  {q:"Wo findet man Name und Adresse der Firma hinter einem Shop?",o:["im Warenkorb","in der Anzeige","im Impressum"],a:2,f:"Das Impressum zeigt, wer den Shop betreibt."}
+];
+const TODO=[
+  "Ich habe den Text „Worum geht es?“ gelesen.",
+  "Ich kenne mindestens 20 der 32 Wörter.",
+  "Ich habe Stichworte zu mindestens 3 Fragen notiert.",
+  "Ich habe den Mini-Check gemacht.",
+  "Ich habe ein eigenes Beispiel vorbereitet: einen Kauf oder Verkauf im Internet."
+];
+
+const $=id=>document.getElementById(id);
+let store={};
+try{store=JSON.parse(localStorage.getItem(TOPIC.storageKey)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(TOPIC.storageKey,JSON.stringify(store))}catch(e){}};
+document.title="Vorbereitung: "+TOPIC.title+" – Konversationskurs | Herr Elias";
+$("tag").textContent=TOPIC.tag;$("title").textContent=TOPIC.title;$("lead").textContent=TOPIC.lead;$("foot").textContent=TOPIC.foot;
+$("s1sub").textContent=INTRO.sub;
+$("introBox").innerHTML=INTRO.paras.map(p=>"<p>"+p+"</p>").join("");
+$("keys").innerHTML=INTRO.keys.map(k=>"<span>"+k+"</span>").join("");
+$("vocab").innerHTML=VOCAB.map(v=>`<button class="w" type="button"><b>${v.w}</b><span class="gram">${v.g}</span><span class="hint">Tippen zum Aufdecken</span><div class="more">${v.m}<br><em>${v.e}</em></div></button>`).join("");
+document.querySelectorAll(".w").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
+$("rm").innerHTML=REDEMITTEL.map(r=>`<div class="rm"><h3>${r.t}</h3><ul>${r.l.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`).join("");
+$("qs").innerHTML=FRAGEN.map((q,i)=>`<div class="q"><p>${i+1}. ${q}</p><textarea data-i="${i}" placeholder="Meine Stichworte …"></textarea></div>`).join("");
+document.querySelectorAll("textarea").forEach(t=>{t.value=(store.notes||{})[t.dataset.i]||"";t.oninput=()=>{store.notes=store.notes||{};store.notes[t.dataset.i]=t.value;save()}});
+let right=0,done=0;
+$("mcs").innerHTML=CHECK.map((c,i)=>`<div class="mc" data-i="${i}"><p>${i+1}. ${c.q}</p>${c.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join("")}<div class="fb"></div></div>`).join("");
+document.querySelectorAll(".mc").forEach(box=>{const c=CHECK[box.dataset.i];let answered=false;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const j=+b.dataset.j;
+    box.querySelectorAll(".opt")[c.a].classList.add("ok");if(j!==c.a)b.classList.add("no");else right++;done++;
+    box.querySelector(".fb").textContent=c.f;
+    if(done===CHECK.length)$("score").textContent="Ergebnis: "+right+" von "+CHECK.length+(right===CHECK.length?" – super!":right>=Math.ceil(CHECK.length*0.6)?" – gut, schau die Wörter nochmal an.":" – lies Teil 2 noch einmal.");});});
+$("chk").innerHTML=TODO.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join("");
+document.querySelectorAll("#chk input").forEach(c=>{c.checked=!!(store.todo||{})[c.dataset.i];c.onchange=()=>{store.todo=store.todo||{};store.todo[c.dataset.i]=c.checked;save()}});
+</script>
+</body>
+</html>
