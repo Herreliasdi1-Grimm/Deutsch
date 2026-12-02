@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcher? Welches? Welche? – dieser, dieses, diese</title>
+<style>
+/* ===== DESIGN (nie ändern) ===== */
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Welcher? – Dieser! (A1)</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<!-- ===== FOLIE 1: EINSTIEG ===== -->
+<section class="s"><h1>Welcher? Welches? Welche? – dieser, dieses, diese</h1>
+<p class="big"><i>„Welcher Pullover gefällt dir? – Dieser hier!“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 welch-</h3>Wir fragen nach einer Sache aus einer Gruppe: <b>Welchen</b> Film siehst du?</div>
+<div class="card mu"><h3>🔹 dies-</h3>Wir zeigen auf eine bestimmte Sache: <b>Diesen</b> Film hier.</div>
+<div class="card w"><h3>🔹 Endungen</h3>welch- und dies- haben die Endungen von der, die, das: der → welch<b>er</b>, den → dies<b>en</b>.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>mit welcher, welches, welche nach einer Auswahl fragen.</li><li>mit dieser, dieses, diese auf eine Sache zeigen und antworten.</li><li>die richtige Endung im Nominativ, Akkusativ und Dativ wählen.</li></ul>
+<h2>Einstiegsfrage: Du bist in einem Kleidungsgeschäft. Was fragt die Verkäuferin?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Welche Größe haben Sie?</div><div class="rv">Welcher Pullover gefällt Ihnen?</div><div class="rv">Welches Kleid möchten Sie anprobieren?</div><div class="rv">Welche Farbe suchen Sie?</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Einstieg (ca. 10 Min.): Bringen Sie wenn möglich zwei, drei Kleidungsstücke oder Bilder mit und fragen Sie: „Welcher Pullover gefällt dir?“ Die Lernenden zeigen und antworten: „Dieser!“ Dann die Antworten aufdecken und fragen: Welche Endungen hört ihr? (-er, -es, -e). Typischer Fehler: Die Lernenden sagen „Welche Pullover?“ für alle Nomen. Übergang: „Warum heißt es welcher Pullover, aber welches Kleid?“</div></details></section>
+
+<!-- ===== FOLIE 2: WAS IST …? ===== -->
+<section class="s"><h2>Was sind welch- und dies-?</h2>
+<p><b>welch-</b> ist ein Fragewort: Wir fragen nach einer Sache aus mehreren Sachen. <b>dies-</b> zeigt auf eine bestimmte Sache. Beide stehen vor dem Nomen und haben die Endung vom bestimmten Artikel.</p>
+<div class="g">
+<div class="card">Ich möchte einen Pullover.<br><small>Noch keine Auswahl – irgendein Pullover.</small></div>
+<div class="card k"><span class="m">Welchen</span> <span class="v">Pullover</span> möchtest du?<br><small>Es gibt mehrere Pullover. Ich frage nach der Auswahl.</small></div>
+<div class="card mu"><span class="m">Diesen</span> <span class="v">Pullover</span> hier.<br><small>Ich zeige auf einen bestimmten Pullover.</small></div>
+<div class="card w"><span class="m">Diesen</span> hier!<br><small>Auch ohne Nomen möglich, wenn alle wissen, was gemeint ist.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>welch- / dies- + Nomen</th><th>Verb</th><th>Rest</th></tr><tr><td class="d">Welchen Pullover</td><td>möchtest</td><td>du?</td></tr><tr><td class="d">Diesen Pullover</td><td>nehme</td><td>ich.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Welches Pullover möchtest du?</span> → <span class="good">Welchen Pullover möchtest du?</span><br>der Pullover → im Akkusativ den Pullover → welch<b>en</b> Pullover.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Lassen Sie die Lernenden den Unterschied zwischen „einen Pullover“ (irgendeiner) und „welchen Pullover“ (Auswahl) selbst formulieren. Fragen: Was ist das Genus von Pullover? Welcher Kasus steht nach „möchten“? Betonen Sie: Wer den bestimmten Artikel kennt, kennt auch die Endung von welch- und dies-. Übergang zur Tabelle.</div></details></section>
+
+<!-- ===== FOLIE 3: FORMEN ===== -->
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Kasus</th><th>maskulin</th><th>feminin</th><th>neutral</th><th>Plural</th></tr>
+<tr><td>Nominativ</td><td>der → welcher / dieser</td><td>die → welche / diese</td><td>das → welches / dieses</td><td>die → welche / diese</td></tr>
+<tr><td>Akkusativ</td><td class="d">den → welchen / diesen</td><td>die → welche / diese</td><td>das → welches / dieses</td><td>die → welche / diese</td></tr>
+<tr><td>Dativ</td><td class="d">dem → welchem / diesem</td><td class="d">der → welcher / dieser</td><td class="d">dem → welchem / diesem</td><td class="d">den → welchen / diesen (+ n)</td></tr></table>
+<ul><li>Die Endung ist wie beim bestimmten Artikel: der → -er, die → -e, das → -es, den → -en, dem → -em.</li><li>Im Akkusativ ändert sich nur maskulin: welch<b>en</b>, dies<b>en</b>. Im Dativ Plural bekommt das Nomen meistens ein -n: in diesen Schuhe<b>n</b>.</li></ul>
+<h3>Wähle eine Gruppe</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 12 Min. Lassen Sie die Lernenden zuerst die Spalte „der, die, das“ laut lesen, dann welch- und dies- ergänzen. Die gelben Felder zeigen die Formen, die oft falsch sind. Klicken Sie die Tabs durch: Jede Gruppe zeigt denselben Satztyp mit anderem Genus. Fragen Sie: Was ist gleich bei feminin und Plural? Typischer Fehler: „mit dieser Mantel“ – hier hilft der Vergleich mit „mit dem Mantel“.</div></details></section>
+
+<!-- ===== FOLIE 4: SCHWERPUNKT 1 ===== -->
+<section class="s"><h2>Fragen mit welch-</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Welcher Zug fährt nach Köln?</li><li class="hl">Welche Jacke soll ich kaufen?</li><li class="hl">Welches Buch willst du lesen?</li><li class="hl">Welche Schuhe möchtest du anziehen?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Mit welch- fragen wir nach einer Sache aus einer Gruppe; die Endung zeigt Genus und Kasus wie beim bestimmten Artikel.</p></div></div>
+<h3>Sprechen: Was möchtest du am Wochenende machen?</h3><p>Welchen Film …? | Welches Restaurant …? | Welche Musik …?</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Lassen Sie die Lernenden in jedem Beispielsatz das Nomen und seinen Artikel nennen (der Zug, die Jacke …). Wichtig: Ist das Nomen Subjekt (Nominativ) oder Objekt (Akkusativ)? Beim Sprechen fragen sich die Lernenden in Paaren und antworten frei. Typischer Fehler: „Welcher Kuchen möchtest du?“ – das Verb „möchten“ braucht den Akkusativ.</div></details></section>
+
+<!-- ===== FOLIE 5: SCHWERPUNKT 2 ===== -->
+<section class="s"><h2>Zeigen und antworten mit dies-</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich nehme diesen Kuchen.</li><li class="hl">Diese Bluse ist zu teuer.</li><li class="hl">Hast du dieses Buch gelesen?</li><li class="hl">Diese Äpfel schmecken sehr gut.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>dies- zeigt auf eine bestimmte Sache (oft mit „hier“ oder „da“) und hat dieselben Endungen wie welch-: Welcher? – Dieser!</p></div></div>
+<h3>Sprechen: Ihr seid auf dem Markt. Was nimmst du?</h3><p>Ich nehme diesen … | Mir gefällt dieses … | Diese … sind zu teuer.</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Rollenspiel „Markt“: Legen Sie Bildkarten mit Obst, Gemüse oder Kleidung aus. Eine Person fragt mit welch-, die andere zeigt und antwortet mit dies-. Zeigen Sie die Kurzantwort ohne Nomen: „Welchen nimmst du? – Diesen.“ Typischer Fehler: „Diese Kuchen“ für einen maskulinen Kuchen im Singular.</div></details></section>
+
+<!-- ===== FOLIE 6: SCHWERPUNKT 3 ===== -->
+<section class="s"><h2>Im Dativ: mit welchem …? – mit diesem …</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Mit welchem Bus fährst du?</li><li class="hl">In welcher Straße wohnst du?</li><li class="hl">Ich wohne in diesem Haus.</li><li class="hl">Wir spielen mit diesen Kindern.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Nach Dativpräpositionen (mit, bei, von, zu, aus, nach, seit) und bei „in“ auf die Frage „Wo?“ heißt es -em (m/n), -er (f) und -en (Plural).</p></div></div>
+<h3>Sprechen: Wo wohnst du und wie kommst du zum Kurs?</h3><p>Mit welchem … fährst du? | In welcher … wohnst du? | Bei welcher Firma …?</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Erinnern Sie an die Dativ-Artikel dem, der, dem, den. Lassen Sie die Lernenden zuerst „mit dem Bus“ sagen und dann daraus „mit welchem Bus?“ machen. Kettenübung: A fragt B „Mit welchem … fährst du?“, B antwortet und fragt C. Typischer Fehler: „In welche Stadt wohnst du?“ – bei „Wo?“ steht der Dativ.</div></details></section>
+
+<!-- ===== FOLIE 7: VERGLEICH ===== -->
+<section class="s"><h2>welch-, dies- und der/die/das im Vergleich</h2>
+<table><tr><th>Form</th><th>Bedeutung</th><th>Beispielsatz</th></tr>
+<tr><td>welch-</td><td>Frage nach einer Sache aus einer bekannten Gruppe</td><td>Welchen Tee trinkst du? – Den grünen.</td></tr>
+<tr><td>dies-</td><td>zeigt auf eine bestimmte Sache</td><td>Ich trinke diesen Tee hier.</td></tr>
+<tr><td>der / die / das</td><td>Kurze Antwort, oft mit „hier“ oder „da“</td><td>Welchen Tee? – Den hier.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Welches Handy kaufst du – das rote oder das schwarze?<br><small>Auswahl aus zwei bekannten Handys</small></div><div class="card mu">Ich kaufe dieses Handy.<br><small>Ich zeige auf ein bestimmtes Handy.</small></div><div class="card w">Das rote Handy, bitte.<br><small>Antwort mit Artikel + Farbe</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Zeigen Sie die drei typischen Antworten auf eine welch-Frage: mit dies- („Diesen hier“), mit Artikel („Den hier“) oder mit Artikel + Farbe („Das rote“). Lassen Sie die Lernenden mit Gegenständen im Raum fragen und zeigen. Bei den Antworten in der Übung achten die Lernenden auf den Kasus der Frage: Wer im Nominativ fragt, bekommt eine Antwort im Nominativ.</div></details></section>
+
+<!-- ===== FOLIE 8: SATZSTELLUNG ===== -->
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>welch- und dies- stehen immer direkt vor dem Nomen (oder vor Adjektiv + Nomen); in der W-Frage steht „welch- + Nomen“ auf Position 1 und das Verb auf Position 2.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Welchen Film</td><td class="d">möchtest</td><td>du heute</td><td class="d">sehen?</td></tr>
+<tr><td>Mit welchem Bus</td><td class="d">fährst</td><td>du</td><td class="d">zur Arbeit?</td></tr>
+<tr><td>Diesen Film</td><td class="d">habe</td><td>ich schon</td><td class="d">gesehen.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Zeigen Sie: „Mit welchem Bus“ ist eine Einheit und steht zusammen auf Position 1. Die Präposition steht immer vor welch-. In der Fehlerübung gibt es Fehler bei der Endung und bei der Wortstellung. Lassen Sie die Lernenden zuerst sagen, welcher Fehlertyp es ist, und dann korrigieren.</div></details></section>
+
+<!-- ===== FOLIE 9: ÜBUNGEN A–E ===== -->
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle die richtige Form</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze nur die Endung</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Im Kleidungsgeschäft – ergänze den Dialog</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Fragen und Antworten bilden</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 15 Min. Die Übungen können in Einzel- oder Partnerarbeit gemacht werden. A und B trainieren die Endungen, C die Wortstellung, D den Kontext, E die freie Bildung von Fragen und Antworten. In Übung B reicht die Endung (z. B. „er“), das ganze Wort wird auch akzeptiert. In Übung E gibt es zusätzlich den Button „Lösungen anzeigen“.</div></details></section>
+
+<!-- ===== FOLIE 10: SPRECHTRAINING ===== -->
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Welche Musik hörst du gern?</b><div class="rv">Ich höre gern Popmusik. Diese Musik macht mich froh.</div></div>
+<div class="card"><b>2. Welches Essen magst du am liebsten?</b><div class="rv">Ich mag Koshari am liebsten. Dieses Essen ist sehr lecker.</div></div>
+<div class="card"><b>3. Mit welchem Verkehrsmittel fährst du zum Kurs?</b><div class="rv">Ich fahre mit der U-Bahn. Diese Linie ist sehr schnell.</div></div>
+<div class="card"><b>4. Welchen Film hast du zuletzt gesehen?</b><div class="rv">Ich habe einen Krimi gesehen. Diesen Film finde ich super.</div></div>
+<div class="card"><b>5. In welcher Stadt möchtest du gern leben?</b><div class="rv">Ich möchte gern in Wien leben. Diese Stadt ist sehr schön.</div></div>
+<div class="card"><b>6. Welche Sprache möchtest du noch lernen?</b><div class="rv">Ich möchte Spanisch lernen. Diese Sprache klingt schön.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Mein Lieblingsbuch ist … Dieses Buch …</li><li>Ich wohne in … Diese Stadt …</li><li>Welchen … findest du gut? Ich finde …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 12 Min. Die Lernenden fragen sich in Paaren und antworten in zwei Sätzen: Antwort + Satz mit dies-. Danach ziehen sie Gesprächskarten und stellen die Frage einem anderen Paar. Achten Sie auf die Endungen, korrigieren Sie aber erst am Ende gesammelt, damit das Gespräch fließt.</div></details></section>
+
+<!-- ===== FOLIE 11: ABSCHLUSSTEST ===== -->
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 10 Min. Der Test enthält neue Sätze zu allen drei Schwerpunkten: Nominativ und Akkusativ mit welch- und dies-, Dativ nach Präpositionen und die Wortstellung. Besprechen Sie danach die Aufgaben, die viele Lernende falsch hatten. Ab 7 Punkten ist das Thema gut verstanden.</div></details></section>
+
+<!-- ===== FOLIE 12: ZUSAMMENFASSUNG ===== -->
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">welch- = Frage nach einer Auswahl</div><div class="card mu">dies- = Zeigen auf eine bestimmte Sache</div><div class="card w">Endungen wie der, die, das: -er, -e, -es, -en, -em</div></div>
+<p class="big"><b>Denk an den bestimmten Artikel – dann kennst du die Endung von welch- und dies-.</b></p>
+<ul class="big"><li class="hl">Welchen Pullover nimmst du? – Den blauen Pullover.</li><li class="hl">Ich nehme diesen Pullover.</li><li class="hl">Du siehst gut aus in diesem Pullover.</li></ul>
+<h3>Welche Sachen in deinem Zimmer magst du besonders?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 5 Min. Die Lernenden schreiben drei Sätze mit welch- und dies- über Sachen in ihrem Zimmer, z. B. „Dieser Stuhl ist bequem.“ Hausaufgabe: fünf Fragen mit welch- für ein Interview schreiben. Abschlussfrage an die Gruppe: Welche Form war heute am schwierigsten?</div></details></section>
+
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+/* ===== 1) DATEN (nur dieser Block ändert sich je Thema) ===== */
+// Wörter, die gelb markiert werden (Hauptelement). In .hl-Sätzen wird das LETZTE Treffer-Wort gelb, das letzte Wort des Satzes blau.
+const MV=["welcher","welche","welches","welchen","welchem","dieser","diese","dieses","diesen","diesem"];
+// Folientitel in der Reihenfolge der <section class="s">
+const names=["Einstieg und Lernziele","Was sind welch- und dies-?","Formen","Fragen mit welch-","Zeigen mit dies-","Dativ: welchem, diesem","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+// Beispielsätze je Person (4 Sätze pro Tab; die 4 Labels stehen in LB)
+const LB=["Nominativ","Akkusativ","Dativ","Frage und Antwort"];
+const PX={"maskulin (der Mantel)":["Mir gefällt dieser Mantel.","Ich nehme diesen Mantel.","Du siehst gut aus in diesem Mantel.","Welchen Mantel nimmst du? – Den grauen Mantel."],
+ "feminin (die Jacke)":["Mir gefällt diese Jacke.","Ich nehme diese Jacke.","Du siehst gut aus in dieser Jacke.","Welche Jacke nimmst du? – Die rote Jacke."],
+ "neutral (das Hemd)":["Mir gefällt dieses Hemd.","Ich nehme dieses Hemd.","Du siehst gut aus in diesem Hemd.","Welches Hemd nimmst du? – Das weiße Hemd."],
+ "Plural (die Schuhe)":["Mir gefallen diese Schuhe.","Ich nehme diese Schuhe.","Du siehst gut aus in diesen Schuhen.","Welche Schuhe nimmst du? – Die schwarzen Schuhe."]};
+// Gesprächskarten (mindestens 8)
+const GK=["Welches Land möchtest du gern besuchen?","Welchen Sport machst du gern?","Welche App benutzt du jeden Tag?","Mit welchem Freund telefonierst du oft?","Welches Getränk trinkst du am Morgen?","In welcher Jahreszeit bist du am liebsten draußen?","Welche Farbe trägst du gern?","Welchen Beruf findest du interessant?","Welches Geschäft in deiner Stadt magst du?","Welches Fach war in der Schule dein Lieblingsfach?"];
+// Übungen. C(Frage,[Optionen],"richtige Option","Erklärung")  T(Frage,"Antwort1|Antwort2","Erklärung")
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("___ Film siehst du heute? (der Film)",["Welcher","Welchen","Welches"],"Welchen","„sehen“ braucht den Akkusativ: den Film → welchen Film."),
+    C("___ Tasche gehört dir? (die Tasche)",["Welcher","Welche","Welches"],"Welche","Nominativ feminin: die → welche."),
+    C("Ich finde ___ Buch super. (das Buch)",["dieser","dieses","diesen"],"dieses","Neutral im Akkusativ: das → dieses."),
+    T("Mit ___ Bus fährst du? (der Bus, welch-)","welchem","mit + Dativ, maskulin: dem → welchem."),
+    T("Ich kaufe ___ Tomaten. (Plural, dies-)","diese","Plural im Akkusativ: die → diese."),
+    C("___ Rock ist am schönsten? (der Rock)",["Welcher","Welchen","Welchem"],"Welcher","Der Rock ist Subjekt → Nominativ: der → welcher.")],
+ S1:[C("___ Zug fährt nach Berlin? (der Zug)",["Welcher","Welchen","Welches"],"Welcher","Der Zug ist Subjekt → Nominativ: welcher."),
+    C("___ Kuchen möchtest du? (der Kuchen)",["Welcher","Welchen","Welche"],"Welchen","„möchten“ + Akkusativ: den → welchen."),
+    C("___ Zimmer ist frei? (das Zimmer)",["Welcher","Welches","Welche"],"Welches","Neutral: das → welches."),
+    T("___ Sprachen sprichst du? (Plural, welch-)","Welche","Plural: die → welche."),
+    T("___ Hose ziehst du an? (die Hose, welch-)","Welche","Feminin im Akkusativ: die → welche.")],
+ S2:[C("Ich nehme ___ Pullover hier. (der Pullover)",["dieser","diesen","dieses"],"diesen","„nehmen“ + Akkusativ, maskulin: den → diesen."),
+    C("___ Lampe ist sehr schön. (die Lampe)",["Dieser","Diese","Dieses"],"Diese","Nominativ feminin: die → diese."),
+    C("Kennst du ___ Lied? (das Lied)",["dieser","diesen","dieses"],"dieses","Neutral im Akkusativ: das → dieses."),
+    T("___ Stuhl ist kaputt. (der Stuhl, dies-)","Dieser","Der Stuhl ist Subjekt → Nominativ: dieser."),
+    T("Wie findest du ___ Schuhe? (Plural, dies-)","diese","Plural im Akkusativ: diese.")],
+ S3:[C("Mit ___ Zug fährst du? (der Zug)",["welcher","welchen","welchem"],"welchem","mit + Dativ, maskulin: dem → welchem."),
+    C("In ___ Stadt wohnst du? (die Stadt)",["welche","welcher","welchem"],"welcher","Wo? → in + Dativ, feminin: der → welcher."),
+    T("Ich arbeite in ___ Büro. (das Büro, dies-)","diesem","Wo? → in + Dativ, neutral: dem → diesem."),
+    T("Wir sprechen mit ___ Leuten. (Plural, dies-)","diesen","mit + Dativ Plural: den → diesen."),
+    C("Das Geschenk ist von ___ Freundin. (dies-)",["dieser","diese","diesem"],"dieser","von + Dativ, feminin: der → dieser.")],
+ V:[C("Auf dem Tisch liegen drei Bücher. Du fragst deinen Freund:",["Welches Buch möchtest du?","Welcher Buch möchtest du?","Diesen Buch möchtest du?"],"Welches Buch möchtest du?","Auswahl aus drei Büchern → welch-; das Buch → welches."),
+    C("Du zeigst im Geschäft auf eine Jacke und sagst:",["Ich nehme diese Jacke.","Ich nehme welche Jacke.","Ich nehme dieser Jacke."],"Ich nehme diese Jacke.","Zeigen → dies-; die Jacke im Akkusativ → diese."),
+    C("Du möchtest wissen, wo deine Freundin wohnt.",["In welcher Straße wohnst du?","In welche Straße wohnst du?","In diesem Straße wohnst du?"],"In welcher Straße wohnst du?","Wo? → in + Dativ, feminin → welcher."),
+    C("Die Verkäuferin fragt: „Welcher Pullover gefällt Ihnen?“ Du antwortest:",["Dieser hier.","Diesen hier.","Diesem hier."],"Dieser hier.","Bei „gefallen“ ist der Pullover Subjekt → Nominativ → dieser."),
+    C("Der Kellner fragt: „Welchen Tee möchten Sie?“ Du antwortest:",["Diesen hier, bitte.","Dieser hier, bitte.","Dieses hier, bitte."],"Diesen hier, bitte.","„möchten“ + Akkusativ, der Tee → diesen.")],
+ F:[T("Welches Film siehst du?","Welchen Film siehst du?","der Film im Akkusativ → welchen."),
+    T("Welcher Jacke gehört dir?","Welche Jacke gehört dir?","die Jacke im Nominativ → welche."),
+    T("Ich wohne in dieses Haus.","Ich wohne in diesem Haus.","Wo? → in + Dativ, neutral → diesem."),
+    T("Welchen Film du möchtest sehen?","Welchen Film möchtest du sehen?","Das Verb steht auf Position 2, der Infinitiv am Ende."),
+    T("Mit welcher Zug fährst du?","Mit welchem Zug fährst du?","mit + Dativ, maskulin → welchem."),
+    T("Diesen Schuhe sind zu klein.","Diese Schuhe sind zu klein.","Plural im Nominativ → diese.")],
+ A:[C("___ Kleid trägst du zur Party? (das Kleid)",["Welcher","Welches","Welchen"],"Welches","Neutral im Akkusativ: welches."),
+    C("Ich helfe ___ Mann. (der Mann, dies-)",["dieser","diesen","diesem"],"diesem","„helfen“ + Dativ, maskulin → diesem."),
+    C("___ Schuhe passen dir? (Plural)",["Welche","Welcher","Welchen"],"Welche","Plural im Nominativ: welche."),
+    C("Wir fahren mit ___ Auto. (das Auto, dies-)",["dieses","diesem","diesen"],"diesem","mit + Dativ, neutral → diesem."),
+    C("___ Kollegin hat heute Geburtstag? (die Kollegin)",["Welcher","Welche","Welches"],"Welche","Nominativ feminin: welche."),
+    C("Ich kenne ___ Lehrer nicht. (der Lehrer, dies-)",["dieser","diesen","diesem"],"diesen","„kennen“ + Akkusativ, maskulin → diesen.")],
+ B:[T("Welch___ Zug fährt nach Hamburg? (der Zug)","er|welcher","Nominativ maskulin: -er."),
+    T("Dies___ Tasche ist neu. (die Tasche)","e|diese","Nominativ feminin: -e."),
+    T("Welch___ Brot kaufst du? (das Brot)","es|welches","Akkusativ neutral: -es."),
+    T("Ich trinke dies___ Saft nicht. (der Saft)","en|diesen","Akkusativ maskulin: -en."),
+    T("Mit welch___ Freundin gehst du ins Kino? (die Freundin)","er|welcher","mit + Dativ, feminin: -er."),
+    T("In dies___ Geschäften ist alles teuer. (Plural)","en|diesen","Dativ Plural: -en.")],
+ C:[T("möchtest / welchen / du / Film / sehen","Welchen Film möchtest du sehen?","welch- + Nomen auf Position 1, Verb auf Position 2, Infinitiv am Ende."),
+    T("fährst / welchem / mit / Bus / du","Mit welchem Bus fährst du?","Präposition + welch- + Nomen stehen zusammen auf Position 1."),
+    T("gefällt / dieser / mir / Mantel","Dieser Mantel gefällt mir.|Mir gefällt dieser Mantel.","Der Mantel ist Subjekt; das Verb steht auf Position 2."),
+    T("ich / diese / kaufe / Schuhe","Ich kaufe diese Schuhe.|Diese Schuhe kaufe ich.","Das Verb steht auf Position 2."),
+    T("wohnst / welcher / in / du / Stadt","In welcher Stadt wohnst du?","„In welcher Stadt“ ist eine Einheit auf Position 1."),
+    T("habe / Buch / dieses / gelesen / ich / schon","Ich habe dieses Buch schon gelesen.|Dieses Buch habe ich schon gelesen.","Perfekt: haben auf Position 2, Partizip am Ende.")],
+ D:[T("Verkäuferin: Guten Tag! ___ Größe haben Sie? (welch-)","Welche","die Größe im Akkusativ → welche."),
+    T("Kundin: Größe 38. Ich suche einen Rock. ___ Rock hier gefällt mir sehr. (dies-)","Dieser","Bei „gefallen“ ist der Rock Subjekt → Nominativ → dieser."),
+    T("Verkäuferin: In ___ Farbe möchten Sie ihn? (welch-)","welcher","in + Dativ, die Farbe → welcher."),
+    T("Kundin: In Blau, bitte. Passt ___ Bluse gut zu dem Rock? (dies-)","diese","Die Bluse ist Subjekt → Nominativ feminin → diese."),
+    T("Verkäuferin: Ja! Und mit ___ Schuhen hier sieht das super aus. (dies-)","diesen","mit + Dativ Plural → diesen."),
+    T("Kundin: Prima, ich nehme ___ Rock und die Bluse. (dies-)","diesen","„nehmen“ + Akkusativ, maskulin → diesen.")],
+ E:[T("Frage mit welch- (du): Ich nehme den roten Apfel.","Welchen Apfel nimmst du?","der Apfel im Akkusativ → welchen."),
+    T("Frage mit welch- (du): Ich lese das Buch von Kafka.","Welches Buch liest du?","das Buch im Akkusativ → welches."),
+    T("Frage mit welch- (du): Ich fahre mit der Linie 5.","Mit welcher Linie fährst du?","mit + Dativ, feminin → welcher."),
+    T("Antworte mit dies- (ganzer Satz): Welcher Kuchen schmeckt dir?","Dieser Kuchen schmeckt mir.|Mir schmeckt dieser Kuchen.","Der Kuchen ist Subjekt → Nominativ → dieser."),
+    T("Antworte mit dies- (ganzer Satz): Welche Schuhe kaufst du?","Ich kaufe diese Schuhe.|Diese Schuhe kaufe ich.","Plural im Akkusativ → diese."),
+    T("Frage mit welch- (du): Ich wohne im Haus Nummer 7.","In welchem Haus wohnst du?","im = in dem → Dativ, neutral → welchem.")],
+ T:[C("___ Bluse findest du schöner – die rote oder die grüne?",["Welcher","Welche","Welches"],"Welche","die Bluse im Akkusativ → welche."),
+    T("___ Hund gehört dir? (der Hund, welch-)","Welcher","Der Hund ist Subjekt → Nominativ → welcher."),
+    C("Ich möchte ___ Kuchen probieren. (der Kuchen)",["dieser","diesen","diesem"],"diesen","„probieren“ + Akkusativ, maskulin → diesen."),
+    T("Bei ___ Firma arbeitest du? (die Firma, welch-)","welcher","bei + Dativ, feminin → welcher."),
+    C("Was ist richtig?",["Mit diesem Fahrrad fahre ich zur Uni.","Mit dieses Fahrrad fahre ich zur Uni.","Mit diesen Fahrrad fahre ich zur Uni."],"Mit diesem Fahrrad fahre ich zur Uni.","mit + Dativ, neutral → diesem."),
+    T("Schreibe richtig: Welches Kinder spielen im Garten?","Welche Kinder spielen im Garten?","Plural im Nominativ → welche."),
+    C("„Welches Eis möchtest du?“ – „___ hier, bitte.“",["Dieser","Dieses","Diesen"],"Dieses","das Eis → dieses."),
+    T("Satzbau: trinkst / welchen / du / Kaffee","Welchen Kaffee trinkst du?","welch- + Nomen auf Position 1, Verb auf Position 2."),
+    C("Es gibt zwei Autos, ein rotes und ein blaues. Du fragst: ___ Auto gehört dir?",["Welches","Welcher","Diesem"],"Welches","Auswahl aus zwei Autos → welch-; das Auto → welches."),
+    T("Ich gebe ___ Kindern ein Eis. (Plural, dies-)","diesen","„geben“ + Dativ Plural → diesen.")]
+};
+const TEST_FEEDBACK="Du kannst welch- und dies- sicher benutzen."; // wird bei 9–10 Punkten gezeigt
+
+/* ===== 2) KERN (nie ändern) ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

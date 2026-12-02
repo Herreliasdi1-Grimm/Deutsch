@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Partizip II: trennbare und nicht trennbare Verben</title>
+<style>
+/* ===== DESIGN (nie ändern) ===== */
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Partizip II – trennbar / untrennbar (A1)</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<!-- ===== FOLIE 1: EINSTIEG ===== -->
+<section class="s"><h1>Partizip II: trennbare und nicht trennbare Verben</h1>
+<p class="big"><i>„Ich habe dich angerufen – aber du hast mich nicht verstanden.“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 trennbar</h3>Das ge steht in der Mitte: an<b>ge</b>rufen, auf<b>ge</b>standen.</div>
+<div class="card mu"><h3>🔹 nicht trennbar</h3>Kein ge: besucht, verstanden, erzählt.</div>
+<div class="card w"><h3>🔹 Verben auf -ieren</h3>Auch kein ge: telefoniert, studiert.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>das Partizip II von trennbaren Verben bilden (Präfix + ge + Verb).</li><li>das Partizip II von nicht trennbaren Verben und Verben auf -ieren ohne ge bilden.</li><li>im Perfekt über ihren Tag und ihr Wochenende erzählen.</li></ul>
+<h2>Einstiegsfrage: Was hast du heute Morgen gemacht?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich bin um 7 Uhr aufgestanden.</div><div class="rv">Ich habe meine Mutter angerufen.</div><div class="rv">Ich habe im Supermarkt eingekauft.</div><div class="rv">Ich habe den Bus verpasst.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Einstieg (ca. 10 Min.): Erzählen Sie kurz von Ihrem Morgen im Perfekt und schreiben Sie die Partizipien an die Tafel. Die Lernenden sammeln eigene Sätze. Decken Sie dann die Antworten auf und fragen Sie: Wo steht das ge in „aufgestanden“, „angerufen“, „eingekauft“? Und warum hat „verpasst“ kein ge? Typischer Fehler: „geanrufen“. Übergang: Die Regel hängt vom Präfix ab.</div></details></section>
+
+<!-- ===== FOLIE 2: WAS IST …? ===== -->
+<section class="s"><h2>Was ist das Partizip II?</h2>
+<p>Das Partizip II brauchen wir für das Perfekt: <b>haben/sein + Partizip II</b>. Bei trennbaren Verben steht das ge zwischen Präfix und Verb, bei nicht trennbaren Verben gibt es kein ge.</p>
+<div class="g">
+<div class="card">Ich mache das Fenster auf.<br><small>Präsens: Das Präfix steht am Ende.</small></div>
+<div class="card k">Ich <span class="m">habe</span> das Fenster <span class="v">aufgemacht</span>.<br><small>auf + ge + macht: Das ge steht in der Mitte.</small></div>
+<div class="card mu">Ich <span class="m">habe</span> meine Oma <span class="v">besucht</span>.<br><small>be- ist nicht trennbar → kein ge.</small></div>
+<div class="card w">Ich <span class="m">habe</span> mit Oma <span class="v">telefoniert</span>.<br><small>-ieren → kein ge.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Subjekt</th><th>haben / sein</th><th>Mittelfeld</th><th>Partizip II</th></tr><tr><td>Ich</td><td class="d">habe</td><td>das Fenster</td><td class="d">aufgemacht.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich habe meine Oma gebesucht.</span> → <span class="good">Ich habe meine Oma besucht.</span><br>be- ist ein untrennbares Präfix. Darum gibt es kein zusätzliches ge.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Wiederholen Sie kurz die Perfektbildung mit „machen → gemacht“. Zeigen Sie dann die drei Fälle nebeneinander. Fragen: Welches Wort steht auf Position 2? Wo steht das Partizip? Lassen Sie die Lernenden die Silben klatschen: AUF-ge-macht (betont am Anfang) und be-SUCHT (Betonung auf dem Verb). Übergang zur Formentabelle.</div></details></section>
+
+<!-- ===== FOLIE 3: FORMEN ===== -->
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Infinitiv</th><th>Präsens (er/sie)</th><th>Perfekt (er/sie)</th></tr>
+<tr><td>machen</td><td>macht</td><td>hat gemacht</td></tr>
+<tr><td>aufmachen</td><td>macht … auf</td><td class="d">hat aufgemacht</td></tr>
+<tr><td>anrufen</td><td>ruft … an</td><td class="d">hat angerufen</td></tr>
+<tr><td>einschlafen</td><td>schläft … ein</td><td class="d">ist eingeschlafen</td></tr>
+<tr><td>besuchen</td><td>besucht</td><td class="d">hat besucht</td></tr>
+<tr><td>verstehen</td><td>versteht</td><td class="d">hat verstanden</td></tr>
+<tr><td>telefonieren</td><td>telefoniert</td><td class="d">hat telefoniert</td></tr></table>
+<ul><li>Trennbar (ab-, an-, auf-, aus-, ein-, mit-, vor-, zu-, zurück- …): Präfix + ge + Verb + -t/-en.</li><li>Nicht trennbar (be-, emp-, ent-, er-, ge-, miss-, ver-, zer-) und Verben auf -ieren: kein ge. Regelmäßige Verben enden auf -t, unregelmäßige auf -en.</li></ul>
+<h3>Wähle eine Gruppe</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 12 Min. Lesen Sie die Tabelle zeilenweise und lassen Sie die Lernenden erst das Präsens, dann das Perfekt sagen. Die gelben Felder zeigen die Formen mit Besonderheit. Die Tabs zeigen je vier Sätze pro Verbgruppe (ich, du, er/sie, wir). Hinweis: Ob -t oder -en, hängt vom Grundverb ab (rufen → gerufen, also angerufen). Typischer Fehler: „angeruft“.</div></details></section>
+
+<!-- ===== FOLIE 4: SCHWERPUNKT 1 ===== -->
+<section class="s"><h2>Trennbare Verben: Präfix + ge + Verb</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe meine Mutter angerufen.</li><li class="hl">Der Zug ist pünktlich angekommen.</li><li class="hl">Wir haben die Küche aufgeräumt.</li><li class="hl">Bist du gut eingeschlafen?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Trennbare Präfixe sind betont, und das ge steht zwischen Präfix und Verb: an-ge-rufen, auf-ge-räumt.</p></div></div>
+<h3>Sprechen: Was hast du gestern Abend gemacht?</h3><p>Ich bin um … aufgestanden. | Ich habe … eingekauft. | Ich habe … angerufen.</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Lassen Sie die Lernenden das Partizip in drei Teile zerlegen (an | ge | rufen). Hilfe: Zuerst das Partizip vom Grundverb bilden (rufen → gerufen), dann das Präfix davor setzen (angerufen). Viele Bewegungsverben (ankommen, aufstehen, einsteigen) bilden das Perfekt mit „sein“. Typischer Fehler: „gefernsehen“ statt „ferngesehen“.</div></details></section>
+
+<!-- ===== FOLIE 5: SCHWERPUNKT 2 ===== -->
+<section class="s"><h2>Nicht trennbare Verben: ohne ge</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe die Frage verstanden.</li><li class="hl">Ich habe meine Oma besucht.</li><li class="hl">Wir haben das Spiel verloren.</li><li class="hl">Hast du die Rechnung bezahlt?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Die Präfixe be-, emp-, ent-, er-, ge-, miss-, ver-, zer- bleiben am Verb, sind nicht betont, und das Partizip II hat kein ge: besucht, verstanden.</p></div></div>
+<h3>Sprechen: Was hast du am Wochenende erlebt?</h3><p>Ich habe … besucht. | Ich habe … bezahlt. | Ich habe … vergessen.</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Merkhilfe: Die acht Präfixe als Liste an die Tafel schreiben. Lassen Sie die Lernenden bekannte Verben dazu sammeln (bezahlen, bekommen, erzählen, vergessen, verkaufen …). Zeigen Sie, dass „gehören“ mit ge- beginnt, aber trotzdem kein zweites ge bekommt: „Das hat mir gehört.“ Typischer Fehler: „gebezahlt“, „geverkauft“.</div></details></section>
+
+<!-- ===== FOLIE 6: SCHWERPUNKT 3 ===== -->
+<section class="s"><h2>Verben auf -ieren: auch ohne ge</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe in Kairo studiert.</li><li class="hl">Hast du heute schon trainiert?</li><li class="hl">Der Film hat mich interessiert.</li><li class="hl">Was ist passiert?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Verben auf -ieren bilden das Partizip II ohne ge und immer mit -t: studieren → studiert, passieren → passiert.</p></div></div>
+<h3>Sprechen: Was hast du schon einmal probiert oder organisiert?</h3><p>Ich habe schon einmal … probiert. | Ich habe … organisiert. | Ich habe mit … telefoniert.</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 6 Min. Die meisten -ieren-Verben sind international (studieren, telefonieren, fotografieren, reparieren). Lassen Sie die Lernenden eine Liste sammeln. Die Betonung liegt auf -ie-: stuDIERT. Typischer Fehler: „gestudiert“, „getelefoniert“. Kurzer Hinweis: „passieren“ bildet das Perfekt mit „sein“.</div></details></section>
+
+<!-- ===== FOLIE 7: VERGLEICH ===== -->
+<section class="s"><h2>Die Verbgruppen im Vergleich</h2>
+<table><tr><th>Form</th><th>Bedeutung / Regel</th><th>Beispielsatz</th></tr>
+<tr><td>ohne Präfix</td><td>ge + Verbstamm + -t/-en</td><td>Ich habe lange gearbeitet.</td></tr>
+<tr><td>trennbar</td><td>Präfix + ge + Verbstamm + -t/-en</td><td>Ich habe im Supermarkt eingekauft.</td></tr>
+<tr><td>nicht trennbar</td><td>kein ge</td><td>Ich habe die Rechnung bezahlt.</td></tr>
+<tr><td>-ieren</td><td>kein ge, Endung -t</td><td>Ich habe mit Mama telefoniert.</td></tr>
+</table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich habe eingekauft.<br><small>EIN-ge-kauft: Das Präfix ist betont → ge in der Mitte.</small></div><div class="card mu">Ich habe bezahlt.<br><small>be-ZAHLT: Das Präfix ist nicht betont → kein ge.</small></div><div class="card w">Ich habe telefoniert.<br><small>-ieren → kein ge.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Lassen Sie die Lernenden die Beispielwörter laut sprechen und die betonte Silbe klatschen. Faustregel: Ist das Präfix betont, ist das Verb trennbar und das ge steht in der Mitte. Bei der Übung sollen die Lernenden ihre Wahl mit der Regel begründen.</div></details></section>
+
+<!-- ===== FOLIE 8: SATZSTELLUNG ===== -->
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>haben oder sein steht auf Position 2, das Partizip II steht am Ende – und im Partizip bleibt das Präfix am Verb.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">rufe</td><td>meine Mutter</td><td class="d">an.</td></tr>
+<tr><td>Ich</td><td class="d">habe</td><td>gestern meine Mutter</td><td class="d">angerufen.</td></tr>
+<tr><td>Gestern</td><td class="d">bin</td><td>ich sehr früh</td><td class="d">aufgestanden.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 8 Min. Vergleichen Sie Präsens und Perfekt direkt: Im Präsens ist das Präfix am Ende allein, im Perfekt steht es zusammen mit dem Partizip am Ende. Fehlerarten in der Übung: falsches ge, falsche Wortstellung, haben statt sein und Getrenntschreibung. Lassen Sie die Lernenden den Fehlertyp benennen, bevor sie korrigieren.</div></details></section>
+
+<!-- ===== FOLIE 9: ÜBUNGEN A–E ===== -->
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle das richtige Partizip II</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze das Partizip II</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Mein Samstag – ergänze den Text</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze im Perfekt</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 15 Min. A und B trainieren die Form, C die Wortstellung, D den Kontext (kleiner Text), E die Umformung Präsens → Perfekt. In Übung E müssen die Lernenden auch haben oder sein wählen; danach können sie „Lösungen anzeigen“ benutzen. Schnelle Lernende schreiben zusätzlich eigene Sätze zu ihrem Samstag.</div></details></section>
+
+<!-- ===== FOLIE 10: SPRECHTRAINING ===== -->
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wann bist du heute aufgestanden?</b><div class="rv">Ich bin um halb sieben aufgestanden.</div></div>
+<div class="card"><b>2. Wen hast du gestern angerufen?</b><div class="rv">Ich habe meinen Bruder angerufen.</div></div>
+<div class="card"><b>3. Was hast du am Wochenende eingekauft?</b><div class="rv">Ich habe Obst und Brot eingekauft.</div></div>
+<div class="card"><b>4. Wen hast du zuletzt besucht?</b><div class="rv">Ich habe meine Tante in Alexandria besucht.</div></div>
+<div class="card"><b>5. Hast du schon einmal etwas Wichtiges vergessen?</b><div class="rv">Ja, ich habe einmal meinen Pass vergessen.</div></div>
+<div class="card"><b>6. Was hast du studiert oder gelernt?</b><div class="rv">Ich habe Informatik studiert.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Heute Morgen bin ich … aufgestanden.</li><li>Gestern habe ich … eingekauft / angerufen.</li><li>Letztes Jahr habe ich … besucht / erlebt.</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 12 Min. Partnerinterview: A fragt, B antwortet im Perfekt und stellt eine Rückfrage („Und du?“). Danach berichtet A der Gruppe über B in der 3. Person („Ahmed ist um 7 Uhr aufgestanden.“). Gesprächskarten für schnelle Paare. Sammeln Sie häufige Fehler und besprechen Sie sie am Ende.</div></details></section>
+
+<!-- ===== FOLIE 11: ABSCHLUSSTEST ===== -->
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 10 Min. Der Test prüft alle Gruppen: trennbar, nicht trennbar, -ieren, haben/sein und die Wortstellung. Alle Sätze sind neu. Besprechen Sie danach die Fragen, die viele Lernende falsch hatten.</div></details></section>
+
+<!-- ===== FOLIE 12: ZUSAMMENFASSUNG ===== -->
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">trennbar: Präfix + ge + Verb (aufgemacht)</div><div class="card mu">nicht trennbar: kein ge (besucht, verstanden)</div><div class="card w">-ieren: kein ge, immer -t (studiert)</div></div>
+<p class="big"><b>Betontes Präfix = trennbar = ge in der Mitte; unbetontes Präfix = kein ge.</b></p>
+<ul class="big"><li class="hl">Ich habe dich gestern angerufen.</li><li class="hl">Du hast die Frage nicht verstanden.</li><li class="hl">Wir haben lange telefoniert.</li></ul>
+<h3>Was hast du heute schon gemacht?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Ca. 5 Min. Die Lernenden schreiben drei Sätze: je einen mit einem trennbaren Verb, einem nicht trennbaren Verb und einem -ieren-Verb. Hausaufgabe: Ein kurzer Text (6–8 Sätze) „Mein letztes Wochenende“ im Perfekt. Abschlussfrage: Welche Präfixe sind nie trennbar?</div></details></section>
+
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+/* ===== 1) DATEN (nur dieser Block ändert sich je Thema) ===== */
+// Wörter, die gelb markiert werden (Hauptelement). In .hl-Sätzen wird das LETZTE Treffer-Wort gelb, das letzte Wort des Satzes blau.
+const MV=["habe","hast","hat","haben","habt","bin","bist","ist","sind","seid"];
+// Folientitel in der Reihenfolge der <section class="s">
+const names=["Einstieg und Lernziele","Was ist das Partizip II?","Formen","Trennbare Verben","Nicht trennbare Verben","Verben auf -ieren","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+// Beispielsätze je Person (4 Sätze pro Tab; die 4 Labels stehen in LB)
+const LB=["ich","du","er / sie","wir"];
+const PX={"ohne Präfix":["Ich habe lange geschlafen.","Hast du Brot gekauft?","Sie ist nach Hause gegangen.","Wir haben viel gelernt."],
+ "trennbar":["Ich bin um sechs Uhr aufgestanden.","Hast du schon eingekauft?","Er hat das Fenster aufgemacht.","Wir sind am Abend ausgegangen."],
+ "nicht trennbar":["Ich habe den Text verstanden.","Hast du deine Oma besucht?","Sie hat die Prüfung bestanden.","Wir haben eine Pizza bestellt."],
+ "-ieren":["Ich habe mit Mama telefoniert.","Hast du heute trainiert?","Er hat in Berlin studiert.","Wir haben die Wohnung renoviert."]};
+// Gesprächskarten (mindestens 8)
+const GK=["Wann bist du heute aufgewacht?","Was hast du letzte Woche eingekauft?","Wen hast du am Wochenende besucht?","Was hast du schon einmal verloren?","Welchen Film hast du zuletzt angesehen?","Wo hast du Deutsch angefangen?","Was hast du gestern Abend ferngesehen?","Wer hat dir zuletzt etwas erzählt?","Was hast du schon einmal repariert?","Wann bist du zuletzt spät eingeschlafen?"];
+// Übungen. C(Frage,[Optionen],"richtige Option","Erklärung")  T(Frage,"Antwort1|Antwort2","Erklärung")
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("aufmachen: Tim hat die Tür ___.",["aufgemacht","geaufmacht","aufmacht"],"aufgemacht","Trennbar: auf + ge + macht."),
+    C("besuchen: Wir haben Oma ___.",["gebesucht","besucht","besuchtet"],"besucht","be- ist nicht trennbar → kein ge."),
+    T("anrufen: Ich habe dich ___.","angerufen","Trennbar: an + ge + rufen (rufen → gerufen)."),
+    T("verkaufen: Er hat sein Auto ___.","verkauft","ver- ist nicht trennbar → kein ge."),
+    C("telefonieren: Sie hat lange ___.",["getelefoniert","telefoniert","telefonierte"],"telefoniert","-ieren → kein ge, Endung -t."),
+    T("einkaufen: Hast du schon ___?","eingekauft","Trennbar: ein + ge + kauft.")],
+ S1:[T("aufstehen: Ich bin um 7 Uhr ___.","aufgestanden","stehen → gestanden, also auf + ge + standen."),
+    T("abholen: Wir haben dich vom Bahnhof ___.","abgeholt","holen → geholt, also ab + ge + holt."),
+    C("fernsehen: Hast du gestern ___?",["ferngesehen","gefernsehen","ferngesehet"],"ferngesehen","fern + ge + sehen."),
+    T("zumachen: Er hat die Tür ___.","zugemacht","zu + ge + macht."),
+    C("mitkommen: Seid ihr ins Kino ___?",["mitgekommen","gemitkommen","mitgekommt"],"mitgekommen","kommen → gekommen, also mit + ge + kommen.")],
+ S2:[C("bezahlen: Hast du die Rechnung ___?",["gebezahlt","bezahlt","bezahlen"],"bezahlt","be- → kein ge."),
+    T("vergessen: Ich habe meinen Schlüssel ___.","vergessen","ver- → kein ge; das Partizip sieht aus wie der Infinitiv."),
+    T("erzählen: Oma hat eine Geschichte ___.","erzählt","er- → kein ge."),
+    C("gehören: Das Fahrrad hat mir ___.",["gehört","gegehört","gehöre"],"gehört","ge- ist hier ein untrennbares Präfix → kein zweites ge."),
+    T("bekommen: Wir haben einen Brief ___.","bekommen","be- → kein ge.")],
+ S3:[T("studieren: Meine Schwester hat Medizin ___.","studiert","-ieren → studiert."),
+    C("fotografieren: Wir haben die Pyramiden ___.",["gefotografiert","fotografiert","fotografieren"],"fotografiert","-ieren → kein ge."),
+    T("passieren: Was ist gestern ___?","passiert","-ieren → passiert (Perfekt mit sein)."),
+    T("reparieren: Der Mechaniker hat das Auto ___.","repariert","-ieren → repariert."),
+    C("diskutieren: Habt ihr lange ___?",["diskutiert","gediskutiert","diskutieret"],"diskutiert","-ieren → kein ge, Endung -t.")],
+ V:[C("Gestern hast du deine Oma angerufen. Du erzählst:",["Ich habe meine Oma angerufen.","Ich habe meine Oma geanruft.","Ich habe meine Oma anrufen."],"Ich habe meine Oma angerufen.","Trennbar: an + ge + rufen."),
+    C("Im Restaurant ist die Rechnung schon bezahlt. Du sagst:",["Ich habe schon bezahlt.","Ich habe schon gebezahlt.","Ich habe schon bezahlen."],"Ich habe schon bezahlt.","be- → kein ge."),
+    C("Dein Freund war drei Jahre an der Universität und hat Englisch gelernt.",["Er hat Englisch studiert.","Er hat Englisch gestudiert.","Er ist Englisch studiert."],"Er hat Englisch studiert.","-ieren → kein ge; studieren bildet das Perfekt mit haben."),
+    C("Du warst gestern im Supermarkt. Du erzählst:",["Ich habe im Supermarkt eingekauft.","Ich habe im Supermarkt geeinkauft.","Ich habe im Supermarkt einkaufen."],"Ich habe im Supermarkt eingekauft.","Trennbar: ein + ge + kauft."),
+    C("Du warst sehr müde und bist sofort ins Bett gegangen. Du sagst:",["Ich bin sofort eingeschlafen.","Ich habe sofort eingeschlafen.","Ich bin sofort geeinschlafen."],"Ich bin sofort eingeschlafen.","einschlafen: Zustandsänderung → sein; ein + ge + schlafen.")],
+ F:[T("Ich habe meine Mutter geanrufen.","Ich habe meine Mutter angerufen.","Trennbar: Das ge steht in der Mitte."),
+    T("Wir haben die Rechnung gebezahlt.","Wir haben die Rechnung bezahlt.","be- → kein ge."),
+    T("Er hat in Berlin gestudiert.","Er hat in Berlin studiert.","-ieren → kein ge."),
+    T("Ich habe um 7 Uhr aufgestanden.","Ich bin um 7 Uhr aufgestanden.","aufstehen bildet das Perfekt mit sein."),
+    T("Sie hat angerufen ihre Freundin.","Sie hat ihre Freundin angerufen.","Das Partizip II steht am Satzende."),
+    T("Hast du die Tür zu gemacht?","Hast du die Tür zugemacht?","Das Partizip II schreibt man zusammen.")],
+ A:[C("einladen: Wir haben viele Gäste ___.",["eingeladen","geeinladen","eingeladet"],"eingeladen","laden → geladen, also ein + ge + laden."),
+    C("verstehen: Hast du alles ___?",["verstanden","geverstanden","verstehen"],"verstanden","ver- → kein ge; stehen → standen."),
+    C("aussteigen: Er ist am Bahnhof ___.",["ausgesteigt","ausgestiegen","geaussteigen"],"ausgestiegen","steigen → gestiegen, also aus + ge + stiegen."),
+    C("erklären: Die Lehrerin hat die Regel ___.",["geerklärt","erklärt","erklären"],"erklärt","er- → kein ge."),
+    C("Welches Verb ist trennbar?",["verkaufen","einkaufen","bekommen"],"einkaufen","ein- ist ein trennbares Präfix."),
+    C("Welches Partizip II hat kein ge?",["aufgeräumt","entschuldigt","abgeholt"],"entschuldigt","ent- ist nicht trennbar.")],
+ B:[T("Ich habe den Tisch ___. (abwischen)","abgewischt","ab + ge + wischt."),
+    T("Der Film hat um 20 Uhr ___. (anfangen)","angefangen","fangen → gefangen, also an + ge + fangen."),
+    T("Hast du das Fenster ___? (aufmachen)","aufgemacht","auf + ge + macht."),
+    T("Wir haben das Essen ___. (bestellen)","bestellt","be- → kein ge."),
+    T("Sie hat ihren Pass ___. (verlieren)","verloren","ver- → kein ge; unregelmäßig: verloren."),
+    T("Die Kinder haben einen kleinen Hund ___. (entdecken)","entdeckt","ent- → kein ge.")],
+ C:[T("habe / ich / angerufen / meinen Bruder","Ich habe meinen Bruder angerufen.|Meinen Bruder habe ich angerufen.","haben auf Position 2, Partizip am Ende."),
+    T("ist / um 8 Uhr / der Zug / abgefahren","Der Zug ist um 8 Uhr abgefahren.|Um 8 Uhr ist der Zug abgefahren.","sein auf Position 2, Partizip am Ende."),
+    T("hast / du / bezahlt / die Rechnung","Hast du die Rechnung bezahlt?","Ja/Nein-Frage: haben auf Position 1."),
+    T("wir / eingekauft / haben / am Samstag","Wir haben am Samstag eingekauft.|Am Samstag haben wir eingekauft.","haben auf Position 2, Partizip am Ende."),
+    T("hat / in Kairo / meine Schwester / studiert","Meine Schwester hat in Kairo studiert.|In Kairo hat meine Schwester studiert.","haben auf Position 2, Partizip am Ende."),
+    T("habt / vergessen / ihr / den Termin","Habt ihr den Termin vergessen?|Ihr habt den Termin vergessen.","Frage: haben auf Position 1; Aussage: Position 2.")],
+ D:[T("Am Samstag bin ich spät ___. (aufwachen)","aufgewacht","auf + ge + wacht."),
+    T("Dann habe ich meine Freundin ___. (anrufen)","angerufen","an + ge + rufen."),
+    T("Wir haben zusammen im Supermarkt ___. (einkaufen)","eingekauft","ein + ge + kauft."),
+    T("Ich habe an der Kasse mit Karte ___. (bezahlen)","bezahlt","be- → kein ge."),
+    T("Am Abend haben wir Pizza ___. (bestellen)","bestellt","be- → kein ge."),
+    T("Danach ist meine Freundin nach Hause ___. (zurückfahren)","zurückgefahren","zurück + ge + fahren.")],
+ E:[T("Im Perfekt: Ich kaufe im Supermarkt ein.","Ich habe im Supermarkt eingekauft.|Im Supermarkt habe ich eingekauft.","einkaufen → hat eingekauft."),
+    T("Im Perfekt: Er versteht die Aufgabe.","Er hat die Aufgabe verstanden.","verstehen → hat verstanden."),
+    T("Im Perfekt: Wir fahren um 9 Uhr ab.","Wir sind um 9 Uhr abgefahren.|Um 9 Uhr sind wir abgefahren.","abfahren → ist abgefahren."),
+    T("Im Perfekt: Sie telefoniert mit ihrer Mutter.","Sie hat mit ihrer Mutter telefoniert.","telefonieren → hat telefoniert."),
+    T("Im Perfekt: Ich räume mein Zimmer auf.","Ich habe mein Zimmer aufgeräumt.|Mein Zimmer habe ich aufgeräumt.","aufräumen → hat aufgeräumt."),
+    T("Im Perfekt: Ich vergesse den Termin.","Ich habe den Termin vergessen.","vergessen → hat vergessen.")],
+ T:[C("zurückkommen: Er ist gestern ___.",["zurückgekommen","gezurückkommen","zurückgekommt"],"zurückgekommen","zurück + ge + kommen."),
+    T("beginnen: Der Kurs hat um 9 Uhr ___.","begonnen","be- → kein ge; unregelmäßig: begonnen."),
+    C("Welches Verb bildet das Partizip II ohne ge?",["aufräumen","kontrollieren","mitbringen"],"kontrollieren","-ieren → kontrolliert."),
+    T("mitbringen: Hast du Kuchen ___?","mitgebracht","bringen → gebracht, also mit + ge + bracht."),
+    C("ankommen: Wir sind um 10 Uhr ___.",["angekommen","geankommen","ankommt"],"angekommen","an + ge + kommen."),
+    T("Schreibe richtig: Wir haben das Licht ausgemachen.","Wir haben das Licht ausgemacht.","machen → gemacht, also ausgemacht."),
+    C("einschlafen: Das Baby ___ sofort eingeschlafen.",["hat","ist","wird"],"ist","einschlafen bildet das Perfekt mit sein."),
+    T("erleben: Wir haben im Urlaub viel ___.","erlebt","er- → kein ge."),
+    T("Im Perfekt: Ich ziehe die Jacke an.","Ich habe die Jacke angezogen.|Die Jacke habe ich angezogen.","anziehen → hat angezogen."),
+    C("Welches Verb ist nicht trennbar?",["anfangen","bestellen","aufstehen"],"bestellen","be- ist nicht trennbar → hat bestellt.")]
+};
+const TEST_FEEDBACK="Du kannst das Partizip II von trennbaren und nicht trennbaren Verben sicher bilden."; // wird bei 9–10 Punkten gezeigt
+
+/* ===== 2) KERN (nie ändern) ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
