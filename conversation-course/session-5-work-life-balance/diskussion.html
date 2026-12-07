@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Work-Life-Balance – Diskussionsseite B1 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.6em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select,textarea{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible,.rv:focus-visible,.fl:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 5em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}*{transition:none!important}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(21em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+ul,ol{padding-left:1.2em}li{margin:.25em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.4em .8em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.sm{font-size:.85em}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:2em;align-items:center;min-height:60%}
+@media(max-width:800px){.hero{grid-template-columns:1fr}}
+.lvl{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;border-radius:20px;padding:.1em .8em}
+.nav{display:flex;gap:.5em;flex-wrap:wrap;margin-top:1em}
+.fl{cursor:pointer;text-align:left;width:100%;border:2px solid #cfdcf5;border-radius:14px;background:#fff;padding:.7em 1em;color:inherit}
+.fl .w1{font-family:Georgia,serif;font-size:1.15em;color:var(--navy);font-weight:700}
+.fl .more{display:none;margin-top:.4em;font-size:.88em;border-top:1px dashed #bcd0f2;padding-top:.4em}.fl.on .more{display:block}
+.fl.on{background:#f4f8ff}
+.q{border:2px solid #cfdcf5;border-radius:14px;padding:.6em 1em;margin:.5em 0;cursor:pointer;background:#fff;transition:background .2s}
+.q.foc{background:#fff3c4;border-color:var(--sun);font-size:1.2em}
+.big-card{background:var(--navy);color:#fff;border-radius:16px;padding:1em 1.3em;min-height:5em;margin:.7em 0;font-size:1.25em}
+.big-card small{display:block;color:#ffd978;margin-top:.5em;font-size:.7em}
+.pick{display:grid;gap:.8em;grid-template-columns:repeat(auto-fit,minmax(10em,1fr))}
+.pick button{border:3px solid #cfdcf5;background:#fff;border-radius:14px;padding:.6em;font-size:1em;color:var(--ink);text-align:center}
+.pick button.on{border-color:var(--blue);background:var(--sky)}
+.pick .em{display:block;font-size:2.6em;line-height:1.1}
+textarea{width:100%;min-height:4.5em;border:2px solid #bcd0f2;border-radius:8px;padding:.4em .6em;cursor:text}
+.vote{display:flex;gap:.4em;flex-wrap:wrap;align-items:center;margin-top:.4em}
+.vote button{font-size:.85em}.vb{height:10px;border-radius:5px;display:flex;overflow:hidden;background:#e6ecf7;margin-top:.4em}
+.vb i{display:block;height:100%;transition:width .3s}
+details.card summary{cursor:pointer;font-weight:700;color:var(--navy);font-family:Georgia,serif;font-size:1.1em}
+details.card[open]{background:#fbfdff}
+.tag{font-size:.8em;font-weight:700;color:var(--blue)}
+#dock{position:fixed;right:.8em;bottom:3.6em;background:var(--navy);color:#fff;border-radius:14px;padding:.4em .7em;display:flex;gap:.4em;align-items:center;z-index:5;flex-wrap:wrap;max-width:94vw;box-shadow:0 4px 18px #0005}
+#dock b{font-size:1.4em;font-variant-numeric:tabular-nums;min-width:2.6em}#dock button{font-size:.75em;padding:.2em .6em;background:var(--sky);color:var(--navy);border:0;border-radius:6px;font-weight:700}
+#dock.end{background:var(--no);animation:bl .5s 6}@keyframes bl{50%{background:var(--sun);color:var(--navy)}}
+#dr{position:fixed;top:0;right:0;bottom:0;width:min(27em,92vw);background:#fff;border-left:4px solid var(--sun);z-index:9;overflow-y:auto;padding:1em;transform:translateX(105%);transition:transform .25s;font-size:.85em}
+#dr.open{transform:none}#dr h3{margin-top:.8em}#dr li{margin:.1em 0}
+#exitp{display:none;position:fixed;top:.5em;right:.5em;z-index:20}
+body.pres header,body.pres footer,body.pres #prog{display:none}body.pres #exitp{display:block}body.pres{font-size:clamp(18px,1.7vw+8px,30px)}body.pres .tn-box{display:none!important}
+body.pres main{min-height:100%}
+</style></head>
+<body>
+<header><b id="hb"></b><span id="cnt"></span>
+<select id="sel" aria-label="Aktivität wählen"></select>
+<button id="rd">Redemittel</button><button id="tnb">Lehrerhinweise</button><button id="pm">Präsentationsmodus</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main id="main"></main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff" id="vis"></span><button id="nx">Weiter →</button></footer>
+<button id="exitp" class="b">Präsentation beenden (Esc)</button>
+<div id="dock" aria-label="Timer"><b id="tm" role="timer">02:00</b>
+<button data-s="60">1 Min</button><button data-s="120">2 Min</button><button data-s="180">3 Min</button><button id="tgo">▶ Start</button><button id="trs">↺</button></div>
+<aside id="dr" aria-label="Redemittel"></aside>
+
+<script>
+const TOPIC={
+ name:`Work-Life-Balance`, emoji:`⚖️`, levelLabel:`B1`, levelShort:`B1`,
+ subtitle:`Arbeiten wir, um zu leben – oder umgekehrt?`,
+ intro:`Work-Life-Balance bedeutet: Arbeit und Privatleben sind im Gleichgewicht. Viele Menschen fühlen sich heute von der Arbeit gestresst und erschöpft. In der Stunde sprechen wir über unseren eigenen Alltag.`,
+ einstiegTitle:`Einstieg: Arbeit und Freizeit`,
+ bildTitle:`Bildimpuls: Welches Bild passt zu deinem Alltag?`,
+ bildQuestion:`Erkläre deiner Partnerin / deinem Partner: Warum passt dieses Bild zu dir?`,
+ bildSentence:`Dieses Bild passt zu mir, weil … / Dabei denke ich an …`,
+ vocabTitle:`Wortschatz: Arbeit, Freizeit und Balance`,
+ presTitle:`Arbeiten wir, um zu leben – oder umgekehrt?`,
+ heroSvg:`<svg viewBox="0 0 360 320" role="img" aria-label="Eine Waage: auf der einen Seite ein Laptop, auf der anderen ein Haus"><circle cx="180" cy="140" r="125" fill="#e6f0ff"/><rect x="0" y="262" width="360" height="58" fill="#cfdcf5" opacity=".5"/>
+<path d="M150 262 L180 232 L210 262 Z" fill="#0b2447"/><rect x="174" y="78" width="12" height="160" rx="5" fill="#0b2447"/><circle cx="180" cy="74" r="10" fill="#ffc83d"/>
+<g transform="rotate(-6 180 92)"><rect x="62" y="88" width="236" height="9" rx="4" fill="#0b2447"/>
+<path d="M78 96 L52 166 M78 96 L104 166 M282 96 L256 166 M282 96 L308 166" stroke="#0b2447" stroke-width="3"/>
+<path d="M40 166 Q78 192 116 166 Z" fill="#ffc83d"/><path d="M244 166 Q282 192 320 166 Z" fill="#ffc83d"/>
+<rect x="54" y="132" width="48" height="31" rx="4" fill="#0b2447"/><rect x="59" y="137" width="38" height="21" rx="2" fill="#e6f0ff"/><path d="M48 163 H108 L104 168 H52 Z" fill="#1f6feb"/>
+<path d="M256 150 L282 128 L308 150 Z" fill="#0b2447"/><rect x="262" y="150" width="40" height="16" fill="#fff"/><rect x="278" y="154" width="9" height="12" fill="#0b2447"/></g></svg>`
+};
+const names=[TOPIC.name,"Einstieg","Wortschatz","Redemittel","Zufallskarten","Runde 1: Persönliche Perspektiven","Runde 2: Alltag und Gesellschaft","Kontroverse Thesen","Dilemma: Was würdest du tun?","Perspektivwechsel & Rollenspiele","Sprechchallenge","Abschlusspräsentation","Reflexion"];
+const IMG=[["⚖️","Arbeit und Familie","Eine Waage: auf der einen Seite ein Laptop, auf der anderen ein Haus mit Familie."],["🌙","Spät am Schreibtisch","Eine Person sitzt spät am Abend am Schreibtisch. Der Mond ist im Fenster."],["🌇","Laufen im Park","Eine Person läuft bei Sonnenuntergang durch einen Park."],["📅","Vier Tage Arbeit","Eine Woche: vier dunkle Arbeitstage, drei helle freie Tage."]];
+const EIN=["Was bedeutet Work-Life-Balance für dich in einem Wort?","Wie viele Stunden arbeitest oder lernst du pro Tag?","Was ist dein Lieblingstag in der Woche? Warum?","Wann hast du zuletzt richtig Urlaub gemacht?"];
+const CAT=["Arbeit","Freizeit und Erholung","Stress und Gesundheit","Balance finden"];
+const VOC=[
+["die Arbeitszeit",0,"die Zeit, in der man arbeitet","Meine Arbeitszeit ist von acht bis vier Uhr.","lange Arbeitszeiten haben"],
+["der Feierabend",0,"das Ende vom Arbeitstag","Nach Feierabend gehe ich gern spazieren.","Feierabend machen; nach Feierabend"],
+["die Überstunde",0,"Zeit, die man länger arbeitet als geplant","Diese Woche habe ich fünf Überstunden gemacht.","Überstunden machen"],
+["erreichbar sein",0,"Andere können einen anrufen oder einem schreiben.","Im Urlaub bin ich nicht erreichbar.","immer erreichbar sein; für den Chef erreichbar sein"],
+["die Freizeit",1,"die Zeit, in der man nicht arbeitet","In meiner Freizeit treffe ich gern Freunde.","in der Freizeit; viel Freizeit haben"],
+["die Pause",1,"eine kurze Zeit, in der man nicht arbeitet","Ich mache um zwölf Uhr eine Pause.","eine Pause machen"],
+["sich erholen",1,"sich ausruhen und wieder Energie bekommen","Am Wochenende erhole ich mich im Garten.","sich gut erholen; sich im Urlaub erholen"],
+["abschalten",1,"nicht mehr an die Arbeit denken","Beim Kochen kann ich gut abschalten.","gut abschalten können"],
+["der Stress",2,"ein Gefühl von Druck, wenn man zu viel zu tun hat","Vor Prüfungen habe ich immer viel Stress.","Stress haben; im Stress sein"],
+["erschöpft",2,"sehr, sehr müde und ohne Energie","Nach der langen Woche war sie total erschöpft.","total erschöpft sein"],
+["unter Druck stehen",2,"wenig Zeit für viele Aufgaben haben","Vor der Deadline steht das ganze Team unter Druck.","stark unter Druck stehen"],
+["der Schlaf",2,"die Zeit, in der man schläft","Guter Schlaf ist wichtig für die Gesundheit.","genug Schlaf bekommen"],
+["das Gleichgewicht",3,"Zwei Seiten sind gleich stark; nichts ist zu viel.","Zwischen Arbeit und Familie suche ich ein Gleichgewicht.","ein Gleichgewicht finden"],
+["das Homeoffice",3,"arbeiten zu Hause, nicht im Büro","Montags arbeite ich im Homeoffice.","im Homeoffice arbeiten"],
+["die Teilzeit",3,"weniger Stunden arbeiten als normal","Seit dem Baby arbeitet er in Teilzeit.","in Teilzeit arbeiten"],
+["Grenzen setzen",3,"klar sagen, was man nicht mehr macht","Ab 18 Uhr lese ich keine Mails mehr. So setze ich Grenzen.","klare Grenzen setzen"],
+["die Vier-Tage-Woche",0,"Man arbeitet nur vier Tage pro Woche.","In unserer Firma testen wir die Vier-Tage-Woche.","die Vier-Tage-Woche testen"],
+["der Arbeitgeber",0,"die Firma oder Person, bei der man arbeitet","Mein Arbeitgeber bezahlt mir ein Sportangebot.","ein guter Arbeitgeber"],
+["das Hobby",1,"etwas, das man in der Freizeit gern macht","Mein Hobby ist Fußball.","ein Hobby haben"],
+["die Auszeit",1,"eine Zeit ohne Arbeit, um Kraft zu sammeln","Nach dem großen Projekt brauche ich eine Auszeit.","eine Auszeit nehmen"],
+["die Bewegung",2,"Sport, Spazierengehen, aktiv sein","Ein bisschen Bewegung in der Mittagspause tut gut.","genug Bewegung haben"],
+["sich wohlfühlen",2,"sich gut und zufrieden fühlen","In meinem Team fühle ich mich wohl.","sich im Team wohlfühlen"],
+["Nein sagen",3,"eine Bitte oder Aufgabe nicht annehmen","Manchmal muss man im Job auch Nein sagen.","zum Chef Nein sagen"],
+["die Gleitzeit",3,"Man kann in einem Rahmen selbst wählen, wann man anfängt und aufhört.","Mit Gleitzeit kann ich mein Kind zur Schule bringen.","Gleitzeit haben"]];
+const RM=[
+["Meinung äußern",[["Ich finde, dass …","… vier Arbeitstage genug sind."],["Meiner Meinung nach …","… ist Freizeit sehr wichtig."],["Ich denke, dass …","… viele Menschen zu viel arbeiten."]]],
+["Zustimmen",[["Da stimme ich dir zu.","Pausen sind wirklich wichtig."],["Das sehe ich auch so.","Bei mir ist es genauso."],["Du hast recht.","Das ist ein gutes Beispiel."]]],
+["Widersprechen",[["Das sehe ich anders.","Für mich ist die Arbeit sehr wichtig."],["Ich verstehe dich, aber …","… nicht jeder kann im Homeoffice arbeiten."],["Da bin ich nicht sicher.","Ist das wirklich für alle so?"]]],
+["Begründen",[["…, weil …","Ich arbeite gern im Büro, weil ich mein Team sehe."],["Der Grund ist: …","Ich habe zu wenig Zeit für meine Familie."],["Zum Beispiel …","… lese ich nach 18 Uhr keine Mails."]]],
+["Nachfragen",[["Wie meinst du das?","Frage nach, wenn etwas unklar ist."],["Warum denkst du so?","Frage nach dem Grund."],["Hast du ein Beispiel?","Bitte um ein Beispiel."]]],
+["Zusammenfassen",[["Du meinst also, dass …","Sag die Meinung deines Partners mit eigenen Worten."],["Für mich ist am wichtigsten, dass …","Deine Hauptidee am Ende."],["Zum Schluss: …","Kurz und klar."]]],
+["Zum Thema",[["Für mich ist … wichtiger als …","Für mich ist Zeit wichtiger als Geld."],["Nach Feierabend brauche ich …","… Ruhe und ein gutes Essen."],["Ich kann gut abschalten, wenn …","… ich Sport mache."],["In meinem Land arbeiten viele Menschen …","… auch am Samstag."],["Eine gute Balance bedeutet für mich, dass …","… ich genug Zeit für meine Familie habe."]]]];
+const Q1=["Wie sieht ein normaler Arbeitstag oder Studientag bei dir aus?","Was machst du am liebsten nach Feierabend?","Wie erholst du dich am Wochenende?","Wann hattest du zuletzt richtig Stress? Was war los?","Bist du am Abend für die Arbeit erreichbar? Warum (nicht)?","Bist du mit deiner Balance zufrieden? Was möchtest du ändern?"];
+const Q2=["Wie viele Stunden arbeiten die Menschen in deinem Land normalerweise?","Machen viele Menschen in deinem Land Überstunden? Warum?","Ist Freizeit für junge Menschen wichtiger als für ältere? Warum?","Darf der Chef am Abend noch Nachrichten schicken? Warum (nicht)?","Welche Jobs passen nicht zur Vier-Tage-Woche? Warum nicht?","Was kann eine Firma tun, damit die Mitarbeiter weniger Stress haben?"];
+const TH=[
+["Wer viel arbeitet, hat Erfolg im Leben.","Nennt ein Beispiel dafür und ein Beispiel dagegen.","Was bedeutet „Erfolg“ für dich?","Ein Beispiel dafür ist … / Dagegen spricht: …"],
+["Nach Feierabend sollte niemand Arbeitsnachrichten lesen.","Sammelt Jobs, bei denen das schwer ist.","Gibt es Ausnahmen? Welche?","Das ist schwer, wenn … / Eine Ausnahme ist …"],
+["Die Vier-Tage-Woche ist für alle besser.","Sammelt zwei Vorteile und zwei Nachteile.","Wer hat am meisten davon?","Ein Vorteil ist … / Ein Nachteil ist …"],
+["Junge Menschen wollen heute zu wenig arbeiten.","Vergleicht: Wie haben eure Eltern gearbeitet?","Was ist heute anders als früher?","Meine Eltern haben … gearbeitet. / Heute …"]];
+const DI=[
+["Die Nachricht am Abend","Es ist 21 Uhr. Dein Chef schreibt: „Kannst du das heute noch fertig machen?“ Morgen ist ein wichtiger Termin.",["Ich mache es heute noch.","Ich antworte morgen früh."],["Was passiert bei A, was bei B?","Was erwartet ein Chef in deinem Land?","Was schreibst du deinem Chef?"],"Eine Kollegin sagt: „Der Chef darf am Abend nicht schreiben.“ Was antwortest du ihr?"],
+["Mehr Geld oder mehr Zeit?","Du bekommst ein neues Jobangebot. Du verdienst mehr Geld, aber du arbeitest jeden Samstag.",["Ich nehme den neuen Job.","Ich bleibe in meinem alten Job."],["Wer in deiner Familie hat ein Problem mit A?","Wann würdest du A wählen?","Was machst du mit dem extra Geld?"],"Dein bester Freund sagt: „Dann sehen wir uns am Samstag nie mehr.“ Antworte ihm."]];
+const RP=[
+["Gespräch mit der Chefin","Eine Mitarbeiterin macht seit Monaten Überstunden. Heute spricht sie mit ihrer Chefin.",[["Mitarbeiterin","Du bist erschöpft und möchtest weniger Überstunden machen."],["Chefin","Das Team hat sehr viel Arbeit. Du brauchst alle Mitarbeiter."]],"Findet zusammen eine Lösung.",["Welche Lösung habt ihr gefunden?","Was war in deiner Rolle schwer?"]],
+["Pro und contra Homeoffice","Zwei Kollegen sprechen in der Pause über Homeoffice.",[["Rolle 1","Du arbeitest gern zu Hause. Du sparst Zeit und hast mehr Ruhe."],["Rolle 2","Du findest Homeoffice schwierig. Du vermisst das Team und machst zu Hause keine Pausen."]],"Nennt je zwei Vorteile und zwei Nachteile.",["Welcher Vorteil ist für dich am wichtigsten?","Wo arbeitest du selbst am liebsten?"]]];
+const CH=[
+["Ohne die Wörter","Erkläre „Work-Life-Balance“. Sag dabei nicht „Arbeit“ und nicht „Freizeit“.",60],
+["Gegenposition","Ziehe eine These. Verteidige sie, auch wenn du anders denkst.",90],
+["Drei Tipps","Gib einer gestressten Person drei Tipps für mehr Balance.",45]];
+const PR=[["Einleitung (ca. 20 Sek.)","Sag dein Thema und stelle eine Frage.","Heute spreche ich über …"],["Mein Alltag (ca. 30 Sek.)","Wie viel arbeitest oder lernst du? Wie erholst du dich?","Mein normaler Tag sieht so aus: …"],["Mein Land (ca. 30 Sek.)","Wie arbeiten die Menschen in deinem Land? Was ist anders?","In meinem Land arbeiten viele Menschen …"],["Meine Meinung (ca. 30 Sek.)","Was ist dir wichtiger? Nenne zwei Gründe.","Für mich ist … wichtiger als …"],["Schluss (ca. 10 Sek.)","Sag deine wichtigste Idee in einem Satz.","Eine gute Balance bedeutet für mich …"]];
+const AQ=["Was hat dir an der Präsentation gefallen?","Was machst du anders als die Sprecherin / der Sprecher?","Welche Frage hast du noch?"];
+const RF=["Welche Frage war heute für dich am interessantesten?","Welche drei neuen Wörter nimmst du mit?","Möchtest du etwas in deinem Alltag ändern? Was?"];
+const NOTES=["Leitfrage vorlesen und kurz per Handzeichen abstimmen: eher „arbeiten, um zu leben“ oder „leben, um zu arbeiten“? (ca. 3 Min.)","Fragen einzeln aufdecken, kurze Antworten im Plenum. Danach Bild wählen und zu zweit begründen. (ca. 8 Min.)","Wörter 1–16 kennen die Lernenden aus der Vorbereitung, 17–24 sind neu. Jede Gruppe erklärt eine Kategorie mit einem eigenen Beispiel. (ca. 8 Min.)","Jede Person wählt zwei Redemittel, die sie heute aktiv benutzt. Das Panel „Redemittel“ oben ist auf jeder Folie erreichbar. (ca. 3 Min.)","Schnelle Runde: Karte ziehen, 30 Sekunden antworten, nächste Person. Gut für stille Lernende. (ca. 5 Min.)","Fragen 1–3 kennen die Lernenden aus der Vorbereitung. Paararbeit, nach jeder Frage Partnerwechsel. (ca. 10 Min.)","Fragen 1–3 kennen die Lernenden aus der Vorbereitung. Gruppen zu dritt; immer mit „Warum?“ nachfragen. (ca. 8 Min.)","Erst abstimmen, dann begründen. Wer anders abgestimmt hat, antwortet direkt. Bei Bedarf die Sprachhilfe zeigen. (ca. 10 Min.)","Zuerst allein entscheiden (1 Min.), dann in Gruppen begründen. Die Herausforderung mit neuem Partner spielen. (ca. 8 Min.)","Rollen zuweisen, auch gegen die eigene Meinung. 2 Min. Vorbereitung, 4 Min. Spiel, dann Nachfragen im Plenum. (ca. 10 Min.)","Der Start-Button stellt den Timer unten rechts. Bei „Gegenposition“ zuerst eine These ziehen. Feedback nur zum Inhalt. (ca. 5 Min.)","2–3 Freiwillige sprechen je 1–2 Minuten. Das Publikum stellt eine Frage aus der Liste. Fehler erst danach sammeln. (ca. 8 Min.)","Kurz schriftlich oder im Gespräch. Typische Fehler aus der Stunde gemeinsam korrigieren. (ca. 4 Min.)"];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const col=i=>["k","mu","w"][i%3],ri=a=>a[Math.floor(Math.random()*a.length)];
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const slide=(h,i)=>`<section class="s">${h}<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>${NOTES[i]}</div></details></section>`;
+const qlist=(arr,id)=>`<div id="${id}">`+arr.map((q,i)=>`<div class="q" tabindex="0" role="button" aria-pressed="false"><b>${i+1}.</b> ${q}</div>`).join("")+`</div>`;
+const parts=[];
+parts.push(`<div class="hero"><div><span class="lvl">${TOPIC.levelLabel}</span><h1>${TOPIC.name.toUpperCase()}</h1><p class="big"><i>${TOPIC.subtitle}</i></p>
+<p>${TOPIC.intro}</p>
+<div class="nav" id="hnav"></div></div>
+${TOPIC.heroSvg}</div>`);
+parts.push(`<h2>${TOPIC.einstiegTitle}</h2><p class="hint">Klicke auf eine Frage, um sie aufzudecken.</p><div class="g g2">${EIN.map(q=>`<div class="rv">${q}</div>`).join("")}</div>
+<h3>${TOPIC.bildTitle}</h3><div class="pick" id="pick">${IMG.map((x,i)=>`<button data-i="${i}"><span class="em" aria-hidden="true">${x[0]}</span><b>${x[1]}</b><br><span class="sm">${x[2]}</span></button>`).join("")}</div>
+<div class="card k" style="margin-top:1em"><b id="pickT">Wähle ein Bild.</b><p class="sm">${TOPIC.bildQuestion}</p><p class="sm"><i>${TOPIC.bildSentence}</i></p></div>`);
+parts.push(`<h2>${TOPIC.vocabTitle}</h2><p class="hint">Klicke auf eine Karte: Erklärung, Beispiel und typische Wortverbindung erscheinen.</p>
+<div class="tabs" id="vt"></div><div class="bar2"><button class="b alt" id="vall">Alle aufdecken</button> <button class="b alt" id="vnone">Alle zudecken</button></div><div class="g" id="vg"></div>`);
+parts.push(`<h2>Redemittel: Meine Meinung ausdrücken</h2><p class="hint">Klicke auf ein Redemittel, um ein Beispiel oder einen Tipp zu sehen. Die Sammlung bleibt über den Button „Redemittel“ oben immer erreichbar.</p>
+<div class="g">${RM.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3>${c[1].map(r=>`<div class="fl" tabindex="0" role="button" style="margin:.3em 0;padding:.4em .7em"><b>${r[0]}</b><div class="more">${r[1]}</div></div>`).join("")}</div>`).join("")}</div>`);
+parts.push(`<h2>Zufallskarten</h2><p>Wähle ein Thema und ziehe eine Frage oder eine komplette Gesprächskarte.</p>
+<div class="tabs" id="gf"></div><div class="bar2"><button class="b" id="g1">Frage ziehen</button> <button class="b alt" id="g2">Gesprächskarte ziehen</button></div>
+<div class="big-card" id="gout" aria-live="polite">Klicke auf „Frage ziehen“.</div>`);
+parts.push(`<h2>Diskussionsrunde 1: Persönliche Perspektiven</h2><p class="hint">Sprecht zu zweit oder in Dreiergruppen. Klicke auf eine Frage, um sie groß zu markieren. Wechselt nach jeder Frage den Partner.</p><button class="b alt" id="r1">Zufällige Frage markieren</button>${qlist(Q1,"q1")}`);
+parts.push(`<h2>Diskussionsrunde 2: Alltag und Gesellschaft</h2><p class="hint">Hier gibt es keine einfachen Antworten. Argumentiert, fragt nach und widersprecht höflich.</p><button class="b alt" id="r2">Zufällige Frage markieren</button>${qlist(Q2,"q2")}`);
+parts.push(`<h2>Kontroverse Thesen</h2><p>Wie stehst du dazu? Stimme ab, dann begründe deine Meinung.</p><div class="bar2"><button class="b alt" id="tr">Zufällige These</button> <button class="b alt" id="vr">Abstimmung zurücksetzen</button></div><div class="g g2" id="thg">${TH.map((t,i)=>`<details class="card ${col(i)}" data-i="${i}"><summary>${i+1}. ${t[0]}</summary>
+<p><b>Aufgabe:</b> ${t[1]}</p><p><b>Weiterdenken:</b> ${t[2]}</p><p class="sm"><i>Sprachhilfe: ${t[3]}</i></p>
+<div class="vote"><button class="b alt" data-v="0">Stimme zu</button><button class="b alt" data-v="1">Stimme teilweise zu</button><button class="b alt" data-v="2">Stimme nicht zu</button></div><div class="vb"><i style="background:#12805c"></i><i style="background:#ffc83d"></i><i style="background:#c0262d"></i></div><div class="sm cn"></div></details>`).join("")}</div>`);
+parts.push(`<h2>Dilemma: Was würdest du tun?</h2><p class="hint">Entscheide dich zuerst allein. Dann verteidige deine Entscheidung vor der Gruppe.</p><div class="g g2">${DI.map((d,i)=>`<details class="card ${col(i)}"><summary>${d[0]}</summary><p>${d[1]}</p><p><b>Deine Möglichkeiten:</b></p><ol type="A">${d[2].map(o=>`<li>${o}</li>`).join("")}</ol><p><b>Diskutiert:</b></p><ul>${d[3].map(o=>`<li>${o}</li>`).join("")}</ul><p class="m" style="display:block;padding:.3em .6em">Herausforderung: ${d[4]}</p></details>`).join("")}</div>`);
+parts.push(`<h2>Perspektivwechsel & Rollenspiele</h2><p class="hint">Vertritt deine Rolle überzeugend, auch wenn du persönlich anderer Meinung bist.</p><div class="g g2">${RP.map((r,i)=>`<details class="card ${col(i)}"><summary>${r[0]}</summary><p>${r[1]}</p>${r[2].map(x=>`<p><b>${x[0]}:</b> ${x[1]}</p>`).join("")}<p><span class="m">Ziel</span> ${r[3]}</p><p><b>Danach besprechen:</b></p><ul>${r[4].map(o=>`<li>${o}</li>`).join("")}</ul></details>`).join("")}</div>`);
+parts.push(`<h2>Sprechchallenge: Meine Position verteidigen</h2><p class="hint">Der Start-Button stellt den Timer unten rechts ein und startet ihn.</p><div class="g g2">${CH.map((c,i)=>`<div class="card ${col(i)}"><h3>${c[0]}</h3><p>${c[1]}</p>${i==1?'<div class="big-card" id="cth" style="font-size:1em;min-height:2em">Noch keine These gezogen.</div><button class="b alt" id="ctb">These ziehen</button> ':""}<button class="b" data-t="${c[2]}">▶ ${c[2]} Sekunden starten</button></div>`).join("")}</div>`);
+parts.push(`<h2>Abschlusspräsentation</h2><p class="big"><i>${TOPIC.presTitle}</i></p><p>Sprich 1–2 Minuten. Nutze nur Stichwörter, keinen vollständigen Text.</p><div class="g">${PR.map((p,i)=>`<div class="card ${col(i)}"><h3>${i+1}. ${p[0]}</h3><p>${p[1]}</p><p class="sm"><i>${p[2]}</i></p></div>`).join("")}</div>
+<h3>Fragen an das Publikum</h3><ul>${AQ.map(q=>`<li>${q}</li>`).join("")}</ul><button class="b" data-t="120">▶ 2 Minuten starten</button>`);
+parts.push(`<h2>Reflexion</h2><p>Nimm dir fünf Minuten. Schreibe Stichpunkte oder besprich die Fragen mit deinem Partner.</p><div class="g g2">${RF.map((q,i)=>`<div class="card ${col(i)}"><h3>${q}</h3><textarea aria-label="Antwort ${i+1}" placeholder="Deine Gedanken …"></textarea></div>`).join("")}</div><div class="bar2"><button class="b" id="again">Zurück zum Anfang</button></div>`);
+$("#main").innerHTML=parts.map(slide).map((h,i)=>h).join("");
+document.title=TOPIC.name+" – Diskussionsseite "+TOPIC.levelShort+" | Herr Elias";$("#hb").textContent=TOPIC.emoji+" "+TOPIC.name+" · "+TOPIC.levelShort;
+const S=$$(".s");let cur=0;const seen=new Set();
+$("#hnav").innerHTML=[1,2,3,4,7,8,9,10].map(i=>`<button class="b alt" data-g="${i}">${names[i].split(":")[0]}</button>`).join("");
+$$("[data-g]").forEach(b=>b.onclick=()=>go(+b.dataset.g));
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));seen.add(cur);S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";
+ [...$("#sel").options].forEach((o,i)=>o.textContent=(seen.has(i)?"✓ ":"")+(i+1)+". "+names[i]);$("#sel").value=cur;
+ $("#vis").textContent=`Besucht: ${seen.size} von ${S.length}`;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+function pres(on){document.body.classList.toggle("pres",on);if(on){document.documentElement.requestFullscreen?.().catch(()=>{})}else if(document.fullscreenElement)document.exitFullscreen()}
+$("#pm").onclick=()=>pres(true);$("#exitp").onclick=()=>pres(false);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1);if(e.key=="Escape"){pres(false);$("#dr").classList.remove("open")}};
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+$$(".fl,.q").forEach(e=>e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}});
+$$(".fl").forEach(e=>e.onclick=()=>e.classList.toggle("on"));
+$$(".q").forEach(e=>e.onclick=()=>{const on=!e.classList.contains("foc");$$(".q.foc",e.parentNode).forEach(x=>{x.classList.remove("foc");x.setAttribute("aria-pressed","false")});if(on){e.classList.add("foc");e.setAttribute("aria-pressed","true")}});
+["1","2"].forEach(n=>$("#r"+n).onclick=()=>{const l=$$("#q"+n+" .q");l.forEach(x=>x.classList.remove("foc"));const q=ri(l);q.classList.add("foc");q.scrollIntoView({block:"center",behavior:"smooth"})});
+$$("#pick button").forEach(b=>b.onclick=()=>{$$("#pick button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$("#pickT").textContent="Dein Bild: "+IMG[b.dataset.i][1]});
+let vf=-1;const vt=$("#vt");["Alle",...CAT].forEach((c,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=c;b.onclick=()=>{vf=i-1;$$("#vt button").forEach(x=>x.classList.remove("on"));b.classList.add("on");vdraw()};vt.append(b)});
+function vdraw(){$("#vg").innerHTML=VOC.filter(v=>vf<0||v[1]==vf).map(v=>`<button class="fl ${col(v[1])} k" style="border-top-width:8px" aria-expanded="false"><span class="w1">${v[0]}</span><div class="sm hint">${CAT[v[1]]}</div><div class="more"><p><b>Bedeutung:</b> ${v[2]}</p><p><b>Beispiel:</b> <i>${v[3]}</i></p><p><b>Typisch:</b> ${v[4]}</p></div></button>`).join("");
+ $$("#vg .fl").forEach(e=>e.onclick=()=>{e.classList.toggle("on");e.setAttribute("aria-expanded",e.classList.contains("on"))})}
+$("#vall").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.add("on"));$("#vnone").onclick=()=>$$("#vg .fl").forEach(e=>e.classList.remove("on"));vdraw();
+const POOL={"Alle":[...Q1,...Q2,...TH.map(t=>t[0]),...DI.map(d=>d[0]+": "+d[1])],"Persönlich":Q1,"Gesellschaft":Q2,"Thesen":TH.map(t=>"These: "+t[0]+" – "+t[2]),"Dilemma":DI.map(d=>d[0]+": "+d[1])};
+let gf="Alle",last="";
+Object.keys(POOL).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt"+(i==0?" on":"");b.textContent=k;b.onclick=()=>{gf=k;$$("#gf button").forEach(x=>x.classList.remove("on"));b.classList.add("on")};$("#gf").append(b)});
+function pick(){let q;do{q=ri(POOL[gf])}while(q==last&&POOL[gf].length>1);last=q;return q}
+const ROLLEN=["Du stimmst teilweise zu und nennst ein Beispiel.","Du bist skeptisch und fragst nach Gründen.","Du erzählst eine eigene Erfahrung dazu.","Du vertrittst bewusst die Gegenposition.","Du fasst die Antwort deines Partners zusammen und stellst eine neue Frage."];
+$("#g1").onclick=()=>$("#gout").textContent=pick();
+$("#g2").onclick=()=>{const r=ri(RM)[1];const x=ri(ri(RM)[1]);$("#gout").innerHTML=`${pick()}<small>Benutze: ${x[0]}</small><small>Deine Rolle: ${ri(ROLLEN)}</small>`};
+const V=TH.map(()=>[0,0,0]);
+function vup(d){const i=+d.dataset.i,v=V[i],n=v[0]+v[1]+v[2],bs=d.querySelectorAll(".vb i");bs.forEach((b,j)=>b.style.width=n?v[j]/n*100+"%":"0");d.querySelector(".cn").textContent=n?`Zustimmung: ${v[0]} · teilweise: ${v[1]} · Ablehnung: ${v[2]}`:""}
+$$("#thg details").forEach(d=>d.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{V[+d.dataset.i][+b.dataset.v]++;vup(d)}));
+$("#vr").onclick=()=>{V.forEach((v,i)=>V[i]=[0,0,0]);$$("#thg details").forEach(vup)};
+$("#tr").onclick=()=>{const d=ri($$("#thg details"));$$("#thg details").forEach(x=>x.open=false);d.open=true;d.scrollIntoView({block:"center",behavior:"smooth"})};
+$("#ctb").onclick=()=>$("#cth").textContent=ri(TH)[0];
+$("#dr").innerHTML=`<button class="b" id="drc" style="float:right">Schließen</button><h2>Redemittel</h2>`+RM.map(c=>`<h3>${c[0]}</h3><ul>${c[1].map(r=>`<li>${r[0]}</li>`).join("")}</ul>`).join("");
+$("#rd").onclick=()=>$("#dr").classList.toggle("open");$("#drc").onclick=()=>$("#dr").classList.remove("open");
+let left=120,tid=null;const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const show=()=>$("#tm").textContent=fmt(left);
+function beep(){try{const a=new(window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator();o.connect(a.destination);o.frequency.value=880;o.start();setTimeout(()=>{o.stop();a.close()},600)}catch(e){}}
+function stop(){clearInterval(tid);tid=null;$("#tgo").textContent="▶ Start"}
+function run(){if(tid)return stop();if(left<=0)return;$("#dock").classList.remove("end");$("#tgo").textContent="⏸ Pause";tid=setInterval(()=>{left--;show();if(left<=0){stop();$("#dock").classList.add("end");beep()}},1000)}
+function setT(s,go){stop();left=s;$("#dock").classList.remove("end");show();if(go)run()}
+$$("#dock [data-s]").forEach(b=>b.onclick=()=>setT(+b.dataset.s));$("#tgo").onclick=run;$("#trs").onclick=()=>setT(120);
+$$("[data-t]").forEach(b=>b.onclick=()=>setT(+b.dataset.t,true));
+show();go(0);
+</script></body></html>

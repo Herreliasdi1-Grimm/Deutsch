@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vorbereitung: Work-Life-Balance – Konversationskurs | Herr Elias</title>
+<style>
+:root{--navy:#1e2a4a;--blue:#2f6fed;--sun:#f5b83d;--mint:#14a37f;--coral:#e8624f;--bg:#f6f4ef;--card:#fff;--ink:#222a3a;--mute:#6b7385;--line:#e4e0d6}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.6 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:36px 20px 56px;text-align:center}
+header .tag{display:inline-block;background:var(--sun);color:var(--navy);font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:4px 12px;border-radius:99px}
+header h1{margin:14px 0 6px;font-size:clamp(30px,6vw,46px)}
+header p{margin:0 auto;max-width:620px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 12px;justify-content:center}
+nav a{white-space:nowrap;text-decoration:none;color:var(--navy);font-size:14px;font-weight:600;padding:6px 12px;border-radius:99px}
+nav a:hover{background:#eef2fd}
+main{max-width:860px;margin:-30px auto 60px;padding:0 16px}
+section{background:var(--card);border-radius:18px;padding:26px 24px;margin-bottom:22px;box-shadow:0 2px 10px rgba(30,42,74,.07)}
+h2{margin:0 0 4px;color:var(--navy);font-size:24px}
+.sub{color:var(--mute);margin:0 0 18px;font-size:15px}
+.num{display:inline-flex;width:32px;height:32px;border-radius:50%;background:var(--blue);color:#fff;align-items:center;justify-content:center;font-size:16px;margin-right:10px;vertical-align:2px}
+.intro p{margin:0 0 12px}
+.keys{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.keys span{background:#fff7e0;border:1px solid #f1dca0;border-radius:99px;padding:3px 12px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.w{border:1px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;background:#fcfbf8;text-align:left;font:inherit;color:inherit;width:100%}
+.w:hover{border-color:var(--blue)}
+.vcat{grid-column:1/-1;margin:14px 0 0;font-size:18px;color:var(--navy);border-bottom:2px solid var(--sun);padding-bottom:4px}
+.vcat span{color:var(--mute);font-weight:400;font-size:14px}
+.vcat:first-child{margin-top:0}
+.w b{font-size:19px;color:var(--navy)}
+.w .gram{color:var(--mute);font-size:13px;margin-left:6px}
+.w .more{display:none;margin-top:8px;font-size:15px}
+.w.open .more{display:block}
+.w .more em{color:var(--mint);font-style:normal}
+.w .hint{display:block;color:var(--mute);font-size:13px;margin-top:6px}
+.w.open .hint{display:none}
+.rm{margin-bottom:16px}
+.rm h3{margin:0 0 6px;font-size:16px;color:var(--blue)}
+.rm ul{margin:0;padding-left:20px}
+.rm li{margin-bottom:3px}
+.q{border-left:4px solid var(--sun);padding:4px 0 4px 14px;margin-bottom:16px}
+.q p{margin:0 0 6px;font-weight:600}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.mc{margin-bottom:20px}
+.mc p{margin:0 0 8px;font-weight:600}
+.opt{display:block;width:100%;text-align:left;font:inherit;background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:6px;cursor:pointer}
+.opt:hover{border-color:var(--blue)}
+.opt.ok{background:#e4f7f0;border-color:var(--mint)}
+.opt.no{background:#fdeceb;border-color:var(--coral)}
+.mc .fb{font-size:14px;color:var(--mute);min-height:20px}
+.score{font-weight:700;color:var(--navy)}
+.check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--mint)}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-bottom:30px}
+@media print{nav{display:none}.w .more{display:block!important}.w .hint{display:none}section{box-shadow:none;border:1px solid var(--line);break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag" id="tag"></span>
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+</header>
+<nav>
+  <a href="#s1">Thema</a><a href="#s2">Wortschatz</a><a href="#s3">Redemittel</a><a href="#s4">Nachdenken</a><a href="#s5">Mini-Check</a><a href="#s6">Checkliste</a>
+</nav>
+
+<main>
+  <section id="s1" class="intro"><h2><span class="num">1</span>Worum geht es?</h2><p class="sub" id="s1sub"></p><div id="introBox"></div><div class="keys" id="keys"></div></section>
+  <section id="s2"><h2><span class="num">2</span>Wichtige Wörter</h2><p class="sub">48 Wörter in 4 Gruppen. Tippe auf eine Karte. Erst raten, dann prüfen.</p><div class="grid" id="vocab"></div></section>
+  <section id="s3"><h2><span class="num">3</span>Nützliche Redemittel</h2><p class="sub">Damit kannst du in der Diskussion sofort starten.</p><div id="rm"></div></section>
+  <section id="s4"><h2><span class="num">4</span>Zum Nachdenken</h2><p class="sub">Schreibe kurze Stichworte. Sie werden nur auf deinem Gerät gespeichert.</p><div id="qs"></div></section>
+  <section id="s5"><h2><span class="num">5</span>Mini-Check</h2><p class="sub">Teste, ob du die Wörter verstehst.</p><div id="mcs"></div><p class="score" id="score"></p></section>
+  <section id="s6" class="check"><h2><span class="num">6</span>Bereit für die Stunde?</h2><p class="sub">Hake ab, was du schon gemacht hast.</p><div id="chk"></div></section>
+</main>
+<footer id="foot"></footer>
+
+<script>
+const TOPIC={
+  tag:"Konversationskurs · Work-Life-Balance · B1",
+  title:"Work-Life-Balance",
+  lead:"Bereite dich in ca. 30 Minuten auf unsere Stunde vor. Lies den Text, lerne die Wörter und denke über die Fragen nach.",
+  storageKey:"prep-worklife-b1",
+  foot:"© Herr Elias · Konversationskurs"
+};
+const INTRO={
+  sub:"Kurz und klar: das Thema in drei Absätzen.",
+  paras:[
+    "Work-Life-Balance bedeutet: Arbeit und Privatleben sind im Gleichgewicht. Man hat Zeit für den Job, aber auch für Familie, Freunde, Hobbys und Erholung. Wie diese Balance aussieht, ist bei jedem Menschen anders.",
+    "Viele Menschen fühlen sich heute von der Arbeit gestresst und erschöpft. Sie machen Überstunden und sind auch am Abend erreichbar. Besonders junge Menschen wünschen sich deshalb mehr Freizeit und kürzere Arbeitszeiten. In einigen Ländern testen Firmen schon die Vier-Tage-Woche.",
+    "In der Stunde sprechen wir über unseren eigenen Alltag. Wie viel arbeiten wir? Wie erholen wir uns? Und was können Menschen und Firmen für eine gute Balance tun?"
+  ],
+  keys:["der Feierabend","die Überstunde","erreichbar sein","sich erholen","abschalten","das Gleichgewicht"]
+};
+const VCATS=["Arbeit", "Freizeit und Erholung", "Stress und Gesundheit", "Balance finden"];
+const VOCAB=[
+  {w:"die Arbeitszeit",g:"die Arbeitszeiten",m:"die Zeit, in der man arbeitet",e:"Meine Arbeitszeit ist von acht bis vier Uhr.",c:0},
+  {w:"der Feierabend",g:"die Feierabende",m:"das Ende vom Arbeitstag",e:"Nach Feierabend gehe ich gern spazieren.",c:0},
+  {w:"die Überstunde",g:"die Überstunden",m:"Zeit, die man länger arbeitet als geplant",e:"Diese Woche habe ich fünf Überstunden gemacht.",c:0},
+  {w:"erreichbar sein",g:"ist erreichbar, war erreichbar",m:"Andere können einen anrufen oder einem schreiben.",e:"Im Urlaub bin ich nicht erreichbar.",c:0},
+  {w:"die Freizeit",g:"nur Singular",m:"die Zeit, in der man nicht arbeitet",e:"In meiner Freizeit treffe ich gern Freunde.",c:1},
+  {w:"die Pause",g:"die Pausen",m:"eine kurze Zeit, in der man nicht arbeitet",e:"Ich mache um zwölf Uhr eine Pause.",c:1},
+  {w:"sich erholen",g:"erholt sich, hat sich erholt",m:"sich ausruhen und wieder Energie bekommen",e:"Am Wochenende erhole ich mich im Garten.",c:1},
+  {w:"abschalten",g:"schaltet ab, hat abgeschaltet",m:"nicht mehr an die Arbeit denken",e:"Beim Kochen kann ich gut abschalten.",c:1},
+  {w:"der Stress",g:"nur Singular",m:"ein Gefühl von Druck, wenn man zu viel zu tun hat",e:"Vor Prüfungen habe ich immer viel Stress.",c:2},
+  {w:"erschöpft",g:"Adjektiv",m:"sehr, sehr müde und ohne Energie",e:"Nach der langen Woche war sie total erschöpft.",c:2},
+  {w:"unter Druck stehen",g:"steht unter Druck, hat unter Druck gestanden",m:"wenig Zeit für viele Aufgaben haben",e:"Vor der Deadline steht das ganze Team unter Druck.",c:2},
+  {w:"der Schlaf",g:"nur Singular",m:"die Zeit, in der man schläft",e:"Guter Schlaf ist wichtig für die Gesundheit.",c:2},
+  {w:"das Gleichgewicht",g:"nur Singular",m:"Zwei Seiten sind gleich stark; nichts ist zu viel.",e:"Zwischen Arbeit und Familie suche ich ein Gleichgewicht.",c:3},
+  {w:"das Homeoffice",g:"nur Singular",m:"arbeiten zu Hause, nicht im Büro",e:"Montags arbeite ich im Homeoffice.",c:3},
+  {w:"die Teilzeit",g:"nur Singular",m:"weniger Stunden arbeiten als normal",e:"Seit dem Baby arbeitet er in Teilzeit.",c:3},
+  {w:"Grenzen setzen",g:"setzt Grenzen, hat Grenzen gesetzt",m:"klar sagen, was man nicht mehr macht",e:"Ab 18 Uhr lese ich keine Mails mehr. So setze ich Grenzen.",c:3},
+  {w:"die Vier-Tage-Woche",g:"die Vier-Tage-Wochen",m:"Man arbeitet nur vier Tage pro Woche.",e:"In unserer Firma testen wir die Vier-Tage-Woche.",c:0},
+  {w:"der Arbeitgeber",g:"die Arbeitgeber",m:"die Firma oder Person, bei der man arbeitet",e:"Mein Arbeitgeber bezahlt mir ein Sportangebot.",c:0},
+  {w:"das Hobby",g:"die Hobbys",m:"etwas, das man in der Freizeit gern macht",e:"Mein Hobby ist Fußball.",c:1},
+  {w:"die Auszeit",g:"die Auszeiten",m:"eine Zeit ohne Arbeit, um Kraft zu sammeln",e:"Nach dem großen Projekt brauche ich eine Auszeit.",c:1},
+  {w:"die Bewegung",g:"nur Singular",m:"Sport, Spazierengehen, aktiv sein",e:"Ein bisschen Bewegung in der Mittagspause tut gut.",c:2},
+  {w:"sich wohlfühlen",g:"fühlt sich wohl, hat sich wohlgefühlt",m:"sich gut und zufrieden fühlen",e:"In meinem Team fühle ich mich wohl.",c:2},
+  {w:"Nein sagen",g:"sagt Nein, hat Nein gesagt",m:"eine Bitte oder Aufgabe nicht annehmen",e:"Manchmal muss man im Job auch Nein sagen.",c:3},
+  {w:"die Gleitzeit",g:"nur Singular",m:"Man kann in einem Rahmen selbst wählen, wann man anfängt und aufhört.",e:"Mit Gleitzeit kann ich mein Kind zur Schule bringen.",c:3},
+  {w:"der Arbeitsalltag",g:"nur Singular",m:"der normale Tag bei der Arbeit",e:"Mein Arbeitsalltag beginnt um sieben Uhr mit vielen Mails.",c:0},
+  {w:"der Arbeitsplatz",g:"die Arbeitsplätze",m:"der Ort, an dem man arbeitet",e:"Mein Arbeitsplatz ist im dritten Stock.",c:0},
+  {w:"die Vollzeit",g:"nur Singular",m:"die volle Arbeitszeit, zum Beispiel 40 Stunden pro Woche",e:"Meine Schwester arbeitet in Vollzeit.",c:0},
+  {w:"der Nebenjob",g:"die Nebenjobs",m:"eine zweite, kleine Arbeit, oft neben dem Studium",e:"Neben dem Studium habe ich einen Nebenjob im Café.",c:0},
+  {w:"der Termin",g:"die Termine",m:"eine feste Zeit für ein Treffen oder eine Aufgabe",e:"Morgen habe ich um neun Uhr einen wichtigen Termin.",c:0},
+  {w:"die Deadline",g:"die Deadlines",m:"der letzte Termin: Dann muss die Arbeit fertig sein.",e:"Die Deadline für das Projekt ist am Freitag.",c:0},
+  {w:"die Verantwortung",g:"nur Singular",m:"Man muss für eine Sache oder für Menschen sorgen.",e:"Als Chefin hat sie viel Verantwortung.",c:0},
+  {w:"die Kündigung",g:"die Kündigungen",m:"Man beendet die Arbeit bei einer Firma.",e:"Er hat zu viel Stress. Jetzt denkt er über eine Kündigung nach.",c:0},
+  {w:"das Privatleben",g:"nur Singular",m:"das Leben außerhalb der Arbeit: Familie, Freunde, Hobbys",e:"Am Wochenende habe ich Zeit für mein Privatleben.",c:1},
+  {w:"der Urlaub",g:"die Urlaube",m:"freie Tage, an denen man nicht arbeitet",e:"Im Sommer mache ich zwei Wochen Urlaub.",c:1},
+  {w:"die Mittagspause",g:"die Mittagspausen",m:"die Pause am Mittag, oft zum Essen",e:"In der Mittagspause gehe ich kurz spazieren.",c:1},
+  {w:"sich entspannen",g:"entspannt sich, hat sich entspannt",m:"ruhig werden und keinen Stress mehr fühlen",e:"Am Abend entspanne ich mich mit Musik.",c:1},
+  {w:"ausschlafen",g:"schläft aus, hat ausgeschlafen",m:"lange schlafen, bis man nicht mehr müde ist",e:"Am Sonntag schlafe ich gern aus.",c:1},
+  {w:"Energie tanken",g:"tankt Energie, hat Energie getankt",m:"wieder Kraft bekommen",e:"Im Urlaub tanke ich neue Energie.",c:1},
+  {w:"verreisen",g:"verreist, ist verreist",m:"eine Reise machen, an einen anderen Ort fahren",e:"In den Ferien verreisen wir nach Italien.",c:1},
+  {w:"der Haushalt",g:"die Haushalte",m:"die Arbeit zu Hause: putzen, kochen, waschen",e:"Am Samstag mache ich den Haushalt.",c:1},
+  {w:"die Gesundheit",g:"nur Singular",m:"Man ist nicht krank und fühlt sich gut.",e:"Zu viel Stress ist schlecht für die Gesundheit.",c:2},
+  {w:"die Ernährung",g:"nur Singular",m:"was man jeden Tag isst und trinkt",e:"Mit einer gesunden Ernährung habe ich mehr Energie.",c:2},
+  {w:"joggen",g:"joggt, ist gejoggt",m:"langsam laufen, als Sport",e:"Vor der Arbeit gehe ich im Park joggen.",c:2},
+  {w:"sich überfordert fühlen",g:"fühlt sich überfordert, hat sich überfordert gefühlt",m:"Man hat zu viele Aufgaben und schafft sie nicht.",e:"Mit drei Projekten gleichzeitig fühle ich mich überfordert.",c:2},
+  {w:"der Ausgleich",g:"nur Singular",m:"etwas Gutes gegen den Stress der Arbeit",e:"Als Ausgleich zur Arbeit spiele ich Fußball.",c:3},
+  {w:"flexibel",g:"Adjektiv",m:"Man kann Zeit oder Ort leicht ändern.",e:"Meine Arbeitszeiten sind flexibel.",c:3},
+  {w:"motiviert",g:"Adjektiv",m:"Man hat Lust auf eine Aufgabe und viel Energie.",e:"Nach dem Urlaub bin ich wieder sehr motiviert.",c:3},
+  {w:"zufrieden",g:"Adjektiv",m:"Man findet eine Sache gut und möchte nichts ändern.",e:"Mit meinem neuen Job bin ich sehr zufrieden.",c:3}
+];
+const REDEMITTEL=[
+  {t:"Meinung äußern",l:["Ich finde, dass …","Meiner Meinung nach …","Für mich ist … wichtiger als …"]},
+  {t:"Zustimmen",l:["Da stimme ich dir zu.","Das sehe ich auch so.","Genau. Eine gute Balance bedeutet für mich, dass …"]},
+  {t:"Höflich widersprechen",l:["Das sehe ich anders, weil …","Ich verstehe dich, aber …","Bei uns ist das anders. In meinem Land arbeiten viele Menschen …"]},
+  {t:"Beispiel geben",l:["Zum Beispiel …","Bei mir ist das so: …","Ich kann gut abschalten, wenn …"]}
+];
+const FRAGEN=[
+  "Wie sieht ein normaler Arbeitstag oder Studientag bei dir aus?",
+  "Was machst du am liebsten nach Feierabend?",
+  "Wie erholst du dich am Wochenende?",
+  "Wie viele Stunden arbeiten die Menschen in deinem Land normalerweise?",
+  "Machen viele Menschen in deinem Land Überstunden? Warum?",
+  "Ist Freizeit für junge Menschen wichtiger als für ältere? Warum?"
+];
+const CHECK=[
+  {q:"Nach dem Mittagessen mache ich eine kurze ___.",o:["Pause","Homeoffice","Feierabend"],a:0,f:"die Pause = eine kurze Zeit, in der man nicht arbeitet."},
+  {q:"Im Urlaub ist mein Handy aus. Dann bin ich nicht ___.",o:["Pause","erreichbar","Schlaf"],a:1,f:"erreichbar sein = Andere können einen anrufen oder einem schreiben."},
+  {q:"Ich arbeite oft länger als geplant. Diese Woche habe ich fünf ___ gemacht.",o:["Freizeit","Gleichgewicht","Überstunden"],a:2,f:"Überstunden machen = länger arbeiten als geplant."},
+  {q:"Was bedeutet „abschalten“ hier? „Beim Kochen kann ich gut abschalten.“",o:["den Herd ausmachen","nicht mehr an die Arbeit denken","schnell kochen"],a:1,f:"abschalten = nicht mehr an die Arbeit denken."},
+  {q:"Was bedeutet „erschöpft“?",o:["sehr zufrieden","sehr schnell","sehr, sehr müde und ohne Energie"],a:2,f:"erschöpft = sehr, sehr müde und ohne Energie."},
+  {q:"Welche Form ist richtig? „Am Wochenende habe ich mich gut ___.“",o:["erholen","erholt","erholte"],a:1,f:"Perfekt: Ich habe mich erholt."}
+];
+const TODO=[
+  "Ich habe den Text „Worum geht es?“ gelesen.",
+  "Ich kann 30 von 48 Wörtern erklären.",
+  "Ich habe zu 3 Fragen Stichworte geschrieben.",
+  "Ich habe den Mini-Check gemacht.",
+  "Ich habe ein Beispiel aus meinem Alltag vorbereitet."
+];
+const $=id=>document.getElementById(id);
+let store={};
+try{store=JSON.parse(localStorage.getItem(TOPIC.storageKey)||"{}")}catch(e){}
+const save=()=>{try{localStorage.setItem(TOPIC.storageKey,JSON.stringify(store))}catch(e){}};
+document.title="Vorbereitung: "+TOPIC.title+" – Konversationskurs | Herr Elias";
+$("tag").textContent=TOPIC.tag;$("title").textContent=TOPIC.title;$("lead").textContent=TOPIC.lead;$("foot").textContent=TOPIC.foot;
+$("s1sub").textContent=INTRO.sub;
+$("introBox").innerHTML=INTRO.paras.map(p=>"<p>"+p+"</p>").join("");
+$("keys").innerHTML=INTRO.keys.map(k=>"<span>"+k+"</span>").join("");
+const card=v=>`<button class="w" type="button"><b>${v.w}</b><span class="gram">${v.g}</span><span class="hint">Tippen zum Aufdecken</span><div class="more">${v.m}<br><em>${v.e}</em></div></button>`;
+$("vocab").innerHTML=VCATS.map((c,i)=>`<h3 class="vcat">${c} <span>(${VOCAB.filter(v=>v.c===i).length})</span></h3>`+VOCAB.filter(v=>v.c===i).map(card).join("")).join("");
+document.querySelectorAll(".w").forEach(b=>b.onclick=()=>b.classList.toggle("open"));
+$("rm").innerHTML=REDEMITTEL.map(r=>`<div class="rm"><h3>${r.t}</h3><ul>${r.l.map(x=>"<li>"+x+"</li>").join("")}</ul></div>`).join("");
+$("qs").innerHTML=FRAGEN.map((q,i)=>`<div class="q"><p>${i+1}. ${q}</p><textarea data-i="${i}" placeholder="Meine Stichworte …"></textarea></div>`).join("");
+document.querySelectorAll("textarea").forEach(t=>{t.value=(store.notes||{})[t.dataset.i]||"";t.oninput=()=>{store.notes=store.notes||{};store.notes[t.dataset.i]=t.value;save()}});
+let right=0,done=0;
+$("mcs").innerHTML=CHECK.map((c,i)=>`<div class="mc" data-i="${i}"><p>${i+1}. ${c.q}</p>${c.o.map((o,j)=>`<button class="opt" type="button" data-j="${j}">${o}</button>`).join("")}<div class="fb"></div></div>`).join("");
+document.querySelectorAll(".mc").forEach(box=>{const c=CHECK[box.dataset.i];let answered=false;
+  box.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const j=+b.dataset.j;
+    box.querySelectorAll(".opt")[c.a].classList.add("ok");if(j!==c.a)b.classList.add("no");else right++;done++;
+    box.querySelector(".fb").textContent=c.f;
+    if(done===CHECK.length)$("score").textContent="Ergebnis: "+right+" von "+CHECK.length+(right===CHECK.length?" – super!":right>=Math.ceil(CHECK.length*0.6)?" – gut, schau die Wörter nochmal an.":" – lies Teil 2 noch einmal.");});});
+$("chk").innerHTML=TODO.map((t,i)=>`<label><input type="checkbox" data-i="${i}"><span>${t}</span></label>`).join("");
+document.querySelectorAll("#chk input").forEach(c=>{c.checked=!!(store.todo||{})[c.dataset.i];c.onchange=()=>{store.todo=store.todo||{};store.todo[c.dataset.i]=c.checked;save()}});
+</script>
+</body>
+</html>
