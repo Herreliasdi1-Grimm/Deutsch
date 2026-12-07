@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W-Fragen | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 W-Fragen (A1/A2.1)</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>W-Fragen</h1>
+<p class="big"><i>„Wer? Wo? Wann? – Wie frage ich nach Informationen?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 W-Frage</h3>offene Frage – die Antwort ist eine Information</div>
+<div class="card mu"><h3>🔹 Ja/Nein-Frage</h3>Antwort: ja, nein oder doch</div>
+<div class="card w"><h3>🔹 Position 2</h3>In der W-Frage steht das Verb immer auf Position 2.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>W-Wörter für Person, Sache, Ort, Zeit, Menge und Grund benutzen.</li><li>W-Fragen mit dem Verb auf Position 2 bilden.</li><li>W-Fragen und Ja/Nein-Fragen unterscheiden.</li></ul>
+<h2>Einstiegsfrage: Welche W-Wörter kennst du schon?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Wer?</div><div class="rv">Wo?</div><div class="rv">Woher?</div><div class="rv">Wie?</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Bildschirm teilen. Lernende schreiben alle W-Wörter, die sie kennen, in den Chat. Lehrkraft sammelt sie und ordnet grob: Person – Ort – Zeit. Übergang: „Heute lernen wir, wann wir welches W-Wort brauchen.“</div></details></section>
+
+<section class="s"><h2>Was ist eine W-Frage?</h2>
+<p>Eine W-Frage beginnt mit einem W-Wort. Die Antwort ist eine Information. Eine Ja/Nein-Frage beginnt mit dem Verb. Die Antwort ist ja, nein oder doch.</p>
+<div class="g">
+<div class="card">Kochst du heute?<br><small>Ja/Nein-Frage – Antwort: Ja. / Nein.</small></div>
+<div class="card k"><span class="m">Wie</span> <span class="v">heißen</span> Sie?<br><small>W-Wort + Verb – Antwort: Anna Weber.</small></div>
+<div class="card mu"><span class="m">Wo</span> <span class="v">wohnen</span> Sie?<br><small>Antwort: In Köln.</small></div>
+<div class="card w">Kommst du nicht? – <b>Doch!</b><br><small>doch = ja nach einer Frage mit „nicht“</small></div></div>
+<h3>Die Satzstruktur der W-Frage</h3>
+<table><tr><th>W-Wort</th><th>Verb</th><th>Subjekt</th></tr><tr><td>Position 1</td><td class="d">Position 2</td><td class="d">Position 3</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Wo du wohnst?</span> → <span class="good">Wo wohnst du?</span><br>Das Verb steht direkt nach dem W-Wort auf Position 2.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Min.</b> Karten vorlesen: Was ist der Unterschied? Frage an die Gruppe: „Kann man auf ‚Wo wohnen Sie?‘ mit Ja antworten?“ „doch“ nur kurz zeigen. Typischer Fehler: Wortstellung wie im Aussagesatz (Wo du wohnst?). Übergang zur Übersicht der W-Wörter.</div></details></section>
+
+<section class="s"><h2>Die W-Wörter im Überblick</h2>
+<table><tr><th>W-Wort</th><th>Man fragt nach …</th><th>Beispiel</th><th>Antwort</th></tr><tr><td><b>wer?</b></td><td>einer Person</td><td>Wer ist das?</td><td>Das ist Anna.</td></tr><tr><td><b>was?</b></td><td>einer Sache / einer Tätigkeit</td><td>Was machst du?</td><td>Ich lese.</td></tr><tr><td><b>wo?</b></td><td>dem Ort</td><td>Wo wohnst du?</td><td>In Berlin.</td></tr><tr><td><b>woher?</b></td><td class="d">der Herkunft</td><td>Woher kommst du?</td><td>Aus Mexiko.</td></tr><tr><td><b>wohin?</b></td><td class="d">der Richtung</td><td>Wohin fährst du?</td><td>Nach Wien.</td></tr><tr><td><b>wann?</b></td><td>der Zeit</td><td>Wann kommt der Zug?</td><td>Um acht Uhr.</td></tr><tr><td><b>wie?</b></td><td>dem Namen / der Art</td><td>Wie heißen Sie?</td><td>Anna Weber.</td></tr><tr><td><b>warum?</b></td><td class="d">dem Grund</td><td>Warum lernst du Deutsch?</td><td>Weil ich in Deutschland arbeiten möchte.</td></tr></table>
+<ul><li>Das W-Wort steht auf Position 1, das Verb auf Position 2, dann kommt das Subjekt.</li><li>Am Ende steht ein Fragezeichen (?).</li><li>Die Antwort kann kurz sein: Wo wohnst du? – In Berlin.</li></ul>
+<h3>Wähle ein W-Wort</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>12 Min.</b> Tabelle zeilenweise lesen, zu jeder Frage eine Person antworten lassen. Gelbe Zeilen: woher/wohin/warum werden oft verwechselt. Tabs: Das Verb ändert sich (du – Sie – er/sie – ihr), das W-Wort bleibt. Kleine Übung gemeinsam.</div></details></section>
+
+<section class="s"><h2>Wer? Was? Wen? Wem?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Wer ist das?</li><li class="hl">Was machst du gerade?</li><li class="hl">Wen besuchst du am Sonntag?</li><li class="hl">Wem gehört das Handy?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>wer = Person (Nominativ), was = Sache oder Tätigkeit. wen = Person im Akkusativ (besuchen, fragen), wem = Person im Dativ (gehören, helfen).</p></div></div>
+<h3>Sprechen: Was machst du gerade?</h3><p>Ich lese. | Ich koche. | Ich lerne Deutsch.</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> wer/was für alle. wen und wem erst, wenn Akkusativ und Dativ bekannt sind (Netzwerk neu A1: Akkusativ ab Kapitel 4, Dativ ab Kapitel 7) – sonst nur zeigen. Frage: „Wem gehört das Handy?“ mit echten Gegenständen vor der Kamera.</div></details></section>
+
+<section class="s"><h2>Wo? Woher? Wohin?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Wo ist der Käse?</li><li class="hl">Woher kommt José?</li><li class="hl">Wohin gehst du?</li><li class="hl">Wo arbeitest du?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>wo = Ort (in, im, bei). woher = Herkunft (aus, von). wohin = Richtung (nach, zu, in den / in die).</p></div></div>
+<h3>Sprechen: Wohin fährst du im Urlaub?</h3><p>Nach Spanien. | Ans Meer. | Zu meiner Familie.</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Gesten: wo = Hand bleibt, woher = Hand kommt zu mir, wohin = Hand geht weg. Typischer Fehler: „Wo gehst du?“ statt „Wohin gehst du?“. Übung gemeinsam.</div></details></section>
+
+<section class="s"><h2>Wann? Wie lange? Wie oft?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Wann kommt der Zug?</li><li class="hl">Wie lange bleibst du dort?</li><li class="hl">Wie oft gehst du schwimmen?</li><li class="hl">Seit wann lernst du Deutsch?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>wann = Zeitpunkt. um wie viel Uhr = Uhrzeit. wie lange = Dauer. wie oft = wie viele Male. seit wann = von einem Zeitpunkt bis jetzt.</p></div></div>
+<h3>Sprechen: Wie oft lernst du Deutsch?</h3><p>Jeden Tag. | Zweimal pro Woche. | Am Wochenende.</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Zeitstrahl am Bildschirm zeichnen: Punkt (wann), Strecke (wie lange), mehrere Punkte (wie oft), Pfeil bis heute (seit wann – A2.1). Uhrzeit: Wie spät ist es? / Wie viel Uhr ist es?</div></details></section>
+
+<section class="s"><h2>Wie? Welche? Warum?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Wie alt ist das Baby?</li><li class="hl">Wie viele Geschwister hast du?</li><li class="hl">Welche Jacke gefällt dir?</li><li class="hl">Warum lernst du Deutsch?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>wie viel + Singular (Geld, Zeit), wie viele + Plural (Geschwister). welcher / welche / welches = Auswahl. was für ein = Art. warum = Grund – Antwort oft mit weil.</p></div></div>
+<h3>Sprechen: Warum lernst du Deutsch?</h3><p>Weil ich in Deutschland arbeiten möchte. | Für meinen Beruf. | Weil ich Deutsch schön finde.</p>
+<h3>Übung</h3><div id="exS4"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> wie + Adjektiv: wie alt, wie spät, wie weit, wie schwer. welch- wie der Artikel (der → welcher, die → welche, das → welches). „was für ein“ und „weil“ sind A2.1 – nur zeigen, wenn die Gruppe so weit ist.</div></details></section>
+
+<section class="s"><h2>Die W-Wörter im Vergleich</h2>
+<table><tr><th>W-Wort</th><th>Bedeutung</th><th>Beispielsatz</th></tr><tr><td>wo</td><td>Ort</td><td>Wo bist du? – Im Büro.</td></tr><tr><td>woher</td><td>Herkunft</td><td>Woher kommst du? – Aus Syrien.</td></tr><tr><td>wohin</td><td>Richtung</td><td>Wohin fährst du? – Nach Wien.</td></tr><tr><td>wie viel</td><td>Menge (Singular)</td><td>Wie viel Zeit hast du? – Eine Stunde.</td></tr><tr><td>wie viele</td><td>Menge (Plural)</td><td>Wie viele Kinder hast du? – Zwei.</td></tr><tr><td>welch-</td><td>Auswahl</td><td>Welches Auto gefällt dir? – Das rote.</td></tr><tr><td>was für ein</td><td>Art</td><td>Was für ein Auto hast du? – Einen VW.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Wo bist du? – Im Kurs.<br><small>Ort</small></div><div class="card mu">Woher kommst du? – Aus dem Kurs.<br><small>Herkunft</small></div><div class="card w">Wohin gehst du? – In den Kurs.<br><small>Richtung</small></div></div>
+<h3>Welche Frage passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Min.</b> Die drei Karten mit Gesten lesen. Dann Übung: Situation lesen, richtige Frage wählen, im Chat begründen.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Fragen?</h2>
+<p><b>W-Frage: W-Wort auf Position 1, Verb auf Position 2. Ja/Nein-Frage: Verb auf Position 1.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>Wann</td><td class="d">fängt</td><td>der Film</td><td class="d">an?</td></tr><tr><td>Wo</td><td class="d">wohnst</td><td>du</td><td class="d">?</td></tr><tr><td>Kochst (Ja/Nein-Frage)</td><td class="d">du</td><td>heute</td><td class="d">Suppe?</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Min.</b> Trennbare Verben: das Präfix geht ans Ende (Wann fängt der Film an?). Fehler zuerst allein suchen, dann im Chat vergleichen.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Welches W-Wort passt?</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Das Verb ergänzen</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ein Gespräch im Kurs</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Die passende Frage schreiben</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>12 Min.</b> A und B gemeinsam, C und D in Breakout-Räumen (Paare, 4 Min.), E zum Schluss mit „Lösungen anzeigen“ besprechen.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wie heißt du und woher kommst du?</b><div class="rv">Ich heiße Omar. Ich komme aus Ägypten.</div></div>
+<div class="card"><b>2. Wo wohnst du?</b><div class="rv">Ich wohne in Alexandria.</div></div>
+<div class="card"><b>3. Seit wann lernst du Deutsch?</b><div class="rv">Seit zwei Monaten.</div></div>
+<div class="card"><b>4. Wie oft lernst du zu Hause?</b><div class="rv">Jeden Tag eine halbe Stunde.</div></div>
+<div class="card"><b>5. Wohin möchtest du reisen?</b><div class="rv">Nach Deutschland, nach München.</div></div>
+<div class="card"><b>6. Warum lernst du Deutsch?</b><div class="rv">Weil ich in Deutschland studieren möchte.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich wohne in …</li><li>Ich lerne Deutsch seit …</li><li>Ich lerne Deutsch, weil …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Paare in Breakout-Räumen: A fragt, B antwortet, dann tauschen. Gesprächskarten: Lehrkraft klickt, eine Person fragt eine andere Person.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>4 Min.</b> Einzeln lösen, Ergebnis in den Chat. Fehler kurz an der Positionstabelle erklären.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Person und Sache: wer, was (wen, wem)</div><div class="card mu">Ort: wo, woher, wohin</div><div class="card w">Zeit und Menge: wann, wie lange, wie oft, wie viel, wie viele</div></div>
+<p class="big"><b>W-Wort auf Position 1 – Verb auf Position 2.</b></p>
+<ul class="big"><li class="hl">Woher kommst du?</li><li class="hl">Wann beginnt der Kurs?</li><li class="hl">Warum lernst du Deutsch?</li></ul>
+<h3>Was möchtest du deinen Partner fragen?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>1 Min.</b> Jede Person schreibt eine W-Frage für die nächste Stunde in den Chat. Hausaufgabe: zehn W-Fragen an eine Person aus der Familie.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["wer", "was", "wen", "wem", "wo", "woher", "wohin", "wann", "wie", "welche", "warum"];
+const names=["Einstieg und Lernziele", "Was ist eine W-Frage?", "Die W-Wörter", "Wer? Was? Wen? Wem?", "Wo? Woher? Wohin?", "Wann? Wie lange? Wie oft?", "Wie? Welche? Warum?", "Vergleich", "Satzstellung", "Übungen", "Sprechtraining", "Abschlusstest", "Zusammenfassung"];
+const LB=["du", "Sie", "er / sie", "ihr"];
+const PX={"wer": ["Wer bist du?", "Wer sind Sie?", "Wer ist das?", "Wer seid ihr?"], "wo": ["Wo wohnst du?", "Wo wohnen Sie?", "Wo wohnt Anna?", "Wo wohnt ihr?"], "woher": ["Woher kommst du?", "Woher kommen Sie?", "Woher kommt José?", "Woher kommt ihr?"], "wohin": ["Wohin gehst du?", "Wohin fahren Sie?", "Wohin fährt Hilde?", "Wohin fahrt ihr?"], "wann": ["Wann kommst du?", "Wann kommen Sie?", "Wann kommt der Zug?", "Wann kommt ihr?"], "wie": ["Wie heißt du?", "Wie heißen Sie?", "Wie heißt er?", "Wie heißt ihr?"]};
+const GK=["Was machst du am Wochenende?", "Wann stehst du auf?", "Wie viele Geschwister hast du?", "Wohin fährst du im Urlaub?", "Wie lange schläfst du?", "Was isst du gern?", "Welche Sprachen sprichst du?", "Wie viel kostet ein Kaffee in deiner Stadt?", "Seit wann wohnst du in deiner Stadt?", "Wie oft gehst du einkaufen?", "Warum lernst du Deutsch?", "Wer ist deine beste Freundin oder dein bester Freund?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[T("___ wohnst du? – In Köln.","Wo","Ort → wo."),
+  T("___ kommst du? – Aus Polen.","Woher","Herkunft → woher."),
+  T("___ ist das? – Das ist Frau Roth.","Wer","Person → wer."),
+  T("___ ist das? – Ein Tisch.","Was","Sache → was."),
+  T("___ fährst du? – Nach Berlin.","Wohin","Richtung → wohin."),
+  T("___ kommt der Bus? – Um acht Uhr.","Wann|Um wie viel Uhr","Zeit → wann.")],
+ S1:[C("___ ist das? – Das ist mein Bruder.",["Wer", "Was", "Wen"],"Wer","Person im Nominativ → wer."),
+  C("___ ist das? – Ein Buch.",["Was", "Wer", "Wem"],"Was","Sache → was."),
+  C("___ machst du am Wochenende? – Ich koche.",["Was", "Wer", "Wen"],"Was","Tätigkeit → was."),
+  C("___ besuchst du? – Meine Oma.",["Wen", "Wem", "Wer"],"Wen","besuchen + Akkusativ → wen."),
+  C("___ gehört die Tasche? – Mir.",["Wem", "Wen", "Wer"],"Wem","gehören + Dativ → wem.")],
+ S2:[C("___ ist der Käse? – Im Kühlschrank.",["Wo", "Wohin", "Woher"],"Wo","Ort → wo."),
+  C("___ kommst du? – Aus Ägypten.",["Woher", "Wo", "Wohin"],"Woher","aus = Herkunft → woher."),
+  C("___ gehst du? – Nach Hause.",["Wohin", "Wo", "Woher"],"Wohin","nach Hause = Richtung → wohin."),
+  C("___ arbeitest du? – Bei Siemens.",["Wo", "Wohin", "Woher"],"Wo","bei = Ort → wo."),
+  C("___ hast du das Geld? – Von Papa.",["Woher", "Wo", "Wohin"],"Woher","von = Herkunft → woher.")],
+ S3:[C("___ fängt der Film an? – Um 20:15 Uhr.",["Um wie viel Uhr", "Wie lange", "Wie oft"],"Um wie viel Uhr","Uhrzeit → um wie viel Uhr."),
+  C("___ bleibst du in Berlin? – Fünf Tage.",["Wie lange", "Wann", "Wie oft"],"Wie lange","Dauer → wie lange."),
+  C("___ gehst du schwimmen? – Jeden Tag.",["Wie oft", "Wie lange", "Wann"],"Wie oft","jeden Tag = Häufigkeit → wie oft."),
+  C("___ lernst du Deutsch? – Seit drei Monaten.",["Seit wann", "Wann", "Wie oft"],"Seit wann","seit + Zeit → seit wann."),
+  C("___ ist es? – Fünf nach zwölf.",["Wie spät", "Wie lange", "Wann"],"Wie spät","Uhrzeit jetzt: Wie spät ist es?")],
+ S4:[C("___ Geschwister hast du? – Zwei.",["Wie viele", "Wie viel", "Wie oft"],"Wie viele","Plural (Geschwister) → wie viele."),
+  C("___ kostet das? – 20 Euro.",["Wie viel", "Wie viele", "Wie lange"],"Wie viel","Geld, Preis → wie viel."),
+  C("___ alt bist du? – 25.",["Wie", "Was", "Wann"],"Wie","Alter → wie alt."),
+  C("___ Kurs besuchst du? – Den A1-Kurs.",["Welchen", "Welche", "Welches"],"Welchen","der Kurs, Akkusativ → welchen."),
+  C("___ kommst du nicht? – Weil ich krank bin.",["Warum", "Wann", "Wie"],"Warum","Grund → warum.")],
+ V:[C("Du willst wissen: Wo ist Tom jetzt?",["Wo ist Tom?", "Wohin ist Tom?", "Woher ist Tom?"],"Wo ist Tom?","Ort → wo."),
+  C("Du fragst nach dem Land.",["Woher kommen Sie?", "Wo kommen Sie?", "Wohin kommen Sie?"],"Woher kommen Sie?","Herkunft → woher."),
+  C("Du fragst nach der Zahl der Kinder.",["Wie viele Kinder hast du?", "Wie viel Kinder hast du?", "Wie oft Kinder hast du?"],"Wie viele Kinder hast du?","Plural → wie viele."),
+  C("Es gibt drei Jacken. Du fragst:",["Welche Jacke nimmst du?", "Was für Jacke nimmst du?", "Wie Jacke nimmst du?"],"Welche Jacke nimmst du?","Auswahl → welche."),
+  C("Du fragst nach dem Grund.",["Warum lernst du Deutsch?", "Wann lernst du Deutsch?", "Wie lernst du Deutsch?"],"Warum lernst du Deutsch?","Grund → warum.")],
+ F:[T("Wo du wohnst?","Wo wohnst du?","Das Verb steht auf Position 2."),
+  T("Woher kommt sie aus?","Woher kommt sie?","woher fragt schon nach „aus“ – kein „aus“ am Ende."),
+  T("Wie viel Geschwister hast du?","Wie viele Geschwister hast du?","Plural → wie viele."),
+  T("Wann der Film fängt an?","Wann fängt der Film an?","Verb auf Position 2, das Präfix an ans Ende."),
+  T("Wo fährst du im Urlaub?","Wohin fährst du im Urlaub?","Richtung → wohin."),
+  T("Du kochst heute?","Kochst du heute?","Ja/Nein-Frage: Das Verb steht auf Position 1.")],
+ A:[C("___ heißt deine Lehrerin? – Frau Weber.",["Wie", "Wer", "Was"],"Wie","Name → wie heißt …?"),
+  C("___ wohnt ihr? – In Kairo.",["Wo", "Wohin", "Woher"],"Wo","Ort → wo."),
+  C("___ machst du heute Abend? – Ich gehe ins Kino.",["Was", "Wie", "Wer"],"Was","Tätigkeit → was."),
+  C("___ kostet die Jacke? – 49 Euro.",["Wie viel", "Wie viele", "Was"],"Wie viel","Preis → wie viel."),
+  C("___ fängt der Kurs an? – Um 18 Uhr.",["Wann", "Wo", "Wie lange"],"Wann","Zeit → wann."),
+  C("___ kommst du nicht zur Party? – Ich bin krank.",["Warum", "Wann", "Wohin"],"Warum","Grund → warum.")],
+ B:[T("Woher ___ du? (kommen)","kommst","du → -st."),
+  T("Wo ___ Sie? (wohnen)","wohnen","Sie → -en."),
+  T("Was ___ Maria gern? (essen)","isst","essen: e → i, er/sie isst."),
+  T("Wohin ___ ihr am Wochenende? (fahren)","fahrt","ihr fahrt – ohne ä."),
+  T("Wie lange ___ du in Berlin? (bleiben)","bleibst","du → -st."),
+  T("Wann ___ der Zug an? (kommen)","kommt","er/sie/es → -t, an steht am Ende.")],
+ C:[T("du / Wohin / fährst","Wohin fährst du","W-Wort – Verb – Subjekt."),
+  T("Sie / Deutsch / lernen / Seit wann","Seit wann lernen Sie Deutsch","Seit wann steht auf Position 1."),
+  T("Geschwister / hast / Wie viele / du","Wie viele Geschwister hast du","Wie viele + Nomen steht auf Position 1."),
+  T("der Film / an / Wann / fängt","Wann fängt der Film an","Trennbares Verb: an steht am Ende."),
+  T("Jacke / dir / gefällt / Welche","Welche Jacke gefällt dir","Welche + Nomen steht auf Position 1."),
+  T("du / Warum / Deutsch / lernst","Warum lernst du Deutsch","W-Wort – Verb – Subjekt.")],
+ D:[T("A: Hallo! ___ heißt du? – B: Ich heiße Sara.","Wie","Name → wie."),
+  T("A: ___ kommst du? – B: Aus Ägypten.","Woher","Herkunft → woher."),
+  T("A: Und ___ wohnst du jetzt? – B: In Hamburg.","wo","Ort → wo."),
+  T("A: ___ lernst du Deutsch? – B: Seit sechs Monaten.","Seit wann","seit + Zeit → seit wann."),
+  T("A: Wie ___ hast du Kurs? – B: Zweimal pro Woche.","oft","Häufigkeit → wie oft."),
+  T("A: ___ möchtest du nach Deutschland? – B: Weil ich dort arbeiten möchte.","Warum","Grund (weil) → warum.")],
+ E:[T("Ich wohne in Berlin. (du)","Wo wohnst du","Ort → wo."),
+  T("Ich komme aus Spanien. (du)","Woher kommst du","Herkunft → woher."),
+  T("Ich fahre nach Wien. (Sie)","Wohin fahren Sie","Richtung → wohin."),
+  T("Der Kurs beginnt um 9 Uhr.","Wann beginnt der Kurs|Um wie viel Uhr beginnt der Kurs","Zeit → wann / um wie viel Uhr."),
+  T("Ich habe zwei Kinder. (du)","Wie viele Kinder hast du","Plural → wie viele."),
+  T("Ich bin 30 Jahre alt. (Sie)","Wie alt sind Sie","Alter → wie alt.")],
+ T:[C("___ kommt Herr Klein? – Aus Wien.",["Woher", "Wo", "Wohin"],"Woher","Herkunft → woher."),
+  C("___ ist die Bank? – Am Bahnhof.",["Wo", "Wohin", "Woher"],"Wo","Ort → wo."),
+  T("___ ist dein Bruder? – 12 Jahre.","Wie alt","Alter → wie alt."),
+  C("___ Bücher hast du? – Viele!",["Wie viele", "Wie viel", "Wie oft"],"Wie viele","Plural → wie viele."),
+  T("___ dauert der Kurs? – Drei Monate.","Wie lange","Dauer → wie lange."),
+  C("___ hast du Zeit? – Am Freitag.",["Wann", "Wie lange", "Wie oft"],"Wann","Zeitpunkt → wann."),
+  T("Satzbau: ihr / Wohin / geht","Wohin geht ihr","W-Wort – Verb – Subjekt."),
+  C("___ trinkst du? – Tee.",["Was", "Wer", "Wie"],"Was","Sache → was."),
+  C("___ hilfst du? – Meiner Mutter.",["Wem", "Wen", "Wer"],"Wem","helfen + Dativ → wem."),
+  T("Finde den Fehler: Warum du kommst nicht?","Warum kommst du nicht","Das Verb steht auf Position 2.")]
+};
+const TEST_FEEDBACK="Du kannst W-Fragen richtig bilden.";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","S4","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
