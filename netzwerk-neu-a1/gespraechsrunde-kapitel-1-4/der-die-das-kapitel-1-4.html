@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>der, die oder das? · Netzwerk neu A1 · Kapitel 1–4 · Herr Elias</title>
+<style>
+  :root{
+    --navy:#0f1d33; --navy-deep:#091220; --navy-light:#1a2f50;
+    --cream:#f7f4ed; --cream-warm:#efe9dc; --slate:#4a658a;
+    --gold:#c99a3e; --gold-light:#e5c378; --ink:#182232; --muted:#536073;
+    --der:#3a6ea5; --die:#b54545; --das:#2e7d5b;
+    --serif:Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%;background:var(--cream);color:var(--ink);font-family:var(--sans)}
+  body{display:flex;flex-direction:column;min-height:100vh}
+  header{background:var(--navy-deep);color:var(--cream);display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;border-bottom:1px solid rgba(201,154,62,.3);gap:.8rem;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:.6rem;font-weight:700;letter-spacing:.04em}
+  .badge{background:rgba(201,154,62,.2);color:var(--gold-light);border:1px solid rgba(201,154,62,.45);padding:.12rem .55rem;border-radius:999px;font-size:.8rem}
+  .htabs{display:flex;gap:.4rem}
+  .htab{background:rgba(255,255,255,.08);color:var(--cream);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:.4rem .8rem;font-weight:600;cursor:pointer;font-size:.9rem}
+  .htab.on{background:var(--gold);color:var(--navy-deep);border-color:var(--gold)}
+  main{flex:1;width:100%;max-width:980px;margin:0 auto;padding:1.4rem 1rem 2rem}
+  .kicker{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:800;color:var(--slate)}
+  h1{font-family:var(--serif);font-size:clamp(2rem,4.5vw,3rem);color:var(--navy);margin:.2rem 0 .3rem}
+  .sub{color:var(--muted);font-size:1.05rem}
+  .card{background:#fff;border:1.5px solid rgba(15,29,51,.1);border-radius:16px;box-shadow:0 14px 34px rgba(15,29,51,.08);padding:1.3rem}
+  .howto{display:flex;flex-wrap:wrap;gap:.45rem;margin:.9rem 0}
+  .howto span{display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid rgba(15,29,51,.12);border-radius:999px;padding:.25rem .85rem .25rem .25rem;font-size:.92rem;font-weight:600}
+  .howto b{width:1.6rem;height:1.6rem;border-radius:50%;background:var(--gold);color:var(--navy-deep);display:inline-flex;align-items:center;justify-content:center;font-size:.85rem}
+  .chap-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.8rem;margin:1rem 0}
+  .chap{background:#fff;border:2px solid rgba(15,29,51,.12);border-radius:14px;padding:1rem;text-align:left;cursor:pointer;transition:.2s;font-family:inherit}
+  .chap:hover{border-color:var(--slate);transform:translateY(-2px)}
+  .chap.on{border-color:var(--gold);background:#fffdf7;box-shadow:0 10px 24px rgba(201,154,62,.25)}
+  .chap .n{font-family:var(--serif);font-size:1.4rem;color:var(--navy);font-weight:700}
+  .chap .t{color:var(--muted);font-size:.9rem;margin-top:.15rem}
+  .chap .c{color:var(--gold);font-weight:800;font-size:.85rem;margin-top:.4rem}
+  .btn{background:var(--gold);color:var(--navy-deep);border:none;border-radius:12px;padding:.75rem 1.5rem;font-weight:800;font-size:1.05rem;cursor:pointer;font-family:inherit}
+  .btn:hover{background:var(--gold-light)}
+  .btn2{background:transparent;color:var(--navy);border:1.5px solid var(--slate);border-radius:12px;padding:.65rem 1.2rem;font-weight:700;font-size:1rem;cursor:pointer;font-family:inherit}
+  .btn2:hover{background:var(--navy);color:var(--cream)}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+  .legend{display:flex;gap:1rem;flex-wrap:wrap;font-weight:800;margin-top:.8rem}
+  .c-der{color:var(--der)}.c-die{color:var(--die)}.c-das{color:var(--das)}
+
+  /* game */
+  .topline{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+  .stat{font-weight:800;color:var(--slate);font-size:.95rem}
+  .stat b{color:var(--navy)}
+  .bar{height:8px;background:var(--cream-warm);border-radius:999px;overflow:hidden;margin-bottom:1rem}
+  .bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--slate),var(--gold));transition:width .3s}
+  .stage{text-align:center;padding:1.2rem 1rem 1.4rem}
+  .emoji{font-size:clamp(4rem,10vw,6rem);line-height:1}
+  .word{font-family:var(--serif);font-size:clamp(2.4rem,6vw,3.6rem);color:var(--navy);margin:.4rem 0 1.1rem;min-height:1.2em}
+  .word .art{transition:color .2s}
+  .abtns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+  .abtns button{font-family:inherit;font-size:clamp(1.3rem,3vw,1.7rem);font-weight:800;padding:.7rem 2rem;min-width:7.5rem;border-radius:14px;border:3px solid;background:#fff;cursor:pointer;transition:transform .12s}
+  .abtns button:hover{transform:translateY(-3px)}
+  .abtns .der{border-color:var(--der);color:var(--der)}
+  .abtns .die{border-color:var(--die);color:var(--die)}
+  .abtns .das{border-color:var(--das);color:var(--das)}
+  .abtns button.fill-der{background:var(--der);color:#fff}
+  .abtns button.fill-die{background:var(--die);color:#fff}
+  .abtns button.fill-das{background:var(--das);color:#fff}
+  .abtns button.shake{animation:shake .35s}
+  @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .fb{min-height:3.6rem;margin-top:1rem;font-family:var(--serif);font-size:1.3rem}
+  .fb .pl{display:block;font-family:var(--sans);font-size:.95rem;color:var(--muted);margin-top:.25rem}
+  .keys{font-size:.82rem;color:var(--muted);margin-top:.6rem}
+  .keys kbd{background:var(--navy);color:var(--gold-light);border-radius:5px;padding:.05rem .4rem;font-family:inherit;font-weight:800}
+  .spk{background:transparent;border:1.5px solid rgba(15,29,51,.2);border-radius:50%;width:2.4rem;height:2.4rem;cursor:pointer;font-size:1rem;vertical-align:middle;margin-left:.4rem}
+
+  /* end */
+  .big{font-family:var(--serif);font-size:3.4rem;color:var(--navy)}
+  .mist{display:flex;flex-wrap:wrap;gap:.45rem;margin:.8rem 0 1.1rem}
+  .mist span{background:var(--cream-warm);border-radius:8px;padding:.3rem .7rem;font-weight:700}
+
+  /* list */
+  .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.5rem;margin-top:.8rem}
+  .li{background:#fff;border-left:5px solid;border-radius:10px;padding:.45rem .7rem;display:flex;gap:.55rem;align-items:center;cursor:pointer}
+  .li.der{border-color:var(--der)}.li.die{border-color:var(--die)}.li.das{border-color:var(--das)}
+  .li .e{font-size:1.5rem}
+  .li .w{font-family:var(--serif);font-size:1.1rem}
+  .li .p{font-size:.78rem;color:var(--muted)}
+  .li.hideart .a{visibility:hidden}
+  .hidden{display:none!important}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="badge">A1.1</span>DER · DIE · DAS</div>
+  <div class="htabs">
+    <button class="htab on" data-view="setup">🎮 Spiel</button>
+    <button class="htab" data-view="list">📋 Wortliste</button>
+  </div>
+</header>
+
+<main>
+  <!-- SETUP -->
+  <section id="setup">
+    <span class="kicker">Netzwerk neu A1 · Kapitel 1–4 · Kapitelwortschatz</span>
+    <h1>der, die oder das?</h1>
+    <p class="sub">25 Nomen aus jedem Kapitel. Welcher Artikel ist richtig?</p>
+    <div class="howto">
+      <span><b>1</b>Wählen Sie ein Kapitel.</span>
+      <span><b>2</b>Sehen Sie das Wort.</span>
+      <span><b>3</b>Klicken Sie: der, die oder das.</span>
+    </div>
+    <div class="chap-grid" id="chapGrid"></div>
+    <div class="row">
+      <button class="btn" id="startBtn">▶ Spiel starten</button>
+      <label class="stat" style="display:flex;align-items:center;gap:.4rem;cursor:pointer"><input type="checkbox" id="optSpeak" checked> 🔊 Wort vorlesen</label>
+    </div>
+    <div class="legend"><span class="c-der">● der = blau</span><span class="c-die">● die = rot</span><span class="c-das">● das = grün</span></div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="hidden">
+    <div class="topline">
+      <span class="stat" id="gTitle">Kapitel 1</span>
+      <span class="stat">Wort <b id="gPos">1</b> / <b id="gTot">25</b> · Richtig <b id="gOk">0</b> · 🔥 <b id="gStreak">0</b></span>
+      <button class="btn2" id="quitBtn" style="padding:.35rem .8rem;font-size:.85rem">✕ Beenden</button>
+    </div>
+    <div class="bar"><span id="gBar"></span></div>
+    <div class="card stage">
+      <div class="emoji" id="gEmoji">🍎</div>
+      <div class="word"><span class="art" id="gArt">___</span> <span id="gWord">Apfel</span><button class="spk" id="gSay" title="Vorlesen">🔊</button></div>
+      <div class="abtns">
+        <button class="der" data-a="der">der</button>
+        <button class="die" data-a="die">die</button>
+        <button class="das" data-a="das">das</button>
+      </div>
+      <div class="fb" id="gFb"></div>
+      <div class="row" style="justify-content:center"><button class="btn hidden" id="nextBtn">Weiter →</button></div>
+      <div class="keys">Tastatur: <kbd>1</kbd> der · <kbd>2</kbd> die · <kbd>3</kbd> das · <kbd>Enter</kbd> weiter</div>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hidden">
+    <div class="card" style="text-align:center">
+      <span class="kicker" id="eTitle">Kapitel 1</span>
+      <div class="big" id="eScore">20 / 25</div>
+      <div class="sub" id="eMsg">Super!</div>
+      <div id="eMistWrap">
+        <h3 style="font-family:var(--serif);color:var(--navy);margin-top:1rem">Diese Wörter noch einmal üben:</h3>
+        <div class="mist" id="eMist" style="justify-content:center"></div>
+      </div>
+      <div class="row" style="justify-content:center">
+        <button class="btn" id="retryBtn">🔁 Fehler üben</button>
+        <button class="btn2" id="againBtn">↺ Noch einmal</button>
+        <button class="btn2" id="menuBtn">☰ Kapitel wählen</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIST -->
+  <section id="list" class="hidden">
+    <span class="kicker">Wortliste · zum Lernen</span>
+    <h1 style="font-size:2rem">Alle Wörter</h1>
+    <div class="row" style="margin-top:.4rem">
+      <div class="htabs" id="listTabs"></div>
+      <button class="btn2" id="hideArtBtn" style="padding:.4rem .9rem;font-size:.9rem">🙈 Artikel verstecken</button>
+    </div>
+    <p class="sub" style="font-size:.9rem;margin-top:.5rem">Tipp: Artikel verstecken, dann auf ein Wort klicken – der Artikel erscheint.</p>
+    <div class="lgrid" id="lgrid"></div>
+  </section>
+</main>
+<footer>© Herr Elias · Wörter aus: Netzwerk neu A1, Kapitelwortschatz Kapitel 1–4</footer>
+
+<script>
+/* [Artikel, Wort, Plural, Emoji]  – Plural "–" = nur Singular */
+const DATA = {
+  1: { t: "Guten Tag!", w: [
+    ["die","Autobahn","die Autobahnen","🛣️"],["das","Butterbrot","die Butterbrote","🥪"],["die","Flasche","die Flaschen","🍾"],
+    ["das","Handtuch","die Handtücher","🛁"],["der","Kindergarten","die Kindergärten","🧸"],["der","Koffer","die Koffer","🧳"],
+    ["die","Nudel","die Nudeln","🍝"],["das","Würstchen","die Würstchen","🌭"],["die","Sprache","die Sprachen","🗣️"],
+    ["das","Wort","die Wörter","💬"],["die","Person","die Personen","🧑"],["der","Name","die Namen","🏷️"],
+    ["der","Vorname","die Vornamen","🙋"],["der","Nachname","die Nachnamen","👨‍👩‍👧"],["die","Antwort","die Antworten","✅"],
+    ["das","Telefon","die Telefone","☎️"],["das","Interview","die Interviews","🎤"],["der","Buchstabe","die Buchstaben","🔠"],
+    ["die","Zahl","die Zahlen","🔢"],["die","Handynummer","die Handynummern","📱"],["das","Alphabet","die Alphabete","🔤"],
+    ["die","E-Mail-Adresse","die E-Mail-Adressen","📧"],["das","Gespräch","die Gespräche","🗨️"],["das","Land","die Länder","🗺️"],
+    ["die","Stadt","die Städte","🏙️"]]},
+  2: { t: "Freunde, Kollegen und ich", w: [
+    ["der","Freund","die Freunde","🧑‍🤝‍🧑"],["die","Kollegin","die Kolleginnen","👩‍💼"],["die","Musik","–","🎵"],
+    ["das","Kino","die Kinos","🎬"],["das","Buch","die Bücher","📖"],["das","Foto","die Fotos","📷"],
+    ["das","Wochenende","die Wochenenden","🗓️"],["das","Hobby","die Hobbys","🎨"],["der","Montag","die Montage","📅"],
+    ["der","Termin","die Termine","⏰"],["das","Café","die Cafés","☕"],["das","Museum","die Museen","🏛️"],
+    ["das","Schwimmbad","die Schwimmbäder","🏊"],["das","Theater","die Theater","🎭"],["die","Verabredung","die Verabredungen","🤝"],
+    ["der","Beruf","die Berufe","💼"],["der","Arzt","die Ärzte","👨‍⚕️"],["das","Auto","die Autos","🚗"],
+    ["der","Computer","die Computer","💻"],["die","Schule","die Schulen","🏫"],["der","Schlüssel","die Schlüssel","🔑"],
+    ["die","Rechnung","die Rechnungen","🧾"],["die","Straße","die Straßen","🚦"],["das","Krankenhaus","die Krankenhäuser","🏥"],
+    ["die","Woche","die Wochen","📆"]]},
+  3: { t: "In Hamburg", w: [
+    ["der","Bahnhof","die Bahnhöfe","🚉"],["die","Kirche","die Kirchen","⛪"],["das","Konzert","die Konzerte","🎻"],
+    ["das","Rathaus","die Rathäuser","🏢"],["der","Turm","die Türme","🗼"],["der","Fluss","die Flüsse","🏞️"],
+    ["der","Hafen","die Häfen","⚓"],["das","Meer","die Meere","🌊"],["das","Schiff","die Schiffe","🚢"],
+    ["der","Zug","die Züge","🚆"],["die","Brücke","die Brücken","🌉"],["das","Hotel","die Hotels","🏨"],
+    ["der","Weg","die Wege","🧭"],["der","See","die Seen","🛶"],["das","Haus","die Häuser","🏠"],
+    ["der","Sommer","die Sommer","☀️"],["der","Bus","die Busse","🚌"],["das","Fahrrad","die Fahrräder","🚲"],
+    ["die","U-Bahn","die U-Bahnen","🚇"],["das","Flugzeug","die Flugzeuge","✈️"],["die","Straßenbahn","die Straßenbahnen","🚋"],
+    ["die","Fahrkarte","die Fahrkarten","🎫"],["der","Markt","die Märkte","🧺"],["der","Park","die Parks","🌳"],
+    ["das","Ticket","die Tickets","🎟️"]]},
+  4: { t: "Guten Appetit!", w: [
+    ["der","Apfelsaft","die Apfelsäfte","🧃"],["die","Banane","die Bananen","🍌"],["das","Brot","die Brote","🍞"],
+    ["das","Brötchen","die Brötchen","🥯"],["die","Butter","–","🧈"],["das","Ei","die Eier","🥚"],
+    ["das","Frühstück","die Frühstücke","🍳"],["das","Gemüse","die Gemüse","🥦"],["die","Gurke","die Gurken","🥒"],
+    ["der","Kaffee","die Kaffees","☕"],["die","Kartoffel","die Kartoffeln","🥔"],["der","Käse","–","🧀"],
+    ["der","Kuchen","die Kuchen","🍰"],["die","Marmelade","die Marmeladen","🫙"],["die","Milch","–","🥛"],
+    ["der","Salat","die Salate","🥗"],["die","Schokolade","die Schokoladen","🍫"],["die","Suppe","die Suppen","🍲"],
+    ["die","Tomate","die Tomaten","🍅"],["das","Wasser","die Wasser","💧"],["die","Wurst","die Würste","🌭"],
+    ["der","Supermarkt","die Supermärkte","🛒"],["die","Bäckerei","die Bäckereien","🥐"],["das","Getränk","die Getränke","🥤"],
+    ["der","Fisch","die Fische","🐟"]]}
+};
+const ALL = [1,2,3,4].flatMap(k => DATA[k].w.map(w => w.concat(k)));
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+function speak(t){ if(!$("#optSpeak").checked) return; try{ const u=new SpeechSynthesisUtterance(t); u.lang="de-DE"; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+function speakAlways(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang="de-DE"; u.rate=.85; speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){} }
+const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+
+/* views */
+function show(v){ ["setup","game","end","list"].forEach(id => $("#"+id).classList.toggle("hidden", id!==v));
+  $$(".htab[data-view]").forEach(b => b.classList.toggle("on", (v==="list") === (b.dataset.view==="list"))); }
+$$(".htab[data-view]").forEach(b => b.onclick = () => { if(b.dataset.view==="list"){ renderList(); show("list"); } else show("setup"); });
+
+/* chapter choice */
+let chap = 1;
+const CH = [[1,"Kapitel 1",DATA[1].t,25],[2,"Kapitel 2",DATA[2].t,25],[3,"Kapitel 3",DATA[3].t,25],[4,"Kapitel 4",DATA[4].t,25],[0,"Alle Kapitel","Kapitel 1–4 gemischt",100]];
+$("#chapGrid").innerHTML = CH.map(c => `<button class="chap ${c[0]===1?"on":""}" data-c="${c[0]}"><div class="n">${c[1]}</div><div class="t">${c[2]}</div><div class="c">${c[3]} Wörter</div></button>`).join("");
+$$(".chap").forEach(b => b.onclick = () => { chap=+b.dataset.c; $$(".chap").forEach(x=>x.classList.toggle("on",x===b)); });
+const chapName = c => c ? `Kapitel ${c} · ${DATA[c].t}` : "Alle Kapitel 1–4";
+
+/* game */
+let deck=[], pos=0, ok=0, streak=0, best=0, wrong=[], answered=false, title="";
+function start(words, t){ deck=shuffle(words); pos=0; ok=0; streak=0; best=0; wrong=[]; title=t; $("#gTitle").textContent=t; $("#gTot").textContent=deck.length; show("game"); draw(); }
+function draw(){
+  const w=deck[pos]; answered=false;
+  $("#gEmoji").textContent=w[3]; $("#gWord").textContent=w[1];
+  const a=$("#gArt"); a.textContent="___"; a.className="art";
+  $("#gFb").innerHTML=""; $("#nextBtn").classList.add("hidden");
+  $$(".abtns button").forEach(b=>b.className=b.dataset.a);
+  $("#gPos").textContent=pos+1; $("#gOk").textContent=ok; $("#gStreak").textContent=streak;
+  $("#gBar").style.width=(pos/deck.length*100)+"%";
+}
+function answer(art){
+  if(answered) return; answered=true;
+  const w=deck[pos], right = art===w[0];
+  const btn=$(`.abtns button[data-a="${art}"]`), good=$(`.abtns button[data-a="${w[0]}"]`);
+  good.classList.add("fill-"+w[0]);
+  const a=$("#gArt"); a.textContent=w[0]; a.className="art c-"+w[0];
+  const pl = w[2]==="–" ? "nur Singular" : "Plural: "+w[2];
+  if(right){ ok++; streak++; best=Math.max(best,streak);
+    $("#gFb").innerHTML=`<span class="c-das">✓ Richtig!</span> <b class="c-${w[0]}">${w[0]} ${w[1]}</b><span class="pl">${pl}</span>`;
+    setTimeout(()=>{ if(answered && deck[pos]===w) next(); }, 1300);
+  } else { streak=0; wrong.push(w); btn.classList.add("shake");
+    $("#gFb").innerHTML=`<span class="c-die">✕ Leider nein.</span> Richtig: <b class="c-${w[0]}">${w[0]} ${w[1]}</b><span class="pl">${pl}</span>`;
+    $("#nextBtn").classList.remove("hidden");
+  }
+  $("#gOk").textContent=ok; $("#gStreak").textContent=streak;
+  speak(`${w[0]} ${w[1]}`);
+}
+function next(){ if(!answered) return; pos++; if(pos>=deck.length) finish(); else draw(); }
+function finish(){
+  $("#gBar").style.width="100%";
+  const pct=ok/deck.length;
+  $("#eTitle").textContent=title; $("#eScore").textContent=`${ok} / ${deck.length}`;
+  $("#eMsg").textContent = (pct===1?"🏆 Perfekt! Alles richtig!":pct>=.8?"🎉 Super gemacht!":pct>=.6?"👍 Gut! Noch ein bisschen üben.":"💪 Weiter üben – Sie schaffen das!")+`  ·  Beste Serie: 🔥 ${best}`;
+  $("#eMistWrap").classList.toggle("hidden", !wrong.length); $("#retryBtn").classList.toggle("hidden", !wrong.length);
+  $("#eMist").innerHTML = wrong.map(w=>`<span class="c-${w[0]}">${w[0]} ${w[1]}</span>`).join("");
+  show("end");
+}
+$$(".abtns button").forEach(b=>b.onclick=()=>answer(b.dataset.a));
+$("#nextBtn").onclick=next;
+$("#gSay").onclick=()=>{ const w=deck[pos]; speakAlways(answered?`${w[0]} ${w[1]}`:w[1]); };
+$("#startBtn").onclick=()=>start(chap?DATA[chap].w:ALL, chapName(chap));
+$("#quitBtn").onclick=()=>show("setup");
+$("#retryBtn").onclick=()=>start(wrong.slice(), title+" · Fehler");
+$("#againBtn").onclick=()=>start(chap?DATA[chap].w:ALL, chapName(chap));
+$("#menuBtn").onclick=()=>show("setup");
+document.addEventListener("keydown",e=>{
+  if($("#game").classList.contains("hidden")) return;
+  if(e.key==="1") answer("der"); else if(e.key==="2") answer("die"); else if(e.key==="3") answer("das");
+  else if(e.key==="Enter"){ e.preventDefault(); next(); }
+});
+
+/* word list */
+let listChap=1, hideArt=false;
+$("#listTabs").innerHTML=[1,2,3,4].map(k=>`<button class="htab ${k===1?"on":""}" data-l="${k}" style="color:var(--navy);background:#fff;border-color:rgba(15,29,51,.15)">Kapitel ${k}</button>`).join("");
+function renderList(){
+  $$("#listTabs .htab").forEach(b=>{ const on=+b.dataset.l===listChap; b.classList.toggle("on",on); b.style.background=on?"var(--gold)":"#fff"; });
+  const ws=DATA[listChap].w.slice().sort((a,b)=>a[1].localeCompare(b[1],"de"));
+  $("#lgrid").innerHTML=ws.map(w=>`<div class="li ${w[0]} ${hideArt?"hideart":""}" data-say="${w[0]} ${w[1]}"><span class="e">${w[3]}</span><div><div class="w"><b class="a c-${w[0]}">${w[0]}</b> ${w[1]}</div><div class="p">${w[2]==="–"?"nur Singular":w[2]}</div></div></div>`).join("");
+  $$(".li").forEach(el=>el.onclick=()=>{ el.classList.remove("hideart"); speakAlways(el.dataset.say); });
+}
+$$("#listTabs .htab").forEach(b=>b.onclick=()=>{ listChap=+b.dataset.l; renderList(); });
+$("#hideArtBtn").onclick=()=>{ hideArt=!hideArt; $("#hideArtBtn").textContent=hideArt?"👀 Artikel zeigen":"🙈 Artikel verstecken"; renderList(); };
+</script>
+</body>
+</html>
