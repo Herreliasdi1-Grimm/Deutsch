@@ -1,0 +1,2339 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gesprächsrunde: Kapitel 1–4 · Ein Tag in Hamburg</title>
+<style>
+  :root {
+    --navy: #0f1d33;
+    --navy-deep: #091220;
+    --navy-light: #1a2f50;
+    --cream: #f7f4ed;
+    --cream-warm: #efe9dc;
+    --slate: #4a658a;
+    --slate-soft: #758fb3;
+    --gold: #c99a3e;
+    --gold-light: #e5c378;
+    --ink: #182232;
+    --ink-muted: #536073;
+    --ok: #2e7d5b;
+    --mid: #c99a3e;
+    --no: #b54545;
+    --radius: 14px;
+    --shadow: 0 18px 45px rgba(9, 18, 32, 0.14);
+    --font-serif: "Georgia", "Times New Roman", "Palatino Linotype", serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    background: var(--navy-deep);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: clamp(16px, 1.25vw + 6px, 22px);
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== TOP CHROME ===== */
+  header.topbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 54px;
+    background: rgba(9, 18, 32, 0.94);
+    backdrop-filter: blur(8px);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-bottom: 1px solid rgba(201, 154, 62, 0.25);
+    font-size: 0.78rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--cream);
+  }
+
+  .brand .badge {
+    background: rgba(201, 154, 62, 0.2);
+    color: var(--gold-light);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    padding: 0.15rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .part-pill {
+    color: var(--gold-light);
+    font-weight: 500;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 34vw;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .btn-chrome {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--cream);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 8px;
+    padding: 0.35rem 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+
+  .btn-chrome:hover {
+    background: rgba(201, 154, 62, 0.22);
+    border-color: var(--gold);
+    color: #fff;
+  }
+
+  .btn-chrome.active {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border-color: var(--gold);
+  }
+
+  .progress-track {
+    position: fixed;
+    top: 54px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.1);
+    z-index: 51;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--slate), var(--gold));
+    transition: width 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+
+  /* ===== SLIDE STAGE ===== */
+  main#stage {
+    position: fixed;
+    top: 57px;
+    bottom: 56px;
+    left: 0;
+    right: 0;
+    overflow: hidden;
+  }
+
+  section.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    overflow-y: auto;
+    padding: clamp(1.2rem, 3.2vw, 2.8rem) clamp(1.5rem, 5vw, 4.5rem);
+    background: var(--cream);
+    color: var(--ink);
+  }
+
+  section.slide.active {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    animation: slideFade 0.35s ease;
+  }
+
+  section.slide.top-align.active {
+    justify-content: flex-start;
+  }
+
+  section.slide.dark {
+    background: radial-gradient(circle at 80% 20%, #1a2f50 0%, var(--navy) 55%, var(--navy-deep) 100%);
+    color: var(--cream);
+  }
+
+  @keyframes slideFade {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ===== TYPOGRAPHY & HIERARCHY ===== */
+  .kicker {
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.6rem;
+    display: inline-block;
+  }
+
+  .slide:not(.dark) .kicker {
+    color: var(--slate);
+  }
+
+  h1.hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  h2.slide-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.65rem, 3.1vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--navy);
+    margin-bottom: 0.8rem;
+  }
+
+  .slide.dark h2.slide-title {
+    color: var(--cream);
+  }
+
+  .big-question {
+    font-family: var(--font-serif);
+    font-size: clamp(1.55rem, 2.8vw, 2.45rem);
+    line-height: 1.28;
+    color: var(--navy);
+    max-width: 28ch;
+  }
+
+  .slide.dark .big-question {
+    color: var(--cream);
+  }
+
+  .sub-prompt {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    margin-top: 0.7rem;
+    max-width: 52ch;
+  }
+
+  .slide.dark .sub-prompt {
+    color: rgba(247, 244, 237, 0.78);
+  }
+
+  .gold-rule {
+    width: 64px;
+    height: 3px;
+    background: var(--gold);
+    margin: 1rem 0;
+    border-radius: 2px;
+  }
+
+  /* ===== EDITORIAL LAYOUTS & ARTWORK ===== */
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .split-layout.reverse {
+    grid-template-columns: 0.85fr 1.15fr;
+  }
+
+  @media (max-width: 820px) {
+    .split-layout, .split-layout.reverse {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .art-frame {
+    width: 100%;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    background: var(--navy-light);
+    aspect-ratio: 4 / 3;
+    position: relative;
+  }
+
+  .art-frame svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy-deep);
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.35rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: transform 0.15s ease, background 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .btn-primary:hover {
+    background: var(--gold-light);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    border: 1.5px solid var(--slate);
+    border-radius: 10px;
+    padding: 0.55rem 1.15rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .btn-secondary:hover {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .slide.dark .btn-secondary {
+    color: var(--cream);
+    border-color: rgba(247, 244, 237, 0.35);
+  }
+
+  .slide.dark .btn-secondary:hover {
+    background: rgba(247, 244, 237, 0.12);
+    border-color: var(--gold);
+  }
+
+  /* ===== INTERACTIVE COMPONENTS ===== */
+  /* 1. Visual Impulse Choice */
+  .impulse-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 1.2rem;
+    width: 100%;
+    max-width: 1200px;
+  }
+
+  @media (max-width: 900px) {
+    .impulse-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .impulse-card {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.1);
+    border-radius: var(--radius);
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.25s ease;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .impulse-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 29, 51, 0.12);
+    border-color: var(--slate);
+  }
+
+  .impulse-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 14px 32px rgba(201, 154, 62, 0.28);
+    background: #fffdf7;
+  }
+
+  .impulse-card .thumb {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .impulse-card .thumb svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .impulse-card .meta {
+    padding: 0.85rem 1rem;
+  }
+
+  .impulse-card .meta h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin-bottom: 0.25rem;
+  }
+
+  .impulse-card .meta p {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+  }
+
+  .impulse-prompt-bar {
+    margin-top: 1.2rem;
+    padding: 0.9rem 1.3rem;
+    background: var(--navy);
+    color: var(--cream);
+    border-radius: 12px;
+    border-left: 5px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1200px;
+  }
+
+  /* 2. Click-to-Reveal Questions */
+  .reveal-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 960px;
+    margin-top: 1rem;
+  }
+
+  .reveal-item {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.95rem 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.25s ease;
+    text-align: left;
+  }
+
+  .reveal-item:hover {
+    border-color: var(--slate);
+  }
+
+  .reveal-item .num {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .reveal-item.revealed .num {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .reveal-item .q-text {
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    filter: blur(7px);
+    opacity: 0.45;
+    user-select: none;
+    transition: all 0.3s ease;
+  }
+
+  .reveal-item.revealed .q-text {
+    filter: none;
+    opacity: 1;
+    user-select: auto;
+  }
+
+  /* 3. Question Carousel / Spotlight */
+  .question-stage {
+    width: 100%;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+
+  .q-pills {
+    display: flex;
+    gap: 0.4rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .q-pill {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(15, 29, 51, 0.2);
+    background: #fff;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .slide.dark .q-pill {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: var(--cream);
+  }
+
+  .q-pill.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--navy-deep);
+    transform: scale(1.08);
+  }
+
+  .q-pill.done:not(.active) {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+
+  .spotlight-box {
+    border-left: 5px solid var(--gold);
+    padding: 0.5rem 0 0.5rem 1.6rem;
+    margin: 1rem 0 1.6rem;
+  }
+
+  .spotlight-controls {
+    display: flex;
+    gap: 0.7rem;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  /* 4. Vocabulary Cloud (Minimalist Word Impulse) */
+  .word-tabs {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .word-tab {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.15);
+    color: var(--navy);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .word-tab.active {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .word-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    max-width: 1100px;
+  }
+
+  .word-chip {
+    background: #fff;
+    border: 1.5px solid rgba(15, 29, 51, 0.12);
+    border-radius: 12px;
+    padding: 0.65rem 1.15rem;
+    font-family: var(--font-serif);
+    font-size: 1.15rem;
+    color: var(--navy);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .word-chip:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .word-chip.picked {
+    background: var(--navy);
+    color: var(--gold-light);
+    border-color: var(--navy);
+  }
+
+  /* 5. Controversial Theses & Interactive Voting */
+  .thesis-stage {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .thesis-quote {
+    font-family: var(--font-serif);
+    font-size: clamp(1.85rem, 3.6vw, 3.1rem);
+    line-height: 1.22;
+    color: var(--cream);
+    margin: 1rem auto 1.6rem;
+    max-width: 24ch;
+  }
+
+  .thesis-quote::before {
+    content: "„";
+    color: var(--gold);
+    margin-right: 0.1em;
+  }
+
+  .thesis-quote::after {
+    content: "“";
+    color: var(--gold);
+    margin-left: 0.05em;
+  }
+
+  .vote-panel {
+    display: flex;
+    justify-content: center;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+
+  .vote-btn {
+    border: 2px solid transparent;
+    border-radius: 12px;
+    padding: 0.7rem 1.3rem;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.15s ease;
+  }
+
+  .vote-btn:hover { transform: translateY(-2px); }
+  .vote-btn.yes { background: rgba(46, 125, 91, 0.22); border-color: #4eb889; color: #b9f5d8; }
+  .vote-btn.mid { background: rgba(201, 154, 62, 0.22); border-color: var(--gold); color: var(--gold-light); }
+  .vote-btn.no  { background: rgba(181, 69, 69, 0.25); border-color: #e06c6c; color: #ffd1d1; }
+
+  .vote-bar-wrap {
+    max-width: 680px;
+    margin: 0 auto 1.4rem;
+  }
+
+  .vote-bar {
+    height: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+    display: flex;
+  }
+
+  .vote-bar span {
+    height: 100%;
+    transition: width 0.35s ease;
+  }
+
+  .vote-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    color: rgba(247, 244, 237, 0.8);
+    margin-top: 0.45rem;
+  }
+
+  .thesis-reveal-box {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 1rem 1.4rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(201, 154, 62, 0.35);
+    border-radius: 12px;
+    display: none;
+    text-align: left;
+  }
+
+  .thesis-reveal-box.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+  /* 6. Dilemma Layouts */
+  .dilemma-wrap {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+
+  .dilemma-scenario {
+    font-family: var(--font-serif);
+    font-size: clamp(1.25rem, 2.1vw, 1.7rem);
+    line-height: 1.38;
+    color: var(--navy);
+    margin-bottom: 1.4rem;
+    max-width: 44ch;
+  }
+
+  .options-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.3rem;
+  }
+
+  .option-choice {
+    background: #fff;
+    border: 2px solid rgba(15, 29, 51, 0.14);
+    border-radius: var(--radius);
+    padding: 1.1rem 1.3rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+
+  .option-choice:hover {
+    border-color: var(--slate);
+    transform: translateY(-2px);
+  }
+
+  .option-choice.chosen {
+    border-color: var(--gold);
+    background: var(--navy);
+    color: var(--cream);
+  }
+
+  .option-letter {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--cream-warm);
+    color: var(--navy);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .option-choice.chosen .option-letter {
+    background: var(--gold);
+    color: var(--navy-deep);
+  }
+
+  .challenge-banner {
+    background: var(--cream-warm);
+    border-left: 5px solid var(--gold);
+    padding: 1rem 1.3rem;
+    border-radius: 10px;
+    display: none;
+  }
+
+  .challenge-banner.open {
+    display: block;
+    animation: slideFade 0.25s ease;
+  }
+
+  /* 7. Roleplay Split */
+  .roles-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 1.2rem;
+    margin: 1.2rem 0;
+  }
+
+  .role-panel {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-top: 4px solid var(--gold);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.4rem;
+  }
+
+  .role-panel.b {
+    border-top-color: var(--slate-soft);
+  }
+
+  .role-panel h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+    margin-bottom: 0.45rem;
+  }
+
+  .role-panel.b h3 {
+    color: #b7cef0;
+  }
+
+  .goal-strip {
+    background: rgba(201, 154, 62, 0.16);
+    border: 1px solid rgba(201, 154, 62, 0.45);
+    border-radius: 12px;
+    padding: 0.9rem 1.2rem;
+    color: var(--cream);
+  }
+
+  /* 8. Speaking Challenge */
+  .challenge-center {
+    max-width: 920px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .timer-hero {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-serif);
+    font-size: clamp(3.4rem, 7vw, 5.6rem);
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1;
+    margin: 0.8rem 0;
+  }
+
+  .timer-hero.urgent {
+    color: var(--no);
+  }
+
+  /* 9. Final Presentation Framework */
+  .steps-flow {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 0.85rem;
+    width: 100%;
+    max-width: 1260px;
+    margin: 1.2rem 0;
+  }
+
+  @media (max-width: 980px) {
+    .steps-flow { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .step-col {
+    background: #fff;
+    border-top: 4px solid var(--navy);
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 6px 20px rgba(15, 29, 51, 0.06);
+  }
+
+  .step-col:nth-child(even) {
+    border-top-color: var(--gold);
+  }
+
+  .step-col .step-num {
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--slate);
+    letter-spacing: 0.08em;
+  }
+
+  .step-col h3 {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    color: var(--navy);
+    margin: 0.25rem 0 0.5rem;
+  }
+
+  .step-col p {
+    font-size: 0.82rem;
+    color: var(--ink-muted);
+    margin-bottom: 0.6rem;
+  }
+
+  .step-col .starter {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--navy);
+    background: var(--cream);
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+  }
+
+  /* ===== BOTTOM CHROME ===== */
+  footer.bottombar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 56px;
+    background: rgba(9, 18, 32, 0.96);
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.2rem;
+    z-index: 50;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .slide-counter {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(247, 244, 237, 0.8);
+    min-width: 5.5rem;
+    text-align: center;
+  }
+
+  .mini-timer {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .mini-timer b {
+    font-variant-numeric: tabular-nums;
+    font-size: 0.95rem;
+    color: var(--gold-light);
+    min-width: 3.1rem;
+    text-align: center;
+  }
+
+  .mini-timer button {
+    background: transparent;
+    border: none;
+    color: var(--cream);
+    font-size: 0.75rem;
+    font-weight: 700;
+    cursor: pointer;
+    padding: 0.2rem 0.4rem;
+    border-radius: 6px;
+  }
+
+  .mini-timer button:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  /* ===== OVERLAY DRAWERS (OVERVIEW & REDEMITTEL) ===== */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(9, 18, 32, 0.65);
+    backdrop-filter: blur(4px);
+    z-index: 90;
+    display: none;
+  }
+
+  .drawer-backdrop.open {
+    display: block;
+  }
+
+  aside.drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(460px, 92vw);
+    background: var(--cream);
+    color: var(--ink);
+    z-index: 100;
+    transform: translateX(102%);
+    transition: transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -12px 0 40px rgba(0, 0, 0, 0.35);
+  }
+
+  aside.drawer.open {
+    transform: translateX(0);
+  }
+
+  .drawer-head {
+    background: var(--navy);
+    color: var(--cream);
+    padding: 1rem 1.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .drawer-head h3 {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    color: var(--gold-light);
+  }
+
+  .drawer-body {
+    padding: 1.1rem 1.3rem;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .rm-group {
+    margin-bottom: 1.2rem;
+  }
+
+  .rm-group h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--slate);
+    margin-bottom: 0.45rem;
+    border-bottom: 1px solid rgba(15, 29, 51, 0.12);
+    padding-bottom: 0.25rem;
+  }
+
+  .rm-phrase {
+    background: #fff;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 0.4rem;
+    font-size: 0.88rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .overview-item {
+    width: 100%;
+    text-align: left;
+    background: #fff;
+    border: 1px solid rgba(15, 29, 51, 0.12);
+    border-radius: 10px;
+    padding: 0.65rem 0.9rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    transition: all 0.15s ease;
+  }
+
+  .overview-item:hover {
+    border-color: var(--gold);
+    background: #fffdf7;
+  }
+
+  .overview-item.current {
+    background: var(--navy);
+    color: var(--cream);
+    border-color: var(--navy);
+  }
+
+  .overview-item .idx {
+    font-weight: 800;
+    color: var(--gold);
+    min-width: 1.8rem;
+  }
+
+  /* Fullscreen clean mode */
+  body.clean-fs header.topbar,
+  body.clean-fs footer.bottombar,
+  body.clean-fs .progress-track {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+
+  body.clean-fs:hover header.topbar,
+  body.clean-fs:hover footer.bottombar,
+  body.clean-fs:hover .progress-track {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body.clean-fs main#stage {
+    top: 0;
+    bottom: 0;
+  }
+
+
+  /* ===== A1 SESSION ADD-ONS (same design language) ===== */
+  html, body { font-size: clamp(16px, 1.05vw + 8px, 24px); }
+  section.slide { padding: clamp(0.6rem, 1.5vw, 1.5rem) clamp(1.3rem, 4vw, 3.6rem); }
+  .wrap { width: 100%; max-width: 1260px; margin: 0 auto; }
+  .row { display: flex; gap: 1.2rem; align-items: stretch; }
+  .col { display: flex; flex-direction: column; gap: 0.7rem; }
+  .grow { flex: 1; min-width: 0; }
+  .center { text-align: center; }
+  .slide-title.sm { font-size: clamp(1.4rem, 2.4vw, 2.05rem); margin-bottom: 0.4rem; }
+
+  /* So geht's – self-explaining step strip */
+  .howto { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: 0.15rem 0 0.8rem; }
+  .howto span { display: inline-flex; align-items: center; gap: 0.45rem; background: #fff; border: 1px solid rgba(15,29,51,.12);
+    border-radius: 999px; padding: 0.22rem 0.8rem 0.22rem 0.25rem; font-size: 0.72rem; font-weight: 600; color: var(--ink); }
+  .howto b { width: 1.45rem; height: 1.45rem; border-radius: 50%; background: var(--gold); color: var(--navy-deep);
+    display: inline-flex; align-items: center; justify-content: center; font-size: 0.7rem; }
+  .slide.dark .howto span { background: rgba(255,255,255,.07); border-color: rgba(201,154,62,.35); color: var(--cream); }
+  .howto .lbl { background: none !important; border: none !important; padding-left: 0 !important; color: var(--slate) !important;
+    text-transform: uppercase; letter-spacing: .12em; font-size: .62rem !important; font-weight: 800 !important; }
+  .slide.dark .howto .lbl { color: var(--gold-light) !important; }
+
+  .panel { background: #fff; border: 1.5px solid rgba(15,29,51,.1); border-radius: var(--radius); padding: 0.9rem 1.1rem; box-shadow: 0 8px 22px rgba(15,29,51,.06); }
+  .slide.dark .panel { background: rgba(255,255,255,.06); border-color: rgba(201,154,62,.3); box-shadow: none; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .chip { background: var(--cream-warm); border-left: 3px solid var(--gold); border-radius: 8px; padding: 0.28rem 0.65rem; font-size: 0.8rem; font-weight: 600; color: var(--navy); }
+  .slide.dark .chip { background: rgba(255,255,255,.08); color: var(--cream); }
+  .mini-h { font-size: 0.66rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 800; color: var(--slate); margin-bottom: 0.35rem; }
+  .slide.dark .mini-h { color: var(--gold-light); }
+  .answer { background: var(--cream-warm); border-left: 5px solid var(--gold); border-radius: 10px; padding: 0.55rem 1rem; font-size: 0.95rem; font-weight: 600; color: var(--navy); }
+  .slide.dark .answer { background: rgba(201,154,62,.16); color: var(--cream); }
+  .speak { background: transparent; border: 1.5px solid rgba(15,29,51,.18); border-radius: 50%; width: 2rem; height: 2rem; cursor: pointer; font-size: .85rem; flex-shrink: 0; }
+  .slide.dark .speak { border-color: rgba(247,244,237,.3); color: var(--cream); }
+  .speak:hover { border-color: var(--gold); }
+  .ok { color: var(--ok) !important; } .bad { color: var(--no) !important; }
+
+  /* Hero agenda */
+  .agenda-list { list-style: none; margin-top: 1rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0.35rem 1rem; max-width: 640px; }
+  .agenda-list button { width: 100%; background: rgba(255,255,255,.06); border: 1px solid rgba(201,154,62,.3); color: var(--cream); border-radius: 10px;
+    padding: 0.35rem 0.7rem; font-size: 0.72rem; font-weight: 600; cursor: pointer; display: flex; gap: .5rem; align-items: center; text-align: left; }
+  .agenda-list button:hover { border-color: var(--gold); background: rgba(201,154,62,.16); }
+  .agenda-list .n { color: var(--gold-light); font-weight: 800; }
+  .agenda-list .m { margin-left: auto; color: var(--gold-light); }
+
+  /* Role cards with cover */
+  .role-panel { position: relative; min-height: 8.5rem; }
+  .role-panel ul { margin: 0.2rem 0 0 1.1rem; font-size: 0.88rem; color: rgba(247,244,237,.92); }
+  .role-panel li { margin: 0.15rem 0; }
+  .role-cover { position: absolute; inset: 0; border-radius: var(--radius); background: repeating-linear-gradient(45deg, #142642, #142642 12px, #172c4c 12px, #172c4c 24px);
+    display: flex; align-items: center; justify-content: center; flex-direction: column; gap: .5rem; color: var(--gold-light); font-weight: 700; font-size: .85rem; }
+  .gen-box { display: flex; align-items: center; gap: .8rem; flex-wrap: wrap; }
+  .gen-out { font-family: var(--font-serif); font-size: 1.15rem; color: var(--gold-light); }
+
+  /* Line-by-line dialogue */
+  .dlg { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: column; gap: 0.35rem 1.4rem; }
+  .dlg .who { font-weight: 800; font-size: .78rem; padding: .15rem .55rem; border-radius: 999px; text-align: center; }
+  .dlg .who.a { background: var(--gold); color: var(--navy-deep); }
+  .dlg .who.b { background: var(--slate); color: #fff; }
+  .dlg .txt { font-family: var(--font-serif); font-size: .95rem; color: var(--navy); }
+  .dlg .l { display: flex; align-items: center; gap: .55rem; background: #fff; border: 1px solid rgba(15,29,51,.08); border-radius: 10px; padding: .3rem .55rem; }
+  .dlg .l .txt { flex: 1; }
+  .dlg .l.hide > * { visibility: hidden; }
+  .dlg-ctrl { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: .8rem; align-items: center; }
+  .dlg-count { font-size: .75rem; color: var(--slate); font-weight: 700; }
+
+  /* Number flash */
+  .big-num { font-family: var(--font-serif); font-size: clamp(3.4rem, 8vw, 6.2rem); font-weight: 700; color: var(--navy); line-height: 1; font-variant-numeric: tabular-nums; }
+  .num-frame { font-family: var(--font-serif); font-size: 1.25rem; color: var(--slate); margin-top: .4rem; }
+  .num-word { font-family: var(--font-serif); font-size: 1.5rem; color: var(--gold); margin-top: .6rem; min-height: 2rem; }
+
+  /* Map */
+  .map-frame { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); padding: .4rem; }
+  .map-frame svg { display: block; width: 100%; height: auto; }
+  .bld.hit rect { stroke: #c0614b !important; stroke-width: 6 !important; }
+  .route { fill: none; stroke: #c99a3e; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1400; stroke-dashoffset: 1400; }
+  .route.draw { animation: drawR 1.8s forwards; }
+  @keyframes drawR { to { stroke-dashoffset: 0; } }
+  .task-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .45rem; }
+  .task-btn { background: #fff; border: 2px solid rgba(15,29,51,.12); border-radius: 12px; padding: .45rem .7rem; font-weight: 700; font-size: .85rem; color: var(--navy); cursor: pointer; text-align: left; }
+  .task-btn:hover { border-color: var(--slate); }
+  .task-btn.on { border-color: var(--gold); background: #fffdf7; box-shadow: 0 8px 18px rgba(201,154,62,.22); }
+  .slide.dark .task-btn { background: rgba(255,255,255,.06); color: var(--cream); border-color: rgba(255,255,255,.18); }
+  .task-btn.right { border-color: #4eb889 !important; background: rgba(46,125,91,.25) !important; }
+  .task-btn.wrong { border-color: #e06c6c !important; background: rgba(181,69,69,.22) !important; }
+
+  /* Food */
+  .food-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .45rem; }
+  .food { background: #fff; border: 3px solid; border-radius: 12px; padding: .2rem .2rem .25rem; text-align: center; cursor: pointer; font-weight: 700; font-size: .74rem; color: var(--navy); line-height: 1.1; transition: transform .15s; }
+  .food:hover { transform: translateY(-2px); }
+  .food .e { font-size: 1.3rem; display: block; }
+  .food small { display: block; font-size: .62rem; font-weight: 800; }
+  .food.der { border-color: #3a6ea5; } .food.der small, .c-der { color: #3a6ea5; }
+  .food.die { border-color: #b54545; } .food.die small, .c-die { color: #b54545; }
+  .food.das { border-color: #2e7d5b; } .food.das small, .c-das { color: #2e7d5b; }
+  .food.pick { box-shadow: 0 0 0 5px var(--gold); transform: scale(1.05); }
+  .akk { width: 100%; border-collapse: collapse; font-size: .82rem; }
+  .akk th, .akk td { padding: .28rem .5rem; border-bottom: 1px solid rgba(15,29,51,.1); text-align: left; }
+  .akk th { font-size: .62rem; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); }
+  .chain { font-family: var(--font-serif); font-size: 1rem; line-height: 1.45; min-height: 4.4rem; color: var(--navy); }
+  .quiz-emoji { font-size: 3.4rem; line-height: 1; }
+  .quiz-word { font-family: var(--font-serif); font-size: 2.1rem; color: var(--navy); margin: .2rem 0 .6rem; }
+  .art-btns { display: flex; gap: .8rem; justify-content: center; }
+  .art-btns button { font-size: 1.15rem; font-weight: 800; padding: .55rem 1.6rem; border-radius: 12px; border: 3px solid; background: #fff; cursor: pointer; }
+  .art-btns .der { border-color: #3a6ea5; color: #3a6ea5; } .art-btns .die { border-color: #b54545; color: #b54545; } .art-btns .das { border-color: #2e7d5b; color: #2e7d5b; }
+  .art-btns button:hover { transform: translateY(-2px); }
+  .feedback { min-height: 2.2rem; font-family: var(--font-serif); font-size: 1.25rem; margin-top: .7rem; }
+  .score { font-size: .78rem; font-weight: 700; color: var(--slate); }
+
+  /* Café */
+  .menu-card { background: #fffdf7; border: 1px solid rgba(201,154,62,.5); border-radius: var(--radius); padding: .5rem 1.1rem; box-shadow: var(--shadow); width: 22rem; flex-shrink: 0; }
+  .menu-card h3 { font-family: var(--font-serif); text-align: center; font-size: 1.3rem; color: var(--navy); }
+  .menu-card .cat { color: var(--gold); font-weight: 800; letter-spacing: .14em; font-size: .62rem; margin-top: .35rem; }
+  .menu-item { display: flex; justify-content: space-between; align-items: center; font-size: .74rem; border-bottom: 1px dotted rgba(15,29,51,.25); padding: .05rem 0; gap: .5rem; }
+  .menu-item b { font-family: var(--font-serif); color: var(--navy); }
+  .menu-item button { background: var(--navy); color: var(--gold-light); border: none; border-radius: 6px; width: 1.5rem; height: 1.3rem; cursor: pointer; font-weight: 800; font-size: .75rem; }
+  .bill-line { display: flex; justify-content: space-between; font-family: var(--font-serif); font-size: .95rem; padding: .15rem 0; border-bottom: 1px dashed rgba(201,154,62,.35); }
+  .bill-total { font-family: var(--font-serif); font-size: 2.2rem; color: var(--gold-light); margin-top: .5rem; }
+  .bill-words { font-family: var(--font-serif); font-size: 1.15rem; color: var(--cream); }
+
+  /* Builder */
+  .b-row { display: flex; align-items: center; gap: .45rem; flex-wrap: wrap; margin-bottom: .32rem; font-family: var(--font-serif); font-size: .92rem; color: var(--navy); }
+  .b-row .opt { font-family: var(--font-sans); background: #fff; border: 1.5px solid rgba(15,29,51,.15); border-radius: 999px; padding: .12rem .6rem; font-size: .72rem; font-weight: 600; cursor: pointer; color: var(--navy); }
+  .b-row .opt.on { background: var(--navy); color: var(--gold-light); border-color: var(--navy); }
+  .b-row input { font: inherit; font-size: .85rem; border: 1.5px solid rgba(15,29,51,.2); border-radius: 8px; padding: .12rem .5rem; width: 9rem; }
+  .my-text { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.5; color: var(--cream); }
+  .my-text em { font-style: normal; color: var(--gold-light); }
+
+  /* Picker */
+  #namesIn { width: 100%; font: inherit; font-size: .8rem; border-radius: 10px; border: 1.5px solid rgba(201,154,62,.45); padding: .45rem .6rem; height: 3.6rem; resize: none; background: rgba(255,255,255,.08); color: var(--cream); }
+  #pickName { font-family: var(--font-serif); font-size: 2.3rem; color: var(--gold-light); min-height: 3rem; text-align: center; }
+  #doneList { font-size: .72rem; color: rgba(247,244,237,.7); min-height: 1.1rem; }
+  #doneList s { margin-right: .5rem; }
+  .slide.dark .timer-hero { color: var(--cream); }
+
+  /* Errors + Kann */
+  .err-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+  .err { background: #fff; border-radius: 12px; border: 1.5px solid rgba(15,29,51,.1); padding: .55rem .8rem; display: grid; grid-template-columns: 1.8rem 1fr auto; gap: .3rem .6rem; align-items: center; }
+  .err .n { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--cream-warm); color: var(--navy); font-weight: 800; font-size: .75rem; display: flex; align-items: center; justify-content: center; }
+  .err .w { font-family: var(--font-serif); font-size: 1rem; color: var(--no); outline: none; border-bottom: 1.5px dashed transparent; }
+  .err .r { grid-column: 2 / 4; font-family: var(--font-serif); font-size: 1rem; color: var(--ok); font-weight: 700; outline: none; border-bottom: 1.5px dashed transparent; }
+  .err .w:focus, .err .r:focus { border-bottom-color: var(--gold); }
+  .err .w::before { content: "✕ "; } .err .r::before { content: "✓ "; }
+  .kann-row { display: flex; align-items: center; gap: .7rem; background: #fff; border: 1.5px solid rgba(15,29,51,.1); border-radius: 12px; padding: .18rem .8rem; }
+  .kann-row .t { flex: 1; font-family: var(--font-serif); font-size: .95rem; color: var(--navy); }
+  .kann-row button { width: 2.4rem; height: 1.75rem; border-radius: 8px; border: 1.5px solid rgba(15,29,51,.15); background: var(--cream); cursor: pointer; font-weight: 800; color: var(--ink-muted); }
+  .kann-row button.on[data-v="y"] { background: var(--ok); color: #fff; border-color: var(--ok); }
+  .kann-row button.on[data-v="m"] { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+  .kann-row button.on[data-v="n"] { background: var(--no); color: #fff; border-color: var(--no); }
+
+  /* Phase timer alarm + notes */
+  .mini-timer .ph { font-size: .62rem; color: rgba(247,244,237,.6); font-weight: 700; letter-spacing: .06em; }
+  .mini-timer.alarm { animation: alarmBlink .55s infinite alternate; }
+  @keyframes alarmBlink { from { background: rgba(181,69,69,.9); } to { background: rgba(255,255,255,.07); } }
+  .notes-body { font-size: .78rem; line-height: 1.5; }
+  .notes-body h4 { font-size: .68rem; text-transform: uppercase; letter-spacing: .1em; color: var(--slate); margin: .7rem 0 .2rem; }
+  .notes-body ul, .notes-body ol { margin-left: 1.1rem; }
+  .notes-body .tag { display: inline-block; background: var(--navy); color: var(--gold-light); font-size: .62rem; font-weight: 800; padding: .15rem .5rem; border-radius: 6px; }
+  .help-row { display: flex; gap: .6rem; align-items: center; margin-bottom: .45rem; font-size: .82rem; }
+  .help-row kbd { background: var(--navy); color: var(--gold-light); border-radius: 6px; padding: .1rem .5rem; font-weight: 800; min-width: 2.2rem; text-align: center; font-family: inherit; }
+
+  .role-panel ul { font-size: .8rem; }
+  .task-grid.three { grid-template-columns: 1fr 1fr 1fr; }
+  .agenda-list { margin-top: .6rem; }
+  .agenda-list button { padding: .25rem .6rem; }
+
+  .task-btn { padding: .35rem .6rem; }
+
+  /* compact So-geht's */
+  .howto { gap: .3rem; margin: .1rem 0 .55rem; }
+  .howto span { font-size: .64rem; padding: .14rem .6rem .14rem .18rem; gap: .35rem; }
+  .howto b { width: 1.2rem; height: 1.2rem; font-size: .62rem; }
+  .howto .lbl { font-size: .56rem !important; }
+
+  .menu-card, .menu-card .menu-item span { color: var(--navy); }
+  .dlg { gap: .28rem 1.2rem; }
+  .dlg .l { padding: .18rem .5rem; }
+  .dlg .txt { font-size: .86rem; line-height: 1.3; }
+  .dlg .speak { width: 1.7rem; height: 1.7rem; font-size: .72rem; }
+  .dlg-ctrl { margin-top: .55rem; }
+  .task-btn { padding: .3rem .55rem; }
+
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="badge" id="brandBadge">A1.1</span>
+    <span id="brandName">EIN TAG IN HAMBURG</span>
+  </div>
+  <div class="part-pill" id="partLabel">Start</div>
+  <div class="top-actions">
+    <button class="btn-chrome" id="btnRedemittel" title="Redemittel (R)">💬 Redemittel</button>
+    <button class="btn-chrome" id="btnOverview" title="Übersicht (O)">☰ Übersicht</button>
+    <button class="btn-chrome" id="btnNotes" title="Lehrernotizen (N)">📝 Notizen</button>
+    <button class="btn-chrome" id="btnHelp" title="Hilfe (H)">❓</button>
+    <button class="btn-chrome" id="btnFullscreen" title="Vollbild (F)">⛶</button>
+  </div>
+</header>
+
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<main id="stage"></main>
+
+<footer class="bottombar">
+  <div class="nav-group">
+    <button class="btn-chrome" id="btnPrev">← Zurück</button>
+    <span class="slide-counter" id="slideCounter">1 / 1</span>
+    <button class="btn-chrome" id="btnNext">Weiter →</button>
+  </div>
+</footer>
+
+<div class="drawer-backdrop" id="backdrop"></div>
+
+<aside class="drawer" id="drawerRedemittel" aria-label="Redemittel">
+  <div class="drawer-head"><h3>💬 Redemittel · Kapitel 1–4</h3><button class="btn-chrome" data-close>✕</button></div>
+  <div class="drawer-body" id="redemittelBody"></div>
+</aside>
+<aside class="drawer" id="drawerOverview" aria-label="Übersicht">
+  <div class="drawer-head"><h3>☰ Ablauf · 90 Minuten</h3><button class="btn-chrome" data-close>✕</button></div>
+  <div class="drawer-body" id="overviewBody"></div>
+</aside>
+<aside class="drawer" id="drawerNotes" aria-label="Lehrernotizen">
+  <div class="drawer-head"><h3>📝 Teacher notes</h3><button class="btn-chrome" data-close>✕</button></div>
+  <div class="drawer-body notes-body" id="notesBody"></div>
+</aside>
+<aside class="drawer" id="drawerHelp" aria-label="Hilfe">
+  <div class="drawer-head"><h3>❓ So funktioniert's</h3><button class="btn-chrome" data-close>✕</button></div>
+  <div class="drawer-body" id="helpBody">
+    <div class="help-row"><kbd>← →</kbd> Folie zurück / weiter</div>
+    <div class="help-row"><kbd>R</kbd> Redemittel öffnen</div>
+    <div class="help-row"><kbd>O</kbd> Übersicht: zu jeder Phase springen</div>
+    <div class="help-row"><kbd>N</kbd> Lehrernotizen (nur für den Lehrer!)</div>
+    <div class="help-row"><kbd>F</kbd> Vollbild</div>
+    <div class="help-row"><kbd>Esc</kbd> Fenster schließen</div>
+    <div class="rm-group" style="margin-top:1rem"><h4>Symbole</h4>
+      <div class="rm-phrase">🔊 = Vorlesen (Browser-Stimme, Deutsch)</div>
+      <div class="rm-phrase">🎲 = Zufall</div>
+      <div class="rm-phrase">👁 = Lösung / Karte zeigen</div>
+      <div class="rm-phrase">Gold-Nummern oben = <b>So geht's</b> (die Schritte)</div>
+    </div>
+  </div>
+</aside>
+
+<script>
+/* ART KIT (from the template) */
+const AKC={navy:"#0f1d33",n1:"#142642",n2:"#274673",gold:"#c99a3e",goldL:"#e5c378",cream:"#f7f4ed",cream2:"#e9e1cf",ink:"#182336",slate:"#5c6b84",accent:"#c0614b",teal:"#3f7f86",leaf:"#2d5a4e"};
+const AK={
+ /* mood: night | dusk | dawn | day. builder receives helper functions and returns the svg inner string */
+ scene(uid,mood,build,label,o={}){const H=o.h||450;
+  const g={night:["#142642","#274673"],dusk:["#1b2f55","#b7794a"],dawn:["#274673","#e0b46c"],day:["#f7f4ed","#e9e1cf"]}[mood];
+  const earth=mood==="day"?["#d8cfba","#bfb394"]:["#182336","#0b121e"];
+  return `<svg viewBox="0 0 600 ${H}" role="img" aria-label="${label}"><defs><linearGradient id="${uid}S" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${g[0]}"/><stop offset="100%" stop-color="${g[1]}"/></linearGradient><linearGradient id="${uid}E" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="${earth[0]}"/><stop offset="100%" stop-color="${earth[1]}"/></linearGradient></defs><rect width="600" height="${H}" fill="url(#${uid}S)"/>${build(uid,mood)}</svg>`},
+ /* ground: gently curved earth from y down, with a thin gold horizon line */
+ earth:(uid,y=250,amp=18)=>`<path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6} L600 450 L0 450 Z" fill="url(#${uid}E)"/><path d="M0 ${y} Q150 ${y-amp} 300 ${y} T600 ${y-6}" fill="none" stroke="${AKC.gold}" stroke-width="2" opacity=".55"/>`,
+ hills:(y,color,amp=26,phase=0)=>`<path d="M0 ${y} Q${100+phase} ${y-amp} 220 ${y} T440 ${y} T600 ${y-amp/2} L600 450 L0 450 Z" fill="${color}"/>`,
+ sun:(x,y,r=24,c=AKC.goldL)=>`<circle cx="${x}" cy="${y}" r="${r*1.8}" fill="${c}" opacity=".18"/><circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`,
+ stars:(n=24,seed=7,maxY=200)=>{let s=seed,o="";const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<n;i++)o+=`<circle cx="${(r()*580+10).toFixed(0)}" cy="${(r()*maxY).toFixed(0)}" r="${(r()*1.4+.6).toFixed(1)}" fill="#f7f4ed" opacity="${(r()*.5+.3).toFixed(2)}"/>`;return o},
+ /* house: x = centre, y = ground line */
+ house:(x,y,s=1,o={})=>{const w=o.wall||AKC.cream,rf=o.roof||AKC.gold,lit=o.lit!==false;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-58 -60 L0 -108 L58 -60 Z" fill="${rf}"/><rect x="-46" y="-60" width="92" height="60" fill="${w}"/><rect x="-10" y="-38" width="20" height="38" fill="${AKC.navy}"/><rect x="-36" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/><rect x="18" y="-48" width="18" height="18" fill="${lit?AKC.goldL:AKC.slate}"/></g>`},
+ /* building: x = left, y = ground line */
+ building:(x,y,w,h,o={})=>{const c=o.c||"#1c2d4a",lit=o.lit||AKC.goldL,cols=Math.max(1,Math.floor(w/18)),rows=Math.max(1,Math.floor(h/24));let s=o.seed||3,win="";const r=()=>(s=(s*9301+49297)%233280)/233280;
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++)win+=`<rect x="${x+8+i*((w-16)/cols)}" y="${y-h+10+j*((h-14)/rows)}" width="8" height="12" rx="1.5" fill="${r()>.45?lit:"#0f1d33"}" opacity="${r()>.45?.9:.7}"/>`;
+  return `<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="${c}"/>${win}`},
+ skyline:(y,c="#1c2d4a",seed=5)=>[[10,52,120],[66,44,170],[114,60,100],[178,40,190],[222,56,140],[282,46,110],[332,64,175],[400,40,125],[444,58,155],[506,52,105],[562,44,135]].map((b,i)=>AK.building(b[0],y,b[1],b[2],{c,seed:seed+i})).join(""),
+ tree:(x,y,s=1,c=AKC.leaf)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-4" y="-30" width="8" height="30" fill="#3b2f2a"/><circle cx="0" cy="-48" r="24" fill="${c}"/><circle cx="-16" cy="-34" r="16" fill="${c}"/><circle cx="16" cy="-34" r="16" fill="${c}"/></g>`,
+ roots:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})" stroke="${AKC.gold}" fill="none" stroke-linecap="round"><path d="M0 0 C0 43 -35 73 -110 123" stroke-width="4.5"/><path d="M0 0 C0 53 0 98 0 163" stroke-width="5"/><path d="M0 0 C0 43 40 78 115 128" stroke-width="4.5"/><path d="M-38 50 C-80 56 -125 50 -175 73" stroke-width="2.5" opacity=".8"/><path d="M42 53 C85 60 130 53 180 78" stroke-width="2.5" opacity=".8"/></g>`,
+ /* figure: silhouette, x = centre of feet, y = ground, s = scale (1 = about 80 px tall)
+    pose: stand | wave | walk | carry (carries a suitcase) | sit (on a chair/ledge, y = seat line) */
+ figure(x,y,s=1,o={}){const c=o.c||AKC.cream,p=o.pose||"stand";
+  const legs=p==="sit"?`<path d="M-6 -34 L18 -34 L18 -6 M-6 -34 L-6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`:p==="walk"?`<path d="M-3 -36 L-12 0 M3 -36 L14 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`:`<path d="M-5 -36 L-6 0 M5 -36 L6 0" stroke="${c}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const arms={stand:`<path d="M-12 -62 L-17 -38 M12 -62 L17 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,wave:`<path d="M-12 -62 L-17 -38 M12 -62 L24 -84" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,walk:`<path d="M-12 -62 L-20 -42 M12 -62 L18 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`,carry:`<path d="M-12 -62 L-17 -38 M12 -62 L18 -38" stroke="${c}" stroke-width="7" stroke-linecap="round"/><rect x="14" y="-34" width="26" height="20" rx="3" fill="${AKC.accent}"/><path d="M22 -34 v-6 h10 v6" fill="none" stroke="${AKC.accent}" stroke-width="3"/>`,sit:`<path d="M-12 -62 L-17 -42 M12 -62 L22 -44" stroke="${c}" stroke-width="7" stroke-linecap="round"/>`}[p];
+  return `<g transform="translate(${x},${y}) scale(${s})" fill="${c}">${legs}<rect x="-13" y="-72" width="26" height="40" rx="12"/>${arms}<circle cx="0" cy="-84" r="11"/></g>`},
+ table:(x,y,w=140,c="#6b4a2f")=>`<rect x="${x-w/2}" y="${y-8}" width="${w}" height="9" rx="3" fill="${c}"/><rect x="${x-w/2+10}" y="${y}" width="7" height="${46}" fill="${c}"/><rect x="${x+w/2-17}" y="${y}" width="7" height="46" fill="${c}"/>`,
+ bowl:(x,y,s=1,steam=true)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-22 -14 Q0 24 22 -14 Z" fill="${AKC.cream}"/>${steam?`<path d="M-8 -22 Q-14 -34 -8 -44 M2 -22 Q-4 -36 2 -48 M12 -22 Q6 -32 12 -40" fill="none" stroke="${AKC.goldL}" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>`:""}</g>`,
+ lamp:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><circle cy="-40" r="46" fill="${AKC.goldL}" opacity=".16"/><rect x="-2" y="-34" width="4" height="34" fill="#3b2f2a"/><path d="M-16 -34 L-8 -56 L8 -56 L16 -34 Z" fill="${AKC.goldL}"/></g>`,
+ window:(x,y,w,h,o={})=>`<clipPath id="${o.clip||"wclip"}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4"/></clipPath><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${o.view||"#274673"}"/><g clip-path="url(#${o.clip||"wclip"})">${o.inner||""}</g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="none" stroke="${o.frame||AKC.cream}" stroke-width="6"/><path d="M${x+w/2} ${y} V${y+h} M${x} ${y+h/2} H${x+w}" stroke="${o.frame||AKC.cream}" stroke-width="4"/>`,
+ bridge:(x,y,w=360,c=AKC.gold)=>`<path d="M${x} ${y} Q${x+w/2} ${y-70} ${x+w} ${y}" fill="none" stroke="${c}" stroke-width="7"/><rect x="${x}" y="${y}" width="${w}" height="8" fill="${c}"/><g stroke="${c}" stroke-width="2.5" opacity=".7">${Array.from({length:9},(_,i)=>{const px=x+w*(i+1)/10,py=y-4*Math.sin(Math.PI*(i+1)/10)*17;return `<path d="M${px} ${y} V${(y-Math.sin(Math.PI*(i+1)/10)*52).toFixed(0)}"/>`}).join("")}</g>`,
+ suitcase:(x,y,s=1,c=AKC.accent)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="-22" y="-30" width="44" height="30" rx="5" fill="${c}"/><path d="M-8 -30 v-8 h16 v8" fill="none" stroke="${c}" stroke-width="4"/><rect x="-22" y="-16" width="44" height="3" fill="#0f1d33" opacity=".25"/></g>`,
+ road:(uid,y=450,w=170)=>`<path d="M${300-w/2} ${y} L${300-12} 250 L${300+12} 250 L${300+w/2} ${y} Z" fill="#2c3d5c"/><path d="M300 ${y} L300 250" stroke="${AKC.goldL}" stroke-width="3" stroke-dasharray="16 14" opacity=".7"/>`,
+ books:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><rect x="0" y="-12" width="50" height="12" rx="2" fill="${AKC.accent}"/><rect x="4" y="-24" width="44" height="12" rx="2" fill="${AKC.teal}"/><rect x="2" y="-36" width="48" height="12" rx="2" fill="${AKC.goldL}"/></g>`,
+ plant:(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-14 0 L-10 -22 H10 L14 0 Z" fill="${AKC.accent}"/><path d="M0 -22 C-18 -34 -20 -54 -6 -62 M0 -22 C0 -40 6 -56 4 -70 M0 -22 C16 -34 22 -50 14 -62" fill="none" stroke="${AKC.leaf}" stroke-width="5" stroke-linecap="round"/></g>`
+};
+
+
+
+/* ==========================================================================
+   EIN TAG IN HAMBURG – Gesprächsrunde Kapitel 1–4 (Netzwerk neu A1.1)
+   Built on the "Illustrierte Diskussionspräsentation" template (design + engine).
+   To reuse for Kapitel 5–8 / 9–12: change TOPIC, PHASES, the DATA blocks and ART.
+   ========================================================================== */
+const TOPIC = {
+  name: "Ein Tag in Hamburg",
+  level: "A1.1",
+  title: "Gesprächsrunde: Kapitel 1–4",
+  goal: "Heute sprechen wir viel!",
+  intro: "Wir sind einen Tag in Hamburg: Wir lernen Leute kennen, fragen nach dem Weg, kaufen ein und gehen ins Café."
+};
+
+const PHASES = [
+  { n: "Start", min: 0, clock: "08:00" },
+  { n: "Teil 1 · Warm-up", min: 10, clock: "☀ 09:00" },
+  { n: "Teil 2 · Verabredung", min: 15, clock: "☀ 10:00" },
+  { n: "Teil 3 · Wo ist …?", min: 15, clock: "☀ 12:00" },
+  { n: "Teil 4 · Ich kaufe …", min: 10, clock: "☀ 14:00" },
+  { n: "Teil 5 · Im Café", min: 15, clock: "☀ 16:00" },
+  { n: "Teil 6 · Mein Samstag", min: 15, clock: "◐ 19:00" },
+  { n: "Teil 7 · Abschluss", min: 10, clock: "☾ 21:00" }
+];
+
+/* ---------- ART: Hamburg scenes (extra helpers for the kit) ---------- */
+AK.elphi = (x, y, s = 1) => {
+  let win = "";
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) win += `<rect x="${-110 + c * 22}" y="${-54 + r * 17}" width="12" height="9" fill="${(r * 3 + c) % 4 ? AKC.goldL : "#0f1d33"}" opacity=".85"/>`;
+  return `<g transform="translate(${x},${y}) scale(${s})"><rect x="-120" y="-60" width="240" height="60" fill="#6e4733"/>${win}<path d="M-120 -60 L-120 -98 Q-92 -122 -64 -102 Q-34 -142 -4 -106 Q32 -152 64 -104 Q94 -128 120 -98 L120 -60 Z" fill="#9fb7d4"/><path d="M-110 -66 L-110 -94 Q-90 -110 -70 -98 M-50 -70 L-50 -104 M0 -70 L0 -110 M50 -70 L50 -108 M100 -66 L100 -96" stroke="#e9e1cf" stroke-width="2" fill="none" opacity=".6"/></g>`;
+};
+AK.crane = (x, y, s = 1, c = "#1c2d4a") => `<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><rect x="-4" y="-170" width="8" height="170"/><rect x="-60" y="-170" width="150" height="7"/><rect x="70" y="-163" width="3" height="60"/><rect x="62" y="-104" width="18" height="10"/></g>`;
+AK.water = (y, c = "#1d3a5f") => `<path d="M0 ${y} Q40 ${y - 8} 80 ${y} T160 ${y} T240 ${y} T320 ${y} T400 ${y} T480 ${y} T560 ${y} T640 ${y} L600 450 L0 450 Z" fill="${c}"/><path d="M20 ${y + 30} q20 -6 40 0 M180 ${y + 50} q20 -6 40 0 M380 ${y + 34} q20 -6 40 0 M500 ${y + 62} q20 -6 40 0" stroke="${AKC.goldL}" stroke-width="2" fill="none" opacity=".45"/>`;
+AK.ship = (x, y, s = 1) => `<g transform="translate(${x},${y}) scale(${s})"><path d="M-50 -10 L50 -10 L38 6 L-38 6 Z" fill="${AKC.cream}"/><rect x="-28" y="-26" width="40" height="16" fill="${AKC.accent}"/><rect x="18" y="-34" width="8" height="24" fill="${AKC.navy}"/></g>`;
+AK.michel = (x, y, s = 1, c = "#1c2d4a") => `<g transform="translate(${x},${y}) scale(${s})" fill="${c}"><rect x="-16" y="-120" width="32" height="120"/><polygon points="-16,-120 0,-190 16,-120"/><circle cx="0" cy="-100" r="7" fill="${AKC.goldL}"/></g>`;
+
+const ART = {
+  hero: AK.scene("hH", "night", (u) => AK.stars(34, 9, 170) + AK.sun(500, 70, 22, "#e8e2cf") + AK.skyline(300, "#1c2d4a", 5) + AK.michel(120, 300, 1) + AK.crane(520, 300, 1) + AK.elphi(330, 300, 1.05) + AK.water(300) + AK.ship(150, 372, .9), "Hamburg bei Nacht: Elbphilharmonie, Michel, Kran und Hafen"),
+  hello: AK.scene("hW", "day", (u) => AK.sun(480, 80, 26, AKC.gold) + AK.hills(300, "#cfc4aa", 22, 30) + AK.earth(u, 330, 8) + AK.elphi(300, 300, .55) + AK.tree(90, 340, 1.1) + AK.tree(520, 336, 1.2) + AK.figure(240, 415, 1.25, { c: AKC.navy, pose: "wave" }) + AK.figure(360, 415, 1.25, { c: AKC.accent, pose: "wave" }), "Zwei Menschen begrüßen sich in Hamburg"),
+  date: AK.scene("hD", "dusk", (u) => AK.sun(470, 120, 30) + AK.skyline(300, "#1c2d4a", 8) + AK.earth(u, 320, 10) + AK.bridge(70, 360, 460) + AK.figure(260, 356, .85, { c: AKC.cream }) + AK.figure(330, 356, .85, { c: AKC.goldL, pose: "wave" }), "Zwei Menschen treffen sich am Abend auf einer Brücke"),
+  cafe: AK.scene("hC", "dusk", (u) => AK.window(190, 40, 220, 150, { clip: "hCw", view: "#1b2f55", inner: AK.sun(350, 90, 12, "#e8e2cf") + AK.elphi(300, 190, .55) }) + AK.earth(u, 300, 8) + AK.table(300, 320, 220) + AK.bowl(255, 318, 1.1) + AK.bowl(345, 318, 1.1) + AK.lamp(300, 312, 1) + AK.figure(165, 372, .95, { c: AKC.cream }) + AK.figure(435, 372, .95, { c: AKC.goldL, pose: "wave" }), "Zwei Menschen im Café mit Blick auf die Elbphilharmonie"),
+  stage: AK.scene("hS", "night", (u) => AK.stars(26, 3, 140) + `<path d="M300 0 L210 380 L390 380 Z" fill="${AKC.goldL}" opacity=".16"/>` + AK.earth(u, 380, 4) + `<rect x="170" y="372" width="260" height="14" rx="4" fill="${AKC.gold}"/>` + AK.figure(300, 372, 1.35, { c: AKC.cream, pose: "wave" }) + AK.figure(110, 445, .9, { c: "#274673" }) + AK.figure(170, 450, .9, { c: "#274673" }) + AK.figure(430, 450, .9, { c: "#274673" }) + AK.figure(490, 445, .9, { c: "#274673" }), "Eine Person spricht auf einer Bühne, das Publikum hört zu"),
+  finale: AK.scene("hF", "night", (u) => AK.stars(40, 4, 160) + AK.sun(470, 80, 20, "#e8e2cf") + AK.skyline(300, "#1c2d4a", 5) + AK.elphi(300, 300, .9) + AK.water(300) + AK.bridge(60, 350, 480) + AK.figure(250, 347, .75, { c: AKC.cream, pose: "wave" }) + AK.figure(290, 347, .7, { c: AKC.goldL, pose: "wave" }) + AK.figure(330, 347, .75, { c: AKC.accent, pose: "wave" }), "Drei Menschen winken nachts auf einer Brücke in Hamburg")
+};
+
+/* ==========================================================================
+   DATA
+   ========================================================================== */
+const WARM_Q = [
+  { q: "Wie heißt du? Wie schreibt man das?", a: "Ich heiße Karim Hassan. Karim schreibt man K-A-R-I-M. Und du? Wie heißt du?", x: "Und wie schreibt man deinen Familiennamen?" },
+  { q: "Woher kommst du und wo wohnst du jetzt?", a: "Ich komme aus Ägypten, aus Alexandria. Jetzt wohne ich in Kairo. Kairo ist sehr groß, aber ich finde die Stadt schön.", x: "Wie ist deine Stadt? Groß oder klein, alt oder neu?" },
+  { q: "Welche Sprachen sprichst du? Was sprichst du gut, was nicht so gut?", a: "Ich spreche Arabisch und Englisch. Deutsch spreche ich noch nicht so gut, aber ich lerne jeden Tag.", x: "Welche Sprache ist schwer? Welche ist leicht?" },
+  { q: "Was machst du gern? Und was machst du nicht so gern?", a: "Ich spiele gern Fußball und ich lese gern. Ich koche nicht so gern. Am Wochenende treffe ich oft Freunde.", x: "Wie oft machst du das? Immer, oft, manchmal oder nie?" },
+  { q: "Was bist du von Beruf? Wie sind deine Arbeitszeiten?", a: "Ich bin Krankenpfleger. Ich arbeite im Krankenhaus, von 7 bis 15 Uhr. Am Samstag und am Sonntag habe ich frei.", x: "Wie viele Stunden arbeitest du pro Woche?" },
+  { q: "Hast du Geschwister? Wie alt sind sie?", a: "Ja, ich habe zwei Brüder und eine Schwester. Mein Bruder ist 30 Jahre alt. Er ist Lehrer von Beruf.", x: "Was macht deine Schwester gern?" },
+  { q: "Hast du ein Auto oder ein Fahrrad?", a: "Nein, ich habe kein Auto. Ich habe ein Fahrrad. Meistens fahre ich Fahrrad oder ich gehe zu Fuß.", x: "Gibt es in deiner Stadt eine U-Bahn?" },
+  { q: "Was isst und trinkst du morgens, mittags und abends?", a: "Morgens esse ich ein Brötchen mit Käse und ich trinke einen Tee. Mittags esse ich oft Reis mit Gemüse. Abends koche ich.", x: "Was isst du nie? Was magst du nicht?" },
+  { q: "Welche Jahreszeit findest du schön? Was machst du dann?", a: "Ich finde den Sommer schön. Im Sommer schwimme ich im Meer und ich esse viel Obst. Den Winter mag ich nicht.", x: "Welcher Monat ist dein Monat?" },
+  { q: "Was machst du am Wochenende?", a: "Am Samstag treffe ich meine Freunde. Wir gehen ins Café und dann ins Kino. Am Sonntag schlafe ich lang.", x: "Hast du am Samstag Zeit? Gehen wir ins Museum?" }
+];
+
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const NUM_MODES = [
+  { key: "z100", label: "bis 100", frame: n => "", gen: () => rnd(13, 100) },
+  { key: "z1000", label: "bis 1.000", frame: n => "", gen: () => rnd(101, 1000) },
+  { key: "z100000", label: "bis 100.000", frame: n => "", gen: () => Math.random() < .5 ? rnd(1001, 9999) : rnd(10000, 100000) },
+  { key: "alter", label: "Alter", frame: n => `Ich bin ${n} Jahre alt.`, gen: () => rnd(18, 99) },
+  { key: "km", label: "Kilometer", frame: n => `Ich fahre ${n} Kilometer pro Jahr.`, gen: () => rnd(3, 99) * 1000 + rnd(0, 9) * 100 },
+  { key: "platz", label: "Stadion", frame: n => `Im Stadion ist Platz für ${n} Menschen.`, gen: () => rnd(20, 100) * 1000 + rnd(0, 19) * 50 },
+  { key: "preis", label: "Preis", frame: n => `Das kostet ${n}.`, gen: () => rnd(1, 99) * 100 + rnd(0, 19) * 5 }
+];
+
+const DATE_DAYS = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const DATE_PLACES = ["ins Kino", "ins Café", "ins Museum", "ins Schwimmbad", "ins Restaurant", "ins Theater"];
+const DATE_TIMES = ["10 Uhr", "12 Uhr", "15 Uhr", "17 Uhr", "18 Uhr", "19 Uhr", "20 Uhr"];
+
+const DLG_DATE = [
+  ["A", "Hallo! Ich heiße Sara Ali. Ich bin neu hier."],
+  ["B", "Hallo Sara! Ich bin Tom. Woher kommst du?"],
+  ["A", "Ich komme aus Ägypten. Jetzt wohne ich in Hamburg."],
+  ["B", "Super! Welche Sprachen sprichst du?"],
+  ["A", "Ich spreche Arabisch, Englisch und ein bisschen Deutsch."],
+  ["B", "Und was bist du von Beruf?"],
+  ["A", "Ich bin Informatikerin. Ich arbeite von 9 bis 17 Uhr."],
+  ["B", "Was machst du gern am Wochenende?"],
+  ["A", "Ich gehe gern ins Kino. Und ich koche gern."],
+  ["B", "Toll! Hast du am Freitag Zeit? Gehen wir ins Kino?"],
+  ["A", "Nein, da habe ich keine Zeit. Und am Samstag?"],
+  ["B", "Ja, gern. Um 18 Uhr? Das Kino ist nicht weit."],
+  ["A", "Super! Und danach gehen wir ins Café?"],
+  ["B", "Ja! Ich möchte einen Kuchen essen. Und du?"],
+  ["A", "Ich mag keinen Kuchen. Ich trinke einen Tee."],
+  ["B", "Okay. Bis Samstag, Sara! Tschüs!"]
+];
+const DLG_WAY = [
+  ["A", "Entschuldigung, wo ist bitte der Supermarkt?"],
+  ["B", "Gehen Sie geradeaus. Der Supermarkt ist rechts."],
+  ["A", "Vielen Dank! Ich bin neu hier. Ich komme aus Syrien."],
+  ["B", "Willkommen in Hamburg! Was brauchen Sie?"],
+  ["A", "Ich brauche Brot, Käse und eine Flasche Wasser."],
+  ["B", "Am Samstag ist auch Markt. Das Obst ist da sehr frisch."],
+  ["A", "Wann ist der Markt?"],
+  ["B", "Am Samstag, von 8 bis 13 Uhr."],
+  ["A", "Super. Und wo ist das Museum?"],
+  ["B", "Gehen Sie geradeaus und dann die erste Straße rechts."],
+  ["A", "Ist das weit?"],
+  ["B", "Nein, das ist nicht weit. Das Museum ist sehr interessant."],
+  ["A", "Was kostet das Ticket?"],
+  ["B", "Das Ticket kostet 12 Euro."],
+  ["A", "Vielen Dank! Tschüs!"],
+  ["B", "Bitte, gern. Tschüs!"]
+];
+
+const PLACES = [
+  { id: "Museum", art: "das", e: "🏛", route: "380,392 380,300 661,300 661,276", a: "Gehen Sie geradeaus und dann die erste Straße rechts." },
+  { id: "Cafe", name: "Café", art: "das", e: "☕", route: "380,392 380,300 99,300 99,276", a: "Gehen Sie geradeaus und dann die erste Straße links." },
+  { id: "Kino", art: "das", e: "🎬", route: "380,392 380,150 99,150 99,126", a: "Gehen Sie geradeaus und dann die zweite Straße links." },
+  { id: "Hotel", art: "das", e: "🏨", route: "380,392 380,150 661,150 661,126", a: "Gehen Sie geradeaus und dann die zweite Straße rechts." },
+  { id: "Park", art: "der", e: "🌳", route: "380,392 380,48", a: "Gehen Sie immer geradeaus." },
+  { id: "Supermarkt", art: "der", e: "🛒", route: "380,392 380,358 406,358", a: "Gehen Sie geradeaus. Der Supermarkt ist rechts." },
+  { id: "Bank", art: "die", e: "🏦", route: "380,392 380,358 354,358", a: "Gehen Sie geradeaus. Die Bank ist links." }
+];
+const pName = p => p.name || p.id;
+
+const FOOD = [
+  ["der", "Apfel", "🍎"], ["der", "Käse", "🧀"], ["der", "Kaffee", "☕"], ["der", "Fisch", "🐟"],
+  ["die", "Banane", "🍌"], ["die", "Gurke", "🥒"], ["die", "Pizza", "🍕"], ["die", "Tomate", "🍅"],
+  ["das", "Brot", "🍞"], ["das", "Ei", "🥚"], ["das", "Hähnchen", "🍗"], ["das", "Müsli", "🥣"],
+  ["der", "Saft", "🧃"], ["der", "Kuchen", "🍰"], ["die", "Wurst", "🌭"], ["die", "Schokolade", "🍫"]
+];
+/* Artikel-Check: 50 Wörter aus Kapitel 1–4. [Artikel, Wort, Emoji, Verb, nur bestimmter Artikel?] */
+const QUIZ_WORDS = [
+  ["der","Apfel","🍎","kaufe"],["der","Käse","🧀","kaufe",1],["der","Kaffee","☕","kaufe"],["der","Fisch","🐟","kaufe"],["der","Saft","🧃","kaufe"],
+  ["der","Kuchen","🍰","kaufe"],["der","Salat","🥗","kaufe"],["der","Tee","🍵","kaufe"],["der","Reis","🍚","kaufe",1],["der","Schinken","🥓","kaufe",1],
+  ["die","Banane","🍌","kaufe"],["die","Gurke","🥒","kaufe"],["die","Pizza","🍕","kaufe"],["die","Tomate","🍅","kaufe"],["die","Wurst","🌭","kaufe"],
+  ["die","Schokolade","🍫","kaufe"],["die","Suppe","🍲","kaufe"],["die","Milch","🥛","kaufe",1],["die","Kartoffel","🥔","kaufe"],["die","Butter","🧈","kaufe",1],
+  ["die","Birne","🍐","kaufe"],["die","Zwiebel","🧅","kaufe"],
+  ["das","Brot","🍞","kaufe"],["das","Ei","🥚","kaufe"],["das","Hähnchen","🍗","kaufe"],["das","Müsli","🥣","kaufe",1],["das","Wasser","💧","kaufe",1],
+  ["das","Gemüse","🥦","kaufe",1],["das","Obst","🍇","kaufe",1],["das","Fleisch","🥩","kaufe",1],["das","Salz","🧂","kaufe",1],
+  ["der","Bus","🚌","sehe"],["der","Zug","🚆","sehe"],["der","Bahnhof","🚉","sehe"],["der","Park","🌳","sehe"],["der","Turm","🗼","sehe"],["der","Supermarkt","🛒","sehe"],
+  ["die","U-Bahn","🚇","sehe"],["die","Kirche","⛪","sehe"],["die","Brücke","🌉","sehe"],["die","Bank","🏦","sehe"],["die","Straßenbahn","🚋","sehe"],
+  ["das","Taxi","🚕","sehe"],["das","Fahrrad","🚲","sehe"],["das","Schiff","🚢","sehe"],["das","Flugzeug","✈️","sehe"],["das","Hotel","🏨","sehe"],
+  ["das","Kino","🎬","sehe"],["das","Museum","🏛️","sehe"],["das","Auto","🚗","sehe"]
+];
+const DEF_ACC = { der: "den", die: "die", das: "das" };
+const ACC = { der: "einen", die: "eine", das: "ein" };
+
+const MENU = [
+  ["GETRÄNKE", [["der Kaffee", 280], ["der Tee", 220], ["der Orangensaft", 310], ["der Apfelsaft", 290], ["die Cola", 250], ["das Wasser", 190]]],
+  ["ESSEN", [["das Brötchen mit Käse", 350], ["die Suppe", 490], ["der Salat", 540], ["die Pizza", 780], ["der Kuchen", 320], ["das Müsli mit Joghurt", 450]]]
+];
+const CAFE_TASKS = [
+  { g: "Sie haben 10 €.", gl: ["Bestellen Sie Essen und ein Getränk.", "Fragen Sie: Was kostet …?", "Sagen Sie: Zahlen, bitte!"],
+    k: "Sie arbeiten im Café Elbblick.", kl: ["Fragen Sie: Was möchten Sie?", "Sagen Sie den Preis: Das macht … Euro.", "Sagen Sie: Schönen Tag noch!"] },
+  { g: "Sie mögen keinen Kaffee.", gl: ["Bestellen Sie ein Getränk und einen Kuchen.", "Der Kellner fragt: Einen Kaffee? – Antworten Sie: Ich mag keinen Kaffee.", "Möchten Sie Sahne? Ja oder nein?"],
+    k: "Sie arbeiten im Café Elbblick.", kl: ["Fragen Sie: Möchten Sie einen Kaffee?", "Fragen Sie: Möchten Sie Sahne?", "Sagen Sie den Preis."] },
+  { g: "Sie sind zu zweit.", gl: ["Bestellen Sie zwei Getränke und eine Suppe.", "Ein Getränk ist für Ihre Freundin.", "Fragen Sie: Was kostet das zusammen?"],
+    k: "Sie arbeiten im Café Elbblick.", kl: ["Fragen Sie: Was möchten Sie trinken?", "Rechnen Sie: Was kostet das zusammen?", "Fragen Sie: Bar oder mit Karte?"] }
+];
+const DLG_CAFE = [
+  ["K", "Guten Tag! Was möchten Sie?"],
+  ["G", "Ich möchte eine Suppe und einen Salat, bitte."],
+  ["K", "Und was möchten Sie trinken? Einen Kaffee?"],
+  ["G", "Nein, danke. Ich mag keinen Kaffee. Ich nehme ein Wasser."],
+  ["K", "Gern. Sind Sie neu in Hamburg?"],
+  ["G", "Ja, ich komme aus Marokko. Ich bin Studentin."],
+  ["K", "Toll! Wie finden Sie Hamburg?"],
+  ["G", "Hamburg ist sehr schön und groß."],
+  ["K", "Gehen Sie heute noch ins Museum?"],
+  ["G", "Ja. Wo ist das Museum?"],
+  ["K", "Gehen Sie geradeaus und dann die zweite Straße links."],
+  ["G", "Danke! Zahlen, bitte!"],
+  ["K", "Die Suppe, der Salat und das Wasser: Das macht 12,20 Euro."],
+  ["G", "Hier sind 13 Euro. Stimmt so!"],
+  ["K", "Vielen Dank! Schönen Tag noch!"],
+  ["G", "Danke, Ihnen auch! Tschüs!"]
+];
+
+const BUILDER = [
+  { pre: "Ich heiße", input: "name", post: "." },
+  { pre: "Ich komme aus", opts: ["Ägypten", "Marokko", "Syrien", "Tunesien", "Jordanien"], post: "." },
+  { pre: "Ich bin", opts: ["Lehrerin", "Informatiker", "Verkäuferin", "Krankenpfleger"], post: " von Beruf." },
+  { pre: "Am Samstag bin ich in Hamburg.", fixed: true },
+  { pre: "Ich treffe", opts: ["meine Freundin", "meinen Freund", "meine Kollegin"], post: "." },
+  { pre: "Wir", opts: ["gehen zu Fuß", "fahren Fahrrad", "fahren Taxi"], post: "." },
+  { pre: "Wir gehen ins", opts: ["Museum", "Café", "Kino", "Restaurant"], post: "." },
+  { pre: "Ich esse", opts: ["einen Kuchen", "eine Pizza", "ein Brötchen", "einen Salat"], post: "." },
+  { pre: "Ich trinke", opts: ["einen Kaffee", "einen Tee", "eine Cola", "ein Wasser"], post: "." },
+  { pre: "Das macht", opts: ["9,60 Euro", "12,20 Euro", "15,50 Euro"], post: "." },
+  { pre: "Hamburg ist", opts: ["schön", "groß", "interessant", "toll"], post: "!" }
+];
+
+const ERRORS = [
+  ["Ich bin 25 Jahre.", "Ich bin 25 Jahre alt."],
+  ["Ich möchte ein Kaffee.", "Ich möchte einen Kaffee."],
+  ["Woher du kommst?", "Woher kommst du?"],
+  ["Ich habe nicht Zeit.", "Ich habe keine Zeit."],
+  ["Am Samstag ich gehe ins Kino.", "Am Samstag gehe ich ins Kino."],
+  ["Gehen links!", "Gehen Sie links!"]
+];
+
+const KANN = [
+  ["👋", "Ich kann mich vorstellen."],
+  ["🎨", "Ich kann über Hobbys sprechen."],
+  ["📅", "Ich kann einen Termin machen."],
+  ["🗺", "Ich kann nach dem Weg fragen."],
+  ["➡", "Ich kann den Weg beschreiben."],
+  ["🛒", "Ich kann einkaufen und Preise sagen."],
+  ["☕", "Ich kann im Café bestellen."],
+  ["🍕", "Ich kann über Essen sprechen."]
+];
+
+const REDEMITTEL = [
+  ["Sich vorstellen (K1–2)", ["Ich heiße … – Ich komme aus …", "Ich wohne in …", "Ich spreche … und …", "Ich bin … von Beruf.", "Ich … gern. – Und du?"]],
+  ["Sich verabreden (K2)", ["Hast du am … Zeit?", "Ja, gern. / Ja, das geht.", "Nein, da habe ich keine Zeit.", "Und am …? – Wann? – Um … Uhr.", "Super, bis Samstag! / Bis dann!"]],
+  ["Nach dem Weg fragen (K3)", ["Entschuldigung, wo ist bitte …?", "Gehen Sie geradeaus / links / rechts.", "die erste / zweite Straße links", "Ist das weit? – Nein, das ist nicht weit.", "Vielen Dank! – Bitte, gern."]],
+  ["Einkaufen (K4)", ["Ich kaufe einen / eine / ein …", "Was kostet …? – Das kostet …", "Wir haben keinen / keine / kein … mehr."]],
+  ["Im Café (K4)", ["Was möchten Sie?", "Ich möchte einen Kaffee, bitte.", "Ich nehme … / Ich mag keinen Tee.", "Zahlen, bitte! – Das macht … Euro.", "Mit Karte, bitte."]],
+  ["Nachfragen", ["Wie bitte?", "Noch einmal, bitte.", "Langsam, bitte."]]
+];
+
+/* ==========================================================================
+   HELPERS
+   ========================================================================== */
+const ONES = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf", "dreizehn", "vierzehn", "fünfzehn", "sechzehn", "siebzehn", "achtzehn", "neunzehn"];
+const TENS = ["", "", "zwanzig", "dreißig", "vierzig", "fünfzig", "sechzig", "siebzig", "achtzig", "neunzig"];
+function numWord(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) { const o = n % 10, t = Math.floor(n / 10); return o ? (o === 1 ? "ein" : ONES[o]) + "und" + TENS[t] : TENS[t]; }
+  if (n < 1000) { const h = Math.floor(n / 100), r = n % 100; return (h === 1 ? "hundert" : ONES[h] + "hundert") + (r ? numWord(r) : ""); }
+  if (n < 1000000) { const t = Math.floor(n / 1000), r = n % 1000; let w = t === 1 ? "ein" : numWord(t); if (w.endsWith("eins")) w = w.slice(0, -1); return w + "tausend" + (r ? numWord(r) : ""); }
+  return String(n);
+}
+const fmtNum = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+function euro(c) { const e = Math.floor(c / 100), ct = c % 100; return e + "," + String(ct).padStart(2, "0") + " €"; }
+function euroWords(c) {
+  const e = Math.floor(c / 100), ct = c % 100;
+  if (!e) return numWord(ct) + " Cent";
+  const ew = e === 1 ? "ein" : numWord(e);
+  return ct ? `${ew} Euro ${numWord(ct)}` : `${ew} Euro`;
+}
+function speak(t) { try { const u = new SpeechSynthesisUtterance(t); u.lang = "de-DE"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {} }
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const howto = (steps) => `<div class="howto"><span class="lbl">So geht's</span>${steps.map((s, i) => `<span><b>${i + 1}</b>${s}</span>`).join("")}</div>`;
+const dlgHTML = (id, lines, who) => `
+  <div class="dlg" id="${id}" style="grid-template-rows:repeat(${Math.ceil(lines.length / 2)},auto)">${lines.map(([w, t]) => `<div class="l hide"><span class="who ${w === who[0] ? "a" : "b"}">${w}</span><span class="txt">${t}</span><button class="speak" data-say="${esc(t)}" title="Vorlesen">🔊</button></div>`).join("")}</div>
+  <div class="dlg-ctrl">
+    <button class="btn-primary" data-dlg-next="${id}">▶ Nächste Zeile</button>
+    <button class="btn-secondary" data-dlg-all="${id}">👁 Alles zeigen</button>
+    <button class="btn-secondary" data-dlg-reset="${id}">↺ Verstecken</button>
+    <span class="dlg-count" id="${id}-cnt">0 / ${lines.length}</span>
+  </div>`;
+
+function mapSVG(p) {
+  const B = (id, x, y, w, h, label, stroke) => `<g class="bld" id="${p}-b-${id}"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="#fff" stroke="${stroke}" stroke-width="3"/><text x="${x + w / 2}" y="${y + h / 2 + 7}" text-anchor="middle" font-size="19" font-weight="700" fill="#0f1d33" font-family="Georgia,serif">${label}</text></g>`;
+  return `<svg viewBox="0 0 760 440" role="img" aria-label="Stadtplan mit Bahnhof, Museum, Café, Kino, Hotel, Park, Supermarkt und Bank">
+    <rect width="760" height="440" fill="#efe9dc" rx="12"/>
+    <path d="M182 188 Q240 176 300 196 Q336 222 322 262 Q262 276 196 266 Q168 230 182 188Z" fill="#9fb7d4"/>
+    <g fill="#2d5a4e" opacity=".75"><circle cx="450" cy="205" r="14"/><circle cx="488" cy="232" r="12"/><circle cx="530" cy="205" r="15"/><circle cx="562" cy="240" r="12"/><circle cx="455" cy="254" r="11"/></g>
+    <g fill="#c9c3b3"><rect x="360" y="40" width="40" height="370"/><rect x="20" y="280" width="720" height="40"/><rect x="20" y="130" width="720" height="40"/></g>
+    <g stroke="#f7f4ed" stroke-width="3" stroke-dasharray="12 10"><line x1="380" y1="402" x2="380" y2="48"/><line x1="28" y1="300" x2="732" y2="300"/><line x1="28" y1="150" x2="732" y2="150"/></g>
+    <rect x="196" y="291" width="78" height="19" rx="4" fill="#0f1d33"/><text x="235" y="305" text-anchor="middle" font-size="13" fill="#e5c378" font-weight="700">1. Straße</text>
+    <rect x="196" y="141" width="78" height="19" rx="4" fill="#0f1d33"/><text x="235" y="155" text-anchor="middle" font-size="13" fill="#e5c378" font-weight="700">2. Straße</text>
+    ${B("Park", 290, 4, 180, 40, "🌳 der Park", "#3a6ea5")}
+    ${B("Kino", 24, 56, 150, 68, "🎬 das Kino", "#2e7d5b")}
+    ${B("Hotel", 586, 56, 150, 68, "🏨 das Hotel", "#2e7d5b")}
+    ${B("Cafe", 24, 206, 150, 68, "☕ das Café", "#2e7d5b")}
+    ${B("Museum", 586, 206, 150, 68, "🏛 das Museum", "#2e7d5b")}
+    ${B("Bank", 186, 330, 166, 56, "🏦 die Bank", "#b54545")}
+    ${B("Supermarkt", 408, 330, 200, 56, "🛒 der Supermarkt", "#3a6ea5")}
+    <g><rect x="250" y="406" width="260" height="32" rx="8" fill="#0f1d33"/><text x="380" y="429" text-anchor="middle" font-size="18" fill="#e5c378" font-weight="700">🚉 der Bahnhof</text></g>
+    <polyline class="route" id="${p}-route" points=""/>
+    <g transform="translate(380 392)"><circle r="13" fill="#c0614b" stroke="#fff" stroke-width="4"/><rect x="20" y="-20" width="128" height="28" rx="8" fill="#c0614b"/><text x="84" y="0" text-anchor="middle" font-size="15" fill="#fff" font-weight="700">Sie sind hier</text></g>
+  </svg>`;
+}
+function drawRoute(p, pts, hitId) {
+  document.querySelectorAll(`[id^="${p}-b-"]`).forEach(g => g.classList.toggle("hit", g.id === `${p}-b-${hitId}`));
+  const r = document.getElementById(`${p}-route`);
+  r.classList.remove("draw"); r.setAttribute("points", pts || "");
+  if (pts) { void r.getBoundingClientRect(); r.classList.add("draw"); }
+}
+
+/* ==========================================================================
+   SLIDES
+   ========================================================================== */
+const SLIDES = [];
+const S = (o) => SLIDES.push(o);
+
+/* 0 · Hero */
+S({ phase: 0, title: "Start: Ein Tag in Hamburg", dark: true, html: `
+  <div class="split-layout">
+    <div>
+      <span class="kicker">${TOPIC.title} · Netzwerk neu ${TOPIC.level}</span>
+      <h1 class="hero-title" style="font-size:clamp(2.3rem,4.6vw,3.9rem)">${TOPIC.name}</h1>
+      <div class="gold-rule"></div>
+      <p class="big-question">${TOPIC.goal}</p>
+      <p class="sub-prompt" style="margin-top:.3rem">${TOPIC.intro}</p>
+      <ul class="agenda-list" id="agendaList"></ul>
+      <div style="margin-top:1rem; display:flex; gap:0.8rem; flex-wrap:wrap;">
+        <button class="btn-primary" onclick="go(1)">Los geht's →</button>
+        <button class="btn-secondary" onclick="openDrawer('help')">❓ So funktioniert's</button>
+      </div>
+    </div>
+    <div class="art-frame">${ART.hero}</div>
+  </div>`,
+  notes: `<span class="tag">START · 0 min</span>
+  <h4>Before sharing</h4><ul><li>Notes (N) are a drawer – close it before you share the screen.</li><li>Keys: ← → slides · R Redemittel · O overview · N notes · F fullscreen.</li><li>No on-screen phase timer: use your phone/clock. Phase minutes are in the overview (O).</li><li>🔊 buttons use the browser's German voice (Chrome/Edge work best).</li><li>Prepare breakout rooms (pairs) and copy the participant names (Teil 6).</li></ul>
+  <h4>Say</h4><ul><li>"Heute sprechen wir viel!" – read the agenda (1 min, counts as warm-up).</li><li>Session = review of K1–4. No new grammar.</li></ul>` });
+
+/* 1 · Warm-up spotlight */
+S({ phase: 1, title: "Speed-Kennenlernen", html: `
+  <div class="split-layout">
+    <div class="question-stage">
+      <span class="kicker">Teil 1 · Warm-up · Kapitel 1–2</span>
+      ${howto(["Fragen Sie Ihre Partnerin / Ihren Partner.", "Antworten Sie mit 3 Sätzen.", "Stellen Sie die Extra-Frage."])}
+      <div class="q-pills" id="warmPills"></div>
+      <div class="spotlight-box">
+        <div style="display:flex;align-items:center;gap:.8rem"><p class="big-question" id="warmQ"></p><button class="speak" id="warmSay" title="Vorlesen">🔊</button></div>
+        <div class="answer" id="warmA" style="margin-top:.6rem;display:none"></div>
+        <div class="sub-prompt" id="warmX" style="margin-top:.5rem;font-size:.8rem"></div>
+      </div>
+      <div class="spotlight-controls">
+        <button class="btn-secondary" id="warmPrev">←</button>
+        <button class="btn-primary" id="warmRand">🎲 Neue Frage</button>
+        <button class="btn-secondary" id="warmShow">👁 Antwort</button>
+        <button class="btn-secondary" id="warmNext">→</button>
+      </div>
+    </div>
+    <div class="art-frame">${ART.hello}</div>
+  </div>`,
+  notes: `<span class="tag">TEIL 1 · 10 min (with Zahlen-Blitz) · K1–2 · pairs</span>
+  <h4>Goal</h4><p>Everybody speaks in the first minutes: name, origin, home, languages, hobbies, job, age (du-forms).</p>
+  <h4>Steps</h4><ol><li>(1 min) Model with a confident student. 🔊 = class hears the question, then repeats chorally.</li><li>(4 min) Breakout pairs: all 8 cards + "Und du?".</li><li>(2 min) Plenary: "Das ist Sara. Sie kommt aus …" (er/sie forms).</li><li>(3 min) Next slide: Zahlen-Blitz.</li></ol>
+  <h4>Shy students</h4><ul><li>Let them ASK first – the question is on screen.</li><li>They can read the model answer and change one word.</li></ul>
+  <h4>Listen for</h4><ul><li>du sprichst (e→i), du heißt, du bist.</li><li>Woher kommst du? (not "Woher du kommst?").</li><li>Ich bin Informatiker (no article) · Ich bin 25 Jahre <b>alt</b>.</li></ul>` });
+
+/* 2 · Zahlen-Blitz */
+S({ phase: 1, title: "Zahlen-Blitz", html: `
+  <div class="wrap center">
+    <span class="kicker">Teil 1 · Warm-up · Zahlen (Kapitel 2 + 4)</span>
+    <h2 class="slide-title sm">Zahlen-Blitz: Wer ist am schnellsten?</h2>
+    <div style="display:flex;justify-content:center">${howto(["Wählen Sie: bis 100, bis 1.000, bis 100.000 …", "🎲 Neue Zahl – sagen Sie die Zahl laut.", "👁 Lösung: Ist das richtig?"])}</div>
+    <div class="word-tabs" id="numModes" style="justify-content:center"></div>
+    <div class="panel" style="max-width:820px;margin:0 auto;padding:1.2rem">
+      <div class="big-num" id="numBig">42</div>
+      <div class="num-frame" id="numFrame"></div>
+      <div class="num-word" id="numWord"></div>
+      <div class="spotlight-controls" style="justify-content:center;margin-top:.6rem">
+        <button class="btn-primary" id="numNew">🎲 Neue Zahl</button>
+        <button class="btn-secondary" id="numShow">👁 Lösung</button>
+        <button class="btn-secondary" id="numSay">🔊 Vorlesen</button>
+      </div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 1 · Zahlen-Blitz · 3 min · whole class</span>
+  <h4>How</h4><ol><li>Click 🎲 – first student to say the number correctly gets a point (or go round the class).</li><li>"Alter" and "Hausnummer" give a full sentence to repeat.</li><li>"Preis" prepares Teil 5: 3,45 € = drei Euro fünfundvierzig.</li></ol>
+  <h4>Listen for</h4><ul><li>Order: einundzwanzig (1 + 20), dreißig (ß), sechzig, siebzig.</li><li>1,05 € = ein Euro fünf.</li></ul>` });
+
+/* 3 · Rollenspiel 1 roles */
+S({ phase: 2, title: "Rollenspiel 1: Kennenlernen und Verabredung", dark: true, html: `
+  <div class="wrap">
+    <span class="kicker">Teil 2 · Rollenspiel 1 · Kapitel 1–2</span>
+    <h2 class="slide-title sm">Neu in Hamburg: Kennenlernen und Verabredung</h2>
+    ${howto(["Wählen Sie: Rolle A oder B.", "Lesen Sie nur Ihre Karte.", "Spielen Sie. Dann: 🎲 neue Verabredung!"])}
+    <p class="sub-prompt" style="color:var(--cream);margin:0 0 .4rem">📍 A ist neu in Hamburg. B ist eine neue Kollegin oder ein neuer Kollege.</p>
+    <div class="roles-grid" style="margin:.5rem 0">
+      <div class="role-panel"><h3>🅰 Rolle A · Du bist neu in Hamburg.</h3>
+        <ul><li>Name, Herkunft und Sprachen sagen</li><li>fragen: Was machst du gern?</li><li>einen Vorschlag machen: <b id="genA1">Kino am Freitag</b></li><li>B hat keine Zeit? → <b id="genA2">Und am Samstag?</b></li></ul>
+        <div class="role-cover" data-cover>🔒 Karte A<button class="btn-chrome" data-uncover>👁 Karte A zeigen</button></div></div>
+      <div class="role-panel b"><h3>🅱 Rolle B · Du wohnst in Hamburg.</h3>
+        <ul><li>Name sagen und fragen: Woher kommst du?</li><li>Hobbys sagen: gern / nicht so gern</li><li><b id="genB1">Am Freitag</b> hast du keine Zeit.</li><li><b id="genB2">Am Samstag</b> hast du Zeit. → <b id="genB3">Um 18 Uhr</b>.</li></ul>
+        <div class="role-cover" data-cover>🔒 Karte B<button class="btn-chrome" data-uncover>👁 Karte B zeigen</button></div></div>
+    </div>
+    <div class="goal-strip gen-box">
+      <button class="btn-primary" id="genDate">🎲 Neue Verabredung</button>
+      <span class="gen-out" id="genOut">Kino · Freitag ✕ · Samstag ✓ · 18 Uhr</span>
+      <span style="margin-left:auto;display:flex;gap:.4rem"><button class="btn-chrome" id="coverAll">🔒 Beide verdecken</button></span>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 2 · 15 min · K1–2 · pairs</span>
+  <h4>Goal</h4><p>Self-introduction + hobbies + making an appointment (Wochentag, Uhrzeit, keine Zeit).</p>
+  <h4>Steps</h4><ol><li>(1 min) Odd numbers = A, even = B. Uncover card A for 30 s, cover again, then B.</li><li>(1 min) Model the first 3 lines with a student.</li><li>(7 min) Breakout pairs. After round 1: 🎲 "Neue Verabredung" gives a new place/day/time → swap roles.</li><li>(3 min) Plenary: 1–2 pairs perform.</li><li>(3 min) Next slide: Musterdialog line by line.</li></ol>
+  <h4>Shy students</h4><ul><li>Role B (shorter answers). They may read the Musterdialog first.</li></ul>
+  <h4>Listen for</h4><ul><li>Ich habe <b>keine</b> Zeit (not "nicht Zeit").</li><li>Hast du am Samstag Zeit? (verb first).</li><li>Am Samstag <b>habe ich</b> Zeit (inversion).</li></ul>` });
+
+/* 4 · Musterdialog 1 */
+S({ phase: 2, title: "Rollenspiel 1: Musterdialog", html: `
+  <div class="wrap row">
+    <div class="grow">
+      <span class="kicker">Teil 2 · Musterdialog</span>
+      ${howto(["Zuerst selbst spielen.", "▶ Zeile für Zeile aufdecken.", "🔊 Hören und nachsprechen."])}
+      ${dlgHTML("dlgDate", DLG_DATE, "A")}
+    </div>
+  </div>
+`,
+  notes: `<span class="tag">TEIL 2 · Musterdialog · 3 min</span>
+  <ul><li>Reveal line by line AFTER the pairs played: students guess the next line before you click.</li><li>Read in roles (half A / half B), then swap.</li><li>Point out: "Nein, da habe ich keine Zeit." – da = am Freitag, verb in position 2.</li></ul>` });
+
+/* 5 · Map tasks */
+S({ phase: 3, title: "Rollenspiel 2: Wo ist …?", html: `
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="map-frame" style="width:43%">${mapSVG("m1")}</div>
+    <div class="col grow">
+      <span class="kicker" style="margin:0">Teil 3 · Rollenspiel 2 · Kapitel 3</span>
+      ${howto(["Wählen Sie ein Ziel.", "A fragt. B beschreibt den Weg.", "👁 Weg zeigen: Stimmt das?"])}
+      <div class="task-grid three" id="mapTasks"></div>
+      <div class="panel" style="padding:.6rem .9rem">
+        <div class="mini-h">Aufgabe</div>
+        <div id="mapTask" style="font-family:var(--font-serif);font-size:.95rem;color:var(--navy)">Wählen Sie ein Ziel. 👆</div>
+      </div>
+      <div class="answer" id="mapAns" style="display:none"></div>
+      <button class="btn-primary" id="mapShow" disabled style="opacity:.5;align-self:flex-start">👁 Weg zeigen</button>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 3 · 15 min (with Wohin-Quiz) · K3</span>
+  <h4>Goal</h4><p>Ask for the way politely + Sie-imperative: geradeaus, links, rechts, die erste/zweite Straße.</p>
+  <h4>Steps</h4><ol><li>(2 min) Everyone starts at the Bahnhof ("Sie sind hier"). Name the places with article.</li><li>(2 min) Model "Museum" in both roles → 👁 draws the route.</li><li>(4 min) Open class: click a target, A asks, B answers, check with 👁.</li><li>(4 min) Breakout pairs (screenshot of the map in the chat): A chooses secretly, B describes, A says "Ah, da ist das Kino!".</li><li>(3 min) Next slide: Wohin-Quiz (listening).</li></ol>
+  <h4>Shy students</h4><ul><li>Start with the question only. Then one word (links/rechts), then the full sentence.</li></ul>
+  <h4>Listen for</h4><ul><li><b>Gehen Sie</b> links! (not "Sie gehen links" / "Gehen links").</li><li>die erste / zweite Straße · Vielen Dank! – Bitte, gern.</li></ul>
+  <p><i>Avoided on purpose:</i> am Bahnhof, nach dem Museum, mit dem Bus, neben/gegenüber (Dativ – later).</p>` });
+
+/* 5b · Unterwegs dialog */
+S({ phase: 3, title: "Unterwegs in Hamburg: Musterdialog", html: `
+  <div class="wrap">
+    <span class="kicker">Teil 3 · Musterdialog · Kapitel 1–4</span>
+    ${howto(["A = Tourist/in, B = Hamburger/in.", "▶ Zeile für Zeile: Was kommt jetzt?", "Lesen Sie in Rollen. Dann tauschen!"])}
+    ${dlgHTML("dlgWay", DLG_WAY, "A")}
+  </div>`,
+  notes: `<span class="tag">TEIL 3 · Musterdialog · 3 min</span>
+  <ul><li>Combines K1 (Herkunft), K2 (Uhrzeit, Wochentag), K3 (Weg, ist nicht weit, interessant), K4 (brauchen + Akk., Preis).</li><li>Before each click: "Was sagt B jetzt?"</li><li>Read in roles, then pairs replace: Supermarkt → Bank/Café, Museum → Kino/Hotel (use the map slide).</li><li>To keep 15 min: shorten the breakout on the map slide to 3 min.</li></ul>` });
+
+/* 6 · Wohin quiz */
+S({ phase: 3, title: "Wohin gehe ich? (Quiz)", dark: true, html: `
+  <div class="wrap row" style="align-items:flex-start">
+    <div class="col grow">
+      <span class="kicker" style="margin:0">Teil 3 · Hören und verstehen</span>
+      <h2 class="slide-title sm">Wohin gehe ich?</h2>
+      ${howto(["🎲 Neue Wegbeschreibung.", "🔊 Hören Sie gut zu.", "Klicken Sie auf das Ziel."])}
+      <div class="panel" style="padding:.8rem 1rem"><div style="display:flex;gap:.6rem;align-items:center"><p class="big-question" id="wqText" style="font-size:1.35rem;max-width:none">Klicken Sie auf 🎲.</p><button class="speak" id="wqSay">🔊</button></div></div>
+      <div class="task-grid" id="wqOpts" style="grid-template-columns:1fr 1fr"></div>
+      <div class="feedback" id="wqFb"></div>
+      <div class="spotlight-controls"><button class="btn-primary" id="wqNew">🎲 Neue Wegbeschreibung</button><span class="score" id="wqScore" style="color:var(--gold-light)">Richtig: 0 / 0</span></div>
+    </div>
+    <div class="map-frame" style="width:39%">${mapSVG("m2")}</div>
+  </div>`,
+  notes: `<span class="tag">TEIL 3 · Wohin-Quiz · 3 min · whole class</span>
+  <ul><li>Click 🎲, read or play 🔊 the directions. Students answer in the chat or orally, then you click their answer.</li><li>Wrong → let another student try. Right → the route is drawn.</li><li>Extension: a student gives the directions and the class guesses.</li></ul>` });
+
+/* 7 · Artikel-Quiz */
+S({ phase: 4, title: "Artikel-Check: der, die oder das?", html: `
+  <div class="wrap center">
+    <span class="kicker">Teil 4 · Warm-up für das Spiel · 50 Wörter aus Kapitel 1–4</span>
+    <h2 class="slide-title sm">der, die oder das?</h2>
+    <div style="display:flex;justify-content:center">${howto(["Sehen Sie das Bild.", "Sagen Sie das Wort mit Artikel.", "Klicken Sie: der, die oder das."])}</div>
+    <div class="panel" style="max-width:720px;margin:0 auto;padding:1rem 1.2rem">
+      <div class="quiz-emoji" id="aqE">🍎</div>
+      <div class="quiz-word" id="aqW">Apfel</div>
+      <div class="art-btns"><button class="der" data-art="der">der</button><button class="die" data-art="die">die</button><button class="das" data-art="das">das</button></div>
+      <div class="feedback" id="aqFb"></div>
+      <div class="spotlight-controls" style="justify-content:center"><button class="btn-primary" id="aqNext">Nächstes Wort →</button><span class="score" id="aqProg">Wort 1 / 50</span><span class="score" id="aqScore">Richtig: 0 / 0</span></div>
+    </div>
+    <p class="sub-prompt" style="margin:.6rem auto 0">Farben im Spiel: <b class="c-der">der = blau</b> · <b class="c-die">die = rot</b> · <b class="c-das">das = grün</b></p>
+  </div>`,
+  notes: `<span class="tag">TEIL 4 · Artikel-Check · 3 min</span>
+  <ul><li>Students say the word with article BEFORE you click. Chat answers are fine.</li><li>The feedback shows the Akkusativ: "der Apfel → Ich kaufe einen Apfel." – this prepares the chain game.</li></ul>` });
+
+/* 8 · Kettenspiel */
+S({ phase: 4, title: "Spiel: Ich kaufe …", html: `
+  <div class="wrap row">
+    <div class="col" style="width:52%">
+      <span class="kicker" style="margin:0">Teil 4 · Kettenspiel · Kapitel 4</span>
+      ${howto(["Wiederholen Sie die Kette.", "Sagen Sie ein neues Wort dazu.", "Klick auf das Bild = der Satz wächst."])}
+      <div class="food-grid" id="foodGrid"></div>
+      <div class="spotlight-controls">
+        <button class="btn-primary" id="fRand">🎲 Zufall</button>
+        <button class="btn-secondary" id="fHide">🙈 Satz verstecken</button>
+        <button class="btn-secondary" id="fUndo">↩</button>
+        <button class="btn-secondary" id="fReset">↺ Neu</button>
+      </div>
+    </div>
+    <div class="col grow">
+      <div class="panel" style="padding:.6rem .9rem">
+        <table class="akk"><tr><th></th><th>Nominativ</th><th>Akkusativ</th></tr>
+          <tr class="c-der"><td>● maskulin</td><td>der / ein</td><td><b>den / einen</b></td></tr>
+          <tr class="c-die"><td>● feminin</td><td>die / eine</td><td>die / eine</td></tr>
+          <tr class="c-das"><td>● neutrum</td><td>das / ein</td><td>das / ein</td></tr>
+          <tr><td>● Plural</td><td>die / –</td><td>die / –</td></tr></table>
+      </div>
+      <div class="panel"><div class="mini-h" id="chainCount">Kette: 0</div><div class="chain" id="chain"></div></div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 4 · Kettenspiel · 7 min · whole group</span>
+  <h4>Steps</h4><ol><li>Order = participant list. Each student repeats the chain and adds one item; you click the tile → the sentence grows.</li><li>Harder: 🙈 hides the sentence (memory only). 🎲 suggests an item.</li><li>Round 2 (if time): with kein – "Ich kaufe keinen Fisch."</li></ol>
+  <h4>Shy students</h4><ul><li>Only add their item ("… und eine Gurke") – no full chain.</li></ul>
+  <h4>Listen for</h4><ul><li>einen (masc.) · ein Brot (not einen Brot) · eine Banane (not ein Banane).</li></ul>` });
+
+/* 9 · Café roles */
+S({ phase: 5, title: "Rollenspiel 3: Im Café", html: `
+  <div class="wrap row">
+    <div class="menu-card" id="menuA"></div>
+    <div class="col grow">
+      <span class="kicker" style="margin:0">Teil 5 · Rollenspiel 3 · Kapitel 4 + Zahlen</span>
+      ${howto(["Wählen Sie Aufgabe 1, 2 oder 3.", "Gast oder Kellner/in?", "Spielen Sie. Der Kellner rechnet!"])}
+      <div class="word-tabs" id="cafeTabs" style="margin:0"></div>
+      <div class="roles-grid" style="margin:.3rem 0;grid-template-columns:1fr 1fr">
+        <div class="role-panel" style="background:var(--navy)"><h3>🙋 Gast · <span id="cgT"></span></h3><ul id="cgL"></ul><div class="role-cover" data-cover>🔒 Gast<button class="btn-chrome" data-uncover>👁 Karte zeigen</button></div></div>
+        <div class="role-panel b" style="background:var(--navy)"><h3>🧑‍🍳 Kellner/in</h3><ul id="ckL"></ul><div class="role-cover" data-cover>🔒 Kellner/in<button class="btn-chrome" data-uncover>👁 Karte zeigen</button></div></div>
+      </div>
+      <div style="display:flex;gap:.5rem;align-items:center"><button class="btn-secondary" onclick="openDrawer('redemittel')">💬 Redemittel</button><span class="chip">Was möchten Sie?</span><span class="chip">Zahlen, bitte!</span></div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 5 · 15 min · K4 + Zahlen · pairs</span>
+  <h4>Steps</h4><ol><li>(2 min) Read the menu chorally (prices!).</li><li>(1 min) Choose task 1–3, uncover one card, model 3 lines.</li><li>(6 min) Breakout pairs, swap roles + task. The waiter calculates.</li><li>(3 min) Next slide: Rechnung – check prices together.</li><li>(3 min) Musterdialog line by line.</li></ol>
+  <h4>Shy students</h4><ul><li>Start as Kellner/in – fixed phrases.</li></ul>
+  <h4>Listen for</h4><ul><li>ich möchte / Sie möchten · einen Kaffee / keinen Tee.</li><li>Was kostet <b>der</b> Orangensaft? (Nominativ).</li></ul>` });
+
+/* 10 · Rechnung */
+S({ phase: 5, title: "Die Rechnung, bitte!", dark: true, html: `
+  <div class="wrap row">
+    <div class="menu-card" id="menuB"></div>
+    <div class="col grow">
+      <h2 class="slide-title sm" style="margin:0">Die Rechnung, bitte!</h2>
+      ${howto(["Ein Gast bestellt laut.", "Klicken Sie auf + im Menü.", "Alle sagen den Preis: Das macht …"])}
+      <div class="panel" style="min-height:6rem"><div class="mini-h">Rechnung · Café Elbblick</div><div id="billLines" style="color:var(--cream)"></div></div>
+      <div class="panel" style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+        <div><div class="bill-total" id="billTotal">0,00 €</div><div class="bill-words" id="billWords" style="visibility:hidden">–</div></div>
+        <div style="margin-left:auto;display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="btn-primary" id="billShow">👁 In Worten</button><button class="btn-secondary" id="billSay">🔊</button><button class="btn-secondary" id="billReset">↺ Neu</button>
+        </div>
+      </div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 5 · Rechnung · 3 min</span>
+  <ul><li>A student orders out loud ("Ich möchte eine Suppe und ein Wasser."), you click + on the menu.</li><li>Class says the total first, then 👁 shows it in words (Das macht sechs Euro achtzig.).</li><li>Challenge: "Sie haben 10 €. Was können Sie bestellen?" (keep it oral; no "können" sentence needed).</li></ul>` });
+
+/* 11 · Musterdialog Café */
+S({ phase: 5, title: "Rollenspiel 3: Musterdialog", html: `
+  <div class="wrap row">
+    <div class="grow">
+      <span class="kicker">Teil 5 · Musterdialog · Kapitel 1–4</span>
+      ${howto(["▶ Zeile für Zeile.", "Was kommt jetzt? Raten Sie!", "🔊 Hören und nachsprechen."])}
+      ${dlgHTML("dlgCafe", DLG_CAFE, "G")}
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 5 · Musterdialog · 3 min</span>
+  <ul><li>Before each click: "Was sagt der Gast jetzt?"</li><li>Covers K1 (Herkunft), K2 (Beruf), K3 (Weg, schön/groß), K4 (bestellen, mögen + kein, Preis, Trinkgeld "Stimmt so!").</li><li>Check: 4,90 + 5,40 + 1,90 = 12,20 € → 13 € with tip.</li></ul>` });
+
+/* 12 · Satzbaukasten */
+S({ phase: 6, title: "Mein Samstag in Hamburg: Satzbaukasten", html: `
+  <div class="wrap row">
+    <div class="grow">
+      <span class="kicker">Teil 6 · Mini-Präsentation · Kapitel 1–4</span>
+      ${howto(["Klicken Sie Ihre Wörter.", "Lesen Sie Ihren Text.", "Notizen machen – nicht alles schreiben!"])}
+      <div id="builder"></div>
+    </div>
+    <div class="col" style="width:40%">
+      <div class="panel" style="background:var(--navy);border-color:var(--gold)">
+        <div class="mini-h" style="color:var(--gold-light)">Mein Text</div>
+        <div class="my-text" id="myText"></div>
+      </div>
+      <div class="spotlight-controls"><button class="btn-primary" id="bSay">🔊 Vorlesen</button><button class="btn-secondary" id="bRand">🎲 Zufall</button></div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 6 · 15 min · K1–4 · individual (≈1 min each)</span>
+  <h4>Steps</h4><ol><li>(2 min) Build ONE example text together: students call out the options, you click. 🔊 reads it.</li><li>(2 min) Students write keywords for their own text (all present tense).</li><li>(10 min) Next slide: Wer ist dran? + 1-minute timer. After each talk: one question from a classmate.</li></ol>
+  <h4>While they speak</h4><p>Note 3–6 typical errors → type them in Teil 7.</p>
+  <h4>Shy students</h4><ul><li>They may read their notes and go 3rd/4th, not first.</li></ul>
+  <h4>Listen for</h4><ul><li>Am Samstag <b>bin ich</b> … (inversion) · einen Kuchen / meinen Freund (Akk.).</li><li>Perfekt attempts → back to present tense. "mit dem Bus" is Dativ – accept, model "zu Fuß / Fahrrad".</li></ul>` });
+
+/* 13 · Wer ist dran */
+S({ phase: 6, title: "Wer ist dran?", dark: true, html: `
+  <div class="wrap row" style="align-items:center">
+    <div class="col" style="width:46%">
+      <span class="kicker" style="margin:0">Teil 6 · Präsentation · 1 Minute</span>
+      ${howto(["Namen eingeben (mit Komma).", "🎲 Wer ist dran?", "▶ 1 Minute sprechen."])}
+      <textarea id="namesIn" placeholder="Sara, Omar, Lina, Karim …"></textarea>
+      <div class="spotlight-controls"><button class="btn-primary" id="pickBtn">🎲 Wer ist dran?</button><button class="btn-secondary" id="pickReset">↺ Liste neu</button></div>
+      <div id="pickName">?</div>
+      <div id="doneList"></div>
+      <div class="goal-strip" style="font-size:.78rem">❓ Danach fragt eine Person: <b>Was isst du gern?</b> / <b>Wie findest du Hamburg?</b></div>
+    </div>
+    <div class="challenge-center grow">
+      <div class="art-frame" style="max-width:380px;margin:0 auto .4rem;aspect-ratio:16/9">${ART.stage}</div>
+      <div class="timer-hero" id="spT">01:00</div>
+      <div class="spotlight-controls" style="justify-content:center"><button class="btn-primary" id="spPlay">▶ Start</button><button class="btn-secondary" id="spReset">↺</button></div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 6 · Präsentationen · 10 min</span>
+  <ul><li>Paste the names from the participant list. Each name is drawn once (crossed out below).</li><li>▶ starts 1:00; a soft chime at 0. Praise content first, correct later (Teil 7, anonymous).</li></ul>` });
+
+/* 14 · Fehler */
+S({ phase: 7, title: "Richtig oder falsch?", html: `
+  <div class="wrap">
+    <span class="kicker">Teil 7 · Fehlerkorrektur</span>
+    <h2 class="slide-title sm">Richtig oder falsch? Korrigieren Sie!</h2>
+    ${howto(["Lesen Sie den Satz.", "Was ist falsch? Sagen Sie es.", "👁 Lösung zeigen."])}
+    <div class="err-grid" id="errGrid"></div>
+  </div>`,
+  notes: `<span class="tag">TEIL 7 · Fehler · ≈5 min</span>
+  <ul><li>Before sharing: click a red sentence and type a REAL error from today (anonymous). The green line is editable too.</li><li>Students correct orally / in the chat → 👁 Lösung → class repeats.</li></ul>` });
+
+/* 15 · Kann-Liste */
+S({ phase: 7, title: "Kann-Liste", html: `
+  <div class="wrap row">
+    <div class="grow">
+      <span class="kicker">Teil 7 · Das kann ich!</span>
+      ${howto(["Lesen Sie den Satz.", "Antworten Sie im Chat: ✓ ~ ✕", "Klick = die Gruppe."])}
+      <div class="col" id="kannList" style="gap:.35rem"></div>
+    </div>
+    <div class="col" style="width:13rem;justify-content:center">
+      <div class="panel" style="font-size:.85rem;line-height:1.8"><b class="ok">✓</b> gut<br><b style="color:var(--gold)">~</b> es geht so<br><b class="bad">✕</b> noch nicht</div>
+      <div class="panel center"><div class="mini-h">Gruppe</div><div id="kannSum" style="font-family:var(--font-serif);font-size:1.1rem">–</div></div>
+    </div>
+  </div>`,
+  notes: `<span class="tag">TEIL 7 · Kann-Liste · ≈4 min</span>
+  <ul><li>Read each line; students answer with ✓ ~ ✕ in the chat; click the majority. The summary counts.</li><li>Many ~ / ✕ = topic for the next lesson / extra homework from the Lernskript.</li><li>"Ich kann …" = fixed self-check phrase (as in the scripts' Selbsttest).</li></ul>` });
+
+/* 16 · Final */
+S({ phase: 7, title: "Super gemacht!", dark: true, html: `
+  <div class="split-layout">
+    <div>
+      <span class="kicker">Ende · Kapitel 1–4</span>
+      <h1 class="hero-title" style="font-size:clamp(2.4rem,5vw,4.2rem)">Super gemacht!</h1>
+      <div class="gold-rule"></div>
+      <div class="goal-strip" style="font-size:.95rem;line-height:1.7">
+        <strong style="color:var(--gold-light)">🎙 Hausaufgabe:</strong> eine Sprachnachricht (ca. 1 Minute)<br>
+        👋 Wer bist du? Woher kommst du?<br>🍕 Was isst du gern? Was trinkst du gern?
+      </div>
+      <p class="sub-prompt">Bis zum nächsten Mal! Tschüs!</p>
+      <div style="margin-top:1rem"><button class="btn-secondary" onclick="go(0)">↺ Zurück zum Anfang</button></div>
+    </div>
+    <div class="art-frame">${ART.finale}</div>
+  </div>`,
+  notes: `<span class="tag">END · 1 min</span><ul><li>Homework: ~1-minute voice message. Next block: Kapitel 5–8.</li></ul>` });
+
+/* ==========================================================================
+   RENDER & STATE
+   ========================================================================== */
+const $ = sel => document.querySelector(sel);
+const $$ = sel => [...document.querySelectorAll(sel)];
+const stage = $("#stage");
+stage.innerHTML = SLIDES.map((s, i) => `<section class="slide ${s.dark ? "dark" : ""}" id="slide-${i}">${s.html}</section>`).join("");
+const slideEls = $$("section.slide");
+
+const firstOfPhase = {};
+SLIDES.forEach((s, i) => { if (!(s.phase in firstOfPhase)) firstOfPhase[s.phase] = i; });
+$("#agendaList").innerHTML = PHASES.slice(1).map((p, k) => `<li><button onclick="go(${firstOfPhase[k + 1]})"><span class="n">${k + 1}</span>${p.n.split(" · ")[1]}<span class="m">${p.min}′</span></button></li>`).join("");
+
+$("#overviewBody").innerHTML = SLIDES.map((s, i) => `
+  <button class="overview-item" data-jump="${i}">
+    <span class="idx">${String(i + 1).padStart(2, "0")}</span>
+    <div><div style="font-size:0.68rem; text-transform:uppercase; color:var(--slate); font-weight:700;">${PHASES[s.phase].n}${PHASES[s.phase].min && firstOfPhase[s.phase] === i ? " · " + PHASES[s.phase].min + " min" : ""}</div>
+    <div style="font-weight:600; font-size:0.85rem;">${s.title}</div></div>
+  </button>`).join("") + `<div style="text-align:right;font-weight:700;color:var(--slate);font-size:.8rem;margin-top:.4rem">Summe: ${PHASES.reduce((a, p) => a + p.min, 0)} Minuten</div>`;
+
+$("#redemittelBody").innerHTML = REDEMITTEL.map(([cat, items]) => `<div class="rm-group"><h4>${cat}</h4>${items.map(p => `<div class="rm-phrase">${p}</div>`).join("")}</div>`).join("");
+
+let currentSlide = 0;
+function go(idx) {
+  currentSlide = Math.max(0, Math.min(SLIDES.length - 1, idx));
+  slideEls.forEach((el, i) => el.classList.toggle("active", i === currentSlide));
+  const s = SLIDES[currentSlide], P = PHASES[s.phase];
+  $("#partLabel").textContent = P.n;
+  $("#slideCounter").textContent = `${currentSlide + 1} / ${SLIDES.length}`;
+  $("#progressFill").style.width = `${((currentSlide + 1) / SLIDES.length) * 100}%`;
+  $$(".overview-item").forEach((btn, i) => btn.classList.toggle("current", i === currentSlide));
+  $("#notesBody").innerHTML = s.notes || "";
+  slideEls[currentSlide].scrollTop = 0;
+}
+window.go = go;
+$("#btnPrev").onclick = () => go(currentSlide - 1);
+$("#btnNext").onclick = () => go(currentSlide + 1);
+$$("[data-jump]").forEach(btn => btn.onclick = () => { go(+btn.dataset.jump); closeDrawers(); });
+
+/* Drawers */
+const DRAWERS = { redemittel: "#drawerRedemittel", overview: "#drawerOverview", notes: "#drawerNotes", help: "#drawerHelp" };
+function openDrawer(type) { closeDrawers(); $("#backdrop").classList.add("open"); $(DRAWERS[type]).classList.add("open"); }
+function closeDrawers() { $("#backdrop").classList.remove("open"); Object.values(DRAWERS).forEach(d => $(d).classList.remove("open")); }
+function toggleDrawer(type) { $(DRAWERS[type]).classList.contains("open") ? closeDrawers() : openDrawer(type); }
+window.openDrawer = openDrawer;
+$("#btnRedemittel").onclick = () => toggleDrawer("redemittel");
+$("#btnOverview").onclick = () => toggleDrawer("overview");
+$("#btnNotes").onclick = () => toggleDrawer("notes");
+$("#btnHelp").onclick = () => toggleDrawer("help");
+$("#backdrop").onclick = closeDrawers;
+$$("[data-close]").forEach(b => b.onclick = closeDrawers);
+
+function toggleFullscreen() {
+  if (!document.fullscreenElement) { document.documentElement.requestFullscreen?.().catch(() => {}); document.body.classList.add("clean-fs"); }
+  else { document.exitFullscreen?.().catch(() => {}); document.body.classList.remove("clean-fs"); }
+}
+$("#btnFullscreen").onclick = toggleFullscreen;
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) document.body.classList.remove("clean-fs"); });
+
+document.addEventListener("keydown", e => {
+  const t = e.target;
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(t.tagName) || t.isContentEditable) return;
+  const k = e.key.toLowerCase();
+  if (e.key === "ArrowRight" || e.key === "PageDown") go(currentSlide + 1);
+  else if (e.key === "ArrowLeft" || e.key === "PageUp") go(currentSlide - 1);
+  else if (e.key === "Escape") closeDrawers();
+  else if (k === "r") toggleDrawer("redemittel");
+  else if (k === "o") toggleDrawer("overview");
+  else if (k === "n") toggleDrawer("notes");
+  else if (k === "h") toggleDrawer("help");
+  else if (k === "f") toggleFullscreen();
+});
+
+/* Speak buttons (delegated) */
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+function formatTime(s) { s = Math.max(0, Math.ceil(s)); return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; }
+function playSoftChime() {
+  try { const ctx = new (window.AudioContext || window.webkitAudioContext)();
+    [0, .45, .9].forEach(d => { const o = ctx.createOscillator(), g = ctx.createGain(); o.type = "sine"; o.frequency.value = 660;
+      g.gain.setValueAtTime(.14, ctx.currentTime + d); g.gain.exponentialRampToValueAtTime(.001, ctx.currentTime + d + .5);
+      o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + d); o.stop(ctx.currentTime + d + .55); }); } catch (e) {}
+}
+/* ==========================================================================
+   SLIDE INTERACTIONS
+   ========================================================================== */
+/* Warm-up spotlight */
+(function () {
+  let idx = 0; const seen = new Set();
+  $("#warmPills").innerHTML = WARM_Q.map((_, i) => `<button class="q-pill" data-qi="${i}">${i + 1}</button>`).join("");
+  function upd() {
+    seen.add(idx);
+    $("#warmQ").textContent = WARM_Q[idx].q; $("#warmA").textContent = "💬 " + WARM_Q[idx].a; $("#warmA").style.display = "none";
+    $("#warmX").innerHTML = "➕ <b>Extra-Frage:</b> " + WARM_Q[idx].x;
+    $$("#warmPills .q-pill").forEach((p, i) => { p.classList.toggle("active", i === idx); p.classList.toggle("done", seen.has(i)); });
+  }
+  $$("#warmPills .q-pill").forEach(p => p.onclick = () => { idx = +p.dataset.qi; upd(); });
+  $("#warmPrev").onclick = () => { idx = (idx - 1 + WARM_Q.length) % WARM_Q.length; upd(); };
+  $("#warmNext").onclick = () => { idx = (idx + 1) % WARM_Q.length; upd(); };
+  $("#warmRand").onclick = () => { let n; do { n = Math.floor(Math.random() * WARM_Q.length); } while (n === idx); idx = n; upd(); };
+  $("#warmShow").onclick = () => { const a = $("#warmA"); a.style.display = a.style.display === "none" ? "block" : "none"; };
+  $("#warmSay").onclick = () => speak(WARM_Q[idx].q);
+  upd();
+})();
+
+/* Zahlen-Blitz */
+(function () {
+  let mode = 0, val = 42;
+  $("#numModes").innerHTML = NUM_MODES.map((m, i) => `<button class="word-tab ${i ? "" : "active"}" data-m="${i}">${m.label}</button>`).join("");
+  const word = () => NUM_MODES[mode].key === "preis" ? euroWords(val) : numWord(val);
+  const shown = () => NUM_MODES[mode].key === "preis" ? euro(val) : fmtNum(val);
+  function draw() {
+    $("#numBig").textContent = shown();
+    const f = NUM_MODES[mode].frame("___");
+    $("#numFrame").textContent = f;
+    $("#numWord").textContent = ""; $("#numWord").dataset.w = word();
+  }
+  function fresh() { val = NUM_MODES[mode].gen(); draw(); }
+  $$("#numModes .word-tab").forEach(b => b.onclick = () => { mode = +b.dataset.m; $$("#numModes .word-tab").forEach(x => x.classList.toggle("active", x === b)); fresh(); });
+  $("#numNew").onclick = fresh;
+  $("#numShow").onclick = () => { const w = word(); const f = NUM_MODES[mode].frame(w); $("#numWord").textContent = f || w; };
+  $("#numSay").onclick = () => { const w = word(); speak(NUM_MODES[mode].frame(w) || w); };
+  fresh();
+})();
+
+/* Role covers (generic) */
+$$("[data-uncover]").forEach(b => b.onclick = () => b.closest("[data-cover]").style.display = "none");
+$("#coverAll").onclick = () => $$("#slide-3 [data-cover]").forEach(c => c.style.display = "flex");
+
+/* Verabredung generator */
+$("#genDate").onclick = () => {
+  const pick = a => a[Math.floor(Math.random() * a.length)];
+  const place = pick(DATE_PLACES); const d1 = Math.floor(Math.random() * 6); const d2 = d1 + 1; const time = pick(DATE_TIMES);
+  const placeShort = place.replace("ins ", "");
+  $("#genA1").textContent = `${placeShort} am ${DATE_DAYS[d1]}`;
+  $("#genA2").textContent = `Und am ${DATE_DAYS[d2]}?`;
+  $("#genB1").textContent = `Am ${DATE_DAYS[d1]}`;
+  $("#genB2").textContent = `Am ${DATE_DAYS[d2]}`;
+  $("#genB3").textContent = `Um ${time}`;
+  $("#genOut").textContent = `${placeShort} · ${DATE_DAYS[d1]} ✕ · ${DATE_DAYS[d2]} ✓ · ${time}`;
+  $$("#slide-3 [data-cover]").forEach(c => c.style.display = "flex");
+};
+
+/* Line-by-line dialogues */
+$$("[data-dlg-next]").forEach(b => b.onclick = () => { const id = b.dataset.dlgNext; const h = $(`#${id} .l.hide`); if (h) h.classList.remove("hide"); cnt(id); });
+$$("[data-dlg-all]").forEach(b => b.onclick = () => { const id = b.dataset.dlgAll; $$(`#${id} .l`).forEach(l => l.classList.remove("hide")); cnt(id); });
+$$("[data-dlg-reset]").forEach(b => b.onclick = () => { const id = b.dataset.dlgReset; $$(`#${id} .l`).forEach(l => l.classList.add("hide")); cnt(id); });
+function cnt(id) { const all = $$(`#${id} .l`).length, open = all - $$(`#${id} .l.hide`).length; $(`#${id}-cnt`).textContent = `${open} / ${all}`; }
+
+/* Map tasks */
+(function () {
+  let cur = -1;
+  $("#mapTasks").innerHTML = PLACES.map((p, i) => `<button class="task-btn" data-i="${i}">${p.e} ${pName(p)}</button>`).join("");
+  $$("#mapTasks .task-btn").forEach(b => b.onclick = () => {
+    cur = +b.dataset.i; const p = PLACES[cur];
+    $$("#mapTasks .task-btn").forEach(x => x.classList.toggle("on", x === b));
+    $("#mapTask").innerHTML = `🚉 Start: der Bahnhof · 🎯 Ziel: ${p.art} ${pName(p)}<br><b style="color:var(--accent,#c0614b)">Fragen Sie: Entschuldigung, wo ist bitte ${p.art} ${pName(p)}?</b> <button class="speak" data-say="Entschuldigung, wo ist bitte ${p.art} ${pName(p)}?">🔊</button>`;
+    $("#mapAns").style.display = "none"; drawRoute("m1", "", p.id);
+    const s = $("#mapShow"); s.disabled = false; s.style.opacity = 1;
+  });
+  $("#mapShow").onclick = () => {
+    if (cur < 0) return; const p = PLACES[cur];
+    const full = p.id === "Supermarkt" || p.id === "Bank" ? p.a : `${p.a} Da ist ${p.art} ${pName(p)}.`;
+    $("#mapAns").innerHTML = `💬 ${full} <button class="speak" data-say="${full}">🔊</button>`; $("#mapAns").style.display = "block";
+    drawRoute("m1", p.route, p.id);
+  };
+})();
+
+/* Wohin quiz */
+(function () {
+  let target = -1, ok = 0, tries = 0, done = false;
+  const say = p => p.id === "Supermarkt" || p.id === "Bank" ? p.a : p.a;
+  function fresh() {
+    let n; do { n = Math.floor(Math.random() * PLACES.length); } while (n === target); target = n; done = false;
+    const opts = [n]; while (opts.length < 4) { const r = Math.floor(Math.random() * PLACES.length); if (!opts.includes(r)) opts.push(r); }
+    opts.sort(() => Math.random() - .5);
+    $("#wqText").textContent = say(PLACES[n]);
+    $("#wqOpts").innerHTML = opts.map(i => `<button class="task-btn" data-i="${i}">${PLACES[i].e} ${PLACES[i].art} ${pName(PLACES[i])}</button>`).join("");
+    $("#wqFb").textContent = ""; drawRoute("m2", "", "");
+    $$("#wqOpts .task-btn").forEach(b => b.onclick = () => {
+      if (done) return; const i = +b.dataset.i; tries++;
+      if (i === target) { ok++; done = true; b.classList.add("right"); $("#wqFb").innerHTML = `<span style="color:#9be3bf">✓ Richtig! Da ist ${PLACES[i].art} ${pName(PLACES[i])}.</span>`; drawRoute("m2", PLACES[i].route, PLACES[i].id); }
+      else { b.classList.add("wrong"); $("#wqFb").innerHTML = `<span style="color:#ffb3b3">✕ Leider nein. Noch einmal!</span>`; }
+      $("#wqScore").textContent = `Richtig: ${ok} / ${tries}`;
+    });
+  }
+  $("#wqNew").onclick = fresh;
+  $("#wqSay").onclick = () => target >= 0 && speak(say(PLACES[target]));
+  fresh();
+})();
+
+/* Artikel quiz – 50 Wörter, gemischt, ohne Wiederholung */
+(function () {
+  let deck = [], pos = -1, ok = 0, n = 0, answered = false;
+  const shuffle = () => { deck = QUIZ_WORDS.map((_, i) => i).sort(() => Math.random() - .5); pos = -1; ok = 0; n = 0; };
+  function fresh() {
+    if (pos >= deck.length - 1) {
+      $("#aqE").textContent = "🏁"; $("#aqW").textContent = "Fertig!";
+      $("#aqFb").innerHTML = `Richtig: <b>${ok} / ${n}</b> – <button class="btn-secondary" id="aqAgain">↺ Neu mischen</button>`;
+      $("#aqAgain").onclick = () => { shuffle(); fresh(); }; answered = true; return;
+    }
+    pos++; answered = false; const w = QUIZ_WORDS[deck[pos]];
+    $("#aqE").textContent = w[2]; $("#aqW").textContent = w[1]; $("#aqFb").textContent = "";
+    $("#aqProg").textContent = `Wort ${pos + 1} / ${deck.length}`;
+  }
+  $$(".art-btns button").forEach(b => b.onclick = () => {
+    if (answered) return; answered = true; n++;
+    const [art, w, , verb, mass] = QUIZ_WORDS[deck[pos]];
+    const acc = mass ? DEF_ACC[art] : ACC[art];
+    const right = b.dataset.art === art; if (right) ok++;
+    $("#aqFb").innerHTML = `<span class="${right ? "ok" : "bad"}">${right ? "✓ Richtig" : "✕ Nein"}: ${art} ${w}</span> → Ich ${verb} <b class="c-${art}">${acc} ${w}</b>.`;
+    $("#aqScore").textContent = `Richtig: ${ok} / ${n}`;
+    speak(`${art} ${w}`);
+  });
+  $("#aqNext").onclick = fresh; shuffle(); fresh();
+})();
+
+/* Kettenspiel */
+(function () {
+  let chain = [], hide = false;
+  $("#foodGrid").innerHTML = FOOD.map((f, i) => `<button class="food ${f[0]}" data-i="${i}"><span class="e">${f[2]}</span>${f[1]}<small>${f[0]}</small></button>`).join("");
+  function draw() {
+    const parts = chain.map(i => `<span class="c-${FOOD[i][0]}">${ACC[FOOD[i][0]]} ${FOOD[i][1]}</span>`);
+    let s = !parts.length ? `<span style="color:var(--ink-muted)">Ich kaufe …</span>` : parts.length === 1 ? `Ich kaufe ${parts[0]}.` : `Ich kaufe ${parts.slice(0, -1).join(", ")} und ${parts[parts.length - 1]}.`;
+    $("#chain").innerHTML = hide && chain.length ? `<span style="color:var(--ink-muted)">🙈 Ich kaufe … (${chain.length})</span>` : s;
+    $("#chainCount").textContent = `Kette: ${chain.length}`;
+  }
+  $$("#foodGrid .food").forEach(b => b.onclick = () => { $$("#foodGrid .food").forEach(x => x.classList.remove("pick")); chain.push(+b.dataset.i); draw(); });
+  $("#fRand").onclick = () => { const i = Math.floor(Math.random() * FOOD.length); $$("#foodGrid .food").forEach((x, j) => x.classList.toggle("pick", j === i)); };
+  $("#fHide").onclick = () => { hide = !hide; $("#fHide").textContent = hide ? "👀 Satz zeigen" : "🙈 Satz verstecken"; draw(); };
+  $("#fUndo").onclick = () => { chain.pop(); draw(); };
+  $("#fReset").onclick = () => { chain = []; $$("#foodGrid .food").forEach(x => x.classList.remove("pick")); draw(); };
+  draw();
+})();
+
+/* Café menus + tasks */
+function menuHTML(withAdd) {
+  return `<h3>Café Elbblick</h3><div style="text-align:center;font-size:.6rem;letter-spacing:.14em;color:var(--slate);font-weight:700">HAMBURG · HAFEN</div>` +
+    MENU.map(([cat, items]) => `<div class="cat">${cat}</div>` + items.map(([n, p]) => `<div class="menu-item"><span>${n}</span><span style="display:flex;gap:.4rem;align-items:center"><b>${euro(p)}</b>${withAdd ? `<button data-add="${n}|${p}" title="dazu">+</button>` : ""}</span></div>`).join("")).join("");
+}
+$("#menuA").innerHTML = menuHTML(false);
+$("#menuB").innerHTML = menuHTML(true);
+(function () {
+  $("#cafeTabs").innerHTML = CAFE_TASKS.map((_, i) => `<button class="word-tab ${i ? "" : "active"}" data-t="${i}">Aufgabe ${i + 1}</button>`).join("");
+  function show(i) {
+    $$("#cafeTabs .word-tab").forEach((b, k) => b.classList.toggle("active", k === i));
+    const t = CAFE_TASKS[i];
+    $("#cgT").textContent = t.g; $("#cgL").innerHTML = t.gl.map(x => `<li>${x}</li>`).join("");
+    $("#ckL").innerHTML = `<li>${t.k}</li>` + t.kl.map(x => `<li>${x}</li>`).join("");
+    $$("#slide-10 [data-cover]").forEach(c => c.style.display = "flex");
+  }
+  $$("#cafeTabs .word-tab").forEach(b => b.onclick = () => show(+b.dataset.t)); show(0);
+})();
+
+/* Rechnung */
+(function () {
+  const bill = new Map();
+  function draw() {
+    let total = 0;
+    $("#billLines").innerHTML = bill.size ? [...bill.entries()].map(([n, v]) => { total += v.p * v.q; return `<div class="bill-line"><span>${v.q} × ${n}</span><span>${euro(v.p * v.q)}</span></div>`; }).join("") : `<span style="opacity:.6">Noch nichts bestellt – klicken Sie auf + im Menü.</span>`;
+    $("#billTotal").textContent = euro(total);
+    $("#billWords").textContent = `Das macht ${euroWords(total)}.`;
+    $("#billWords").style.visibility = "hidden";
+    $("#billTotal").dataset.c = total;
+  }
+  $$("#menuB [data-add]").forEach(b => b.onclick = () => { const [n, p] = b.dataset.add.split("|"); const v = bill.get(n) || { p: +p, q: 0 }; v.q++; bill.set(n, v); draw(); });
+  $("#billShow").onclick = () => { $("#billWords").style.visibility = "visible"; };
+  $("#billSay").onclick = () => speak($("#billWords").textContent);
+  $("#billReset").onclick = () => { bill.clear(); draw(); };
+  draw();
+})();
+
+/* Satzbaukasten */
+(function () {
+  const pick = BUILDER.map(r => r.opts ? 0 : null); let name = "Lina";
+  $("#builder").innerHTML = BUILDER.map((r, i) => r.fixed ? `<div class="b-row">${r.pre}</div>` :
+    r.input ? `<div class="b-row">${r.pre} <input id="bName" value="${name}" maxlength="20">${r.post}</div>` :
+    `<div class="b-row">${r.pre} ${r.opts.map((o, k) => `<button class="opt ${k ? "" : "on"}" data-r="${i}" data-k="${k}">${o}</button>`).join("")}</div>`).join("");
+  function text(html) {
+    return BUILDER.map((r, i) => r.fixed ? r.pre : r.input ? `${r.pre} ${html ? "<em>" + esc(name || "…") + "</em>" : name}${r.post}` :
+      `${r.pre} ${html ? "<em>" + r.opts[pick[i]] + "</em>" : r.opts[pick[i]]}${r.post}`).join(" ");
+  }
+  function draw() { $("#myText").innerHTML = text(true); }
+  $$("#builder .opt").forEach(b => b.onclick = () => { const r = +b.dataset.r; pick[r] = +b.dataset.k; $$(`#builder .opt[data-r="${r}"]`).forEach(x => x.classList.toggle("on", x === b)); draw(); });
+  $("#bName").oninput = e => { name = e.target.value.trim(); draw(); };
+  $("#bSay").onclick = () => speak(text(false));
+  $("#bRand").onclick = () => { BUILDER.forEach((r, i) => { if (r.opts) { pick[i] = Math.floor(Math.random() * r.opts.length); $$(`#builder .opt[data-r="${i}"]`).forEach((x, k) => x.classList.toggle("on", k === pick[i])); } }); draw(); };
+  draw();
+})();
+
+/* Wer ist dran + speaking timer */
+(function () {
+  let done = [];
+  const names = () => $("#namesIn").value.split(/[,\n;]/).map(s => s.trim()).filter(Boolean);
+  const drawDone = () => $("#doneList").innerHTML = done.map(n => `<s>${esc(n)}</s>`).join("");
+  $("#pickBtn").onclick = () => {
+    const left = names().filter(n => !done.includes(n));
+    if (!left.length) { $("#pickName").textContent = names().length ? "🎉 Alle fertig!" : "Namen eingeben"; return; }
+    let k = 0; const el = $("#pickName");
+    const spin = setInterval(() => { el.textContent = left[Math.floor(Math.random() * left.length)];
+      if (++k > 12) { clearInterval(spin); const n = left[Math.floor(Math.random() * left.length)]; el.textContent = "🎤 " + n; done.push(n); drawDone(); } }, 70);
+  };
+  $("#pickReset").onclick = () => { done = []; drawDone(); $("#pickName").textContent = "?"; };
+  let sec = 60, iv = null;
+  const draw = () => { $("#spT").textContent = formatTime(sec); $("#spT").classList.toggle("urgent", sec <= 10); $("#spPlay").textContent = iv ? "⏸ Pause" : "▶ Start"; };
+  $("#spPlay").onclick = () => {
+    if (iv) { clearInterval(iv); iv = null; draw(); return; }
+    if (sec <= 0) sec = 60;
+    iv = setInterval(() => { sec--; if (sec <= 0) { sec = 0; clearInterval(iv); iv = null; playSoftChime(); } draw(); }, 1000); draw();
+  };
+  $("#spReset").onclick = () => { clearInterval(iv); iv = null; sec = 60; draw(); };
+  draw();
+})();
+
+/* Fehler */
+$("#errGrid").innerHTML = ERRORS.map((x, i) => `<div class="err"><span class="n">${i + 1}</span><div class="w" contenteditable="true" spellcheck="false">${x[0]}</div><button class="btn-secondary" data-sol="${i}" style="padding:.3rem .7rem;font-size:.72rem">👁 Lösung</button><div class="r" id="sol${i}" contenteditable="true" spellcheck="false" style="display:none">${x[1]}</div></div>`).join("");
+$$("[data-sol]").forEach(b => b.onclick = () => { const r = $(`#sol${b.dataset.sol}`); const open = r.style.display === "none"; r.style.display = open ? "block" : "none"; b.textContent = open ? "🙈 Verstecken" : "👁 Lösung"; });
+
+/* Kann-Liste */
+$("#kannList").innerHTML = KANN.map((k, i) => `<div class="kann-row"><span>${k[0]}</span><span class="t">${k[1]}</span><button data-v="y">✓</button><button data-v="m">~</button><button data-v="n">✕</button></div>`).join("");
+function kannSum() { const c = { y: 0, m: 0, n: 0 }; $$("#kannList .on").forEach(b => c[b.dataset.v]++); $("#kannSum").innerHTML = `<span class="ok">✓ ${c.y}</span> · <span style="color:var(--gold)">~ ${c.m}</span> · <span class="bad">✕ ${c.n}</span>`; }
+$$("#kannList button").forEach(b => b.onclick = () => { const was = b.classList.contains("on"); b.parentElement.querySelectorAll("button").forEach(x => x.classList.remove("on")); if (!was) b.classList.add("on"); kannSum(); });
+kannSum();
+
+/* Init */
+document.title = `${TOPIC.title} · ${TOPIC.name} (${TOPIC.level}) · Herr Elias`;
+go(0);
+if (location.hash === "#art") {
+  stage.style.overflow = "auto";
+  stage.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:12px">${Object.entries(ART).map(([k, v]) => `<figure style="margin:0;background:#fff;border-radius:10px;overflow:hidden"><div>${v}</div><figcaption style="padding:6px 10px;font:600 12px sans-serif">${k}</figcaption></figure>`).join("")}</div>`;
+}
+
+</script>
+</body>
+</html>
