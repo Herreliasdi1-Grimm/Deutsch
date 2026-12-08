@@ -1497,7 +1497,7 @@ const FOOD = [
   ["das", "Brot", "🍞"], ["das", "Ei", "🥚"], ["das", "Hähnchen", "🍗"], ["das", "Müsli", "🥣"],
   ["der", "Saft", "🧃"], ["der", "Kuchen", "🍰"], ["die", "Wurst", "🌭"], ["die", "Schokolade", "🍫"]
 ];
-/* Artikel-Check: 50 Wörter aus Kapitel 1–4. [Artikel, Wort, Emoji, Verb, nur bestimmter Artikel?] */
+/* Artikel-Check: Zufällige Wörter · Kapitel 1–12. [Artikel, Wort, Emoji, Verb, nur bestimmter Artikel?] */
 const QUIZ_WORDS = [
   ["der","Apfel","🍎","kaufe"],["der","Käse","🧀","kaufe",1],["der","Kaffee","☕","kaufe"],["der","Fisch","🐟","kaufe"],["der","Saft","🧃","kaufe"],
   ["der","Kuchen","🍰","kaufe"],["der","Salat","🥗","kaufe"],["der","Tee","🍵","kaufe"],["der","Reis","🍚","kaufe",1],["der","Schinken","🥓","kaufe",1],
@@ -1511,6 +1511,97 @@ const QUIZ_WORDS = [
   ["das","Taxi","🚕","sehe"],["das","Fahrrad","🚲","sehe"],["das","Schiff","🚢","sehe"],["das","Flugzeug","✈️","sehe"],["das","Hotel","🏨","sehe"],
   ["das","Kino","🎬","sehe"],["das","Museum","🏛️","sehe"],["das","Auto","🚗","sehe"]
 ];
+/* + Wörter aus dem Artikel-Spiel (Kapitel 1–12): [Artikel, Wort, Emoji, -, -, Plural, Kapitel] */
+QUIZ_WORDS.push(
+  ["die","Sprache","🗣️",null,0,"die Sprachen",1],
+  ["das","Land","🌍",null,0,"die Länder",1],
+  ["die","Stadt","🏙️",null,0,"die Städte",1],
+  ["der","Name","📛",null,0,"die Namen",1],
+  ["das","Telefon","☎️",null,0,"die Telefone",1],
+  ["der","Koffer","🧳",null,0,"die Koffer",1],
+  ["das","Wort","💬",null,0,"die Wörter",1],
+  ["der","Freund","🧑‍🤝‍🧑",null,0,"die Freunde",2],
+  ["das","Buch","📖",null,0,"die Bücher",2],
+  ["das","Wochenende","📅",null,0,"die Wochenenden",2],
+  ["das","Hobby","🎨",null,0,"die Hobbys",2],
+  ["das","Schwimmbad","🏊",null,0,"die Schwimmbäder",2],
+  ["der","Arzt","🩺",null,0,"die Ärzte",2],
+  ["der","Schlüssel","🔑",null,0,"die Schlüssel",2],
+  ["die","Rechnung","🧾",null,0,"die Rechnungen",2],
+  ["das","Krankenhaus","🏥",null,0,"die Krankenhäuser",2],
+  ["der","Hafen","⚓",null,0,"die Häfen",3],
+  ["das","Meer","🌊",null,0,"die Meere",3],
+  ["die","Fahrkarte","🎫",null,0,"die Fahrkarten",3],
+  ["das","Brötchen","🥯",null,0,"die Brötchen",4],
+  ["der","Zucker","🍬",null,0,"–",4],
+  ["das","Frühstück","🍳",null,0,"die Frühstücke",4],
+  ["die","Tüte","🛍️",null,0,"die Tüten",4],
+  ["die","Familie","👨‍👩‍👧",null,0,"die Familien",5],
+  ["die","Mutter","👩",null,0,"die Mütter",5],
+  ["der","Vater","👨",null,0,"die Väter",5],
+  ["das","Kind","🧒",null,0,"die Kinder",5],
+  ["die","Tochter","👧",null,0,"die Töchter",5],
+  ["der","Hund","🐕",null,0,"die Hunde",5],
+  ["die","Zeitung","📰",null,0,"die Zeitungen",5],
+  ["der","Geburtstag","🎂",null,0,"die Geburtstage",5],
+  ["die","Bibliothek","📚",null,0,"die Bibliotheken",5],
+  ["das","Geschenk","🎁",null,0,"die Geschenke",6],
+  ["das","Eis","🍦",null,0,"–",6],
+  ["die","Gabel","🍴",null,0,"die Gabeln",6],
+  ["der","Löffel","🥄",null,0,"die Löffel",6],
+  ["das","Messer","🔪",null,0,"die Messer",6],
+  ["die","Tasse","☕",null,0,"die Tassen",6],
+  ["der","Teller","🍽️",null,0,"die Teller",6],
+  ["die","Sonne","☀️",null,0,"–",6],
+  ["die","Nacht","🌙",null,0,"die Nächte",6],
+  ["das","Paket","📦",null,0,"die Pakete",7],
+  ["der","Nachbar","🏘️",null,0,"die Nachbarn",7],
+  ["das","Lied","🎵",null,0,"die Lieder",7],
+  ["die","Pause","⏸️",null,0,"die Pausen",7],
+  ["der","Urlaub","🏖️",null,0,"die Urlaube",7],
+  ["die","Kreditkarte","💳",null,0,"die Kreditkarten",7],
+  ["der","Drucker","🖨️",null,0,"die Drucker",7],
+  ["der","Brief","✉️",null,0,"die Briefe",7],
+  ["das","Bett","🛏️",null,0,"die Betten",8],
+  ["das","Fenster","🪟",null,0,"die Fenster",8],
+  ["das","Bein","🦵",null,0,"die Beine",8],
+  ["der","Fuß","🦶",null,0,"die Füße",8],
+  ["die","Hand","✋",null,0,"die Hände",8],
+  ["das","Auge","👁️",null,0,"die Augen",8],
+  ["die","Nase","👃",null,0,"die Nasen",8],
+  ["das","Ohr","👂",null,0,"die Ohren",8],
+  ["der","Zahn","🦷",null,0,"die Zähne",8],
+  ["das","Bad","🛁",null,0,"die Bäder",9],
+  ["die","Lampe","💡",null,0,"die Lampen",9],
+  ["das","Sofa","🛋️",null,0,"die Sofas",9],
+  ["der","Stuhl","🪑",null,0,"die Stühle",9],
+  ["die","Küche","🍳",null,0,"die Küchen",9],
+  ["die","Tür","🚪",null,0,"die Türen",9],
+  ["der","Garten","🌻",null,0,"die Gärten",9],
+  ["der","Baum","🌳",null,0,"die Bäume",9],
+  ["die","Blume","🌸",null,0,"die Blumen",9],
+  ["das","Kaufhaus","🏬",null,0,"die Kaufhäuser",10],
+  ["das","Internet","🌐",null,0,"–",10],
+  ["der","Professor","👨‍🏫",null,0,"die Professoren",10],
+  ["die","Oper","🎭",null,0,"die Opern",10],
+  ["der","Weihnachtsmarkt","🎄",null,0,"die Weihnachtsmärkte",10],
+  ["die","Jacke","🧥",null,0,"die Jacken",11],
+  ["das","Hemd","👔",null,0,"die Hemden",11],
+  ["die","Hose","👖",null,0,"die Hosen",11],
+  ["das","Kleid","👗",null,0,"die Kleider",11],
+  ["der","Schuh","👞",null,0,"die Schuhe",11],
+  ["die","Mütze","🧢",null,0,"die Mützen",11],
+  ["der","Hut","🎩",null,0,"die Hüte",11],
+  ["die","Uhr","⌚",null,0,"die Uhren",11],
+  ["das","Zelt","⛺",null,0,"die Zelte",12],
+  ["die","Sonnenbrille","🕶️",null,0,"die Sonnenbrillen",12],
+  ["der","Regenschirm","☂️",null,0,"die Regenschirme",12],
+  ["der","Pass","🛂",null,0,"die Pässe",12],
+  ["der","Flughafen","🛫",null,0,"die Flughäfen",12],
+  ["die","Insel","🏝️",null,0,"die Inseln",12],
+  ["der","Strand","🏖️",null,0,"die Strände",12],
+  ["die","Wolke","☁️",null,0,"die Wolken",12]
+);
 const DEF_ACC = { der: "den", die: "die", das: "das" };
 const ACC = { der: "einen", die: "eine", das: "ein" };
 
@@ -1818,7 +1909,7 @@ S({ phase: 3, title: "Wohin gehe ich? (Quiz)", dark: true, html: `
 /* 7 · Artikel-Quiz */
 S({ phase: 4, title: "Artikel-Check: der, die oder das?", html: `
   <div class="wrap center">
-    <span class="kicker">Teil 4 · Warm-up für das Spiel · 50 Wörter aus Kapitel 1–4</span>
+    <span class="kicker">Teil 4 · Warm-up für das Spiel · Zufällige Wörter · Kapitel 1–12</span>
     <h2 class="slide-title sm">der, die oder das?</h2>
     <div style="display:flex;justify-content:center">${howto(["Sehen Sie das Bild.", "Sagen Sie das Wort mit Artikel.", "Klicken Sie: der, die oder das."])}</div>
     <div class="panel" style="max-width:720px;margin:0 auto;padding:1rem 1.2rem">
@@ -1826,7 +1917,7 @@ S({ phase: 4, title: "Artikel-Check: der, die oder das?", html: `
       <div class="quiz-word" id="aqW">Apfel</div>
       <div class="art-btns"><button class="der" data-art="der">der</button><button class="die" data-art="die">die</button><button class="das" data-art="das">das</button></div>
       <div class="feedback" id="aqFb"></div>
-      <div class="spotlight-controls" style="justify-content:center"><button class="btn-primary" id="aqNext">Nächstes Wort →</button><span class="score" id="aqProg">Wort 1 / 50</span><span class="score" id="aqScore">Richtig: 0 / 0</span></div>
+      <div class="spotlight-controls" style="justify-content:center"><button class="btn-primary" id="aqNext">Nächstes Wort →</button><button class="btn-secondary" id="aqReset">↺ Punkte neu</button><span class="score">🎲 Zufall</span><span class="score" id="aqScore">Richtig: 0 / 0</span></div>
     </div>
     <p class="sub-prompt" style="margin:.6rem auto 0">Farben im Spiel: <b class="c-der">der = blau</b> · <b class="c-die">die = rot</b> · <b class="c-das">das = grün</b></p>
   </div>`,
@@ -2193,30 +2284,27 @@ function cnt(id) { const all = $$(`#${id} .l`).length, open = all - $$(`#${id} .
   fresh();
 })();
 
-/* Artikel quiz – 50 Wörter, gemischt, ohne Wiederholung */
+/* Artikel quiz – zufällig, endlos, keine Wiederholung der letzten 25 Wörter */
 (function () {
-  let deck = [], pos = -1, ok = 0, n = 0, answered = false;
-  const shuffle = () => { deck = QUIZ_WORDS.map((_, i) => i).sort(() => Math.random() - .5); pos = -1; ok = 0; n = 0; };
+  let cur = -1, ok = 0, n = 0, answered = false; const recent = [];
   function fresh() {
-    if (pos >= deck.length - 1) {
-      $("#aqE").textContent = "🏁"; $("#aqW").textContent = "Fertig!";
-      $("#aqFb").innerHTML = `Richtig: <b>${ok} / ${n}</b> – <button class="btn-secondary" id="aqAgain">↺ Neu mischen</button>`;
-      $("#aqAgain").onclick = () => { shuffle(); fresh(); }; answered = true; return;
-    }
-    pos++; answered = false; const w = QUIZ_WORDS[deck[pos]];
+    let k; do { k = Math.floor(Math.random() * QUIZ_WORDS.length); } while (recent.includes(k));
+    recent.push(k); if (recent.length > 25) recent.shift();
+    cur = k; answered = false; const w = QUIZ_WORDS[k];
     $("#aqE").textContent = w[2]; $("#aqW").textContent = w[1]; $("#aqFb").textContent = "";
-    $("#aqProg").textContent = `Wort ${pos + 1} / ${deck.length}`;
   }
   $$(".art-btns button").forEach(b => b.onclick = () => {
     if (answered) return; answered = true; n++;
-    const [art, w, , verb, mass] = QUIZ_WORDS[deck[pos]];
-    const acc = mass ? DEF_ACC[art] : ACC[art];
+    const [art, w, , verb, mass, pl] = QUIZ_WORDS[cur];
     const right = b.dataset.art === art; if (right) ok++;
-    $("#aqFb").innerHTML = `<span class="${right ? "ok" : "bad"}">${right ? "✓ Richtig" : "✕ Nein"}: ${art} ${w}</span> → Ich ${verb} <b class="c-${art}">${acc} ${w}</b>.`;
+    const extra = verb ? `→ Ich ${verb} <b class="c-${art}">${mass ? DEF_ACC[art] : ACC[art]} ${w}</b>.` : `· Plural: ${pl === "–" ? "kein Plural" : pl}`;
+    $("#aqFb").innerHTML = `<span class="${right ? "ok" : "bad"}">${right ? "✓ Richtig" : "✕ Nein"}: <b class="c-${art}">${art} ${w}</b></span> ${extra}`;
     $("#aqScore").textContent = `Richtig: ${ok} / ${n}`;
     speak(`${art} ${w}`);
   });
-  $("#aqNext").onclick = fresh; shuffle(); fresh();
+  $("#aqNext").onclick = fresh;
+  $("#aqReset").onclick = () => { ok = 0; n = 0; $("#aqScore").textContent = "Richtig: 0 / 0"; fresh(); };
+  fresh();
 })();
 
 /* Kettenspiel */
