@@ -86,6 +86,32 @@
   .li .p{font-size:.78rem;color:var(--muted)}
   .li.hideart .a{visibility:hidden}
   .hidden{display:none!important}
+  .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.6rem;margin:.6rem 0}
+  .names label{display:flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid rgba(15,29,51,.12);border-radius:12px;padding:.45rem .7rem}
+  .names .num{width:1.8rem;height:1.8rem;border-radius:50%;background:var(--navy);color:var(--gold-light);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+  .names input{border:none;outline:none;font:inherit;font-size:1.1rem;font-family:var(--serif);width:100%;color:var(--navy)}
+  .names .x{background:none;border:none;cursor:pointer;font-size:1rem;color:var(--muted)}
+  .pool{display:flex;gap:.45rem;flex-wrap:wrap;margin:.5rem 0}
+  .pool button{background:#fff;border:1.5px solid rgba(15,29,51,.15);border-radius:999px;padding:.4rem .9rem;font-weight:700;cursor:pointer;font-family:inherit;color:var(--navy)}
+  .pool button.on{background:var(--navy);color:var(--gold-light);border-color:var(--navy)}
+  .turn{text-align:center;padding:2.4rem 1rem}
+  .turn .who{font-family:var(--serif);font-size:clamp(2.6rem,7vw,4.4rem);color:var(--navy);margin:.4rem 0 1rem}
+  .order{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 1.4rem}
+  .order span{padding:.3rem .8rem;border-radius:999px;background:var(--cream-warm);font-weight:700;color:var(--muted)}
+  .order span.now{background:var(--gold);color:var(--navy-deep)}
+  .order span.done{text-decoration:line-through;opacity:.6}
+  .board{display:flex;flex-direction:column;gap:.7rem;margin:1rem 0}
+  .prow{background:#fff;border:1.5px solid rgba(15,29,51,.1);border-radius:14px;padding:.8rem 1rem}
+  .prow .top{display:flex;align-items:center;gap:.9rem}
+  .prow .medal{font-size:2rem;width:2.4rem;text-align:center}
+  .prow .nm{font-family:var(--serif);font-size:1.5rem;color:var(--navy);flex:1}
+  .prow .sc{font-family:var(--serif);font-size:1.9rem;color:var(--navy);font-weight:700}
+  .prow .pc{font-weight:800;color:var(--muted);min-width:3.6rem;text-align:right}
+  .prow .pbar{height:10px;background:var(--cream-warm);border-radius:999px;overflow:hidden;margin:.5rem 0 .2rem}
+  .prow .pbar span{display:block;height:100%;background:linear-gradient(90deg,var(--slate),var(--gold))}
+  .prow details{margin-top:.3rem;font-size:.92rem;color:var(--muted)}
+  .prow summary{cursor:pointer;font-weight:700}
+  .prow .mist{margin:.5rem 0 0}
   footer{text-align:center;color:var(--muted);font-size:.8rem;padding:1rem}
 </style>
 </head>
@@ -94,6 +120,7 @@
   <div class="brand"><span class="badge">A1.1</span>DER · DIE · DAS</div>
   <div class="htabs">
     <button class="htab on" data-view="setup">🎮 Spiel</button>
+    <button class="htab" data-view="test">👥 Klassen-Test</button>
     <button class="htab" data-view="list">📋 Wortliste</button>
   </div>
 </header>
@@ -154,6 +181,48 @@
         <button class="btn2" id="againBtn">↺ Noch einmal</button>
         <button class="btn2" id="menuBtn">☰ Kapitel wählen</button>
       </div>
+    </div>
+  </section>
+
+  <!-- TEST SETUP -->
+  <section id="test" class="hidden">
+    <span class="kicker">Klassen-Test · 25 Wörter pro Person</span>
+    <h1>Wer kennt die Artikel am besten?</h1>
+    <div class="howto">
+      <span><b>1</b>Namen eingeben.</span>
+      <span><b>2</b>Jede Person bekommt 25 Wörter.</span>
+      <span><b>3</b>Am Ende: die Ergebnisse für alle.</span>
+    </div>
+    <div class="names" id="names"></div>
+    <div class="row"><button class="btn2" id="addName" style="padding:.4rem .9rem;font-size:.9rem">＋ Person</button></div>
+    <h3 style="font-family:var(--serif);color:var(--navy);margin-top:1.1rem">Welche Wörter?</h3>
+    <div class="pool" id="pool"></div>
+    <label class="stat" style="display:flex;align-items:center;gap:.4rem;cursor:pointer;margin:.3rem 0 1rem"><input type="checkbox" id="optSame"> Alle bekommen die gleichen 25 Wörter (sonst: verschiedene Wörter)</label>
+    <div class="row"><button class="btn" id="testStart">▶ Test starten</button></div>
+  </section>
+
+  <!-- TURN -->
+  <section id="turn" class="hidden">
+    <div class="card turn">
+      <span class="kicker" id="turnInfo">Person 1 von 3</span>
+      <div class="who" id="turnName">Arafa</div>
+      <div class="sub">25 Wörter · der, die oder das?</div>
+      <div class="order" id="turnOrder"></div>
+      <button class="btn" id="turnGo" style="font-size:1.25rem;padding:.9rem 2.2rem">🎤 Los geht's!</button>
+      <div class="sub" style="font-size:.9rem;margin-top:.9rem">Die Ergebnisse sehen wir am Ende. 🤫</div>
+    </div>
+  </section>
+
+  <!-- BOARD -->
+  <section id="board" class="hidden">
+    <div class="card" style="text-align:center">
+      <span class="kicker" id="boardInfo">Klassen-Test</span>
+      <h1 style="margin-bottom:0">🏆 Ergebnisse</h1>
+    </div>
+    <div class="board" id="boardList"></div>
+    <div class="row" style="justify-content:center">
+      <button class="btn" id="boardAgain">↺ Neuer Test</button>
+      <button class="btn2" id="boardMenu">☰ Zum Spiel</button>
     </div>
   </section>
 
@@ -223,9 +292,11 @@ function speakAlways(t){ try{ const u=new SpeechSynthesisUtterance(t); u.lang="d
 const shuffle = a => { a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
 /* views */
-function show(v){ ["setup","game","end","list"].forEach(id => $("#"+id).classList.toggle("hidden", id!==v));
-  $$(".htab[data-view]").forEach(b => b.classList.toggle("on", (v==="list") === (b.dataset.view==="list"))); }
-$$(".htab[data-view]").forEach(b => b.onclick = () => { if(b.dataset.view==="list"){ renderList(); show("list"); } else show("setup"); });
+const TABOF = { setup:"setup", game:"setup", end:"setup", list:"list", test:"test", turn:"test", board:"test" };
+function show(v){ ["setup","game","end","list","test","turn","board"].forEach(id => $("#"+id).classList.toggle("hidden", id!==v));
+  if(v==="game" && T.active) {} 
+  $$(".htab[data-view]").forEach(b => b.classList.toggle("on", b.dataset.view === (v==="game" && T.active ? "test" : TABOF[v]))); }
+$$(".htab[data-view]").forEach(b => b.onclick = () => { T.active=false; const v=b.dataset.view; if(v==="list") renderList(); if(v==="test") renderNames(); show(v); });
 
 /* chapter choice */
 let chap = 1;
@@ -259,6 +330,7 @@ function answer(art){
   } else { streak=0; wrong.push(w); btn.classList.add("shake");
     $("#gFb").innerHTML=`<span class="c-die">✕ Leider nein.</span> Richtig: <b class="c-${w[0]}">${w[0]} ${w[1]}</b><span class="pl">${pl}</span>`;
     $("#nextBtn").classList.remove("hidden");
+    if(T.active) setTimeout(()=>{ if(answered && deck[pos]===w) next(); }, 2200);
   }
   $("#gOk").textContent=ok; $("#gStreak").textContent=streak;
   speak(`${w[0]} ${w[1]}`);
@@ -266,6 +338,7 @@ function answer(art){
 function next(){ if(!answered) return; pos++; if(pos>=deck.length) finish(); else draw(); }
 function finish(){
   $("#gBar").style.width="100%";
+  if(T.active){ testDone(); return; }
   const pct=ok/deck.length;
   $("#eTitle").textContent=title; $("#eScore").textContent=`${ok} / ${deck.length}`;
   $("#eMsg").textContent = (pct===1?"🏆 Perfekt! Alles richtig!":pct>=.8?"🎉 Super gemacht!":pct>=.6?"👍 Gut! Noch ein bisschen üben.":"💪 Weiter üben – Sie schaffen das!")+`  ·  Beste Serie: 🔥 ${best}`;
@@ -277,7 +350,7 @@ $$(".abtns button").forEach(b=>b.onclick=()=>answer(b.dataset.a));
 $("#nextBtn").onclick=next;
 $("#gSay").onclick=()=>{ const w=deck[pos]; speakAlways(answered?`${w[0]} ${w[1]}`:w[1]); };
 $("#startBtn").onclick=()=>start(chap?DATA[chap].w:ALL, chapName(chap));
-$("#quitBtn").onclick=()=>show("setup");
+$("#quitBtn").onclick=()=>{ if(T.active){ if(confirmQuit()) { T.active=false; show("test"); } } else show("setup"); };
 $("#retryBtn").onclick=()=>start(wrong.slice(), title+" · Fehler");
 $("#againBtn").onclick=()=>start(chap?DATA[chap].w:ALL, chapName(chap));
 $("#menuBtn").onclick=()=>show("setup");
@@ -286,6 +359,69 @@ document.addEventListener("keydown",e=>{
   if(e.key==="1") answer("der"); else if(e.key==="2") answer("die"); else if(e.key==="3") answer("das");
   else if(e.key==="Enter"){ e.preventDefault(); next(); }
 });
+
+/* ===== Klassen-Test ===== */
+const T = { active:false, names:["Arafa","Elias","Ghada"], pool:0, i:0, res:[], sets:[] };
+function confirmQuit(){ return true; }
+function renderNames(){
+  $("#names").innerHTML = T.names.map((n,i)=>`<label><span class="num">${i+1}</span><input data-i="${i}" value="${n.replace(/"/g,"&quot;")}" placeholder="Name" maxlength="20">${T.names.length>1?`<button class="x" data-del="${i}" title="entfernen">✕</button>`:""}</label>`).join("");
+  $$("#names input").forEach(inp=>inp.oninput=()=>{ T.names[+inp.dataset.i]=inp.value; });
+  $$("#names [data-del]").forEach(b=>b.onclick=e=>{ e.preventDefault(); T.names.splice(+b.dataset.del,1); renderNames(); });
+  $("#pool").innerHTML=[[0,"Alle Kapitel 1–4"],[1,"Kapitel 1"],[2,"Kapitel 2"],[3,"Kapitel 3"],[4,"Kapitel 4"]].map(([k,l])=>`<button class="${k===T.pool?"on":""}" data-p="${k}">${l}</button>`).join("");
+  $$("#pool button").forEach(b=>b.onclick=()=>{ T.pool=+b.dataset.p; renderNames(); });
+}
+$("#addName").onclick=()=>{ if(T.names.length<10){ T.names.push(""); renderNames(); $$("#names input").slice(-1)[0].focus(); } };
+function dealSets(n){
+  const pool = T.pool ? DATA[T.pool].w : ALL;
+  if($("#optSame").checked) { const base=shuffle(pool).slice(0,25); return Array.from({length:n},()=>shuffle(base)); }
+  if(T.pool===0){
+    /* different words: 25 per person, balanced over the 4 chapters, no repeats while words last */
+    const bags={1:shuffle(DATA[1].w),2:shuffle(DATA[2].w),3:shuffle(DATA[3].w),4:shuffle(DATA[4].w)};
+    return Array.from({length:n},(_,p)=>{
+      const set=[]; let k=p%4;
+      while(set.length<25){ const c=1+(k%4); if(!bags[c].length) bags[c]=shuffle(DATA[c].w); set.push(bags[c].pop()); k++; }
+      return shuffle(set);
+    });
+  }
+  return Array.from({length:n},()=>shuffle(pool));  /* one chapter = 25 words: same words, new order */
+}
+$("#testStart").onclick=()=>{
+  T.names=T.names.map(s=>s.trim()).filter(Boolean);
+  if(!T.names.length){ T.names=["Arafa","Elias","Ghada"]; renderNames(); return; }
+  T.active=true; T.i=0; T.res=[]; T.sets=dealSets(T.names.length); turn();
+};
+function turn(){
+  const n=T.names.length;
+  $("#turnInfo").textContent=`Person ${T.i+1} von ${n}`;
+  $("#turnName").textContent=T.names[T.i];
+  $("#turnOrder").innerHTML=T.names.map((nm,i)=>`<span class="${i===T.i?"now":i<T.i?"done":""}">${nm}</span>`).join("");
+  show("turn");
+}
+$("#turnGo").onclick=()=>{ start(T.sets[T.i], `🎤 ${T.names[T.i]} · ${T.pool?"Kapitel "+T.pool:"Kapitel 1–4"}`); };
+function testDone(){
+  T.res.push({name:T.names[T.i], ok, tot:deck.length, wrong:wrong.slice(), best});
+  T.i++;
+  if(T.i<T.names.length) turn(); else showBoard();
+}
+function showBoard(){
+  T.active=false;
+  const ranked=T.res.map((r,i)=>({...r,i})).sort((a,b)=>b.ok-a.ok||b.best-a.best);
+  let place=0, last=null;
+  $("#boardInfo").textContent=`Klassen-Test · ${T.pool?"Kapitel "+T.pool:"Kapitel 1–4"} · 25 Wörter pro Person`;
+  $("#boardList").innerHTML=ranked.map((r,k)=>{
+    if(r.ok!==last){ place=k+1; last=r.ok; }
+    const medal=["🥇","🥈","🥉"][place-1]||`${place}.`;
+    const pct=Math.round(r.ok/r.tot*100);
+    return `<div class="prow"><div class="top"><span class="medal">${medal}</span><span class="nm">${r.name}</span><span class="sc">${r.ok} / ${r.tot}</span><span class="pc">${pct} %</span></div>
+      <div class="pbar"><span style="width:${pct}%"></span></div>
+      <div style="font-size:.85rem;color:var(--muted);font-weight:700">Beste Serie: 🔥 ${r.best} · Fehler: ${r.wrong.length}</div>
+      ${r.wrong.length?`<details><summary>Fehler zeigen</summary><div class="mist">${r.wrong.map(w=>`<span class="c-${w[0]}">${w[0]} ${w[1]}</span>`).join("")}</div></details>`:`<div style="margin-top:.3rem;font-weight:700" class="c-das">🏆 Alles richtig!</div>`}</div>`;
+  }).join("");
+  show("board");
+}
+$("#boardAgain").onclick=()=>{ renderNames(); show("test"); };
+$("#boardMenu").onclick=()=>show("setup");
+renderNames();
 
 /* word list */
 let listChap=1, hideArt=false;
