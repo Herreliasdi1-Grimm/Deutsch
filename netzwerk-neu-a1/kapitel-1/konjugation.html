@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konjugation | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Konjugation · A1</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Die Regel: Konjugation</h1>
+<p class="big"><i>„Warum sagt man „Ich lerne“, aber „Er lernt“?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Infinitiv</h3>Die Grundform endet auf -en: lernen, wohnen, kommen.</div>
+<div class="card mu"><h3>🔹 Stamm + Endung</h3>Der Stamm bleibt (lern-). Die Endung ändert sich.</div>
+<div class="card w"><h3>🔹 Subjekt</h3>Das Verb passt zum Subjekt: ich, du, er, wir, ihr, sie.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>den Infinitiv und das konjugierte Verb unterscheiden.</li><li>regelmäßige Verben im Präsens konjugieren: ich lerne, du lernst, er lernt …</li><li>zwischen du, ihr und Sie wählen und das Verb richtig bilden.</li></ul>
+<h2>Einstiegsfrage: Was passiert mit dem Verb „lernen“?</h2><p class="hint">Klicke auf ein Beispiel.</p>
+<div class="g"><div class="rv">Ich lerne Deutsch.</div><div class="rv">Du lernst Deutsch.</div><div class="rv">Er lernt Deutsch.</div><div class="rv">Wir lernen Deutsch.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden vergleichen die vier Sätze und finden die Endungen selbst. Fragen an die Lernenden: „Was bleibt gleich?“ „Was ändert sich?“ Typischer Fehler: Die Lernenden verwenden den Infinitiv im Satz (Ich lernen Deutsch). Übergang: Die Veränderung der Endung heißt Konjugation. Wir schauen jetzt die Regel an.</div></details></section>
+
+<section class="s"><h2>Was ist Konjugation?</h2>
+<p>Im Wörterbuch steht das Verb im Infinitiv (lernen). Im Satz muss man das Verb konjugieren. Die Endung passt zum Subjekt.</p>
+<div class="g">
+<div class="card">lernen<br><small>Infinitiv: Stamm lern- + Endung -en. Im Satz nicht möglich.</small></div>
+<div class="card k"><span class="m">Ich</span> <span class="v">lerne</span> Deutsch.<br><small>Konjugiertes Verb: lern- + -e.</small></div>
+<div class="card mu"><span class="m">Du</span> <span class="v">lernst</span> Deutsch.<br><small>Konjugiertes Verb: lern- + -st.</small></div>
+<div class="card w"><span class="m">Wir</span> <span class="v">lernen</span> Deutsch.<br><small>Konjugiertes Verb: lern- + -en.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Satzende</th></tr><tr><td>Nominativ (Subjekt)</td><td class="d">Verb</td><td class="d">Ergänzung</td></tr><tr><td>Petra</td><td class="d">lernt</td><td class="d">Deutsch.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich lernen Deutsch.</span> → <span class="good">Ich lerne Deutsch.</span><br>Im Satz steht nicht der Infinitiv. Das Verb braucht die Endung für „ich“.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeigen Sie an der Tafel: lernen = lern- + -en. Der Stamm bleibt, die Endung wechselt. Fragen an die Lernenden: „Welche Endung hat der Infinitiv?“ „Wie heißt der Stamm?“ Hinweis: Fast alle Verben enden im Infinitiv auf -en. Wörterbücher zeigen immer den Infinitiv. Typischer Fehler: Infinitiv im Satz. Übergang: Jetzt sehen wir alle Formen in einer Tabelle.</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>lernen</th><th>heißen</th></tr>
+<tr><td>ich</td><td>lerne</td><td>heiße</td></tr><tr><td>du</td><td>lernst</td><td class="d">heißt</td></tr><tr><td>er / sie / es</td><td>lernt</td><td>heißt</td></tr><tr><td>wir</td><td>lernen</td><td>heißen</td></tr><tr><td>ihr</td><td>lernt</td><td>heißt</td></tr><tr><td>sie / Sie</td><td>lernen</td><td>heißen</td></tr></table>
+<ul><li>er / sie / es und ihr haben die Endung -t.</li><li>wir und sie / Sie haben die Endung -en.</li><li>Bei heißen endet der Stamm auf -ß. Deshalb heißt es „du heißt“ (nicht: du heißst).</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden sprechen die Tabelle im Chor und markieren die Endungen farbig. Fragen an die Lernenden: „Welche Personen haben die gleiche Endung?“ Typischer Fehler: du heißst statt du heißt (Stamm auf s, ß, x, z). Auch bei „ihr“ und „er“ wird das Verb oft verwechselt (ihr lernen). Zur Information: Die Verben haben und sein sind unregelmäßig. Sie haben eigene Folien (Folie 7 und 8). Übergang: Wir üben die drei Personengruppen einzeln.</div></details></section>
+
+<section class="s"><h2>Die 1. Person: ich und wir</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich heiße Gustav Lenz.</li><li class="hl">Ich wohne hier in Köln.</li><li class="hl">Wir machen hier Urlaub.</li><li class="hl">Wir kommen aus Berlin.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>„ich“ spricht über mich selbst: Endung -e. „wir“ spricht über mich und mindestens eine weitere Person: Endung -en.</p></div></div>
+<h3>Sprechen: Stell dich vor!</h3><p>Ich heiße … | Ich wohne in … | Ich komme aus …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden stellen sich in Partnerarbeit vor. Fragen an die Lernenden: „Wer wohnt auch in dieser Stadt? Wie sagt ihr?“ (Wir wohnen in …). Typischer Fehler: Endung -en bei „ich“ (Ich wohnen in Köln). Der Singular spricht eine Person an, der Plural mindestens zwei Personen. Übergang: Jetzt sprechen wir mit anderen Personen.</div></details></section>
+
+<section class="s"><h2>Die 2. Person: du und ihr</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Wie heißt du?</li><li class="hl">Was studierst du?</li><li class="hl">Woher kommt ihr?</li><li class="hl">Wie heißt ihr?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>„du“ spricht mit einer Person (Freund, Familie): Endung -st. „ihr“ spricht mit mehreren Personen: Endung -t. Auf „du“ antwortet man mit „ich“.</p></div></div>
+<h3>Sprechen: Frag deinen Partner!</h3><p>Wie heißt du? | Woher kommst du? | Was lernst du?</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Zeigen Sie: Eine Person = du, zwei oder mehr Personen = ihr. Rollenspiel: Eine Person fragt zwei Partner „Woher kommt ihr?“. Fragen an die Lernenden: „Wann sagt man du, wann ihr?“ Typischer Fehler: „du“ und „ihr“ werden verwechselt (Ihr lernst). Tipp zum Duzen: Man fragt „Sollen wir „du“ sagen?“. Übergang: Jetzt sprechen wir über andere Personen.</div></details></section>
+
+<section class="s"><h2>Die 3. Person: er, sie, es und sie</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Hugo wohnt in Köln.</li><li class="hl">Elvira studiert in Heidelberg.</li><li class="hl">Das Baby heißt Gabriela.</li><li class="hl">Sabine und Ulli machen Urlaub.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Für eine Person oder Sache (er, sie, es) hat das Verb die Endung -t. Für mehrere Personen (sie, Plural) hat das Verb die Endung -en.</p></div></div>
+<h3>Sprechen: Wer ist das? Was macht er oder sie?</h3><p>Er wohnt in … | Sie lernt … | Sie kommen aus …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die 3. Person wird für Personen, Sachen oder Dinge verwendet, über die man spricht. Er = maskulin, sie = feminin, es = neutral. Zeigen Sie Bilder und lassen Sie die Lernenden beschreiben. Fragen an die Lernenden: „Was macht dein Freund? Wo wohnt deine Schwester?“ Typischer Fehler: Endung -en bei „er“ (Er wohnen). Verwechslung: sie (Singular) und sie (Plural) sehen gleich aus. Die Verbendung zeigt den Unterschied (sie wohnt / sie wohnen). Übergang: Wir sehen uns die Höflichkeitsform an.</div></details></section>
+
+<section class="s"><h2>Das Verb „haben“</h2>
+<table><tr><th>Person</th><th>haben</th></tr>
+<tr><td>ich</td><td>habe</td></tr><tr><td>du</td><td class="d">hast</td></tr><tr><td>er / sie / es</td><td class="d">hat</td></tr><tr><td>wir</td><td>haben</td></tr><tr><td>ihr</td><td>habt</td></tr><tr><td>sie / Sie</td><td>haben</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k"><ul><li class="hl">Ich habe keine Kinder.</li><li class="hl">Du hast ein Auto.</li><li class="hl">Er hat eine Katze.</li><li class="hl">Wir haben drei Kinder.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>„haben“ ist unregelmäßig. Bei „du“ und „er / sie / es“ fehlt das -b-: du hast, er hat. Die anderen Formen sind regelmäßig: ich habe, wir haben, ihr habt, sie / Sie haben.</p></div></div>
+<h3>Sprechen: Was hast du? Hast du Geschwister?</h3><p>Ich habe … | Ich habe keine … | Wir haben …</p>
+<h3>Übung</h3><div id="exH"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden sprechen die Tabelle im Chor. Markieren Sie die zwei unregelmäßigen Formen (hast, hat) farbig. Fragen an die Lernenden: „Was hast du in deiner Tasche?“ „Hast du Geschwister?“ Typischer Fehler: du habst statt du hast und er habt statt er hat. Verwechslung: ihr habt und er hat klingen ähnlich. Die Lernenden sagen dazu: er hat, ihr habt. Übergang: Das zweite wichtige unregelmäßige Verb ist „sein“.</div></details></section>
+
+<section class="s"><h2>Das Verb „sein“</h2>
+<table><tr><th>Person</th><th>sein</th></tr>
+<tr><td>ich</td><td class="d">bin</td></tr><tr><td>du</td><td class="d">bist</td></tr><tr><td>er / sie / es</td><td class="d">ist</td></tr><tr><td>wir</td><td class="d">sind</td></tr><tr><td>ihr</td><td class="d">seid</td></tr><tr><td>sie / Sie</td><td class="d">sind</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k"><ul><li class="hl">Ich bin 30 Jahre alt.</li><li class="hl">Du bist ledig.</li><li class="hl">Er ist Deutschlehrer.</li><li class="hl">Wir sind beide 33 Jahre alt.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>„sein“ ist sehr unregelmäßig. Alle sechs Formen sind anders: bin, bist, ist, sind, seid, sind. Man muss sie lernen.</p></div></div>
+<h3>Sprechen: Wie alt bist du? Woher bist du?</h3><p>Ich bin … Jahre alt. | Ich bin Lehrer. | Wir sind …</p>
+<h3>Übung</h3><div id="exSN"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Lernenden lernen die sechs Formen auswendig, zum Beispiel mit einem Rhythmus oder Ballspiel (Ball zuwerfen, Pronomen nennen, Form ergänzen). Fragen an die Lernenden: „Wie alt bist du?“ „Bist du verheiratet?“ Typischer Fehler: Ich sein Lehrer (Infinitiv statt bin) und du bin statt du bist. Verwechslung: wir sind und sie sind sind gleich. ihr seid hat eine eigene Form. Übergang: Wir vergleichen jetzt du, ihr und Sie.</div></details></section>
+
+<section class="s"><h2>du, ihr oder Sie?</h2>
+<table><tr><th>Anrede</th><th>Pronomen</th><th>Beispielsatz</th></tr><tr><td>eine Person, Freund oder Familie</td><td>du</td><td>Wie heißt du?</td></tr><tr><td>mehrere Personen, Freunde oder Familie</td><td>ihr</td><td>Wie heißt ihr?</td></tr><tr><td>eine oder mehrere Personen, höflich</td><td>Sie</td><td>Wie heißen Sie?</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Wo wohnst du?<br><small>Freunde und Familie: du.</small></div><div class="card mu">Wo wohnt ihr?<br><small>Mehrere Freunde: ihr.</small></div><div class="card w">Wo wohnen Sie?<br><small>Fremde, Kunden, ältere Personen: Sie. Das Verb endet auf -en.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Höflichkeitsform „Sie“ schreibt man groß und konjugiert sie wie „wir“ und „sie“ (Plural). Man benutzt sie für fremde Personen, im Beruf und beim Einkaufen. Die Antwort auf „Wie heißen Sie?“ beginnt mit „Ich“ (Ich heiße Held). Fragen an die Lernenden: „Wie fragt ihr eure Lehrerin? Wie fragt ihr einen Freund?“ Typischer Fehler: Du-Form bei fremden Personen (Wie heißt du, Herr Schuster?). Übergang: Jetzt prüfen wir die Satzstellung und die Endungen.</div></details></section>
+
+<section class="s"><h2>Subjekt und Verb gehören zusammen</h2>
+<p><b>Das Subjekt steht auf Position 1, das konjugierte Verb auf Position 2. Das Verb passt zum Subjekt.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>Subjekt (Nominativ)</td><td class="d">Verb</td><td>Angabe</td><td class="d">Ergänzung</td></tr><tr><td>Das Kind</td><td class="d">lernt</td><td>gern</td><td class="d">Deutsch.</td></tr><tr><td>Peter und Petra</td><td class="d">lernen</td><td>heute</td><td class="d">Deutsch.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Merksatz: Subjekt und Verb gehören zusammen wie Mutter und Vater. Die Lernenden unterstreichen Subjekt und Verb in den Beispielsätzen. Fragen an die Lernenden: „Wer macht etwas? Welches Wort sagt, was passiert?“ Typischer Fehler: Subjekt und Verb passen nicht zusammen (Wir lernt, Er lernen). Hinweis: Das Subjekt kann ein Name, ein Nomen oder ein Pronomen sein. Übergang: Jetzt üben wir alles in fünf interaktiven Übungen.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Die richtige Verbform wählen</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Das Verb ergänzen</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz. Das Subjekt steht auf Position 1.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Das Pronomen ergänzen</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Sätze umformen</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Übung A und B: Subjekt und Verb zusammen prüfen. Übung C: Die Lernenden schreiben den Satz zuerst ins Heft. Übung D: Das Verb zeigt, welches Pronomen passt, und der Kontext zeigt, wer gemeint ist (Tisch = er, Katze = sie, Baby = es). Übung E: Nur Subjekt und Endung ändern. Typischer Fehler: Die Lernenden ändern das Pronomen, aber nicht die Verbendung. Nach jeder Übung kurz im Plenum auswerten.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wie heißt du?</b><div class="rv">Ich heiße Petra.</div></div>
+<div class="card"><b>2. Wo wohnst du?</b><div class="rv">Ich wohne in Köln.</div></div>
+<div class="card"><b>3. Woher kommt ihr?</b><div class="rv">Wir kommen aus Bremen.</div></div>
+<div class="card"><b>4. Was studierst du?</b><div class="rv">Ich studiere Medizin.</div></div>
+<div class="card"><b>5. Wie heißen Sie?</b><div class="rv">Ich heiße Held.</div></div>
+<div class="card"><b>6. Wo wohnt dein Freund?</b><div class="rv">Er wohnt in Berlin.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich heiße …</li><li>Ich wohne in …</li><li>Ich lerne …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Partnerarbeit (ca. 10 Minuten): Die Lernenden fragen und antworten abwechselnd. Im Online-Unterricht nutzen Sie Breakout-Räume für zwei bis drei Personen. Bei den Karten mit „ihr“ und „Sie“ arbeiten drei Lernende zusammen. Die Beispielantworten werden erst nach dem Sprechen aufgedeckt. Achten Sie auf die Endungen -st, -t und -en. Typischer Fehler: Die Lernenden sprechen die Endung nicht deutlich (Du wohn…). Schüchterne Lernende lesen zuerst nur die Fragen.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test hat zehn neue Fragen: sechs Auswahlfragen und vier Eingabefragen. Jede Frage gibt einen Punkt. Ab 9 Punkten: sehr gut. 7–8 Punkte: gut. Bei weniger als 7 Punkten wiederholen Sie die Folien 3 bis 10. Typische Fehler im Test: falsche Endung bei „ihr“ und „er“ und die Du-Form bei fremden Personen. Die Lernenden können den Test mit „Noch einmal versuchen“ wiederholen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Im Satz konjugieren wir das Verb: Stamm + Endung.</div><div class="card mu">Endungen: -e (ich), -st (du), -t (er, sie, es, ihr), -en (wir, sie, Sie).</div><div class="card w">Bei fremden Personen sagen wir „Sie“.</div></div>
+<p class="big"><b>Subjekt und Verb gehören zusammen: Das Verb passt zum Subjekt.</b></p>
+<ul class="big"><li class="hl">Ich lerne Deutsch.</li><li class="hl">Du lernst Deutsch.</li><li class="hl">Er lernt Deutsch.</li></ul>
+<h3>Wie konjugierst du „wohnen“?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Fragen Sie die Lernenden: „Welche Endungen kennt ihr jetzt?“ Jede Person schreibt drei Sätze mit „wohnen“ oder einem anderen regelmäßigen Verb (zum Beispiel ich, du, wir). Typischer Fehler zum Schluss prüfen: Endung passend zum Subjekt. Hausaufgabe: Konjugiere die Verben machen, kaufen und spielen in allen Personen und schreibe fünf Sätze. Wiederholung in der nächsten Stunde: Gesprächskarten.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← →</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["lerne","lernst","lernt","lernen","wohne","wohnst","wohnt","wohnen","heiße","heißt","heißen","komme","kommst","kommt","kommen","mache","machst","macht","machen","studiere","studierst","studiert","studieren","habe","hast","hat","haben","habt","bin","bist","ist","sind","seid"];
+const names=["Einstieg und Lernziele","Was ist Konjugation?","Formen","1. Person: ich, wir","2. Person: du, ihr","3. Person: er, sie, es","haben","sein","du, ihr oder Sie?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["lernen","wohnen","heißen","kommen"];
+const PX={"ich":["Ich lerne Deutsch.","Ich wohne in Köln.","Ich heiße Gustav.","Ich komme aus Berlin."],"du":["Du lernst Deutsch.","Du wohnst in Köln.","Du heißt Petra.","Du kommst aus Berlin."],"er / sie / es":["Er lernt Deutsch.","Sie wohnt in Köln.","Es heißt Gabriela.","Er kommt aus Berlin."],"wir":["Wir lernen Deutsch.","Wir wohnen in Köln.","Wir heißen Uta und Karl.","Wir kommen aus Bremen."],"ihr":["Ihr lernt Deutsch.","Ihr wohnt in Köln.","Ihr heißt Uta und Karl.","Ihr kommt aus Bremen."],"sie / Sie":["Sie lernen Deutsch.","Sie wohnen in Köln.","Sie heißen Held.","Sie kommen aus Berlin."]};
+const GK=["Wie heißt du?","Wo wohnst du?","Woher kommst du?","Was lernst du?","Was studierst du?","Wie heißt ihr?","Woher kommt ihr?","Wo wohnen Sie?","Wie heißen Sie?","Wo wohnt dein Freund?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich ___ Deutsch. (lernen)",["lerne","lernst","lernt"],"lerne","Zu „ich“ gehört die Endung -e."),C("Du ___ in Köln. (wohnen)",["wohne","wohnst","wohnt"],"wohnst","Zu „du“ gehört die Endung -st."),T("Wir ___ aus Berlin. (kommen)","kommen","Zu „wir“ gehört die Endung -en.")],
+ S1:[C("Ich ___ Gustav. (heißen)",["heiße","heißt","heißen"],"heiße","Zu „ich“ gehört die Endung -e."),T("Wir ___ Urlaub. (machen)","machen","Zu „wir“ gehört die Endung -en."),C("___ wohne in Köln.",["Ich","Du","Er"],"Ich","Die Endung -e gehört zu „ich“.")],
+ S2:[C("Peter und Anna, ___ lernt Deutsch.",["du","ihr","wir"],"ihr","Mehrere Personen werden angesprochen. Die Endung -t gehört zu „ihr“."),C("Petra, ___ lernst Deutsch.",["du","ihr","Sie"],"du","Eine Person wird angesprochen. Die Endung -st gehört zu „du“."),T("Woher ___ ihr? (kommen)","kommt","Zu „ihr“ gehört die Endung -t.")],
+ S3:[C("Hugo ___ in Heidelberg. (studieren)",["studiere","studiert","studieren"],"studiert","Zu „Hugo“ (er) gehört die Endung -t."),C("Sabine und Ulli ___ Deutsch. (lernen)",["lernt","lernen","lernst"],"lernen","Sabine und Ulli sind zwei Personen (sie, Plural). Die Endung ist -en."),T("Elvira ___ in Heidelberg. (wohnen)","wohnt","Zu „Elvira“ (sie) gehört die Endung -t.")],
+ V:[C("Du sprichst mit deiner Freundin Lisa. Du fragst sie:",["Wie heißt du?","Wie heißen Sie?","Wie heißt ihr?"],"Wie heißt du?","Eine Freundin duzt man. Eine Person: „du“."),C("Du sprichst mit Herrn Schuster. Er ist ein fremder, älterer Mann.",["Wie heißt du?","Wie heißen Sie?","Wie heißt ihr?"],"Wie heißen Sie?","Fremde Personen siezt man. „Sie“ hat die Endung -en."),C("Du sprichst mit deinen zwei Freunden Max und Tim.",["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],"Woher kommt ihr?","Mehrere Freunde: „ihr“ mit der Endung -t."),C("Du sprichst im Büro mit deiner Chefin.",["Woher kommst du?","Woher kommt ihr?","Woher kommen Sie?"],"Woher kommen Sie?","Eine Chefin siezt man. „Sie“ hat die Endung -en.")],
+ H:[C("Ich ___ einen Bruder.",["habe","hast","hat"],"habe","Zu „ich“ gehört: ich habe."),C("Du ___ ein Auto.",["habe","hast","hat"],"hast","Zu „du“ gehört: du hast."),C("Anna ___ eine Katze.",["habe","hat","haben"],"hat","Anna = sie. Zu „sie“ gehört: sie hat."),T("Wir ___ drei Kinder. (haben)","haben","Zu „wir“ gehört: wir haben."),T("Ihr ___ Hunger. (haben)","habt","Zu „ihr“ gehört: ihr habt."),C("Meine Eltern ___ ein Haus.",["hat","habt","haben"],"haben","Meine Eltern = sie (Plural). Zu „sie“ (Plural) gehört: sie haben.")],
+ SN:[C("Ich ___ 30 Jahre alt.",["bin","bist","ist"],"bin","Zu „ich“ gehört: ich bin."),C("Du ___ Lehrer.",["bin","bist","ist"],"bist","Zu „du“ gehört: du bist."),C("Er ___ aus Berlin.",["ist","bist","sind"],"ist","Zu „er“ gehört: er ist."),T("Wir ___ 33 Jahre alt. (sein)","sind","Zu „wir“ gehört: wir sind."),T("Ihr ___ Freunde. (sein)","seid","Zu „ihr“ gehört: ihr seid."),C("Frau Müller und Herr Meyer ___ Lehrer.",["ist","sind","seid"],"sind","Zwei Personen (sie, Plural): sie sind.")],
+ F:[T("Ich lernen Deutsch.","Ich lerne Deutsch.","Zu „ich“ gehört die Endung -e."),T("Er lernen Deutsch.","Er lernt Deutsch.","Zu „er“ gehört die Endung -t."),T("Wir lernt Deutsch.","Wir lernen Deutsch.","Zu „wir“ gehört die Endung -en."),T("Du lernt Deutsch.","Du lernst Deutsch.","Zu „du“ gehört die Endung -st.")],
+ A:[C("Mein Freund ___ in Köln. (wohnen)",["wohne","wohnt","wohnen"],"wohnt","Mein Freund = er. Endung -t."),C("Meine Eltern ___ in Berlin. (wohnen)",["wohne","wohnt","wohnen"],"wohnen","Meine Eltern = sie (Plural). Endung -en."),C("Ich ___ Petra. (heißen)",["heiße","heißt","heißen"],"heiße","Zu „ich“ gehört die Endung -e."),C("Du ___ Deutsch. (lernen)",["lerne","lernst","lernt"],"lernst","Zu „du“ gehört die Endung -st."),C("Ihr ___ aus Bremen. (kommen)",["komme","kommt","kommen"],"kommt","Zu „ihr“ gehört die Endung -t."),C("Wir ___ Urlaub. (machen)",["mache","macht","machen"],"machen","Zu „wir“ gehört die Endung -en.")],
+ B:[T("Du ___ Anna. (heißen)","heißt|heisst","Der Stamm von „heißen“ endet auf -ß. Darum: du heißt."),T("Ich ___ Medizin. (studieren)","studiere","Zu „ich“ gehört die Endung -e."),T("Er ___ Deutsch. (lernen)","lernt","Zu „er“ gehört die Endung -t."),T("Wir ___ in Köln. (wohnen)","wohnen","Zu „wir“ gehört die Endung -en."),T("Ihr ___ Fußball. (spielen)","spielt","Zu „ihr“ gehört die Endung -t."),T("Maria und Luca ___ aus Italien. (kommen)","kommen","Maria und Luca = sie (Plural). Endung -en.")],
+ C:[T("wohnt / Anna / in Köln","Anna wohnt in Köln.","Subjekt – Verb – Ergänzung."),T("lernen / Wir / Deutsch","Wir lernen Deutsch.","Subjekt – Verb – Ergänzung."),T("kommt / Ihr / aus Bremen","Ihr kommt aus Bremen.","Subjekt – Verb – Ergänzung."),T("studiert / Hugo / Medizin","Hugo studiert Medizin.","Subjekt – Verb – Ergänzung."),T("machen / Peter und Petra / Urlaub","Peter und Petra machen Urlaub.","Das Subjekt hat zwei Personen. Das Verb endet auf -en.")],
+ D:[T("Der Tisch ist neu. ___ kostet 80 Euro.","Er","Der Tisch ist maskulin. Wir sagen „er“."),T("Die Katze ist braun. ___ heißt Tuffi.","Sie","Die Katze ist feminin. Wir sagen „sie“."),T("Das Baby schläft. ___ heißt Gabriela.","Es","Das Baby ist neutral. Wir sagen „es“."),T("Sabine und Ulli wohnen in Köln. ___ lernen Deutsch.","Sie","Zwei Personen. Wir sagen „sie“ (Plural)."),T("Anna fragt Tom: Wie heißt ___?","du","Tom ist eine Person, die Anna duzt. Wir sagen „du“.")],
+ E:[T("Mit „wir“: Ich lerne Deutsch.","Wir lernen Deutsch.","Zu „wir“ gehört die Endung -en."),T("Mit „er“: Ich wohne in Köln.","Er wohnt in Köln.","Zu „er“ gehört die Endung -t."),T("Mit „ihr“: Du kommst aus Bremen.","Ihr kommt aus Bremen.","Zu „ihr“ gehört die Endung -t."),T("Mit „Sie“: Wie heißt du?","Wie heißen Sie?","Zu „Sie“ gehört die Endung -en."),T("Mit „du“: Wir machen Urlaub.","Du machst Urlaub.","Zu „du“ gehört die Endung -st.")],
+ T:[C("Mein Bruder ___ Chemie. (studieren)",["studiere","studiert","studieren"],"studiert","Mein Bruder = er. Endung -t."),C("Ich ___ in Hamburg. (wohnen)",["wohne","wohnst","wohnt"],"wohne","Zu „ich“ gehört die Endung -e."),C("Ihr ___ Tee. (trinken)",["trinkt","trinkst","trinken"],"trinkt","Zu „ihr“ gehört die Endung -t."),T("Wir ___ Tennis. (spielen)","spielen","Zu „wir“ gehört die Endung -en."),T("Du ___ Tom. (heißen)","heißt|heisst","Zu „du“ gehört -t, weil der Stamm auf -ß endet."),C("Herr Schuster, wie ___ Sie? (heißen)",["heißt","heiße","heißen"],"heißen","Zu „Sie“ gehört die Endung -en."),T("Paul und Eva ___ aus Wien. (kommen)","kommen","Paul und Eva = sie (Plural). Endung -en."),C("Welcher Satz ist richtig?",["Er lernen Deutsch.","Er lernt Deutsch.","Er lernst Deutsch."],"Er lernt Deutsch.","Zu „er“ gehört die Endung -t."),T("Der Vater ___ Brot. (kaufen)","kauft","Der Vater = er. Endung -t."),C("Du fragst eine fremde ältere Frau. Du sagst:",["Wo wohnst du?","Wo wohnt ihr?","Wo wohnen Sie?"],"Wo wohnen Sie?","Fremde Personen siezt man. „Sie“ hat die Endung -en.")]
+};
+const TEST_FEEDBACK="Du kannst Verben sicher konjugieren.";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+mk("exS2",EX.S2);mk("exS3",EX.S3);mk("exH",EX.H);mk("exSN",EX.SN);
+go(0);
+</script></body></html>
