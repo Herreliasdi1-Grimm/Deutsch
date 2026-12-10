@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aussprache – Deutsch A1 | Herr Elias</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f8fb;--card:#fff;--navy:#1F3A5F;--tq:#14B8A6;--tqd:#0e8c80;--tql:#e7f8f6;--co:#FF6B5B;--col:#fff1ef;--ink:#1c2b3f;--mut:#5d6b7e;--line:rgba(31,58,95,.13);
+--u1:var(--tqd);--u2:var(--tqd);--u3:var(--tqd);--u4:var(--tqd);--u5:var(--tqd);--u6:var(--tqd);--u7:var(--tqd);--ok:#16a34a;--bad:#e5483a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,#eaf1f8 0,var(--bg) 420px);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(22px,4vw,52px) max(5vw,16px)}
+.chalk{font-family:Lexend,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);align-items:center;gap:14px 36px;max-width:1240px;margin:0 auto}
+header .art{width:100%;height:auto;max-height:190px}
+@media(max-width:640px){header{grid-template-columns:1fr}header .art{max-width:240px;justify-self:center;order:-1}}
+.modes{margin-top:18px}
+.wood{height:16px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.12) 0 3px,transparent 3px 40px),linear-gradient(#8a5a35,#5e3b20);box-shadow:0 3px 10px rgba(0,0,0,.45)}
+header h1{margin:0;font:700 clamp(34px,5.2vw,52px)/1.05 Lexend,sans-serif;text-wrap:balance}
+header .brand{color:var(--mut);font-weight:700;margin:0 0 4px}
+header p.sub{margin:8px 0 0;color:var(--mut);max-width:60ch;font-size:17px}
+.modes{display:flex;gap:8px}
+.modes button{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--line);background:transparent;font-weight:800}
+.modes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;max-width:1240px;margin:22px auto 0}
+.filters button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.03);font-weight:700;font-size:15px}
+.filters button[aria-pressed=true]{border-color:var(--c,var(--ink));color:var(--c,var(--ink));background:rgba(255,255,255,.07)}
+</style>
+<div class="wood"></div>
+<div class="band" style="padding-bottom:0">
+  <header>
+    <div class="htext">
+      <p class="brand">Herr Elias · Deutsch A1</p>
+      <h1>Aussprache – die Lauttafel</h1>
+      <p class="sub">Klick auf eine Karte. Hör die Wörter, lies die Regel, sprich nach.</p>
+      <div class="modes" role="group" aria-label="Modus">
+        <button id="mKarten" aria-pressed="true">Karten</button>
+        <button id="mUeben" aria-pressed="false">Üben</button>
+      </div>
+    </div>
+    <svg class="art" viewBox="0 0 300 190" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="#1F3A5F" stroke-width="4">
+        <path d="M38 96c22-30 62-38 92-20 30-18 70-10 92 20-22 34-62 48-92 48s-70-14-92-48z"/>
+        <path d="M44 96c30 8 56 10 86 6 30 4 56 2 86-6" opacity=".7"/>
+        <path d="M70 108c18 14 40 18 60 18s42-4 60-18" stroke-dasharray="7 6" opacity=".55"/>
+      </g>
+      <g stroke-width="4" fill="none">
+        <path d="M238 74c10 12 10 32 0 44" stroke="#14B8A6"/>
+        <path d="M254 62c16 20 16 48 0 68" stroke="#FF6B5B"/>
+        <path d="M270 50c22 26 22 66 0 92" stroke="#1F3A5F"/>
+      </g>
+      <g font-family="Lexend,sans-serif" font-weight="700" font-size="34">
+        <text x="40" y="44" fill="#14B8A6" transform="rotate(-8 40 44)">ü</text>
+        <text x="112" y="34" fill="#1F3A5F">ie</text>
+        <text x="190" y="46" fill="#FF6B5B" transform="rotate(7 190 46)">ch</text>
+        <text x="58" y="178" fill="#1F3A5F" transform="rotate(5 58 178)">sch</text>
+        <text x="168" y="176" fill="#14B8A6" transform="rotate(-6 168 176)">pf</text>
+      </g>
+    </svg>
+  </header>
+  <div class="filters" id="filters" role="group" aria-label="Einheiten"></div>
+</div>
+
+<style>
+#grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,272px),1fr));gap:16px}
+.unit-h{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:26px 0 2px;font:700 clamp(24px,3vw,30px)/1.1 Lexend,sans-serif;color:var(--ink)}
+.unit-h:first-child{margin-top:6px}
+.unit-h .un{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:3px solid var(--c);color:var(--c);transform:rotate(-6deg)}
+.unit-h .ut{text-decoration:underline wavy var(--c) 2px;text-underline-offset:10px}
+.unit-h small{margin-inline-start:auto;font:700 14px Nunito,sans-serif;color:var(--mut)}
+.tile{position:relative;text-align:start;border:2px solid rgba(243,240,230,.13);border-radius:16px;background:rgba(0,0,0,.2);padding:0;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.25);transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px) rotate(-.4deg);border-color:var(--c);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.tile .th{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:12px 16px 10px;border-bottom:2px dashed var(--line)}
+.tile .g{font:700 32px/1 Lexend,sans-serif;color:var(--c)}
+.tile .ipa{color:var(--mut);font-size:14px;white-space:nowrap}
+.tile .tw{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:12px 6px 4px}
+.tile .cw{display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center;padding:0 4px}
+.tile .cw+.cw{border-inline-start:1px solid var(--line)}
+.tile .ce{font-size:30px;line-height:1.1}
+.tile .cn{font-weight:800;font-size:15px;overflow-wrap:anywhere}
+.tile .hint{padding:6px 16px 14px;color:var(--mut);font-size:14px}
+.tile b,.stage b.h,.chip b{color:var(--c)}
+.stage b.h{text-decoration:underline 3px var(--c);text-underline-offset:7px}
+.new{position:absolute;top:14px;inset-inline-end:14px;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--c);color:var(--bg)}
+.tile:has(.new) .ipa{margin-inline-end:44px}
+</style>
+<main class="band" id="karten"><div id="grid"></div></main>
+
+<style>
+#stage{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+#stage.open{display:block}
+.st-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px max(4vw,12px);background:rgba(31,37,35,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.st-top .u{font:700 20px Lexend,sans-serif;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dots{display:flex;align-items:center;gap:6px;margin-inline-end:auto;color:var(--mut);font-size:13px;font-weight:700}
+.dots i{width:9px;height:9px;border-radius:50%;border:2px solid var(--c)}.dots i.on{background:var(--c)}.dots span{margin-inline-start:6px}
+@media(max-width:600px){.dots i{display:none}}
+.ib{min-width:44px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:800;padding:0 12px}
+.ib:hover{border-color:var(--c)}
+.st-body{max-width:1100px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,14px) 60px}
+.hero{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px}
+.gw{position:relative;display:inline-block;padding:14px 34px}
+.gw svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .g{position:relative;font:700 clamp(64px,11vw,120px)/1 Lexend,sans-serif;color:var(--c)}
+.hero .meta{display:flex;flex-direction:column;gap:4px}
+.hero .ipa{font-size:clamp(22px,3vw,30px);font-weight:800}
+.hero .arh{font-size:clamp(18px,2.4vw,24px);color:var(--c)}
+.groups{display:grid;gap:18px;margin:26px 0}
+.groups.cols{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.grp{border:2px dashed var(--line);border-radius:20px;padding:14px}
+.groups:not(.cols) .grp{border:0;padding:0}
+.grp h3{margin:0 0 12px;font:700 22px Lexend,sans-serif;color:var(--c);text-align:center}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px}
+.cols .words{grid-template-columns:1fr}
+.wt{border:2px solid rgba(243,240,230,.13);border-radius:18px;background:rgba(0,0,0,.22);padding:16px 14px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:border-color .2s}
+.wt:hover,.wt.on{border-color:var(--c)}
+.we{font-size:clamp(40px,5vw,54px);line-height:1}
+.cols .wt{flex-direction:row;text-align:start;align-items:center;flex-wrap:wrap;gap:6px 14px}.cols .we{font-size:36px}
+.cols .wf{flex:1}.cols .wa{order:1}.cols .wb{order:2;flex-basis:100%;justify-content:flex-start;display:none}.cols .wt.on .wb,.stage.showall .cols .wb{display:flex}
+.wf{background:none;border:0;padding:0;text-align:inherit;font:800 clamp(26px,3.4vw,36px)/1.15 Nunito,sans-serif;color:var(--ink);overflow-wrap:anywhere}
+.wb{display:flex;align-items:center;justify-content:center;gap:10px;min-height:28px;opacity:0;transition:opacity .25s}
+.wt.on .wb,.stage.showall .wb{opacity:1}
+.wb .em{font-size:28px}
+.wb .mn{font-size:18px;color:var(--mut)}
+.wa{display:flex;gap:8px}
+.wa button,.wa a{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center}
+.wa button:hover,.wa a:hover{border-color:var(--c)}
+.sent{font-size:22px;font-weight:700;margin:4px 0 0}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.box{border-radius:18px;padding:18px 20px;border:2px dashed var(--line);background:rgba(0,0,0,.15)}
+.box.rule{border-color:var(--c);border-style:solid;background:linear-gradient(135deg,rgba(255,255,255,.06),rgba(0,0,0,.15))}
+.box h4{margin:0 0 6px;font:700 20px Lexend,sans-serif}
+.box p{margin:0 0 6px}
+.box.rule h4{color:var(--c)}
+.box.warn{border-color:rgba(255,107,107,.55)}
+.box.warn h4{color:var(--bad)}
+.tnote{display:none;margin-top:14px;border-radius:16px;padding:14px 18px;background:rgba(255,255,255,.06);border-inline-start:0}
+body.teacher .tnote{display:block}
+.tnote h4{margin:0 0 4px;font:700 18px Lexend,sans-serif;color:var(--mut)}
+</style>
+<div id="stage" class="stage" role="dialog" aria-modal="true" aria-label="Lautkarte">
+  <div class="st-top">
+    <span class="u" id="stU"></span><span class="dots" id="stDots"></span>
+    <button class="ib" id="stAll" title="Bedeutungen zeigen">👁 Alle</button>
+    <button class="ib" id="stFs" title="Vollbild">⛶</button>
+    <button class="ib" id="stPrev" aria-label="Vorherige Karte">←</button>
+    <button class="ib" id="stNext" aria-label="Nächste Karte">→</button>
+    <button class="ib" id="stX" aria-label="Schließen">✕</button>
+  </div>
+  <div class="st-body" id="stBody"></div>
+</div>
+
+<style>
+#ueben{display:none;max-width:1240px;margin:0 auto}
+.gtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.gtabs button{min-height:44px;padding:6px 16px;border-radius:12px;border:2px solid var(--line);background:transparent;font-weight:800}
+.gtabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.game{border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3vw,34px);background:var(--card);min-height:400px;box-shadow:0 10px 30px rgba(31,58,95,.08)}
+.game h2{margin:0;font:700 clamp(26px,3.4vw,34px)/1.1 Lexend,sans-serif}
+.game .how{color:var(--mut);margin:4px 0 20px}
+.big{font:800 clamp(42px,8vw,84px)/1.1 Nunito,sans-serif;margin:16px 0;text-align:center;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px}
+.opt{min-height:64px;border-radius:14px;border:2px dashed rgba(243,240,230,.35);background:rgba(0,0,0,.18);font-family:Nunito,sans-serif;font-weight:800;font-size:19px;padding:10px}
+.opt:hover{border-style:solid;border-color:var(--u1);color:var(--u1)}
+.opt.ok{border-color:var(--ok);background:rgba(123,211,137,.15)}
+.opt.no{border-color:var(--bad);background:rgba(255,107,107,.15)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:18px}
+.btn{min-height:48px;padding:8px 20px;border-radius:12px;border:2px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:800}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.score{font-weight:800;color:var(--mut);text-align:center;margin-top:12px}
+.sortcols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.scol{border:2px dashed var(--line);border-radius:16px;padding:12px;min-height:160px}
+.scol h3{margin:0 0 8px;font:700 22px Lexend,sans-serif;text-align:center}
+.scol .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.chip{padding:4px 12px;border-radius:999px;font-weight:800;border:2px solid var(--ok)}
+.chip.wrong{border-color:var(--bad);text-decoration:line-through wavy var(--bad)}
+.sortbtns{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.timer{height:8px;border-radius:8px;background:var(--line);overflow:hidden;max-width:520px;margin:0 auto}
+.timer i{display:block;height:100%;width:100%;background:var(--u1);transform-origin:left}
+.sets{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.sets button{min-height:40px;padding:4px 12px;border-radius:10px;border:2px solid var(--line);background:transparent;font-weight:700}
+.sets button[aria-pressed=true]{border-color:var(--u5);color:var(--u5)}
+</style>
+<section class="band" id="ueben" aria-label="Üben">
+  <div class="gtabs" id="gtabs" role="group" aria-label="Spiele"></div>
+  <div class="game" id="game"></div>
+</section>
+
+<style>
+.tray{max-width:1240px;margin:0 auto;height:22px;border-radius:4px 4px 10px 10px;background:linear-gradient(#7a4e2d,#4f321c);display:flex;align-items:center;gap:14px;padding:0 24px;box-shadow:0 6px 14px rgba(0,0,0,.4)}
+.tray i{width:46px;height:9px;border-radius:5px;background:var(--c);transform:rotate(var(--r));box-shadow:inset 0 -2px 0 rgba(0,0,0,.2)}
+footer{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px) 40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--mut);font-size:14px}
+footer button{background:none;border:0;color:var(--mut);font-size:14px;min-height:44px;text-decoration:underline dotted}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:40;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:700;max-width:92vw;display:none}
+</style>
+
+<footer>
+  <span>© Herr Elias · Aussprache A1 · ← → blättern · Esc schließen</span>
+  <button id="tBtn" aria-pressed="false">Lehrkraft-Notizen</button>
+</footer>
+<div id="toast" role="status"></div>
+<style>
+.wood{height:8px;background:linear-gradient(90deg,var(--navy) 0 62%,var(--tq) 62% 86%,var(--co) 86%);box-shadow:none}
+header h1,.unit-h,.st-top .u{color:var(--navy)}
+header h1{font-weight:700;letter-spacing:-.01em}
+.modes button,.filters button,.gtabs button{border:1.5px solid var(--line);background:var(--card);color:var(--navy)}
+.modes button[aria-pressed=true],.filters button[aria-pressed=true],.gtabs button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.unit-h .un{background:var(--navy);border:0;color:#fff;transform:none;font-size:20px}
+.unit-h .ut{text-decoration:none;border-bottom:3px solid var(--tq);padding-bottom:2px}
+.tile{background:var(--card);border:1px solid var(--line);box-shadow:0 4px 16px rgba(31,58,95,.07)}
+.tile:hover{transform:translateY(-3px);border-color:var(--tq);box-shadow:0 12px 28px rgba(31,58,95,.13)}
+.tile .th{border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--tql),transparent)}
+.tile .g{font-weight:700;color:var(--navy)}
+.tile .cn{color:var(--ink)}
+.new{background:var(--co);color:#fff}
+#stage .st-top{background:rgba(255,255,255,.95);border-bottom:1px solid var(--line)}
+.ib{border:1.5px solid var(--line);background:var(--card);color:var(--navy)}
+.ib:hover{border-color:var(--tq);color:var(--tqd)}
+.gw{background:var(--tql);border-radius:28px;padding:18px 36px}.gw svg{display:none}
+.hero .g{color:var(--navy);font-weight:700}
+.hero .ipa{color:var(--tqd)}.hero .arh{color:var(--mut)}
+.wt{background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px rgba(31,58,95,.07)}
+.wt:hover,.wt.on{border-color:var(--tq)}
+.wf{color:var(--ink)}
+.wa button,.wa a{border:1.5px solid var(--line);background:var(--card);color:var(--navy)}
+.wa button:hover,.wa a:hover{border-color:var(--tq);color:var(--tqd)}
+.grp{border:1.5px dashed var(--line);background:rgba(255,255,255,.5)}
+.grp h3{color:var(--tqd)}
+.groups:not(.cols) .grp{background:none;border:0}
+.box{border:1px solid var(--line);background:var(--card)}
+.box.rule{border:2px solid var(--tq);background:var(--tql)}
+.box.rule h4{color:var(--tqd)}
+.box.warn{border:2px solid var(--co);background:var(--col)}
+.box.warn h4{color:var(--co)}
+.tnote{background:#eef2f7;border-inline-start:4px solid var(--navy)}
+.tnote h4{color:var(--navy)}
+.game h2{color:var(--navy)}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--navy)}
+.opt:hover{border-color:var(--tq);color:var(--tqd)}
+.opt.ok{border-color:var(--ok);background:#ecfdf3;color:#166534}
+.opt.no{border-color:var(--co);background:var(--col);color:#b4362a}
+.btn{background:var(--navy);border-color:var(--navy);color:#fff}
+.btn.alt{background:var(--card);color:var(--navy);border-color:var(--line)}
+.scol{border:1.5px dashed var(--line);background:#fbfcfe}
+.scol h3{color:var(--navy)}
+.chip{background:#ecfdf3;border-color:var(--ok)}
+.chip.wrong{background:var(--col);border-color:var(--co)}
+.timer i{background:var(--tq)}
+.sets button{border:1.5px solid var(--line);background:var(--card);color:var(--navy)}
+.sets button[aria-pressed=true]{border-color:var(--tq);color:var(--tqd);background:var(--tql)}
+#toast{background:var(--navy);color:#fff}
+button:focus-visible,a:focus-visible{outline-color:var(--tq)}
+</style>
+
+
+<script>
+{
+const U=[
+{n:1,t:'Vokale: lang & kurz',note:'10 Min. Start mit „lang oder kurz?": lang = Hand weit ziehen, kurz = kurz auf den Tisch klopfen. Danach Sortieren (lang/kurz).'},
+{n:2,t:'Umlaute',note:'12 Min. Lernende schauen in die Handykamera auf ihre Lippen. ü = i + Lippen wie u, ö = e + Lippen wie o. Drill: Tier → Tür, vier → für, schon → schön.'},
+{n:3,t:'Diphthonge',note:'8 Min. Häufigster Fehler: ei / ie. Bier / bei und Lied / leid an die Tafel, schnell abwechselnd lesen lassen.'},
+{n:4,t:'Am Wortende',note:'10 Min. -er = a: Vater, Mutter, Lehrer, Kinder. b/d/g: Hund / Hunde, Tag / Tage vergleichen. -e immer hörbar: Danke.'},
+{n:5,t:'Die ch-Familie',note:'12 Min. Der ach-Laut ist für arabischsprachige Lernende leicht. ich-Laut: langes j sagen, dann Stimme weg, nur Luft. Danach Sortieren ach/ich.'},
+{n:6,t:'s, sch & z',note:'12 Min. z = ts: gemeinsam von 10 bis 20 zählen (zehn, zwölf, zwanzig). s + Vokal = [z]: Salat, sieben, Sofa. Danach Sortieren st/scht.'},
+{n:7,t:'Konsonanten',note:'15 Min. w/v und p/b sind die wichtigsten Punkte für arabischsprachige Lernende. Papier vor den Mund: Bei p bewegt es sich.'}
+];
+const C=[
+{id:'ie',u:1,g:'ie',ipa:'[iː]',ah:'langes i',de:'ie = ein langes i.',x:'ie ist ein Laut, und er ist lang: iiii.',a:'ie ≠ ei: Bier ≠ bei, Lied ≠ leid.',w:['l[ie]ben|to love|❤️','s[ie]|she / they / you (formal)|👩','B[ie]r|beer|🍺']},
+{id:'h',u:1,g:'Vokal + h',ipa:'[aː] [eː] [uː]',ah:'h ist stumm',de:'Vokal + h: Das h ist stumm. Der Vokal ist lang.',x:'Nach einem Vokal hört man das h nicht. Es macht den Vokal lang. Am Wortanfang hört man das h: Haus, heute.',a:'fahren = faa-ren, nicht fah-hren.',w:['f[ah]ren|to drive / to ride|🚗','s[eh]r|very|✨','St[uh]l|chair|🪑']},
+{id:'aa',u:1,g:'aa · ee · oo',ipa:'[aː] [eː] [oː]',ah:'ein langer Vokal',de:'Doppelvokal = ein langer Vokal.',x:'Zwei gleiche Vokale spricht man als einen langen Vokal.',a:'Boot = Booot, nicht Bo-ot.',w:['H[aa]re|hair (plural)|💇','l[ee]r|empty|📦','B[oo]t|boat|⛵']},
+{id:'nn',u:1,g:'nn · mm · ff · ss',ipa:'kurzer Vokal',ah:'Vokal davor kurz',de:'Doppelkonsonant: Der Vokal davor ist kurz.',x:'Den Doppelkonsonanten spricht man nur einmal. Er zeigt: Der Vokal davor ist kurz.',a:'Nicht doppelt sprechen: kommen = ko-men, nicht komm-men.',w:['ko[mm]en|to come|🚶','o[ff]en|open|🚪','Wa[ss]er|water|💧']},
+{id:'lk',u:1,g:'lang oder kurz?',ipa:'',ah:'lang ≠ kurz',de:'Lang oder kurz? Das ändert die Bedeutung!',x:'Hör beide Wörter und vergleiche. Ein langer oder kurzer Vokal macht ein anderes Wort.',a:'Ofen ≠ offen, Staat ≠ Stadt.',neu:1,cols:1,gr:[['lang',['[O]fen|oven|🔥','M[ie]te|rent|💶','B[ee]t|flower bed|🌷','St[aa]t|state / country|🏛️','[ih]n|him|👉']],['kurz',['[o]ffen|open|🚪','M[i]tte|middle|🎯','B[e]tt|bed|🛏️','St[a]dt|city|🏙️','[i]n|in|📥']]]},
+{id:'ae',u:2,g:'ä',ipa:'[ɛ] / [ɛː]',ah:'wie ein offenes e',de:'ä klingt wie ein offenes e.',x:'ä klingt fast wie e. Oft im Plural: Hand → Hände.',a:'ä ist kein a: Käse, nicht Kase.',neu:1,w:['K[ä]se|cheese|🧀','H[ä]nde|hands|🙌','M[ä]dchen|girl|👧']},
+{id:'oe',u:2,g:'ö',ipa:'[øː] / [œ]',ah:'e sagen, Lippen rund',de:'Die Zunge wie bei e, die Lippen rund wie bei o.',x:'Sag e – und mach die Lippen rund wie bei o. Die Zunge bleibt, wo sie ist.',a:'ö ≠ o: schön ≠ schon.',neu:1,w:['h[ö]ren|to hear|👂','sch[ö]n|beautiful|🌸','k[ö]nnen|can / to be able to|💪']},
+{id:'ue',u:2,g:'ü',ipa:'[yː] / [ʏ]',ah:'i sagen, Lippen rund',de:'Die Zunge wie bei i, die Lippen rund wie bei u.',x:'Sag i – und mach die Lippen rund wie bei u. Die Zunge bleibt, wo sie ist.',a:'ü ≠ u: Tür ≠ Tour, vier ≠ für.',neu:1,w:['m[ü]de|tired|😴','B[ü]cher|books|📚','f[ü]nf|five|5️⃣']},
+{id:'ei',u:3,g:'ei · ai',ipa:'[aɪ]',ah:'wie in „Ei"',de:'ei und ai klingen gleich: [aɪ].',x:'ei und ai klingen genau gleich.',a:'ei = [aɪ], ie = [iː]. Wein ≠ Wien.',s:'Ich h[ei]ße Johannes.',w:['h[ei]ßen|to be called|🏷️','kl[ei]n|small|🐭','[Ei]s|ice cream / ice|🍦','M[ai]|May|🌷']},
+{id:'au',u:3,g:'au',ipa:'[aʊ]',ah:'a + kurzes u',de:'au = [aʊ].',x:'Beginn mit a, Ende mit einem kurzen u.',a:'Auto = Au-to, nicht O-to.',w:['b[au]en|to build|🧱','l[au]t|loud|📢','[Au]to|car|🚗']},
+{id:'eu',u:3,g:'eu · äu',ipa:'[ɔʏ]',ah:'o + ü',de:'eu und äu klingen gleich: [ɔʏ].',x:'äu kommt oft von au: Baum → Bäume, Haus → Häuser.',a:'eu ist nicht e-u: heute = hoy-te.',w:['t[eu]er|expensive|💰','h[eu]te|today|📅','B[äu]me|trees|🌳']},
+{id:'e',u:4,g:'-e',ipa:'[ə]',ah:'kurz und schwach',de:'-e am Ende: kurz und schwach, aber man hört es!',x:'Das e am Ende hört man – aber nur kurz und leise.',a:'Danke, nicht Dank. Das e nicht vergessen!',w:['Frag[e]|question|❓','leis[e]|quiet|🤫','Lamp[e]|lamp|💡','Dank[e]|thanks|🙏']},
+{id:'er',u:4,g:'-er',ipa:'[ɐ]',ah:'wie ein kurzes a',de:'-er am Ende klingt wie ein kurzes a.',x:'Das r am Ende klingt nicht wie r, sondern wie ein kurzes a.',a:'Vater = Vat-a, nicht Va-ter mit r.',w:['bess[er]|better|👍','sup[er]|super / great|🤩','Vat[er]|father|👨','Mutt[er]|mother|👩']},
+{id:'ig',u:4,g:'-ig',ipa:'[ɪç]',ah:'wie in „ich"',de:'-ig am Ende = [ɪç] wie in ich.',x:'Kommt nach -ig ein Vokal, hört man wieder g: richtig → richtige.',a:'richtig: am Ende kein g!',w:['vierz[ig]|forty|4️⃣0️⃣','richt[ig]|right / correct|✅','Kön[ig]|king|👑']},
+{id:'bdg',u:4,g:'b · d · g',ipa:'→ [p] [t] [k]',ah:'am Ende hart',de:'Am Wortende: b → p, d → t, g → k.',x:'Kommt ein Vokal danach, ist der Laut wieder weich: Hund → Hunde, Tag → Tage.',a:'Hund = Hunt, Tag = Tak.',neu:1,w:['gel[b]|yellow|💛','Hun[d]|dog|🐶','Ta[g]|day|☀️','Fahrra[d]|bicycle|🚲']},
+{id:'ach',u:5,g:'a · o · u + ch',ipa:'[x]',ah:'hinten im Hals',de:'Nach a, o, u und au: ch = [x].',x:'Der Laut kommt von hinten aus dem Hals.',a:'Nur nach a, o, u, au! Nach e und i kommt der ich-Laut.',w:['ma[ch]en|to do / to make|🛠️','ho[ch]|high|🗼','Bu[ch]|book|📕','au[ch]|also|➕']},
+{id:'ich',u:5,g:'ich-Laut',ipa:'[ç]',ah:'vorne, nur Luft',de:'Nach e, i, ä, ö, ü, ei, eu und nach Konsonanten: ch = [ç].',x:'Die Zunge wie bei j. Dann nur Luft – ohne Stimme. Die Lippen sind nicht rund.',a:'ich ist nicht isch und nicht ach.',w:['i[ch]|I|🙋','re[ch]nen|to calculate|➗','Bü[ch]er|books|📚']},
+{id:'chs',u:5,g:'chs · x',ipa:'[ks]',ah:'wie x',de:'chs und x = [ks].',x:'chs klingt genau wie x.',a:'sechs = zeks: s am Anfang ist weich.',w:['wa[chs]en|to grow|🌱','se[chs]|six|6️⃣','Fu[chs]|fox|🦊','Ta[x]i|taxi|🚕']},
+{id:'cha',u:5,g:'ch- am Anfang',ipa:'4 Varianten',ah:'vier Möglichkeiten',de:'ch am Wortanfang kommt aus anderen Sprachen und klingt verschieden.',x:'Hochdeutsch: Chemie und China mit [ç]. In Süddeutschland und Österreich oft „Kemie", in Norddeutschland manchmal „Schemie".',a:'Lern jedes Wort mit seiner Aussprache. Hier gibt es keine einfache Regel.',neu:1,cols:1,gr:[['[ç] wie ich',['[Ch]emie|chemistry|🧪','[Ch]ina|China|🇨🇳']],['[k]',['[Ch]or|choir|🎶','[Ch]arakter|character|🎭']],['[ʃ] = sch',['[Ch]ef|boss|👔','[Ch]ance|chance|🍀']],['[tʃ] = tsch',['[ch]ecken|to check|✔️','[ch]atten|to chat|💬']]]},
+{id:'s',u:6,g:'s · ss · ß',ipa:'[z] / [s]',ah:'weich oder scharf',de:'s + Vokal = [z]. ss, ß und s am Ende = [s].',x:'s vor einem Vokal ist weich [z] – mit Stimme. ss, ß und s am Ende sind scharf [s] – ohne Stimme.',a:'Salat, sie, sieben: weiches s mit Stimme!',neu:1,w:['[S]alat|salad|🥗','le[s]en|to read|📖','Stra[ß]e|street|🛣️','Hau[s]|house|🏠']},
+{id:'sch',u:6,g:'sch',ipa:'[ʃ]',ah:'drei Buchstaben, ein Laut',de:'sch = [ʃ].',x:'Die Lippen sind rund und gehen nach vorne.',a:'sch ist ein Laut, nicht s + ch.',w:['[sch]reiben|to write|✍️','[sch]ön|beautiful|🌸','Deut[sch]|German|🇩🇪']},
+{id:'sp',u:6,g:'sp-',ipa:'[ʃp]',ah:'wie „schp"',de:'sp am Wort- oder Silbenanfang = schp.',x:'Beispiel = Bei + Spiel. Darum auch hier: schp.',a:'sprechen = schprechen, nicht s-prechen.',w:['[sp]rechen|to speak|🗣️','[Sp]anien|Spain|🇪🇸','Bei[sp]iel|example|📝']},
+{id:'st1',u:6,g:'st-',ipa:'[ʃt]',ah:'wie „scht"',de:'st am Wort- oder Silbenanfang = scht.',x:'aufstehen = auf + stehen. Darum auch hier: scht.',a:'Straße = Schtraße, nicht Straße mit s.',w:['[st]udieren|to study (at university)|🎓','[St]raße|street|🛣️','auf[st]ehen|to get up|⏰']},
+{id:'st2',u:6,g:'-st-',ipa:'[st]',ah:'ganz normal st',de:'st in der Mitte oder am Ende = st.',x:'In der Mitte oder am Ende spricht man st wie geschrieben: Fenster, Obst.',a:'Nicht jedes st ist scht! Nur am Anfang von einem Wort oder Wortteil.',w:['Ob[st]|fruit|🍎','fa[st]|almost|⏳','ko[st]en|to cost|💶']},
+{id:'z',u:6,g:'z · tz',ipa:'[ts]',ah:'wie t + s',de:'z und tz = [ts].',x:'Das deutsche z ist [ts]. Den weichen Laut [z] schreibt man mit s.',a:'zehn = tsehn, nicht mit weichem s.',neu:1,w:['[Z]ahl|number|🔢','[z]ehn|ten|🔟','Ka[tz]e|cat|🐱','je[tz]t|now|⏱️']},
+{id:'w',u:7,g:'w · v',ipa:'[v] / [f]',ah:'w = [v], v = [f]',de:'w = [v]. v = meistens [f].',x:'Für [v]: Die oberen Zähne auf die Unterlippe – mit Stimme. In Fremdwörtern ist v = [v].',a:'Wasser: kein englisches w! Den Laut [w] gibt es im Deutschen nicht.',neu:1,cols:1,gr:[['w = [v]',['[W]asser|water|💧','[w]as|what|❓']],['v = [f]',['[V]ater|father|👨','[v]iel|much / a lot|🔝']],['v = [v]',['[V]ase|vase|🏺','Uni[v]ersität|university|🏫']]]},
+{id:'pb',u:7,g:'p · b',ipa:'[p] / [b]',ah:'Luft oder Stimme',de:'p mit Luft, b mit Stimme.',x:'Halte ein Papier vor den Mund: Bei p bewegt es sich, bei b nicht.',a:'Paar ≠ Bar, packen ≠ backen.',neu:1,cols:1,gr:[['[p] mit Luft',['[P]ost|post / mail|📮','[P]izza|pizza|🍕','Su[pp]e|soup|🍲']],['[b] mit Stimme',['[B]rot|bread|🍞','[B]all|ball|⚽','[B]ett|bed|🛏️']]]},
+{id:'pf',u:7,g:'pf',ipa:'[pf]',ah:'p und f zusammen',de:'pf = p und f zusammen.',x:'Sag p und f schnell zusammen – ein Laut.',a:'Pferd, nicht Ferd: Das p muss man hören!',w:['[pf]legen|to take care of|🩹','[Pf]erd|horse|🐴','[Pf]und|pound (500 g)|⚖️','A[pf]el|apple|🍏']},
+{id:'ck',u:7,g:'ck',ipa:'[k]',ah:'wie k',de:'ck = k. Der Vokal davor ist kurz.',x:'ck spricht man wie k. Der Vokal davor ist immer kurz.',a:'Nur ein k sprechen, nicht zwei.',w:['ba[ck]en|to bake|🥐','dre[ck]ig|dirty|🧽','Dru[ck]er|printer|🖨️']},
+{id:'ng',u:7,g:'ng · nk',ipa:'[ŋ] / [ŋk]',ah:'durch die Nase',de:'ng = [ŋ], nk = [ŋk].',x:'Der Laut kommt durch die Nase. Bei ng hört man kein g.',a:'singen, nicht sin-gen mit g.',neu:1,w:['la[ng]|long|📏','si[ng]en|to sing|🎤','tri[nk]en|to drink|🥤','Da[nk]e|thanks|🙏']},
+{id:'j',u:7,g:'j',ipa:'[j]',ah:'wie y in „yes"',de:'j = [j] wie in ja.',x:'Das deutsche j klingt wie das englische y in „yes".',a:'Jacke = Yacke, nicht wie englisch „jacket".',neu:1,w:['[j]a|yes|👍','[J]anuar|January|📆','[J]acke|jacket|🧥']},
+{id:'qu',u:7,g:'qu',ipa:'[kv]',ah:'k + w',de:'qu = k + w = [kv].',x:'qu = [kv], nicht [kw] wie im Englischen.',a:'bequem = bekvem.',neu:1,w:['[Qu]ittung|receipt|🧾','be[qu]em|comfortable|🛋️','[Qu]adrat|square|⬛']},
+{id:'tion',u:7,g:'-tion',ipa:'[tsi̯oːn]',ah:'tsi-on',de:'-tion = [tsi̯oːn].',x:'-tion klingt immer [tsi̯oːn]. Die Betonung liegt auf -tion.',a:'Nicht „-schen" wie im Englischen! Station = Schta-tsion.',w:['funk[tion]ieren|to work / to function|⚙️','Sta[tion]|station|🚉','Posi[tion]|position|📍']},
+{id:'phth',u:7,g:'ph · th',ipa:'[f] / [t]',ah:'ph = f, th = t',de:'ph = f, th = t.',x:'ph spricht man f. th spricht man t – nicht wie im Englischen.',a:'Theater = Te-a-ter.',neu:1,cols:1,gr:[['ph = [f]',['[Ph]ysik|physics|⚛️','Al[ph]abet|alphabet|🔤']],['th = [t]',['[Th]eater|theatre|🎭','[Th]ema|topic|🗒️']]]}
+];
+const col=u=>`var(--u${u})`;
+const plain=s=>s.replace(/[\[\]]/g,'');
+const hl=s=>s.replace(/\[(.+?)\]/g,'<b class="h">$1</b>');
+const groupsOf=c=>c.gr||[[null,c.w]];
+const firstWords=c=>groupsOf(c).flatMap(g=>g[1]).slice(0,3);
+const $=id=>document.getElementById(id);
+let filt=0,cur=-1,teacher=false;
+
+let deV=null,warned=false;
+const loadV=()=>{try{const v=speechSynthesis.getVoices();deV=v.find(x=>/^de[-_]DE/i.test(x.lang))||v.find(x=>/^de/i.test(x.lang))||null}catch(e){}};
+try{loadV();speechSynthesis.onvoiceschanged=loadV}catch(e){}
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3800)}
+function speak(t){
+  try{
+    if(!('speechSynthesis' in window))throw 0;
+    speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';if(deV)u.voice=deV;u.rate=.82;speechSynthesis.speak(u);
+    if(!deV&&!warned){warned=true;toast('Keine deutsche Stimme auf diesem Gerät – bitte dict.cc nutzen.')}
+  }catch(e){toast('Audio geht hier nicht – bitte dict.cc nutzen.')}
+}
+const dict=w=>'https://www.dict.cc/?s='+encodeURIComponent(w);
+
+function renderFilters(){
+  $('filters').innerHTML=[`<button data-f="0" aria-pressed="${filt==0}">Alle</button>`].concat(U.map(u=>`<button data-f="${u.n}" style="--c:${col(u.n)}" aria-pressed="${filt==u.n}">${u.n}. ${u.t}</button>`)).join('');
+}
+function renderGrid(){
+  $('grid').innerHTML=U.filter(u=>!filt||u.n==filt).map(u=>{const cs=C.map((c,i)=>[c,i]).filter(([c])=>c.u==u.n);
+    return `<h2 class="unit-h" style="--c:${col(u.n)}"><span class="un">${u.n}</span><span class="ut">${u.t}</span><small>${cs.length} Karten</small></h2>`+
+    cs.map(([c,i])=>`<button class="tile" data-i="${i}" style="--c:${col(c.u)}"><span class="th"><span class="g">${c.g}</span>${c.ipa?`<span class="ipa">${c.ipa}</span>`:''}</span><span class="tw">${firstWords(c).map(w=>{const [d,,em]=w.split('|');return `<span class="cw"><span class="ce">${em}</span><span class="cn">${hl(d)}</span></span>`}).join('')}</span><span class="hint">${c.ah}</span>${c.neu?'<span class="new">neu</span>':''}</button>`).join('')}).join('');
+}
+
+function wordTile(w){const [d,ar,em]=w.split('|');const p=plain(d);
+  return `<div class="wt"><span class="we">${em}</span><button class="wf" data-flip>${hl(d)}</button><div class="wb"><span class="mn">${ar}</span></div><div class="wa"><button data-say="${p}">🔊 Hören</button><a href="${dict(p)}" target="_blank" rel="noopener">dict.cc ↗</a></div></div>`}
+function openCard(i){
+  cur=(i+C.length)%C.length;const c=C[cur],u=U[c.u-1];
+  const st=$('stage');st.style.setProperty('--c',col(c.u));st.classList.add('open');st.classList.remove('showall');
+  $('stU').textContent=`${u.n}. ${u.t}`;
+  $('stDots').innerHTML=C.filter(k=>k.u==c.u).map(k=>`<i class="${k===c?'on':''}"></i>`).join('')+`<span>${cur+1}/${C.length}</span>`;
+  $('stBody').innerHTML=`<div class="hero"><span class="gw"><svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 52C24 18 92 8 150 16s48 50 10 68S30 96 16 62 64 6 120 10" fill="none" stroke="var(--c)" stroke-width="3" stroke-linecap="round" opacity=".55"/></svg><span class="g">${c.g}</span></span><div class="meta">${c.ipa?`<span class="ipa">${c.ipa}</span>`:''}<span class="arh">${c.ah}</span></div></div>
+  ${c.s?`<p class="sent">${hl(c.s)} <button class="ib" data-say="${plain(c.s)}" aria-label="Satz hören">🔊</button></p>`:''}
+  <div class="groups ${c.cols?'cols':''}">${groupsOf(c).map(g=>`<div class="grp">${g[0]?`<h3>${g[0]}</h3>`:''}<div class="words">${g[1].map(wordTile).join('')}</div></div>`).join('')}</div>
+  <div class="boxes"><div class="box rule"><h4>Regel</h4><p>${c.de}</p><p>${c.x}</p></div><div class="box warn"><h4>Achtung!</h4><p>${c.a}</p></div></div>
+  <div class="tnote"><h4>Lehrkraft · Einheit ${u.n}</h4><p>${u.note}</p></div>`;
+  st.scrollTop=0;document.body.style.overflow='hidden';
+  try{history.replaceState(null,'','#k-'+c.id)}catch(e){location.hash='k-'+c.id}
+}
+function closeCard(){$('stage').classList.remove('open');document.body.style.overflow='';cur=-1;try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
+
+const L={x:'ach [x]',c:'ich [ç]',sh:'sch [ʃ]',k:'[k]',g:'[g]',sp:'schp [ʃp]',sp2:'sp [sp]',st:'st [st]',scht:'scht [ʃt]',ts:'[ts]',z:'weiches s [z]',s:'scharfes s [s]',ai:'[aɪ] wie ei',ii:'[iː] wie ie',oi:'[ɔʏ] wie eu',au:'[aʊ] wie au',f:'[f]',v:'[v]',w:'[w] wie englisch w',la:'a lang',ka:'a kurz',j:'[j]',dj:'[dʒ] wie englisch j',ng:'[ŋ] durch die Nase',ngg:'[ng] mit g',ks:'[ks]',a:'[ɐ] kurzes a',er:'[ər] mit r',t:'[t]',d:'[d]',yy:'ü [yː]',uu:'u [uː]'};
+const Q=['Nacht|x|c,k','Milch|c|x,sh','Küche|c|x,k','Woche|x|c,sh','Sport|sp|sp2,st','Fenster|st|scht,s','Stunde|scht|st,ts','Zug|ts|z,s','Sonne|z|s,ts','Wein|ai|ii,oi','Lied|ii|ai,oi','Freund|oi|au,ai','Haus|au|oi,ai','Vogel|f|v,w','Wohnung|v|w,f','Tag|k|g,x','Bahn|la|ka,au','Mann|ka|la,au','Jahr|j|dj,ii','lang|ng|ngg,k','sechs|ks|x,c','Kinder|a|er,ii','Brot|t|d,ts','Tür|yy|uu,ii'];
+const MP=[['Ofen','offen'],['Staat','Stadt'],['Miete','Mitte'],['Beet','Bett'],['schön','schon'],['Tier','Tür'],['vier','für'],['kennen','können'],['Paar','Bar'],['Kuchen','Küchen'],['Bier','bei'],['Wien','Wein']];
+const SO=[
+ {n:'ach / ich',a:'ach [x]',b:'ich [ç]',A:['Nacht','Buch','kochen','auch','Tochter'],B:['Milch','Küche','sprechen','Mädchen','leicht']},
+ {n:'st / scht',a:'scht',b:'st',A:['Stuhl','Stunde','verstehen','Straße','Stift'],B:['Fenster','Obst','Post','erste','Gast']},
+ {n:'lang / kurz',a:'lang',b:'kurz',A:['Zahl','Tee','Boot','Brief','Sohn'],B:['Mann','Bett','Sonne','Mitte','Butter']},
+ {n:'s weich / s scharf',a:'[z] weich',b:'[s] scharf',A:['Sofa','lesen','sieben','Saft','Hose'],B:['Bus','Fuß','Glas','essen','Haus']}];
+const LL=['Bahnhof','Schule','Zeitung','Kirche','Brötchen','Freundin','Spielplatz','Fernseher','Schwester','Kaffee','Zwiebel','Kühlschrank','Flugzeug','Wohnung','Vogel','Jahr','Stunde','Pflanze','Urlaub','Küche','sechzehn','Frühstück','Geschenk','Rechnung','Wochenende','zwanzig'];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const G=[['laut','Welcher Laut?'],['paar','Minimalpaare'],['sort','Sortieren'],['lies','Lies laut!']];
+let gm='laut',gs={};
+function renderTabs(){$('gtabs').innerHTML=G.map(([k,t])=>`<button data-g="${k}" aria-pressed="${gm==k}">${t}</button>`).join('')}
+function game(){
+  const el=$('game');clearInterval(gs.tm);
+  if(gm=='laut'){
+    if(!gs.q||gs.k!='laut'){gs={k:'laut',q:shuf(Q),i:0,ok:0}}
+    if(gs.i>=gs.q.length){el.innerHTML=`<h2>Fertig!</h2><p class="big">${gs.ok} / ${gs.q.length}</p><div class="row"><button class="btn" data-act="again">Nochmal</button></div>`;return}
+    const [w,r,d]=gs.q[gs.i].split('|');const op=shuf([r,...d.split(',')]);
+    el.innerHTML=`<h2>Welcher Laut?</h2><p class="how">Lies das Wort. Wie klingt der Laut?</p><p class="big">${w}</p><div class="opts">${op.map(o=>`<button class="opt" data-ans="${o}" data-r="${r}">${L[o]}</button>`).join('')}</div><div class="row"><button class="btn alt" data-say="${w}">🔊 Hören</button></div><p class="score">${gs.i+1} / ${gs.q.length} · ✔ ${gs.ok}</p>`;
+  }
+  if(gm=='paar'){
+    if(!gs.q||gs.k!='paar'){gs={k:'paar',q:shuf(MP),i:0,ok:0}}
+    if(gs.i>=gs.q.length){el.innerHTML=`<h2>Fertig!</h2><p class="big">${gs.ok} / ${gs.q.length}</p><div class="row"><button class="btn" data-act="again">Nochmal</button></div>`;return}
+    const p=gs.q[gs.i];gs.t=p[Math.random()*2|0];
+    el.innerHTML=`<h2>Minimalpaare</h2><p class="how">Hör gut zu: Welches Wort hörst du?</p><div class="row"><button class="btn" data-say="${gs.t}">🔊 Hören</button></div><div class="opts" style="margin-top:22px">${shuf(p).map(o=>`<button class="opt" style="font-size:30px" data-ans="${o}" data-r="${gs.t}">${o}</button>`).join('')}</div><p class="score">${gs.i+1} / ${gs.q.length} · ✔ ${gs.ok}</p>`;
+    setTimeout(()=>speak(gs.t),250);
+  }
+  if(gm=='sort'){
+    if(gs.k!='sort'){gs={k:'sort',set:0}}
+    if(!gs.q){const S=SO[gs.set];gs.q=shuf(S.A.map(w=>[w,'a']).concat(S.B.map(w=>[w,'b'])));gs.i=0;gs.ok=0;gs.pa=[];gs.pb=[]}
+    const S=SO[gs.set],done=gs.i>=gs.q.length,w=done?null:gs.q[gs.i][0];
+    const chips=a=>a.map(([w,r])=>`<span class="chip ${r?'':'wrong'}">${w}</span>`).join('');
+    el.innerHTML=`<h2>Sortieren</h2><p class="how">In welche Spalte gehört das Wort?</p><div class="sets">${SO.map((s,i)=>`<button data-set="${i}" aria-pressed="${i==gs.set}">${s.n}</button>`).join('')}</div>
+    ${done?`<p class="big">${gs.ok} / ${gs.q.length}</p><div class="row"><button class="btn" data-act="again">Nochmal</button></div>`:`<p class="big" id="sw">${w}</p><div class="row" style="margin-top:0"><button class="btn alt" data-say="${w}">🔊 Hören</button></div><div class="sortbtns" style="margin-top:14px"><button class="opt" data-side="a">← ${S.a}</button><button class="opt" data-side="b">${S.b} →</button></div>`}
+    <div class="sortcols"><div class="scol"><h3>${S.a}</h3><div class="chips">${chips(gs.pa)}</div></div><div class="scol"><h3>${S.b}</h3><div class="chips">${chips(gs.pb)}</div></div></div>`;
+  }
+  if(gm=='lies'){
+    if(gs.k!='lies'){gs={k:'lies',q:shuf(LL),i:0}}
+    const w=gs.q[gs.i%gs.q.length];
+    el.innerHTML=`<h2>Lies laut!</h2><p class="how">Lies das Wort laut, bevor die Zeit um ist. Dann hör die Lösung.</p><p class="big">${w}</p><div class="timer"><i id="tb"></i></div><div class="row"><button class="btn alt" data-say="${w}">🔊 Lösung hören</button><a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="${dict(w)}" target="_blank" rel="noopener">dict.cc ↗</a><button class="btn" data-act="next">Nächstes Wort →</button></div><p class="score">Wort ${gs.i%gs.q.length+1} / ${gs.q.length}</p>`;
+    const t0=Date.now(),tb=$('tb');gs.tm=setInterval(()=>{const p=Math.max(0,1-(Date.now()-t0)/10000);tb.style.transform=`scaleX(${p})`;if(!p)clearInterval(gs.tm)},100);
+  }
+}
+function answer(b){
+  const ok=b.dataset.ans==b.dataset.r;gs.ok+=ok;
+  document.querySelectorAll('#game .opt').forEach(o=>{o.disabled=true;if(o.dataset.ans==o.dataset.r)o.classList.add('ok')});
+  if(!ok)b.classList.add('no','shake');
+  if(gm=='laut')speak(document.querySelector('#game .big').textContent);
+  setTimeout(()=>{gs.i++;game()},ok?900:1900);
+}
+function sortPick(side){
+  const [w,r]=gs.q[gs.i],ok=side==r;gs.ok+=ok;(r=='a'?gs.pa:gs.pb).push([w,ok]);
+  if(!ok){const e=$('sw');e.classList.add('shake');e.style.color='var(--bad)'}
+  speak(w);setTimeout(()=>{gs.i++;game()},ok?300:1100);
+}
+
+function setMode(m){
+  const u=m=='ueben';$('mKarten').setAttribute('aria-pressed',!u);$('mUeben').setAttribute('aria-pressed',u);
+  $('karten').style.display=u?'none':'';$('filters').style.display=u?'none':'';$('ueben').style.display=u?'block':'none';
+  if(u){renderTabs();game()}
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button,a');if(!t)return;
+  if(t.dataset.say!==undefined){speak(t.dataset.say);return}
+  if(t.dataset.f!==undefined){filt=+t.dataset.f;renderFilters();renderGrid();return}
+  if(t.classList.contains('tile')){openCard(+t.dataset.i);return}
+  if(t.hasAttribute('data-flip')){const wt=t.closest('.wt');wt.classList.toggle('on');speak(t.textContent);return}
+  if(t.dataset.g){gm=t.dataset.g;gs={};renderTabs();game();return}
+  if(t.dataset.ans){answer(t);return}
+  if(t.dataset.side){sortPick(t.dataset.side);return}
+  if(t.dataset.set!==undefined){gs={k:'sort',set:+t.dataset.set};game();return}
+  if(t.dataset.act=='again'){gs={k:gs.k,set:gs.set||0};if(gm!='sort')gs={};game();return}
+  if(t.dataset.act=='next'){gs.i++;game();return}
+  switch(t.id){
+    case 'stX':closeCard();break;
+    case 'stPrev':openCard(cur-1);break;
+    case 'stNext':openCard(cur+1);break;
+    case 'stAll':$('stage').classList.toggle('showall');break;
+    case 'stFs':try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>toast('Vollbild ist hier nicht möglich.'))}catch(err){toast('Vollbild ist hier nicht möglich.')}break;
+    case 'mKarten':setMode('karten');break;
+    case 'mUeben':setMode('ueben');break;
+    case 'tBtn':teacher=!teacher;document.body.classList.toggle('teacher',teacher);t.setAttribute('aria-pressed',teacher);toast(teacher?'Lehrkraft-Notizen an':'Lehrkraft-Notizen aus');break;
+  }
+});
+document.addEventListener('keydown',e=>{
+  if(cur<0)return;
+  if(e.key=='ArrowRight'){openCard(cur+1)}else if(e.key=='ArrowLeft'){openCard(cur-1)}else if(e.key=='Escape'){closeCard()}
+});
+function route(){const h=location.hash.slice(1);if(h.startsWith('k-')){const i=C.findIndex(c=>'k-'+c.id==h);if(i>=0)openCard(i)}else if(h=='ueben')setMode('ueben')}
+window.addEventListener('hashchange',route);
+renderFilters();renderGrid();route();
+}
+</script>
+</body>
+</html>
