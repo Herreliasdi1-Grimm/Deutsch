@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Das Perfekt – A1 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Das Perfekt (A1)</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<section class="s"><h1>Das Perfekt</h1>
+<p class="big"><i>„Was hast du am Wochenende gemacht?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 haben oder sein</h3>Das Hilfsverb ist Verb 1. Es steht auf Position 2 und ist konjugiert.</div>
+<div class="card mu"><h3>🔹 Partizip II</h3>Das Partizip II ist Verb 2. Es steht am Satzende und ändert sich nicht.</div>
+<div class="card w"><h3>🔹 Die Satzklammer</h3>Verb 1 und Verb 2 sind wie eine Klammer: Ich <span class="m">habe</span> Pizza <span class="v">gegessen</span>.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>über gestern, das Wochenende und den Urlaub sprechen.</li><li>das Partizip II von regelmäßigen und unregelmäßigen Verben und von Verben auf <b>-ieren</b> bilden.</li><li>entscheiden: Perfekt mit <b>haben</b> oder mit <b>sein</b>?</li><li>Sätze im Perfekt mit der Satzklammer richtig bauen.</li></ul>
+<h2>Einstiegsfrage: Was hast du gestern gemacht?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich habe Pizza gegessen.</div><div class="rv">Ich bin ins Kino gegangen.</div><div class="rv">Ich habe Deutsch gelernt.</div><div class="rv">Ich habe mit meiner Mutter telefoniert.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Erzählen Sie zuerst selbst zwei Sätze über Ihr Wochenende (z. B. „Am Samstag habe ich lange geschlafen. Am Sonntag bin ich ins Café gegangen.“). Fragen Sie dann: „Ist das heute oder gestern?“ – Die Lernenden sollen erkennen: Das ist Vergangenheit. Zeigen Sie die vier Antworten nacheinander und fragen Sie: „Welche zwei Verben seht ihr im Satz? Wo stehen sie?“ Noch keine Regeln erklären, nur sammeln. Typischer Fehler schon jetzt: „Ich habe gegessen Pizza.“ – kurz korrigieren und auf Folie 2 verweisen. Übergang: „Wie funktioniert dieser Satz? Das sehen wir jetzt.“</div></details></section>
+
+<section class="s"><h2>Was ist das Perfekt?</h2>
+<p>Mit dem Perfekt sprechen wir über die Vergangenheit: gestern, letzte Woche, im Urlaub. Das Perfekt hat zwei Teile: <b>haben</b> oder <b>sein</b> + <b>Partizip II</b>.</p>
+<div class="g">
+<div class="card">Heute spiele ich Fußball.<br><small>Präsens: nur ein Verb. Es ist jetzt.</small></div>
+<div class="card k">Gestern <span class="m">habe</span> ich Fußball <span class="v">gespielt</span>.<br><small>Perfekt mit haben: Verb 1 auf Position 2, Partizip II am Ende.</small></div>
+<div class="card mu">Am Sonntag <span class="m">bin</span> ich nach Berlin <span class="v">gefahren</span>.<br><small>Perfekt mit sein: fahren ist eine Bewegung von A nach B.</small></div>
+<div class="card w"><span class="m">Hast</span> du den Film <span class="v">gesehen</span>?<br><small>Ja/Nein-Frage: Verb 1 auf Position 1, Partizip II am Ende.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Position 1</th><th>Position 2: Verb 1</th><th>Mittelfeld</th><th>Ende: Verb 2</th></tr>
+<tr><td>Ich</td><td class="d">habe</td><td>gestern Pizza</td><td class="d">gegessen.</td></tr>
+<tr><td>Subjekt, Zeit oder W-Wort</td><td class="d">haben / sein (konjugiert)</td><td>weitere Informationen</td><td class="d">Partizip II (bleibt gleich)</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich habe gegessen Pizza.</span> → <span class="good">Ich habe Pizza gegessen.</span><br>Das Partizip II steht immer am Satzende. Das ist die Satzklammer.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lassen Sie die Lernenden zuerst die Karten vergleichen: „Was ist anders zwischen Karte 1 und Karte 2?“ Erwartete Antwort: zwei Verben, eins vorne, eins hinten. Zeichnen Sie die Klammer an die Tafel oder mit dem Stift auf dem Bildschirm: Verb 1 [ … Mittelfeld … ] Verb 2. Wichtig: Nur das Hilfsverb wird konjugiert, das Partizip bleibt immer gleich. Frage an die Gruppe: „Bei ‚ich habe gespielt‘ und ‚er hat gespielt‘ – was ändert sich?“ Arabischsprachige Lernende benutzen oft nur ein Verb für die Vergangenheit (wie im Englischen „I played“) und lassen das Hilfsverb weg: „Ich gespielt Fußball.“ Darauf achten. Übergang: „Zuerst brauchen wir die Formen von haben und sein.“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick: haben und sein</h2>
+<table><tr><th>Person</th><th>haben</th><th>sein</th></tr>
+<tr><td>ich</td><td>habe</td><td class="d">bin</td></tr><tr><td>du</td><td>hast</td><td class="d">bist</td></tr>
+<tr><td>er/sie/es</td><td>hat</td><td class="d">ist</td></tr><tr><td>wir</td><td>haben</td><td class="d">sind</td></tr>
+<tr><td>ihr</td><td>habt</td><td class="d">seid</td></tr><tr><td>sie/Sie</td><td>haben</td><td class="d">sind</td></tr></table>
+<ul><li>Das Hilfsverb ändert sich mit der Person: ich <b>habe</b>, du <b>hast</b>, er <b>hat</b> …</li><li>Das Partizip II ändert sich <b>nie</b>: ich habe gespielt, wir haben gespielt.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die Formen von haben und sein kennen die Lernenden schon aus dem Präsens. Wiederholen Sie sie schnell im Chor (ich habe – ich bin, du hast – du bist …). Klicken Sie dann die Tabs durch: Bei jeder Person zuerst das Hilfsverb vorlesen lassen, dann den ganzen Satz. Die vier Karten zeigen schon die vier Schwerpunkte der nächsten Folien (regelmäßig, unregelmäßig, -ieren, sein) – noch nicht erklären, nur neugierig machen. Häufiger Fehler: „ihr seid“ wird mit „seit“ verwechselt oder als „ihr sind“ geschrieben. Die kleine Übung einzeln (2 Minuten), dann gemeinsam prüfen.</div></details></section>
+
+<section class="s"><h2>Partizip II: regelmäßige Verben</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe gestern Fußball gespielt.</li><li class="hl">Wir haben am Abend Spaghetti gekocht.</li><li class="hl">Hast du schon die Wörter gelernt?</li><li class="hl">Lina hat bis 18 Uhr gearbeitet.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>ge</b> + Verbstamm + <b>t</b>: spiel|en → <b>ge</b>spiel<b>t</b></p><p>Endet der Stamm auf <b>-t</b> oder <b>-d</b>, kommt ein <b>e</b> dazu: arbeit|en → <b>ge</b>arbeit<b>et</b></p></div></div>
+<table style="margin-top:1em"><tr><th>Infinitiv</th><th>Stamm</th><th>Partizip II</th></tr>
+<tr><td>machen</td><td>mach</td><td class="d">gemacht</td></tr><tr><td>kaufen</td><td>kauf</td><td class="d">gekauft</td></tr>
+<tr><td>hören</td><td>hör</td><td class="d">gehört</td></tr><tr><td>wohnen</td><td>wohn</td><td class="d">gewohnt</td></tr>
+<tr><td>arbeiten</td><td>arbeit</td><td class="d">gearbeitet</td></tr><tr><td>warten</td><td>wart</td><td class="d">gewartet</td></tr></table>
+<h3>Sprechen: Was hast du gestern gemacht?</h3><p>Ich habe … gekocht. | Ich habe … gekauft. | Ich habe … gearbeitet.</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lassen Sie die Lernenden die Regel selbst finden: Schreiben Sie spielen → gespielt, kaufen → gekauft an und fragen Sie: „Was kommt vorne dazu? Was kommt hinten dazu?“ Dann arbeiten → gearbeitet: „Warum hier -et?“ (Aussprache: „gearbeit-t“ geht nicht). Bei der Sprechaufgabe: Jede Person sagt einen Satz, die nächste Person wiederholt ihn mit „er/sie hat …“ (Ali hat Reis gekocht.). So üben sie auch das Hilfsverb. Typischer Fehler: „gearbeitt“ oder „gewartt“ – auf das -et hinweisen.</div></details></section>
+
+<section class="s"><h2>Partizip II: unregelmäßige Verben</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe ein Brötchen gegessen.</li><li class="hl">Er hat einen Brief geschrieben.</li><li class="hl">Wir haben Tee getrunken.</li><li class="hl">Hast du am Sonntag lange geschlafen?</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>ge</b> + Verbstamm + <b>en</b>. Oft ändert sich der Vokal im Stamm: tr<b>i</b>nken → getr<b>u</b>nk<b>en</b>.</p><p>Lerne diese Verben immer mit dem Partizip II.</p></div></div>
+<table style="margin-top:1em"><tr><th>Infinitiv</th><th>Partizip II</th><th>Vokal</th></tr>
+<tr><td>essen</td><td class="d">gegessen</td><td>gleich</td></tr><tr><td>lesen</td><td class="d">gelesen</td><td>gleich</td></tr>
+<tr><td>sehen</td><td class="d">gesehen</td><td>gleich</td></tr><tr><td>schlafen</td><td class="d">geschlafen</td><td>gleich</td></tr>
+<tr><td>schreiben</td><td class="d">geschrieben</td><td>ei → ie</td></tr><tr><td>trinken</td><td class="d">getrunken</td><td>i → u</td></tr>
+<tr><td>finden</td><td class="d">gefunden</td><td>i → u</td></tr><tr><td>sprechen</td><td class="d">gesprochen</td><td>e → o</td></tr>
+<tr><td>treffen</td><td class="d">getroffen</td><td>e → o</td></tr><tr><td>nehmen</td><td class="d">genommen</td><td>e → o</td></tr></table>
+<h3>Wie heißt das Partizip II? Klicke zum Prüfen.</h3>
+<div class="g"><div class="card"><b>essen</b><div class="rv">gegessen</div></div><div class="card"><b>trinken</b><div class="rv">getrunken</div></div><div class="card"><b>schreiben</b><div class="rv">geschrieben</div></div><div class="card"><b>sprechen</b><div class="rv">gesprochen</div></div></div>
+<h3>Sprechen: Was hast du heute gegessen und getrunken?</h3><p>Ich habe … gegessen. | Ich habe … getrunken. | Ich habe … gelesen.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Erklären Sie: Für diese Verben gibt es keine einfache Regel – man lernt sie wie Vokabeln (Infinitiv + Partizip II). Tipp für die Lernenden: Karteikarten oder eine eigene Liste anlegen. Die Tabelle zeigt drei Gruppen: Vokal bleibt gleich, ei → ie, i → u, e → o. Lassen Sie die Lernenden raten, bevor Sie die blauen Kärtchen aufdecken. Typischer Fehler: Lernende bilden eine regelmäßige Form: „getrinkt“, „geschreibt“, „gesprecht“. Fragen Sie dann: „Regelmäßig oder unregelmäßig?“ Hausaufgabe: 10 unregelmäßige Verben mit Partizip auswendig lernen.</div></details></section>
+
+<section class="s"><h2>Partizip II: Verben auf -ieren</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich habe mit meiner Mutter telefoniert.</li><li class="hl">Wir haben im Urlaub viel fotografiert.</li><li class="hl">Hat Karim in Kairo studiert?</li><li class="hl">Der Mechaniker hat das Auto repariert.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Verben auf <b>-ieren</b> haben <b>kein ge-</b>: Verbstamm + <b>t</b>.</p><p>telefonier|en → telefonier<b>t</b></p></div></div>
+<h3>Wie heißt das Partizip II? Klicke zum Prüfen.</h3>
+<div class="g"><div class="card"><b>telefonieren</b><div class="rv">telefoniert</div></div><div class="card"><b>fotografieren</b><div class="rv">fotografiert</div></div><div class="card"><b>studieren</b><div class="rv">studiert</div></div><div class="card"><b>reparieren</b><div class="rv">repariert</div></div><div class="card"><b>probieren</b><div class="rv">probiert</div></div><div class="card"><b>diskutieren</b><div class="rv">diskutiert</div></div></div>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich habe getelefoniert.</span> → <span class="good">Ich habe telefoniert.</span></p>
+<p class="hint">Achtung, später mehr dazu: Auch Verben mit be-, ver-, er- haben kein ge- (bezahlen → bezahlt). Trennbare Verben haben ge- in der Mitte (einkaufen → eingekauft).</p>
+<h3>Sprechen: Mit wem hast du gestern telefoniert?</h3><p>Ich habe mit … telefoniert. | Ich habe … fotografiert. | Ich habe … studiert.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Die -ieren-Verben sind für die Lernenden leicht, weil viele international sind (telefonieren, fotografieren, studieren). Betonen Sie: Endung -t wie bei regelmäßigen Verben, aber <b>ohne ge-</b>. Fragen Sie: „Kennt ihr noch mehr Verben auf -ieren?“ (z. B. reservieren, informieren). Der Hinweis zu be-/ver- und trennbaren Verben ist nur eine Vorschau – nicht üben, nur kurz zeigen, wenn Lernende danach fragen. Typischer Fehler: „getelefoniert“, „gestudiert“.</div></details></section>
+
+<section class="s"><h2>Perfekt mit sein</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich bin nach Hamburg gefahren.</li><li class="hl">Wir sind ins Kino gegangen.</li><li class="hl">Bist du mit dem Flugzeug geflogen?</li><li class="hl">Paula ist am Wochenende zu Hause geblieben.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Die meisten Verben bilden das Perfekt mit <b>haben</b>.</p><p>Mit <b>sein</b>: Bewegung von A nach B (gehen, fahren, fliegen, kommen, laufen) und <b>bleiben</b>, <b>sein</b>, <b>passieren</b>.</p></div></div>
+<table style="margin-top:1em"><tr><th>Infinitiv</th><th>Perfekt</th></tr>
+<tr><td>gehen</td><td class="d">ist gegangen</td></tr><tr><td>fahren</td><td class="d">ist gefahren</td></tr>
+<tr><td>fliegen</td><td class="d">ist geflogen</td></tr><tr><td>kommen</td><td class="d">ist gekommen</td></tr>
+<tr><td>laufen</td><td class="d">ist gelaufen</td></tr><tr><td>bleiben</td><td class="d">ist geblieben</td></tr>
+<tr><td>sein</td><td class="d">ist gewesen</td></tr><tr><td>passieren</td><td class="d">ist passiert</td></tr></table>
+<h3>haben oder sein? Klicke zum Prüfen.</h3>
+<div class="g"><div class="card">Ich ___ nach Rom geflogen.<div class="rv">bin</div></div><div class="card">Ich ___ Pizza gegessen.<div class="rv">habe</div></div><div class="card">Was ___ passiert?<div class="rv">ist</div></div><div class="card">Wir ___ in Wien gewesen.<div class="rv">sind</div></div></div>
+<h3>Sprechen: Wohin bist du im Urlaub gefahren?</h3><p>Ich bin nach … gefahren. | Ich bin nach … geflogen. | Ich bin zu Hause geblieben.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Visualisieren Sie die Bewegung: Zeichnen Sie Punkt A → Punkt B und fragen Sie: „Bewege ich mich von hier nach dort? Dann: sein.“ Achtung: <b>bleiben</b> ist keine Bewegung, aber trotzdem mit sein – das muss man auswendig lernen, ebenso <b>sein → ist gewesen</b> und <b>passieren → ist passiert</b> (ohne ge-, weil -ieren!). Typische Fehler: „Ich habe nach Berlin gefahren.“ und „Ich habe zu Hause geblieben.“ Lassen Sie die Lernenden in Paaren fragen: „Wohin bist du … gefahren?“ – Antwort mit sein.</div></details></section>
+
+<section class="s"><h2>haben oder sein? Der Vergleich</h2>
+<table><tr><th>Form</th><th>Wann?</th><th>Beispielsatz</th></tr>
+<tr><td>haben + Partizip II</td><td>die meisten Verben: essen, kaufen, lernen, schreiben, telefonieren …</td><td>Ich habe ein Buch gekauft.</td></tr>
+<tr><td>sein + Partizip II</td><td>Bewegung von A nach B: gehen, fahren, fliegen, kommen, laufen</td><td>Ich bin nach Hause gegangen.</td></tr>
+<tr><td>sein + Partizip II</td><td>diese Verben: bleiben, sein, passieren</td><td>Ich bin zu Hause geblieben.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich habe Kaffee getrunken.<br><small>haben: keine Bewegung von A nach B</small></div><div class="card mu">Ich bin in die Stadt gefahren.<br><small>sein: Bewegung von A nach B</small></div><div class="card w">Ich bin im Bett geblieben.<br><small>sein: bleiben ist immer mit sein</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Diese Folie fasst die Entscheidung haben/sein zusammen. Faustregel für A1: „Zuerst an haben denken. Sein nur bei Bewegung von A nach B und bei bleiben, sein, passieren.“ Bei der Übung zuerst allein wählen lassen, dann begründen: „Warum sein? Warum haben?“ – die Lernenden sollen die Regel in eigenen Worten sagen. Die falschen Optionen enthalten auch falsche Partizipien (geessen, gebleibt, gepassiert): Gut, um alle Schwerpunkte zu wiederholen.</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze im Perfekt?</h2>
+<p><b>Verb 1 (haben/sein) steht auf Position 2, das Partizip II steht am Ende. Das ist die Satzklammer.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Ich</td><td class="d">habe</td><td>gestern Pizza</td><td class="d">gegessen.</td></tr>
+<tr><td>Gestern</td><td class="d">habe</td><td>ich Pizza</td><td class="d">gegessen.</td></tr>
+<tr><td>Was</td><td class="d">hast</td><td>du am Sonntag</td><td class="d">gemacht?</td></tr>
+<tr><td>–</td><td class="d">Bist</td><td>du nach Berlin</td><td class="d">gefahren?</td></tr>
+<tr><td>Ich</td><td class="d">habe</td><td>heute nicht</td><td class="d">gearbeitet.</td></tr></table>
+<p class="hint">Bei Ja/Nein-Fragen steht Verb 1 ganz vorne. Steht die Zeit (gestern) auf Position 1, kommt das Subjekt nach Verb 1.</p>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Vergleichen Sie Zeile 1 und 2: Die Zeitangabe kann nach vorne kommen, dann wechselt das Subjekt hinter das Verb – Verb 1 bleibt auf Position 2. Viele Lernende schreiben „Gestern ich habe …“ (wie im Englischen oder Arabischen). Lassen Sie Sätze mit Wortkarten physisch umstellen, wenn möglich. In der Fehlerübung sind verschiedene Fehler versteckt: Wortstellung, Hilfsverb und Partizip. Nach dem Prüfen: Welcher Fehlertyp war es?</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Welches Partizip II ist richtig?</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Hilfsverb und Partizip II ergänzen</h3><p>Schreibe beide Wörter, z. B.: habe gemacht</p><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Saras Wochenende</h3><p>Ergänze das Hilfsverb oder das Partizip II.</p><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze im Perfekt</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Übung A und B: Formen (Partizip, Hilfsverb). Übung C: Satzklammer. Übung D: alles im Kontext. Übung E: freie Umformung Präsens → Perfekt, mit Musterlösung. Online-Unterricht: Übung A gemeinsam am geteilten Bildschirm, B–D in Breakout-Räumen zu zweit (je 5 Minuten), E als Hausaufgabe oder zum Schluss allein. Bei Übung C sind alle korrekten Wortstellungen als richtig gespeichert. Wenn eine richtige Variante trotzdem als falsch erscheint, besprechen Sie sie gemeinsam.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was hast du gestern Abend gemacht?</b><div class="rv">Ich habe einen Film gesehen.</div></div>
+<div class="card"><b>2. Was hast du heute zum Frühstück gegessen?</b><div class="rv">Ich habe Brot mit Käse gegessen.</div></div>
+<div class="card"><b>3. Wohin bist du letztes Jahr gefahren?</b><div class="rv">Ich bin nach Alexandria gefahren.</div></div>
+<div class="card"><b>4. Mit wem hast du am Wochenende telefoniert?</b><div class="rv">Ich habe mit meiner Schwester telefoniert.</div></div>
+<div class="card"><b>5. Was hast du zuletzt gekauft?</b><div class="rv">Ich habe eine Jacke gekauft.</div></div>
+<div class="card"><b>6. Bist du am Sonntag zu Hause geblieben?</b><div class="rv">Nein, ich bin ins Café gegangen.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Gestern habe ich …</li><li>Am Wochenende bin ich …</li><li>Letzte Woche habe ich … telefoniert / fotografiert.</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Partnerarbeit (Breakout-Räume, ca. 8 Minuten): A fragt, B antwortet mit einem ganzen Satz im Perfekt, dann Rollenwechsel. Die Beispielantworten erst nach dem eigenen Versuch aufdecken. Danach Gesprächskarten im Plenum: Klicken Sie eine Karte, eine Person antwortet, die nächste berichtet über sie in der 3. Person („Sie hat … gemacht.“). Korrigieren Sie vor allem: Hilfsverb vergessen, Partizip nicht am Ende, haben statt sein bei Bewegungsverben. Notieren Sie Fehler und besprechen Sie sie am Ende anonym.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Der Test prüft alle Schwerpunkte: Satzklammer (Fragen 1, 9), Partizip regelmäßig (2, 7), unregelmäßig (3, 10), -ieren (5, 6), haben/sein (4, 8). Die Lernenden arbeiten allein, ohne Hilfe, ca. 8 Minuten. Bitten Sie danach um die Punktzahl im Chat. Wer unter 7 Punkten hat, wiederholt die Folien 4–8 und Übung A–D zu Hause.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k"><b>Regelmäßig:</b> ge + Stamm + t / et<br>gespielt, gekauft, gearbeitet</div><div class="card mu"><b>Unregelmäßig:</b> ge + Stamm + en, oft neuer Vokal<br>gegessen, getrunken, geschrieben</div><div class="card w"><b>-ieren:</b> ohne ge-, Stamm + t<br>telefoniert, studiert, passiert</div></div>
+<p class="big"><b>haben/sein auf Position 2 + Partizip II am Ende. Sein bei Bewegung von A nach B und bei bleiben, sein, passieren.</b></p>
+<ul class="big"><li class="hl">Ich habe gestern Deutsch gelernt.</li><li class="hl">Wir haben im Restaurant Fisch gegessen.</li><li class="hl">Am Samstag bin ich nach Kairo gefahren.</li></ul>
+<h3>Was hast du letzte Woche gemacht?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div>Lassen Sie die Lernenden die drei Kernpunkte mit eigenen Beispielen ergänzen (je ein Verb pro Karte). Abschlussaufgabe: Drei Sätze über letzte Woche schreiben – einen mit einem regelmäßigen Verb, einen mit einem unregelmäßigen Verb, einen mit sein. Im Chat posten lassen und kurz korrigieren. Hausaufgabe: Einen kurzen Text „Mein Wochenende“ (5–6 Sätze) im Perfekt schreiben.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← → · © Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["habe","hast","hat","haben","habt","bin","bist","ist","sind","seid"];
+const names=["Einstieg und Lernziele","Was ist das Perfekt?","Formen: haben und sein","Partizip II: regelmäßig","Partizip II: unregelmäßig","Partizip II: Verben auf -ieren","Perfekt mit sein","Vergleich: haben oder sein?","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["regelmäßig","unregelmäßig","Verb auf -ieren","Perfekt mit sein"];
+const PX={"ich":["Ich habe Spaghetti gekocht.","Ich habe einen Brief geschrieben.","Ich habe mit Mama telefoniert.","Ich bin nach Kairo geflogen."],
+"du":["Du hast Deutsch gelernt.","Du hast den Film gesehen.","Du hast im Urlaub fotografiert.","Du bist zu spät gekommen."],
+"er/sie/es":["Er hat lange gearbeitet.","Sie hat Kaffee getrunken.","Er hat das Fahrrad repariert.","Sie ist ins Kino gegangen."],
+"wir":["Wir haben Musik gehört.","Wir haben Pizza gegessen.","Wir haben den Kuchen probiert.","Wir sind zu Hause geblieben."],
+"ihr":["Ihr habt Fußball gespielt.","Ihr habt gut geschlafen.","Ihr habt lange diskutiert.","Ihr seid nach Hamburg gefahren."],
+"sie/Sie":["Sie haben eine Wohnung gesucht.","Sie haben Anna getroffen.","Sie haben in Berlin studiert.","Sie sind schnell gelaufen."]};
+const GK=["Was hast du gestern gemacht?","Was hast du heute gegessen?","Wohin bist du im Urlaub gefahren?","Welchen Film hast du zuletzt gesehen?","Was hast du am Wochenende gekocht?","Mit wem hast du gestern telefoniert?","Wie lange hast du gestern geschlafen?","Was hast du zuletzt gekauft?","Welches Buch hast du zuletzt gelesen?","Wen hast du letzte Woche getroffen?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich ___ gestern Fußball gespielt.",["habe","hast","bin"],"habe","ich → habe. spielen bildet das Perfekt mit haben."),
+  C("Du ___ nach Berlin gefahren.",["hast","bist","ist"],"bist","fahren = Bewegung von A nach B → sein. du → bist."),
+  T("Wir ___ Pizza gegessen. (haben)","haben","wir → haben."),
+  T("Ihr ___ zu spät gekommen. (sein)","seid","ihr → seid (nicht: seit)."),
+  T("Er ___ ein Buch gelesen. (haben)","hat","er → hat."),
+  C("Meine Eltern ___ ins Kino gegangen.",["sind","haben","seid"],"sind","meine Eltern = sie (Plural) → sind. gehen → sein.")],
+ S1:[T("machen → ___","gemacht","ge + mach + t."),
+  T("kaufen → ___","gekauft","ge + kauf + t."),
+  T("spielen → ___","gespielt","ge + spiel + t."),
+  T("arbeiten → ___","gearbeitet","Der Stamm endet auf -t → ge + arbeit + et."),
+  C("kochen → ?",["gekocht","gekochen","kochet"],"gekocht","kochen ist regelmäßig: ge + koch + t."),
+  T("Ich habe gestern Deutsch ___. (lernen)","gelernt","ge + lern + t."),
+  T("Wir haben eine Stunde auf den Bus ___. (warten)","gewartet","Der Stamm endet auf -t → ge + wart + et.")],
+ V:[C("Tom war im Urlaub in Spanien. Wie ist er gereist?",["Er ist nach Spanien geflogen.","Er hat nach Spanien geflogen.","Er ist nach Spanien fliegen."],"Er ist nach Spanien geflogen.","fliegen = Bewegung von A nach B → sein + geflogen."),
+  C("Mia erzählt vom Frühstück.",["Ich bin ein Brötchen gegessen.","Ich habe ein Brötchen gegessen.","Ich habe ein Brötchen geessen."],"Ich habe ein Brötchen gegessen.","essen → haben + gegessen (unregelmäßig)."),
+  C("Ben war krank. Er war nicht im Kurs.",["Er hat zu Hause geblieben.","Er ist zu Hause geblieben.","Er ist zu Hause gebleibt."],"Er ist zu Hause geblieben.","bleiben → immer mit sein, Partizip: geblieben."),
+  C("Lara erzählt von ihrer Reise.",["Ich bin in Wien gewesen.","Ich habe in Wien gewesen.","Ich bin in Wien geseint."],"Ich bin in Wien gewesen.","sein → ist gewesen."),
+  C("Auf der Straße gibt es einen Unfall. Die Polizei fragt:",["Was hat passiert?","Was ist gepassiert?","Was ist passiert?"],"Was ist passiert?","passieren → sein + passiert (ohne ge-, weil -ieren)."),
+  C("Paul erzählt vom Gespräch mit seinem Bruder am Telefon.",["Ich habe mit meinem Bruder telefoniert.","Ich bin mit meinem Bruder telefoniert.","Ich habe mit meinem Bruder getelefoniert."],"Ich habe mit meinem Bruder telefoniert.","telefonieren → haben + telefoniert (ohne ge-).")],
+ F:[T("Ich habe gestern gekauft ein Buch.","Ich habe gestern ein Buch gekauft.|Gestern habe ich ein Buch gekauft.","Das Partizip II steht am Satzende."),
+  T("Wir haben nach Hamburg gefahren.","Wir sind nach Hamburg gefahren.","fahren = Bewegung von A nach B → sein."),
+  T("Er hat Kaffee getrinkt.","Er hat Kaffee getrunken.","trinken ist unregelmäßig: getrunken."),
+  T("Ich bin mit meiner Mutter telefoniert.","Ich habe mit meiner Mutter telefoniert.","telefonieren bildet das Perfekt mit haben."),
+  T("Gestern ich habe Pizza gegessen.","Gestern habe ich Pizza gegessen.|Ich habe gestern Pizza gegessen.","Verb 1 steht auf Position 2."),
+  T("Sie haben in Berlin gestudiert.","Sie haben in Berlin studiert.","Verben auf -ieren haben kein ge-.")],
+ A:[C("Ich habe einen Brief ___.",["geschrieben","geschreibt","schreibt"],"geschrieben","schreiben ist unregelmäßig: ei → ie."),
+  C("Hast du den Film ___?",["gesieht","gesehen","sehen"],"gesehen","sehen → gesehen."),
+  C("Wir haben Tee ___.",["getrinkt","getranken","getrunken"],"getrunken","trinken: i → u."),
+  C("Er ist nach Hause ___.",["gegangen","gegeht","gegingen"],"gegangen","gehen → gegangen."),
+  C("Ich habe am Sonntag lange ___.",["geschlaft","geschlafen","geschliefen"],"geschlafen","schlafen → geschlafen."),
+  C("Habt ihr den Kuchen ___?",["geprobiert","probieren","probiert"],"probiert","-ieren: ohne ge-."),
+  C("Was ist ___?",["passiert","gepassiert","passieren"],"passiert","-ieren: ohne ge-."),
+  C("Sie hat bis 20 Uhr ___.",["gearbeitet","gearbeitt","arbeitet"],"gearbeitet","Stamm auf -t → -et.")],
+ B:[T("Ich ___ einen Kaffee ___. (trinken)","habe getrunken","haben + getrunken."),
+  T("Du ___ nach Köln ___. (fahren)","bist gefahren","Bewegung → sein."),
+  T("Er ___ lange ___. (schlafen)","hat geschlafen","haben + geschlafen."),
+  T("Wir ___ Musik ___. (hören)","haben gehört","regelmäßig: ge + hör + t."),
+  T("Ihr ___ in Wien ___. (studieren)","habt studiert","-ieren: ohne ge-."),
+  T("Lisa ___ zu Hause ___. (bleiben)","ist geblieben","bleiben → sein."),
+  T("Ich ___ Anna im Café ___. (treffen)","habe getroffen","treffen: e → o."),
+  T("Die Kinder ___ um 8 Uhr ___. (kommen)","sind gekommen","Bewegung → sein. kommen → gekommen.")],
+ C:[T("ich / habe / Spaghetti / gekocht","Ich habe Spaghetti gekocht.|Spaghetti habe ich gekocht.","Verb 1 auf Position 2, Partizip II am Ende."),
+  T("bist / du / gefahren / nach Berlin / ?","Bist du nach Berlin gefahren?","Ja/Nein-Frage: Verb 1 auf Position 1."),
+  T("was / ihr / gemacht / habt / am Wochenende / ?","Was habt ihr am Wochenende gemacht?","W-Frage: W-Wort, dann Verb 1, Partizip am Ende."),
+  T("wir / ins Kino / sind / gegangen / am Samstag","Wir sind am Samstag ins Kino gegangen.|Am Samstag sind wir ins Kino gegangen.|Ins Kino sind wir am Samstag gegangen.","Verb 1 auf Position 2, Partizip II am Ende."),
+  T("hat / Max / mit seiner Oma / telefoniert","Max hat mit seiner Oma telefoniert.|Mit seiner Oma hat Max telefoniert.","telefoniert steht am Ende."),
+  T("wann / Sie / gekommen / sind / ?","Wann sind Sie gekommen?","W-Frage: W-Wort, Verb 1, Subjekt, Partizip II.")],
+ D:[T("Am Samstag habe ich lange ___. (schlafen)","geschlafen","schlafen → geschlafen."),
+  T("Dann ___ ich mit dem Bus in die Stadt gefahren.","bin","fahren → sein."),
+  T("In der Stadt habe ich eine Jacke ___. (kaufen)","gekauft","regelmäßig: gekauft."),
+  T("Am Nachmittag ___ ich meine Freundin Lea getroffen.","habe","treffen → haben."),
+  T("Wir haben im Café Kuchen ___. (essen)","gegessen","essen → gegessen."),
+  T("Am Abend ___ wir ins Kino gegangen.","sind","gehen → sein, wir → sind."),
+  T("Das Kino hat 12 Euro ___. (kosten)","gekostet","Stamm auf -t → gekostet."),
+  T("Ich ___ erst um 23 Uhr nach Hause gekommen.","bin","kommen → sein.")],
+ E:[T("Im Perfekt: Ich spiele Fußball.","Ich habe Fußball gespielt.","haben + gespielt."),
+  T("Im Perfekt: Wir fahren nach München.","Wir sind nach München gefahren.","Bewegung → sein."),
+  T("Im Perfekt: Er liest ein Buch.","Er hat ein Buch gelesen.","lesen → gelesen."),
+  T("Im Perfekt: Du telefonierst mit Tom.","Du hast mit Tom telefoniert.","-ieren: ohne ge-."),
+  T("Im Perfekt: Ihr geht nach Hause.","Ihr seid nach Hause gegangen.","gehen → sein + gegangen."),
+  T("Im Perfekt: Sie arbeitet viel.","Sie hat viel gearbeitet.","Stamm auf -t → gearbeitet.")],
+ T:[C("Was ist richtig?",["Ich habe gestern Tennis gespielt.","Ich habe gestern gespielt Tennis.","Ich gespielt habe gestern Tennis."],"Ich habe gestern Tennis gespielt.","Satzklammer: Verb 1 auf Position 2, Partizip II am Ende."),
+  T("lachen → Partizip II: ___","gelacht","regelmäßig: ge + lach + t."),
+  T("finden → Partizip II: ___","gefunden","unregelmäßig: i → u."),
+  C("Wir ___ nach Spanien geflogen.",["haben","sind","seid"],"sind","fliegen → sein, wir → sind."),
+  T("Er ___ das Auto repariert. (haben)","hat","er → hat."),
+  C("Welches Partizip II hat kein ge-?",["gewohnt","diskutiert","gesprochen"],"diskutiert","Verben auf -ieren haben kein ge-."),
+  T("Ich habe 20 Minuten auf dich ___. (warten)","gewartet","Stamm auf -t → -et."),
+  C("Paul ___ gestern zu Hause geblieben.",["hat","ist","bist"],"ist","bleiben → sein, er → ist."),
+  T("Im Perfekt: Sie nimmt den Zug.","Sie hat den Zug genommen.","nehmen → genommen."),
+  C("Was ist richtig?",["Ich bin mit meiner Freundin gesprochen.","Ich habe mit meiner Freundin gesprochen.","Ich habe mit meiner Freundin gesprecht."],"Ich habe mit meiner Freundin gesprochen.","sprechen → haben + gesprochen.")]
+};
+const TEST_FEEDBACK="Du kannst das Perfekt sicher bilden und benutzen.";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

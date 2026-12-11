@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Der Genitiv – Netzwerk neu A2, Kapitel 1 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Der Genitiv · A2</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<section class="s"><h1>Der Genitiv</h1>
+<p class="big"><i>„Wessen Handy ist das?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Wessen?</h3>Der Genitiv antwortet auf die Frage <b>Wessen?</b> Er nennt den Besitzer.</div>
+<div class="card mu"><h3>🔹 des / der</h3>das Auto <b>des</b> Vaters · die Tasche <b>der</b> Mutter</div>
+<div class="card w"><h3>🔹 Name + s</h3><b>Peters</b> Auto · <b>Annas</b> Bruder</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>mit „Wessen?“ nach dem Besitzer fragen und mit dem Genitiv antworten.</li><li>den Genitiv mit Artikel und Possessivartikel bilden (des / der, meines / meiner …).</li><li>den Genitiv bei Namen benutzen und im Gespräch „von + Dativ“ verwenden.</li></ul>
+<h2>Einstiegsfrage: Wessen Handy ist das?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Das ist Lisas Handy.</div><div class="rv">Das ist das Handy meines Bruders.</div><div class="rv">Das ist das Handy meiner Schwester.</div><div class="rv">Das ist das Handy von Lisa.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Min.</b> Bildschirm teilen. Ein echtes Handy oder Foto zeigen: „Wessen Handy ist das?“ Antworten im Chat sammeln. Viele schreiben zuerst „von Lisa“ oder „Lisas“ – beides positiv aufnehmen und an die Tafel schreiben. Dann die Antworten aufdecken: Zwei Sätze haben <i>meines / meiner</i> – das ist heute neu. Typischer Fehler: „das Handy mein Bruder“. Übergang: „Was ist eigentlich der Genitiv?“</div></details></section>
+
+<section class="s"><h2>Was ist der Genitiv?</h2>
+<p>Der Genitiv verbindet zwei Nomen. Das zweite Nomen steht im Genitiv und sagt: <b>Wer ist der Besitzer?</b></p>
+<div class="g">
+<div class="card">Das ist das Auto.<br><small>Wem gehört das Auto? Wir wissen es nicht.</small></div>
+<div class="card k">Das ist das Auto <span class="m">meines</span> <span class="v">Vaters</span>.<br><small>maskulin: meines + Nomen mit -s</small></div>
+<div class="card mu">Das ist das Auto <span class="m">meiner</span> <span class="v">Mutter</span>.<br><small>feminin: meiner + Nomen ohne Endung</small></div>
+<div class="card w">Das ist <span class="m">Peters</span> <span class="v">Auto</span>.<br><small>Name + s steht vorne, ohne Artikel.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Nomen 1 (Was?)</th><th>Artikel im Genitiv</th><th>Nomen 2 (Wer? = Besitzer)</th></tr><tr><td>das Auto</td><td class="d">meines</td><td class="d">Vaters</td></tr><tr><td>die Fehler</td><td class="d">des</td><td class="d">Kindes</td></tr><tr><td>die Hauptstadt</td><td class="d">der</td><td class="d">Bundesrepublik Deutschland</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Das ist das Auto mein Vater.</span> → <span class="good">Das ist das Auto meines Vaters.</span><br>Auch der Artikel steht im Genitiv. Und das Nomen bekommt hier -s.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Die vier Karten nacheinander zeigen. Frage an die Gruppe: „Was ist bei Vater anders? Was ist bei Mutter anders?“ (Vater<b>s</b> / Mutter ohne -s). Die Tabelle zeigen: Nomen 1 = die Sache, Nomen 2 = der Besitzer. Hinweis: Der Genitiv zeigt nicht immer Besitz (die Hauptstadt Deutschlands), aber oft. Übergang: „Jetzt sehen wir alle Formen.“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Genus</th><th>bestimmter Artikel</th><th>unbestimmter Artikel</th><th>Possessivartikel</th><th>Nomen</th></tr>
+<tr><td>maskulin: der Vater</td><td class="d">des Vaters</td><td class="d">eines Vaters</td><td class="d">meines Vaters</td><td class="d">+ -s / -es</td></tr>
+<tr><td>neutral: das Kind</td><td class="d">des Kindes</td><td class="d">eines Kindes</td><td class="d">meines Kindes</td><td class="d">+ -s / -es</td></tr>
+<tr><td>feminin: die Mutter</td><td>der Mutter</td><td>einer Mutter</td><td>meiner Mutter</td><td>keine Endung</td></tr>
+<tr><td>Plural: die Kinder</td><td>der Kinder</td><td>–</td><td>meiner Kinder</td><td>keine Endung</td></tr></table>
+<ul><li>Maskulin und neutral: Der Artikel endet auf <b>-es</b> (des, eines, meines). Das Nomen bekommt <b>-s</b> oder <b>-es</b>.</li><li>Feminin und Plural: Der Artikel endet auf <b>-er</b> (der, einer, meiner). Das Nomen bleibt gleich.</li><li>Alle Possessivartikel funktionieren wie „mein“: deines / deiner, seines / seiner, ihres / ihrer, unseres / unserer, eures / eurer.</li></ul>
+<h3>Wähle eine Form</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Min.</b> Tabelle Zeile für Zeile lesen lassen (Lernende lesen laut vor). Farbe zeigen: Gelb = Formen mit -s. Merksatz an die Tafel: „maskulin + neutral: -es / -s · feminin + Plural: -er“. Danach die Tabs durchklicken (Lernende lesen die Sätze vor). Kleine Übung im Plenum: Antworten im Chat, dann gemeinsam überprüfen. Typischer Fehler: „meiner Vaters“ (feminine Form bei maskulinem Nomen). Übergang: „Ganz einfach ist der Genitiv bei Namen.“</div></details></section>
+
+<section class="s"><h2>Genitiv bei Namen: Peters Auto</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Das ist Peters Auto.</li><li class="hl">Wo wohnt Marias Bruder?</li><li class="hl">Das ist Frau Kayas Büro.</li><li class="hl">Ist das Hans' Handy?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Name + s steht <b>vor</b> dem Nomen, ohne Artikel und ohne Apostroph: <b>Annas</b> Tasche. Endet der Name auf -s, -ß, -x, -z oder -tz, schreibt man nur einen Apostroph: <b>Hans'</b> Auto, <b>Max'</b> Vater. Beim Sprechen sagt man hier lieber: das Auto <b>von</b> Hans.</p></div></div>
+<h3>Sprechen: Wessen Sachen siehst du?</h3><p>Das ist …s … | Das ist das … von … | Ist das …s …?</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Jede Person legt eine Sache in die Kamera (Stift, Tasse, Handy). Die anderen sagen: „Das ist Ahmeds Tasse.“ Falscher Apostroph wie im Englischen (Anna's) ist der häufigste Fehler – an der Tafel durchstreichen. Hans' / Max': nur in der Schrift; beim Sprechen „von Hans“. Übung S1 allein lösen, dann vergleichen. Übergang: „Und ohne Namen? Dann brauchen wir den Artikel.“</div></details></section>
+
+<section class="s"><h2>Maskulin und neutral: -s oder -es?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Das ist das Zimmer des Mädchens.</li><li class="hl">Wie heißt die Frau deines Chefs?</li><li class="hl">Wo ist die Praxis des Arztes?</li><li class="hl">Das ist das Büro meines Kollegen.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>-es</b>: kurze Nomen mit einer Silbe (des Kindes, des Mannes, des Tages) und Nomen auf -s, -ß, -z, -tz (des Glases, des Platzes). <b>-s</b>: längere Nomen und Nomen auf -el, -er, -en, -chen (des Vaters, des Mädchens, des Autos). Ausnahmen: des Chefs, des Films. <b>n-Deklination</b>: kein -s, nur -n (des Kollegen, des Jungen, des Herrn).</p></div></div>
+<h3>Sprechen: Wie heißt …?</h3><p>Der Name meines … ist … | Die Frau des … heißt … | Das Auto meines … ist …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Min.</b> Zuerst nur die Faustregel geben: kurz = -es, lang = -s. Mit der Gruppe Silben klatschen (Kind = 1 Silbe → Kindes; Va-ter = 2 Silben → Vaters). Danach -s/-ß/-z/-tz → -es (Arztes: „Arzts“ kann man kaum sprechen). Wichtig: n-Deklination (Kollege, Junge, Student, Herr, Nachbar) bekommt kein -s – häufiger Fehler „des Kollegens“. Partnerarbeit in Breakout-Räumen: drei Sätze „Wie heißt die Frau deines …?“. Übergang: „Feminin und Plural sind leichter.“</div></details></section>
+
+<section class="s"><h2>Feminin und Plural: der / meiner + Nomen</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Das ist das Auto meiner Freundin.</li><li class="hl">Wie alt sind die Kinder deiner Schwester?</li><li class="hl">Wo sind die Jacken der Kinder?</li><li class="hl">Das ist die Tasche einer Kollegin.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Feminin und Plural: <b>der, einer, meiner, deiner …</b> Das Nomen bekommt <b>keine</b> Endung. Die Frage heißt immer: <b>Wessen</b> + Nomen? – Wessen Buch ist das? Das ist das Buch unserer Lehrerin.</p></div></div>
+<h3>Sprechen: Wessen … ist das?</h3><p>Das ist der / die / das … meiner … | Das sind die … der … | Wessen … ist das?</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Achtung: „der“ ist jetzt Genitiv, nicht Nominativ maskulin. Frage an die Gruppe: „die Kinder der Lehrerin – ist der hier maskulin?“ (Nein, Genitiv feminin.) Gesprächskette im Plenum: A zeigt ein Foto, B fragt „Wessen … ist das?“, A antwortet mit meiner / der. Typischer Fehler: „der Kindern“ (Dativ-Plural). Übergang: „Im Alltag gibt es auch andere Wege.“</div></details></section>
+
+<section class="s"><h2>Alternativen zum Genitiv</h2>
+<table><tr><th>Form</th><th>Frage</th><th>Beispielsatz</th></tr>
+<tr><td>Genitiv (Nomen + Nomen)</td><td>Wessen?</td><td>Das ist das Auto meines Bruders.</td></tr>
+<tr><td>Name + s</td><td>Wessen?</td><td>Das ist Peters Auto.</td></tr>
+<tr><td>von + Dativ</td><td>Von wem?</td><td>Das Auto ist von meinem Bruder.</td></tr>
+<tr><td>gehören + Dativ</td><td>Wem?</td><td>Das Auto gehört meinem Bruder.</td></tr>
+<tr><td>Possessivartikel</td><td>–</td><td>Ja, das ist sein Auto.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">die Tasche meiner Mutter<br><small>Genitiv: typisch für die Schrift</small></div><div class="card mu">die Tasche von meiner Mutter<br><small>von + Dativ: typisch beim Sprechen</small></div><div class="card w">die Farbe der Wand = die Wandfarbe<br><small>Oft ist ein Kompositum kürzer.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Tabelle zeigen: Alle Sätze sagen dasselbe. Frage: „Was sagt ihr im Gespräch am meisten?“ (von + Dativ, gehören). Genitiv = Schrift, E-Mails, Prüfungen; von + Dativ = Alltag. Wiederholung Dativ: von meinem / von meiner. Typischer Fehler: „gehört von Michael“. Übung V im Plenum, Antworten im Chat. Übergang: „Wo steht der Genitiv im Satz?“</div></details></section>
+
+<section class="s"><h2>Wo steht der Genitiv?</h2>
+<p><b>Der Genitiv steht hinter dem Nomen. Nur Name + s steht vor dem Nomen.</b></p>
+<table><tr><th>Nomen 1</th><th>Artikel im Genitiv</th><th>Nomen 2 (+ -s / -es)</th><th>Name + s + Nomen</th></tr><tr><td>das Auto</td><td class="d">meines</td><td class="d">Vaters</td><td>Peters Auto</td></tr><tr><td>die Tasche</td><td class="d">der</td><td class="d">Lehrerin</td><td>Annas Tasche</td></tr><tr><td>die Bücher</td><td class="d">unserer</td><td class="d">Kinder</td><td>Hans' Bücher</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Kurze Folie. Zeigen: Name + s → kein Artikel davor („das Peters Auto“ ist falsch). Fehler-Übung als Wettbewerb: Wer zuerst richtig im Chat schreibt, bekommt einen Punkt. Übergang zu den Übungen.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle den richtigen Artikel.</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze das Nomen im Genitiv.</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze den Dialog.</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze mit Genitiv.</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>12 Min.</b> A und B im Plenum (je 2 Min.). C und D in Breakout-Räumen zu zweit (6 Min.), dann Ergebnisse teilen. E als Hausaufgabe oder schnelle Gruppe: Musterlösung erst am Ende zeigen. In D kommen auch gehören + Dativ und von + Dativ vor – auf den Kasus achten.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Wie heißt der Mann deiner Schwester oder die Frau deines Bruders?</b><div class="rv">Der Mann meiner Schwester heißt Karim.</div></div>
+<div class="card"><b>2. Wie alt sind die Kinder deiner Freunde?</b><div class="rv">Die Kinder meiner Freunde sind fünf und acht Jahre alt.</div></div>
+<div class="card"><b>3. Was ist der Beruf deines Vaters?</b><div class="rv">Der Beruf meines Vaters ist Ingenieur.</div></div>
+<div class="card"><b>4. Wie ist die Wohnung deiner Eltern?</b><div class="rv">Die Wohnung meiner Eltern ist groß und hell.</div></div>
+<div class="card"><b>5. Wessen Handy benutzt du manchmal?</b><div class="rv">Manchmal benutze ich das Handy meiner Mutter.</div></div>
+<div class="card"><b>6. Wie heißt der Lehrer deines Deutschkurses?</b><div class="rv">Der Lehrer meines Deutschkurses heißt Herr Elias.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Der Name meines Freundes ist …</li><li>Die Wohnung meiner Familie ist …</li><li>Das Lieblingsessen meiner Mutter ist …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Min.</b> Breakout-Räume zu zweit: Fragen 1–6 abwechselnd stellen (4 Min.). Danach im Plenum Gesprächskarten: Lehrkraft klickt, eine Person antwortet mit Genitiv, die nächste stellt eine neue Frage. Fehler nur mit Echo korrigieren („meines Vaters?“). Schüchterne Lernende zuerst die „Drei Sätze über mich“ schriftlich im Chat.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>4 Min.</b> Allein lösen, Bildschirm nicht teilen. Ergebnis im Chat posten lassen (Punkte). Unter 7 Punkten: Folie 3 als Wiederholung empfehlen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">maskulin / neutral: des, eines, meines + Nomen mit -s / -es</div><div class="card mu">feminin / Plural: der, einer, meiner + Nomen ohne Endung</div><div class="card w">Namen: Peters Auto · Hans' Auto · beim Sprechen: das Auto von Hans</div></div>
+<p class="big"><b>Der Genitiv nennt den Besitzer und antwortet auf die Frage „Wessen?“.</b></p>
+<ul class="big"><li class="hl">Das ist das Auto meines Vaters.</li><li class="hl">Das ist die Tasche meiner Mutter.</li><li class="hl">Das ist Peters Auto.</li></ul>
+<h3>Wessen Sachen sind in deinem Zimmer?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>2 Min.</b> Jede Person schreibt einen Satz in den Chat. Hausaufgabe: Übung E und fünf Sätze über die eigene Familie mit Genitiv.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← → · © Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["des", "eines", "meines", "deines", "seines", "ihres", "unseres", "eures", "der", "einer", "meiner", "deiner", "seiner", "ihrer", "unserer", "eurer", "peters", "marias", "kayas", "hans'"];
+const names=["Einstieg und Lernziele", "Was ist der Genitiv?", "Formen", "Genitiv bei Namen", "Maskulin und neutral", "Feminin und Plural", "Alternativen zum Genitiv", "Wo steht der Genitiv?", "Übungen", "Sprechtraining", "Abschlusstest", "Zusammenfassung"];
+const LB=["bestimmter Artikel", "Possessivartikel mein- / dein-", "Possessivartikel sein- / ihr-", "Antwort auf „Wessen?“"];
+const PX={"maskulin": ["Das ist das Büro des Chefs.", "Das ist das Fahrrad meines Bruders.", "Wo ist die Wohnung seines Freundes?", "Das ist das Auto unseres Lehrers."], "neutral": ["Wie heißt die Lehrerin des Kindes?", "Das ist das Zimmer deines Babys.", "Ich mag die Farbe ihres Autos.", "Das ist das Spielzeug unseres Kindes."], "feminin": ["Wie heißt der Mann der Lehrerin?", "Das ist die Tasche meiner Mutter.", "Kennst du den Bruder seiner Freundin?", "Das ist die Wohnung unserer Tante."], "Plural": ["Wo sind die Bücher der Kinder?", "Das sind die Namen meiner Kollegen.", "Kennst du die Eltern ihrer Freunde?", "Das ist das Zimmer unserer Kinder."]};
+const GK=["Wie heißt die Mutter deiner Mutter?", "Wo wohnt die Familie deines Bruders?", "Wie ist das Auto deines Vaters?", "Was ist das Hobby deiner Schwester?", "Wie heißt die Hauptstadt deines Landes?", "Was ist der Beruf deiner Mutter?", "Wie ist die Farbe deines Zimmers?", "Wessen Fahrrad hast du schon einmal benutzt?", "Wie heißt der Chef deiner Firma?", "Wie ist die Wohnung deiner Freunde?", "Wie heißt der Lehrer deines Kurses?", "Was ist das Lieblingsessen deiner Familie?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[
+  C("Das ist das Auto ___ Vaters.",["meiner", "meines", "mein"],"meines","der Vater ist maskulin → meines, das Nomen bekommt -s."),
+  C("Wie heißt die Freundin ___ Bruders?",["deines", "deiner", "dein"],"deines","der Bruder ist maskulin → deines + Bruders."),
+  C("Das ist das Fahrrad ___ Schwester.",["meines", "meine", "meiner"],"meiner","die Schwester ist feminin → meiner, keine Endung am Nomen."),
+  C("Wo ist das Spielzeug ___ Kindes?",["der", "dem", "des"],"des","das Kind ist neutral → des Kindes."),
+  T("Das ist das Handy meines ___. (Vater)","Vaters","maskulin: Das Nomen bekommt im Genitiv -s."),
+  T("Das ist die Wohnung ___ Eltern. (mein)","meiner","Plural: meiner, das Nomen bleibt gleich.")
+ ],
+ S1:[
+  C("Das ist ___ Fahrrad.",["Anna's", "Annas", "Anna"],"Annas","Name + s, ohne Apostroph (nicht wie im Englischen)."),
+  C("Ist das ___ Jacke?",["Max'", "Maxs", "Max's"],"Max'","Der Name endet auf -x → nur Apostroph."),
+  T("Das ist das Auto von Peter. → Das ist ___ Auto.","Peters","Name + s steht vor dem Nomen, ohne Artikel."),
+  T("Das ist ___ Tasche. (Lisa)","Lisas","Name + s: Lisas Tasche."),
+  T("Das ist Tims Handy. → Das ist das Handy ___ Tim.","von","Beim Sprechen sagt man oft: von + Name.")
+ ],
+ S2:[
+  C("Das ist das Haus des ___.",["Manns", "Mann", "Mannes"],"Mannes","der Mann: eine Silbe → -es."),
+  C("Wo ist das Handy des ___?",["Mädchens", "Mädchenes", "Mädchen"],"Mädchens","Nomen auf -chen bekommen -s."),
+  C("Wie heißt die Frau des ___?",["Kollegens", "Kollegen", "Kolleges"],"Kollegen","n-Deklination: kein -s, nur -n."),
+  T("Das ist die Praxis meines ___. (Arzt)","Arztes","der Arzt hat eine Silbe → -es."),
+  T("Wie heißt der Sohn ___ Lehrers? (unser)","unseres","der Lehrer ist maskulin → unseres.")
+ ],
+ S3:[
+  C("Das ist die Wohnung ___ Tante.",["meines", "meiner", "meine"],"meiner","die Tante ist feminin → meiner."),
+  C("Wo sind die Bücher ___ Schüler? (Plural)",["der", "des", "den"],"der","Plural: der, das Nomen bleibt gleich."),
+  C("___ Handy ist das? – Das ist das Handy meiner Mutter.",["Wem", "Wessen", "Wer"],"Wessen","Die Frage nach dem Genitiv heißt „Wessen?“."),
+  T("Wie heißt der Mann ___ Schwester? (dein)","deiner","die Schwester ist feminin → deiner."),
+  T("Das sind die Fotos ___ Eltern. (unser)","unserer","Plural: unserer.")
+ ],
+ V:[
+  C("Wessen Auto ist das? (mein Bruder)",["Das ist das Auto meiner Bruder.", "Das ist das Auto meines Bruders.", "Das ist das Auto mein Bruders."],"Das ist das Auto meines Bruders.","Genitiv maskulin: meines + Bruders."),
+  C("Von wem ist das Buch? (unsere Lehrerin)",["Das Buch ist von unserer Lehrerin.", "Das Buch ist von unsere Lehrerin.", "Das Buch ist von unseres Lehrerin."],"Das Buch ist von unserer Lehrerin.","von + Dativ: von unserer (feminin)."),
+  C("Wem gehört der Pass? (Michael)",["Der Pass gehört Michaels.", "Der Pass gehört von Michael.", "Der Pass gehört Michael."],"Der Pass gehört Michael.","gehören + Dativ: Wem? → Michael, ohne -s und ohne von."),
+  C("Im Gespräch: Hans hat ein neues Auto.",["Das ist das Auto Hans.", "Das ist das Auto von Hans.", "Das ist Hans's Auto."],"Das ist das Auto von Hans.","Beim Sprechen sagt man bei Namen auf -s lieber von + Name."),
+  C("Ein anderes Wort für „die Farbe der Wand“:",["die Farbewand", "die Wandsfarbe", "die Wandfarbe"],"die Wandfarbe","Kompositum: Wand + Farbe; das letzte Wort bestimmt den Artikel.")
+ ],
+ F:[
+  T("Das ist das Auto mein Vater.","Das ist das Auto meines Vaters.","maskulin: meines + Nomen mit -s."),
+  T("Das ist die Tasche meiner Mutters.","Das ist die Tasche meiner Mutter.","feminin: Das Nomen bekommt keine Endung."),
+  T("Das ist das Peters Auto.","Das ist Peters Auto.|Das ist das Auto von Peter.","Vor Name + s steht kein Artikel."),
+  T("Wie heißt die Frau des Chef?","Wie heißt die Frau des Chefs?","maskulin: des Chefs mit -s."),
+  T("Das ist das Fahrrad des Kollegens.","Das ist das Fahrrad des Kollegen.","n-Deklination: des Kollegen, ohne -s."),
+  T("Wo sind die Bücher des Kinder?","Wo sind die Bücher der Kinder?","Plural: der Kinder.")
+ ],
+ A:[
+  C("Das ist der Garten ___ Großeltern.",["unseres", "unserer", "unsere"],"unserer","Plural: unserer."),
+  C("Wie heißt die Tochter ___ Nachbarn? (der Nachbar, Singular)",["der", "des", "dem"],"des","maskulin: des Nachbarn (n-Deklination, ohne -s)."),
+  C("Ich kenne den Freund ___ Schwester nicht.",["deiner", "deines", "deine"],"deiner","feminin: deiner."),
+  C("Das ist das Ende ___ Films.",["der", "den", "des"],"des","der Film ist maskulin → des Films (Ausnahme: nur -s)."),
+  C("Die Adresse ___ Hotels ist falsch.",["dem", "des", "der"],"des","das Hotel ist neutral → des Hotels."),
+  C("Das ist das Zimmer ___ Sohnes.",["meines", "meiner", "mein"],"meines","der Sohn ist maskulin → meines Sohnes.")
+ ],
+ B:[
+  T("Das ist das Auto meines ___. (Onkel)","Onkels","Nomen auf -el bekommen -s."),
+  T("Wie heißt der Lehrer des ___? (Kind)","Kindes","eine Silbe → -es."),
+  T("Wo ist das Büro der ___? (Chefin)","Chefin","feminin: keine Endung."),
+  T("Das ist der Anfang des ___. (Jahr)","Jahres","eine Silbe → -es."),
+  T("Das ist die Freundin des ___. (Junge)","Jungen","n-Deklination: des Jungen."),
+  T("Wie ist der Name des ___? (Restaurant)","Restaurants","längeres Nomen → -s.")
+ ],
+ C:[
+  T("das / ist / meines / Auto / Vaters / das","Das ist das Auto meines Vaters.","Der Genitiv steht hinter dem Nomen."),
+  T("Annas / wohnt / Bruder / in Köln","Annas Bruder wohnt in Köln.|In Köln wohnt Annas Bruder.","Name + s steht vor dem Nomen; das Verb steht auf Position 2."),
+  T("heißt / wie / der Mann / deiner / Schwester","Wie heißt der Mann deiner Schwester?","W-Frage: W-Wort, Verb, dann Nomen + Genitiv."),
+  T("die Kinder / sind / wo / der Lehrerin","Wo sind die Kinder der Lehrerin?","der Lehrerin steht hinter „die Kinder“."),
+  T("ist / Handy / wessen / das","Wessen Handy ist das?","Wessen + Nomen steht auf Position 1."),
+  T("die Wohnung / unserer / ist / groß / Eltern","Die Wohnung unserer Eltern ist groß.","Nomen + Genitiv sind zusammen Position 1.")
+ ],
+ D:[
+  T("A: Wessen Jacke ist das? – B: Das ist die Jacke ___ Freundin. (mein)","meiner","Wessen? → Genitiv; feminin: meiner."),
+  T("A: Ist das dein Schlüssel? – B: Nein, das ist der Schlüssel ___ Bruders. (mein)","meines","maskulin: meines Bruders."),
+  T("A: Wem gehört das Auto? – B: Das Auto gehört ___ Vater. (mein)","meinem","Wem? → gehören + Dativ: meinem."),
+  T("A: Von wem ist das Geschenk? – B: Das Geschenk ist ___ Oma. (von + mein)","von meiner","von + Dativ, feminin: von meiner."),
+  T("A: Wer ist das? – B: Das ist die Frau ___ Chefs. (unser)","unseres","maskulin: unseres Chefs."),
+  T("A: Wessen Hund ist das? – B: Das ist ___ Hund. (Thomas)","Thomas'|Thomas’","Name auf -s → nur Apostroph.")
+ ],
+ E:[
+  T("Schreibe mit Genitiv: Das ist das Auto von meinem Vater.","Das ist das Auto meines Vaters.","von meinem Vater → meines Vaters."),
+  T("Schreibe mit Genitiv: Das ist die Tasche von meiner Mutter.","Das ist die Tasche meiner Mutter.","von meiner Mutter → meiner Mutter."),
+  T("Schreibe mit Genitiv: Das ist das Haus von Peter.","Das ist Peters Haus.","Name + s steht vorne."),
+  T("Schreibe mit Genitiv: Wo ist das Zimmer von dem Kind?","Wo ist das Zimmer des Kindes?","von dem Kind → des Kindes."),
+  T("Schreibe mit Genitiv: Das sind die Fotos von meinen Freunden.","Das sind die Fotos meiner Freunde.","Plural: meiner Freunde (ohne -n)."),
+  T("Schreibe mit Genitiv: Das Fahrrad gehört meiner Schwester. → Das ist …","Das ist das Fahrrad meiner Schwester.","gehören + Dativ → Genitiv: meiner Schwester.")
+ ],
+ T:[
+  C("Das ist der Hund ___ Nachbarin.",["unseres", "unserer", "unsere"],"unserer","die Nachbarin ist feminin → unserer."),
+  C("Wie heißt der Vater ___ Kindes?",["der", "dem", "des"],"des","neutral: des Kindes."),
+  C("Das ist ___ Fahrrad.",["Ottos", "Otto", "Otto's"],"Ottos","Name + s, ohne Apostroph."),
+  C("___ Schlüssel ist das?",["Wer", "Wessen", "Wem"],"Wessen","Frage nach dem Besitzer: Wessen?"),
+  T("Das ist die Brille meines ___. (Opa)","Opas","maskulin: Opa → Opas."),
+  T("Wo ist die Wohnung ___ Tochter? (sein)","seiner","feminin: seiner."),
+  T("Wie heißt die Freundin des ___? (Student)","Studenten","n-Deklination: des Studenten."),
+  T("Schreibe mit Genitiv: Das ist das Büro von meiner Chefin.","Das ist das Büro meiner Chefin.","von meiner Chefin → meiner Chefin."),
+  T("Finde den Fehler: Das ist das Zimmer meines Bruder.","Das ist das Zimmer meines Bruders.","maskulin: Das Nomen bekommt -s."),
+  C("Im Gespräch sagt man meistens:",["Max Handy", "das Handy von Max", "das Handy Max"],"das Handy von Max","Beim Sprechen: von + Name.")
+ ]
+};
+const TEST_FEEDBACK="Du kannst den Genitiv sicher benutzen.";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

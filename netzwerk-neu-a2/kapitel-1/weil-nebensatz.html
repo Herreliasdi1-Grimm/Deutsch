@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nebensätze mit weil – Netzwerk neu A2, Kapitel 1 | Herr Elias</title>
+<style>
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 weil-Sätze · A2</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+<section class="s"><h1>Nebensätze mit „weil“</h1>
+<p class="big"><i>„Warum lernst du Deutsch?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 Warum?</h3>Mit „weil“ nennst du einen Grund.</div>
+<div class="card mu"><h3>🔹 Nebensatz</h3>Der weil-Satz kann nicht allein stehen. Er gehört zu einem Hauptsatz.</div>
+<div class="card w"><h3>🔹 Verb am Ende</h3>Im weil-Satz steht das konjugierte Verb ganz am Ende.</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>auf „Warum?“ mit einem weil-Satz antworten.</li><li>im weil-Satz das Verb ans Ende stellen – auch bei Modalverben, trennbaren Verben und im Perfekt.</li><li>den weil-Satz vor und nach dem Hauptsatz benutzen.</li></ul>
+<h2>Einstiegsfrage: Warum lernst du Deutsch?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Weil ich in Deutschland arbeiten möchte.</div><div class="rv">Weil ich in Österreich studieren will.</div><div class="rv">Weil meine Familie in Deutschland wohnt.</div><div class="rv">Weil ich die Sprache schön finde.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>4 Min.</b> Bildschirm teilen. Frage stellen, jede Person antwortet im Chat. Die Antworten aufdecken und fragen: „Wo steht das Verb?“ (am Ende). Typischer Fehler gleich sammeln: „weil ich möchte arbeiten“. Übergang: „Warum steht das Verb am Ende?“</div></details></section>
+
+<section class="s"><h2>Was ist ein weil-Satz?</h2>
+<p>Ein weil-Satz ist ein Nebensatz. Er nennt den Grund und kann nicht allein stehen. Ein Komma trennt Hauptsatz und Nebensatz.</p>
+<div class="g">
+<div class="card">Ich bleibe heute zu Hause.<br><small>Hauptsatz: Das Verb steht auf Position 2.</small></div>
+<div class="card k">Ich bleibe zu Hause, <span class="m">weil</span> ich krank <span class="v">bin</span>.<br><small>weil-Satz: Das Verb steht am Ende.</small></div>
+<div class="card mu">Ich lerne Deutsch, <span class="m">weil</span> ich in Berlin arbeiten <span class="v">möchte</span>.<br><small>Das Modalverb steht ganz am Ende.</small></div>
+<div class="card w"><span class="m">Weil</span> ich krank <span class="v">bin</span>, <span class="v">bleibe</span> ich zu Hause.<br><small>weil-Satz vorne: Verb, Verb.</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Hauptsatz</th><th>weil + Subjekt + …</th><th>Verb (Ende)</th></tr><tr><td>Ich bleibe zu Hause,</td><td>weil ich krank</td><td class="d">bin.</td></tr><tr><td>Ich esse nicht,</td><td>weil ich keinen Hunger</td><td class="d">habe.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich bleibe zu Hause, weil ich bin krank.</span> → <span class="good">Ich bleibe zu Hause, weil ich krank bin.</span><br>Im weil-Satz steht das Verb nicht auf Position 2, sondern am Ende.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Hauptsatz und weil-Satz nebeneinander zeigen. Mit der Hand „schieben“: Das Verb „bin“ wandert ans Ende. Frage: „Wo steht das Subjekt?“ (direkt nach weil). Auf das Komma hinweisen – im Deutschen Pflicht. Übergang: „Und wenn das Verb zwei Teile hat?“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Verb</th><th>Hauptsatz</th><th>weil-Satz</th></tr>
+<tr><td>einfaches Verb</td><td>Ich habe keine Zeit.</td><td class="d">…, weil ich keine Zeit habe.</td></tr>
+<tr><td>trennbares Verb</td><td>Sie steht früh auf.</td><td class="d">…, weil sie früh aufsteht.</td></tr>
+<tr><td>Modalverb</td><td>Er muss arbeiten.</td><td class="d">…, weil er arbeiten muss.</td></tr>
+<tr><td>Perfekt</td><td>Wir haben viel gelernt.</td><td class="d">…, weil wir viel gelernt haben.</td></tr></table>
+<ul><li>Das konjugierte Verb steht immer ganz am Ende – auch hinter dem Infinitiv oder dem Partizip.</li><li>Trennbare Verben schreibt man im weil-Satz wieder zusammen: aufsteht, einkauft, anruft.</li><li>Das Subjekt steht direkt nach „weil“.</li></ul>
+<h3>Wähle eine Form</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Min.</b> Die vier Zeilen vergleichen: Was passiert mit dem gelben Verb? Lernende lesen Hauptsatz und weil-Satz laut. Tabs durchklicken; bei „trennbares Verb“ fragen: „Was ist mit auf passiert?“ Kleine Übung im Plenum, Antworten im Chat. Typischer Fehler: „weil sie steht früh auf“, „weil er muss arbeiten“. Übergang: Schwerpunkt 1.</div></details></section>
+
+<section class="s"><h2>Das Verb steht am Ende</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich trinke Kaffee, weil ich müde bin.</li><li class="hl">Lisa lernt viel, weil sie die Prüfung bestehen will.</li><li class="hl">Wir kaufen ein, weil der Kühlschrank leer ist.</li><li class="hl">Tom ist sauer, weil sein Zug zu spät gekommen ist.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Hauptsatz + Komma + <b>weil</b> + Subjekt + … + <b>Verb</b>. Das konjugierte Verb schließt den weil-Satz ab.</p></div></div>
+<h3>Sprechen: Warum lernst du Deutsch?</h3><p>Ich lerne Deutsch, weil … | …, weil ich … möchte. | …, weil ich … muss.</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Min.</b> Die vier Beispiele vorlesen lassen; gelb = weil, blau = Verb am Ende. Kettenübung: A fragt „Warum …?“, B antwortet mit weil und fragt weiter. In der Übung zwei Sätze verbinden: Der ganze Satz oder nur der weil-Satz wird akzeptiert. Typischer Fehler: Komma vergessen. Übergang: „Man kann den weil-Satz auch vorne sagen.“</div></details></section>
+
+<section class="s"><h2>Der weil-Satz steht vorne</h2>
+<div class="g"><div class="card k"><ul><li><span class="m">Weil</span> ich krank <span class="v">bin</span>, <span class="v">bleibe</span> ich zu Hause.</li><li><span class="m">Weil</span> es <span class="v">regnet</span>, <span class="v">nehmen</span> wir den Bus.</li><li><span class="m">Weil</span> sie kein Geld <span class="v">hat</span>, <span class="v">kauft</span> sie das Handy nicht.</li><li><span class="m">Weil</span> er Deutsch gelernt <span class="v">hat</span>, <span class="v">findet</span> er schnell eine Arbeit.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Steht der weil-Satz vorne, ist er Position 1. Dann kommt sofort das Verb vom Hauptsatz und danach das Subjekt: <b>Verb, Verb</b>.</p></div></div>
+<h3>Sprechen: Was machst du, wenn …? Antworte mit „Weil …“ vorne.</h3><p>Weil ich …, gehe ich … | Weil es …, bleibe ich … | Weil mein Freund …, …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Min.</b> Zeigen: Der ganze weil-Satz ist ein Block = Position 1. Deshalb steht das Hauptsatz-Verb auf Position 2 – direkt nach dem Komma. Bild: „Verb, Verb“ – die zwei Verben berühren sich. Typischer Fehler: „Weil es regnet, wir nehmen den Bus.“ Übergang: „Ihr kennt schon denn – was ist der Unterschied?“</div></details></section>
+
+<section class="s"><h2>weil oder denn?</h2>
+<table><tr><th>Wort</th><th>Satz</th><th>Beispielsatz</th></tr>
+<tr><td>weil</td><td>Nebensatz: Verb am Ende</td><td>Ich bleibe zu Hause, weil ich krank bin.</td></tr>
+<tr><td>denn</td><td>Hauptsatz: Verb auf Position 2</td><td>Ich bleibe zu Hause, denn ich bin krank.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Weil ich krank bin, bleibe ich zu Hause.<br><small>weil-Satz kann vorne stehen.</small></div><div class="card mu">Ich bleibe zu Hause, denn ich bin krank.<br><small>denn-Satz steht nie vorne.</small></div><div class="card w">Warum? – Weil ich krank bin.<br><small>Beim Sprechen: kurze Antwort nur mit weil-Satz.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Gleiche Bedeutung, andere Wortstellung. Frage: „Wo steht bin?“ Lernende sollen den Unterschied selbst formulieren. Wichtig: Nach denn kein Verb am Ende. Übung V im Plenum. Übergang: Satzstellung und Fehlerjagd.</div></details></section>
+
+<section class="s"><h2>Wie bildet man weil-Sätze?</h2>
+<p><b>weil + Subjekt + Mittelfeld + Verb am Ende.</b></p>
+<table><tr><th>Konjunktion</th><th>Subjekt</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>weil</td><td class="d">ich</td><td>heute keine Zeit</td><td class="d">habe</td></tr><tr><td>weil</td><td class="d">sie</td><td>jeden Tag früh</td><td class="d">aufsteht</td></tr><tr><td>weil</td><td class="d">er</td><td>morgen</td><td class="d">arbeiten muss</td></tr><tr><td>weil</td><td class="d">wir</td><td>viel</td><td class="d">gelernt haben</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>5 Min.</b> Tabelle von links nach rechts lesen. Fehlerjagd als Wettbewerb im Chat: Wer zuerst den richtigen Satz schreibt, bekommt einen Punkt. Auf das Komma achten – das Programm prüft Kommas mit.</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle den richtigen weil-Satz.</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze das Verb am Ende.</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze den Dialog.</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe die Sätze mit „weil“.</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Min.</b> A und B im Plenum (3 Min.). C und D in Breakout-Räumen zu zweit (5 Min.). E als Hausaufgabe oder für schnelle Lernende; Musterlösung erst danach zeigen.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Warum lernst du Deutsch?</b><div class="rv">Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.</div></div>
+<div class="card"><b>2. Warum magst du deine Stadt (nicht)?</b><div class="rv">Ich mag meine Stadt, weil sie schön und lebendig ist.</div></div>
+<div class="card"><b>3. Warum bist du heute (nicht) müde?</b><div class="rv">Ich bin müde, weil ich spät ins Bett gegangen bin.</div></div>
+<div class="card"><b>4. Warum stehst du am Wochenende spät auf?</b><div class="rv">Weil ich am Wochenende nicht arbeiten muss, stehe ich spät auf.</div></div>
+<div class="card"><b>5. Warum lernst du lieber morgens oder abends?</b><div class="rv">Ich lerne lieber abends, weil ich morgens arbeite.</div></div>
+<div class="card"><b>6. Warum ist dein Handy wichtig für dich?</b><div class="rv">Mein Handy ist wichtig, weil ich mit meiner Familie sprechen kann.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich lerne Deutsch, weil …</li><li>Ich bin heute glücklich, weil …</li><li>Weil ich …, kann ich heute nicht …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Min.</b> Breakout-Räume zu zweit: Fragen 1–6 (4 Min.). Im Plenum Gesprächskarten: Eine Person antwortet einmal mit weil hinten und einmal mit weil vorne. Fehler mit Echo korrigieren: „…, weil ich müde … bin.“</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>3 Min.</b> Allein lösen, Ergebnis im Chat posten. Unter 7 Punkten: Folie 3 und 5 wiederholen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">weil = Grund · Frage: Warum?</div><div class="card mu">weil-Satz: Subjekt nach weil, Verb am Ende, Komma davor</div><div class="card w">weil-Satz vorne: Verb, Verb</div></div>
+<p class="big"><b>Im weil-Satz steht das konjugierte Verb immer am Ende.</b></p>
+<ul class="big"><li class="hl">Ich komme nicht, weil ich krank bin.</li><li class="hl">Sie ist müde, weil sie früh aufsteht.</li><li class="hl">Er lernt viel, weil er die Prüfung bestehen will.</li></ul>
+<h3>Warum lernst du heute Deutsch?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>1 Min.</b> Jede Person schreibt einen weil-Satz in den Chat. Hausaufgabe: Übung E und fünf eigene Sätze (zwei mit weil vorne).</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← → · © Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+const MV=["weil"];
+const names=["Einstieg und Lernziele", "Was ist ein weil-Satz?", "Formen", "Das Verb steht am Ende", "Der weil-Satz vorne", "weil oder denn?", "Satzstellung", "Übungen", "Sprechtraining", "Abschlusstest", "Zusammenfassung"];
+const LB=["Hauptsatz", "weil-Satz hinten", "weil-Satz vorne", "Frage und Antwort"];
+const PX={"einfaches Verb": ["Ich habe heute keine Zeit.", "Ich komme nicht, weil ich keine Zeit habe.", "Weil ich keine Zeit habe, kann ich nicht kommen.", "Warum kommst du nicht? Weil ich keine Zeit habe."], "trennbares Verb": ["Sie steht jeden Tag früh auf.", "Sie ist müde, weil sie jeden Tag früh aufsteht.", "Weil sie früh aufsteht, kann sie nicht lange schlafen.", "Warum ist sie müde? Weil sie jeden Tag früh aufsteht."], "Modalverb": ["Er muss heute lange arbeiten.", "Er kommt später, weil er lange arbeiten muss.", "Weil er lange arbeiten muss, kann er nicht zum Kurs kommen.", "Warum kommt er später? Weil er lange arbeiten muss."], "Perfekt": ["Wir haben gestern viel gelernt.", "Wir sind müde, weil wir gestern viel gelernt haben.", "Weil wir viel gelernt haben, haben wir den Test bestanden.", "Warum seid ihr müde? Weil wir gestern viel gelernt haben."]};
+const GK=["Warum trinkst du (keinen) Kaffee?", "Warum lernst du Deutsch?", "Warum magst du dein Lieblingsessen?", "Warum wohnst du in deiner Stadt?", "Warum fährst du (nicht) gern Auto?", "Warum bist du heute glücklich?", "Warum machst du (keinen) Sport?", "Warum magst du den Sommer oder den Winter?", "Warum ist dein Wochenende schön?", "Warum möchtest du nach Deutschland reisen?", "Warum gehst du (nicht) gern ins Kino?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[
+  C("Ich bleibe zu Hause, weil ich ___.",["bin krank", "krank bin", "krank sein"],"krank bin","Im weil-Satz steht das Verb am Ende."),
+  C("Sie lernt Deutsch, weil sie in Wien ___.",["möchte studieren", "studiert möchte", "studieren möchte"],"studieren möchte","Modalverb: Der Infinitiv kommt vor das Modalverb am Ende."),
+  C("Er ist müde, weil er um 5 Uhr ___.",["aufsteht", "steht auf", "auf steht"],"aufsteht","Trennbares Verb im weil-Satz: wieder zusammen."),
+  T("Ich komme zu spät, weil der Bus nicht ___. (kommen)","kommt","der Bus = er → kommt, am Ende."),
+  T("Wir sind glücklich, weil wir den Test ___. (bestehen, Perfekt)","bestanden haben","Perfekt: Partizip + haben am Ende."),
+  T("Ich kann nicht kommen, weil ich arbeiten ___. (müssen)","muss","Das Modalverb steht ganz am Ende.")
+ ],
+ S1:[
+  T("Ich gehe zum Arzt. Ich habe Kopfschmerzen. → Ich gehe zum Arzt, weil …","Ich gehe zum Arzt, weil ich Kopfschmerzen habe.|weil ich Kopfschmerzen habe","habe steht am Ende."),
+  T("Sie kommt nicht. Sie muss arbeiten. → Sie kommt nicht, weil …","Sie kommt nicht, weil sie arbeiten muss.|weil sie arbeiten muss","Modalverb am Ende: arbeiten muss."),
+  T("Er ist müde. Er steht jeden Tag um 5 Uhr auf. → Er ist müde, weil …","Er ist müde, weil er jeden Tag um 5 Uhr aufsteht.|weil er jeden Tag um 5 Uhr aufsteht","Trennbares Verb: aufsteht, zusammen am Ende."),
+  T("Wir sind froh. Wir haben Urlaub. → Wir sind froh, weil …","Wir sind froh, weil wir Urlaub haben.|weil wir Urlaub haben","haben steht am Ende."),
+  C("Anna lernt am Wochenende, ___",["weil sie hat am Montag einen Test", "weil sie am Montag einen Test hat", "weil am Montag sie hat einen Test"],"weil sie am Montag einen Test hat","Subjekt direkt nach weil, Verb am Ende.")
+ ],
+ S2:[
+  C("Weil ich Hunger habe, ___",["ich esse ein Brot", "esse ich ein Brot", "ich ein Brot esse"],"esse ich ein Brot","weil-Satz = Position 1, dann das Verb: Verb, Verb."),
+  T("Wir nehmen den Bus, weil es regnet. → Weil es regnet, …","Weil es regnet, nehmen wir den Bus.|nehmen wir den Bus","Nach dem weil-Satz kommt sofort das Verb."),
+  T("Ich bleibe zu Hause, weil ich krank bin. → Schreibe mit „Weil“ vorne.","Weil ich krank bin, bleibe ich zu Hause.","Verb, Verb: bin, bleibe."),
+  T("Er geht früh ins Bett, weil er morgen arbeiten muss. → Schreibe mit „Weil“ vorne.","Weil er morgen arbeiten muss, geht er früh ins Bett.","Verb, Verb: muss, geht."),
+  C("Weil der Film langweilig war, ___",["wir sind nach Hause gegangen", "wir nach Hause gegangen sind", "sind wir nach Hause gegangen"],"sind wir nach Hause gegangen","Das konjugierte Verb vom Hauptsatz steht auf Position 2.")
+ ],
+ V:[
+  C("Was ist richtig?",["Ich lerne viel, weil ich will die Prüfung bestehen.", "Ich lerne viel, weil ich die Prüfung bestehen will.", "Ich lerne viel, denn ich die Prüfung bestehen will."],"Ich lerne viel, weil ich die Prüfung bestehen will.","weil: Verb am Ende."),
+  C("Was ist richtig?",["Er kommt nicht, denn er ist krank.", "Er kommt nicht, denn er krank ist.", "Er kommt nicht, weil er ist krank."],"Er kommt nicht, denn er ist krank.","denn: Hauptsatz, Verb auf Position 2."),
+  C("Welcher Satz ist richtig?",["Denn ich bin müde, gehe ich schlafen.", "Weil ich müde bin, ich gehe schlafen.", "Weil ich müde bin, gehe ich schlafen."],"Weil ich müde bin, gehe ich schlafen.","Nur der weil-Satz kann vorne stehen; dann Verb, Verb."),
+  C("Warum lernst du Deutsch? – Kurze Antwort:",["Weil ich in Deutschland arbeiten möchte.", "Weil ich möchte in Deutschland arbeiten.", "Denn ich in Deutschland arbeiten möchte."],"Weil ich in Deutschland arbeiten möchte.","Beim Sprechen geht die kurze Antwort mit weil; Verb am Ende."),
+  C("Gleiche Bedeutung wie: „Sie ist glücklich, denn sie hat Geburtstag.“",["Sie hat Geburtstag, weil sie glücklich ist.", "Sie ist glücklich, weil sie hat Geburtstag.", "Sie ist glücklich, weil sie Geburtstag hat."],"Sie ist glücklich, weil sie Geburtstag hat.","Der Grund bleibt gleich (Geburtstag); mit weil steht hat am Ende.")
+ ],
+ F:[
+  T("Ich bleibe zu Hause, weil ich bin krank.","Ich bleibe zu Hause, weil ich krank bin.","Verb am Ende."),
+  T("Sie ist müde, weil sie steht früh auf.","Sie ist müde, weil sie früh aufsteht.","Trennbares Verb: zusammen am Ende."),
+  T("Er kommt nicht, weil er muss arbeiten.","Er kommt nicht, weil er arbeiten muss.","Modalverb ganz am Ende."),
+  T("Weil ich Hunger habe, ich esse ein Brot.","Weil ich Hunger habe, esse ich ein Brot.","weil-Satz vorne: dann Verb, Subjekt."),
+  T("Wir sind müde, weil wir haben viel gelernt.","Wir sind müde, weil wir viel gelernt haben.","Perfekt: haben steht hinter dem Partizip."),
+  T("Ich lerne Deutsch weil ich in Deutschland arbeiten möchte.","Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.","Vor weil steht ein Komma.")
+ ],
+ A:[
+  C("Ich rufe dich an, ___",["weil ich habe eine Frage", "weil ich eine Frage habe", "weil habe ich eine Frage"],"weil ich eine Frage habe","Verb am Ende."),
+  C("Wir gehen nicht spazieren, ___",["weil regnet es", "weil es regnen", "weil es regnet"],"weil es regnet","Subjekt nach weil, Verb konjugiert am Ende."),
+  C("Sie kauft ein neues Handy, ___",["weil ihr altes Handy kaputt ist", "weil ihr altes Handy ist kaputt", "weil ist ihr altes Handy kaputt"],"weil ihr altes Handy kaputt ist","ist steht am Ende."),
+  C("Er fährt mit dem Fahrrad, ___",["weil er hat kein Auto", "weil hat er kein Auto", "weil er kein Auto hat"],"weil er kein Auto hat","hat steht am Ende."),
+  C("Ich kann nicht mitkommen, ___",["weil ich muss lernen", "weil ich lernen muss", "weil lernen muss ich"],"weil ich lernen muss","Modalverb ganz am Ende."),
+  C("Die Kinder sind müde, ___",["weil sie lange gespielt haben", "weil sie haben lange gespielt", "weil sie lange haben gespielt"],"weil sie lange gespielt haben","Perfekt: Partizip, dann haben.")
+ ],
+ B:[
+  T("Ich gehe ins Bett, weil ich müde ___. (sein)","bin","ich → bin, am Ende."),
+  T("Sie ruft ihre Mutter an, weil ihre Mutter heute Geburtstag ___. (haben)","hat","ihre Mutter = sie → hat."),
+  T("Er ist nervös, weil er morgen eine Prüfung schreiben ___. (müssen)","muss","Modalverb am Ende."),
+  T("Wir kommen später, weil der Kurs erst um 18 Uhr ___. (anfangen)","anfängt","Trennbares Verb: zusammen am Ende."),
+  T("Ich bin froh, weil ich die Prüfung ___. (bestehen, Perfekt)","bestanden habe","Perfekt: bestanden habe."),
+  T("Tim bleibt zu Hause, weil er heute nicht arbeiten ___. (wollen)","will","er → will, am Ende.")
+ ],
+ C:[
+  T("Ich komme nicht, … weil / habe / ich / keine Zeit","Ich komme nicht, weil ich keine Zeit habe.|weil ich keine Zeit habe","weil + Subjekt + … + Verb."),
+  T("Sie lernt Deutsch, … weil / möchte / sie / in Berlin / studieren","Sie lernt Deutsch, weil sie in Berlin studieren möchte.|weil sie in Berlin studieren möchte","Infinitiv vor dem Modalverb."),
+  T("Er ist müde, … weil / um 5 Uhr / aufsteht / er","Er ist müde, weil er um 5 Uhr aufsteht.|weil er um 5 Uhr aufsteht","aufsteht am Ende."),
+  T("Weil es kalt ist, … ich / eine Jacke / nehme","Weil es kalt ist, nehme ich eine Jacke.|nehme ich eine Jacke","Nach dem weil-Satz: Verb, dann Subjekt."),
+  T("Wir sind glücklich, … weil / Urlaub / haben / wir","Wir sind glücklich, weil wir Urlaub haben.|weil wir Urlaub haben","haben am Ende."),
+  T("Weil der Bus nicht kommt, … zu Fuß / gehen / wir","Weil der Bus nicht kommt, gehen wir zu Fuß.|gehen wir zu Fuß","Verb, Verb: kommt, gehen.")
+ ],
+ D:[
+  T("A: Warum trinkst du so viel Kaffee? – B: Weil ich müde ___. (sein)","bin","Verb am Ende."),
+  T("A: Warum lernst du Deutsch? – B: Weil ich in Deutschland ___. (arbeiten, möchten)","arbeiten möchte","Infinitiv + Modalverb am Ende."),
+  T("A: Warum ist Maria nicht da? – B: Weil sie heute krank ___. (sein)","ist","sie → ist."),
+  T("A: Warum bist du so spät? – B: Weil ich den Bus ___. (verpassen, Perfekt)","verpasst habe","Perfekt: verpasst habe."),
+  T("A: Warum gehst du schon? – B: Weil mein Kurs gleich ___. (anfangen)","anfängt","Trennbares Verb: zusammen."),
+  T("A: Warum kaufst du kein Auto? – B: Weil ich nicht genug Geld ___. (haben)","habe","ich → habe.")
+ ],
+ E:[
+  T("Mit „weil“: Ich bleibe im Bett, denn ich bin krank.","Ich bleibe im Bett, weil ich krank bin.","denn → weil: Verb ans Ende."),
+  T("Mit „weil“: Sie geht früh schlafen, denn sie steht um 6 Uhr auf.","Sie geht früh schlafen, weil sie um 6 Uhr aufsteht.","aufsteht zusammen am Ende."),
+  T("Mit „weil“: Wir lernen viel, denn wir wollen die Prüfung bestehen.","Wir lernen viel, weil wir die Prüfung bestehen wollen.","Modalverb ans Ende."),
+  T("Mit „weil“: Er ist glücklich, denn er hat eine neue Arbeit gefunden.","Er ist glücklich, weil er eine neue Arbeit gefunden hat.","Perfekt: gefunden hat."),
+  T("Mit „Weil“ vorne: Ich esse nicht, denn ich habe keinen Hunger.","Weil ich keinen Hunger habe, esse ich nicht.","weil-Satz vorne: habe, esse."),
+  T("Mit „Weil“ vorne: Wir nehmen ein Taxi, denn es ist spät.","Weil es spät ist, nehmen wir ein Taxi.","weil-Satz vorne: ist, nehmen.")
+ ],
+ T:[
+  C("Ich gehe zum Arzt, ___",["weil ich habe Fieber", "weil ich Fieber habe", "weil habe ich Fieber"],"weil ich Fieber habe","Verb am Ende."),
+  C("Weil es heute warm ist, ___",["wir gehen schwimmen", "gehen wir schwimmen", "wir schwimmen gehen"],"gehen wir schwimmen","weil-Satz vorne: Verb, Verb."),
+  T("Sie bleibt zu Hause, weil ihr Kind krank ___. (sein)","ist","ihr Kind = es → ist."),
+  T("Er lernt jeden Tag, weil er die Prüfung bestehen ___. (wollen)","will","Modalverb am Ende."),
+  T("Ich bin zu spät, weil mein Wecker nicht ___. (klingeln, Perfekt)","geklingelt hat","Perfekt: geklingelt hat."),
+  T("Wir sind müde, weil wir jeden Tag früh ___. (aufstehen)","aufstehen","Trennbares Verb: zusammen am Ende."),
+  T("Finde den Fehler: Ich kaufe Brot, weil ich habe Hunger.","Ich kaufe Brot, weil ich Hunger habe.","Verb am Ende."),
+  T("Mit „Weil“ vorne: Ich nehme einen Regenschirm, weil es regnet.","Weil es regnet, nehme ich einen Regenschirm.","Verb, Verb: regnet, nehme."),
+  C("Was ist richtig?",["Er ist sauer, denn sein Zug zu spät ist.", "Er ist sauer, weil sein Zug ist zu spät.", "Er ist sauer, denn sein Zug ist zu spät."],"Er ist sauer, denn sein Zug ist zu spät.","denn: Verb auf Position 2."),
+  T("Mit „weil“: Ich lerne Deutsch, denn ich möchte in Wien leben.","Ich lerne Deutsch, weil ich in Wien leben möchte.","Modalverb am Ende.")
+ ]
+};
+const TEST_FEEDBACK="Du kannst Gründe mit „weil“ sicher nennen.";
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
