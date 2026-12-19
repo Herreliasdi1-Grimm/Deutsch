@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Possessivartikel im Dativ – A2 | Herr Elias</title>
+<style>
+
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Possessivartikel im Dativ</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Possessivartikel im Dativ</h1>
+<p class="big"><i>„Mit wem wohnst du? Mit wem sprichst du oft?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 -em</h3>maskulin und neutral: mit meinem Job, nach meinem Praktikum</div>
+<div class="card mu"><h3>🔹 -er</h3>feminin: in meiner Schule</div>
+<div class="card w"><h3>🔹 -en</h3>Plural: mit meinen Freunden</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>Artikel und Possessivartikel im Dativ richtig bilden.</li><li>sie nach Präpositionen wie mit, bei, nach, von, zu, aus, seit benutzen.</li><li>über Familie, Schule und Beruf sprechen.</li></ul>
+<h2>Einstiegsfrage: Mit wem sprichst du jeden Tag?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Mit meiner Mutter.</div><div class="rv">Mit meinem Chef.</div><div class="rv">Mit meinen Freunden.</div><div class="rv">Mit meinem Bruder.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Bildschirm teilen. Leitfrage stellen, Antworten im Chat sammeln. Typische Antworten: „mit meine Mutter“, „mit mein Bruder“ – noch nicht korrigieren, nur zwei Fehler notieren. Dann die vier Antworten aufdecken und fragen: „Was ist anders? meinem – meiner – meinen?“ Übergang: „Das ist der Dativ.“</div></details></section>
+
+<section class="s"><h2>Wann benutzen wir den Dativ?</h2>
+<p>Nach den Präpositionen <b>mit, bei, nach, von, zu, aus, seit</b> steht immer der Dativ. Auch nach „in“ bei der Frage „Wo?“ und nach Verben wie helfen, danken, gehören, gefallen.</p>
+<div class="g">
+<div class="card">Das ist mein Job.<br><small>Nominativ: wer oder was?</small></div>
+<div class="card k">Ich bin zufrieden mit <span class="m">meinem</span> <span class="v">Job</span>.<br><small>mit + Dativ, maskulin: -em</small></div>
+<div class="card mu">Kann man in <span class="m">deiner</span> <span class="v">Schule</span> Abitur machen?<br><small>Wo? in + Dativ, feminin: -er</small></div>
+<div class="card w">Ich wohne bei <span class="m">meinen</span> <span class="v">Eltern</span>.<br><small>bei + Dativ, Plural: -en</small></div></div>
+<h3>Die Struktur</h3>
+<table><tr><th>Präposition</th><th>Possessivartikel im Dativ</th><th>Nomen</th></tr>
+<tr><td>mit</td><td class="d">ihrem</td><td>Job</td></tr>
+<tr><td>nach</td><td class="d">seinem</td><td>Praktikum</td></tr>
+<tr><td>in</td><td class="d">deiner</td><td>Schule</td></tr>
+<tr><td>mit</td><td class="d">euren</td><td class="d">Freunden</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich wohne bei meine Eltern.</span> → <span class="good">Ich wohne bei meinen Eltern.</span><br>Nach „bei“ steht immer der Dativ. Plural: Possessivartikel -en, das Nomen bekommt auch -n.</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Die Präpositionen als Merkhilfe: „mit, bei, nach, von, zu, aus, seit – immer Dativ.“ (aus A1 bekannt – kurz wiederholen). Karten der Reihe nach lesen, Frage: „Welche Endung, welches Genus?“ In der Tabelle zeigen: In der letzten Zeile bekommt auch das Nomen ein -n. Typischer Fehler: Nominativ nach Präposition („mit mein Bruder“).</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Dativ</th><th>maskulin (der Job)</th><th>neutral (das Jahr)</th><th>feminin (die Schule)</th><th>Plural (die Eltern)</th></tr>
+<tr><td>bestimmter Artikel</td><td>dem</td><td>dem</td><td>der</td><td>den</td></tr>
+<tr><td>ein / kein</td><td>einem / keinem</td><td>einem / keinem</td><td>einer / keiner</td><td>– / keinen</td></tr>
+<tr><td>ich → mein</td><td class="d">meinem</td><td class="d">meinem</td><td class="d">meiner</td><td class="d">meinen</td></tr>
+<tr><td>du → dein</td><td>deinem</td><td>deinem</td><td>deiner</td><td>deinen</td></tr>
+<tr><td>er / es → sein</td><td>seinem</td><td>seinem</td><td>seiner</td><td>seinen</td></tr>
+<tr><td>sie → ihr</td><td>ihrem</td><td>ihrem</td><td>ihrer</td><td>ihren</td></tr>
+<tr><td>wir → unser</td><td>unserem</td><td>unserem</td><td>unserer</td><td>unseren</td></tr>
+<tr><td>ihr → euer</td><td class="d">eurem</td><td class="d">eurem</td><td class="d">eurer</td><td class="d">euren</td></tr>
+<tr><td>sie / Sie → ihr / Ihr</td><td>ihrem / Ihrem</td><td>ihrem / Ihrem</td><td>ihrer / Ihrer</td><td>ihren / Ihren</td></tr></table>
+<ul><li>Alle Possessivartikel haben die gleichen Endungen wie <b>kein</b>: -em, -em, -er, -en.</li><li><b>euer</b> verliert das e: eu<b>r</b>em, eu<b>r</b>er, eu<b>r</b>en.</li><li>Plural: Das Nomen bekommt <b>-n</b>: die Freunde → mit meinen Freunde<b>n</b>. Kein -n bei Plural auf -n oder -s: mit meinen Eltern, mit unseren Handys.</li></ul>
+<h3>Wähle eine Person</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>12 Minuten.</b> Zuerst nur die Spaltenköpfe: der/das → -em, die → -er, Plural → -en. Dann zeigen: mein, dein, sein … haben immer dieselben Endungen – nur der Anfang ändert sich. „euer“ extra betonen (eurem, nicht euerem). Tabs durchklicken, jede Person liest einen Satz und ändert die Person (mit meinem → mit seinem). Kleine Übung gemeinsam, Antworten im Chat. Typischer Fehler: „mit ihre Mutter“, „mit meinen Bruder“.</div></details></section>
+
+<section class="s"><h2>maskulin und neutral: -em</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich fahre mit meinem Fahrrad.</li><li class="hl">Wir sprechen mit unserem Chef.</li><li class="hl">Er erzählt von seinem Praktikum.</li><li class="hl">Was machst du nach deinem Studium?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>der und das → <b>-em</b>: dem, einem, keinem, meinem, deinem, seinem, ihrem, unserem, eurem.</p><p>Sie ist mit ihrem Job zufrieden. Er ist nach seinem Praktikum nach Indien gereist.</p></div></div>
+<h3>Sprechen: Bist du zufrieden mit deinem Job oder deinem Kurs?</h3><p>Ich bin zufrieden mit meinem … | Ich spreche oft mit meinem … | Nach meinem Kurs …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Sätze vorlesen; Frage: „Der oder das?“ (der Chef, das Studium …). Die beiden Sätze aus dem Kursbuch in der Merke-Karte laut lesen lassen. Partnerarbeit in Breakout-Räumen (3 Minuten): Satzanfänge ergänzen. Dann Übung im Plenum. Typischer Fehler: „mit meinen Chef“ (Akkusativform).</div></details></section>
+
+<section class="s"><h2>feminin: -er</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich wohne bei meiner Schwester.</li><li class="hl">Sie telefoniert mit ihrer Mutter.</li><li class="hl">Wir helfen unserer Nachbarin.</li><li class="hl">Kann man in deiner Schule Abitur machen?</li></ul></div>
+<div class="card"><h3>Merke</h3><p>die (Singular) → <b>-er</b>: der, einer, keiner, meiner, deiner, seiner, ihrer, unserer, eurer.</p><p>Achtung: Im Dativ ist <b>der</b> feminin: mit der Lehrerin.</p></div></div>
+<h3>Sprechen: Mit wem telefonierst du oft?</h3><p>Ich telefoniere oft mit meiner … | In meiner Schule … | Ich helfe meiner …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Kontrast an die Tafel: <i>die</i> Mutter → mit <i>der</i> Mutter → mit mein<i>er</i> Mutter. Viele Lernende denken, „der“ ist immer maskulin – genau das klären. „helfen“ ohne Präposition zeigen: auch Dativ. Runde: Jede Person sagt einen Satz mit „meiner“. Übung im Chat.</div></details></section>
+
+<section class="s"><h2>Plural: -en und das Nomen bekommt -n</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich wohne noch bei meinen Eltern.</li><li class="hl">Wir spielen mit unseren Kindern.</li><li class="hl">Er hilft seinen Brüdern.</li><li class="hl">Im Sommer fahrt ihr mit euren Freunden nach Berlin.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Plural → <b>-en</b>: den, keinen, meinen, deinen, seinen, ihren, unseren, euren.</p><p>Das Nomen bekommt <b>-n</b>: die Kinder → mit den Kinder<b>n</b>. Plural mit -n oder -s: kein neues -n (mit meinen Eltern, mit unseren Handys).</p></div></div>
+<h3>Sprechen: Mit wem verbringst du deine Freizeit?</h3><p>Am Wochenende bin ich oft bei meinen … | Ich spiele mit meinen … | Ich spreche oft mit meinen …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Das doppelte Signal zeigen: Artikel -en UND Nomen -n. Pluralformen kurz abfragen (der Bruder – die Brüder – mit den Brüdern). Achtung: „meinen“ gibt es auch im Akkusativ maskulin (Ich besuche meinen Bruder) – das kommt auf der nächsten Folie. Übung gemeinsam. Typischer Fehler: „mit meinen Freunde“.</div></details></section>
+
+<section class="s"><h2>Nominativ – Akkusativ – Dativ im Vergleich</h2>
+<table><tr><th>Kasus</th><th>maskulin</th><th>neutral</th><th>feminin</th><th>Plural</th></tr>
+<tr><td>Nominativ</td><td>mein Job</td><td>mein Jahr</td><td>meine Schule</td><td>meine Eltern</td></tr>
+<tr><td>Akkusativ</td><td class="d">meinen Job</td><td>mein Jahr</td><td>meine Schule</td><td>meine Eltern</td></tr>
+<tr><td>Dativ</td><td>meinem Job</td><td>meinem Jahr</td><td>meiner Schule</td><td class="d">meinen Eltern</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Das ist mein Bruder.<br><small>Nominativ: Wer?</small></div><div class="card mu">Ich besuche meinen Bruder.<br><small>Akkusativ: Wen?</small></div><div class="card w">Ich spreche mit meinem Bruder.<br><small>Dativ: Mit wem?</small></div></div>
+<h3>Welcher Satz ist richtig?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Die zwei gelben Felder zeigen: „meinen“ = Akkusativ maskulin ODER Dativ Plural. Die drei Karten mit Fragen verbinden: Wer? – Wen? – Mit wem? Lernende bilden einen Satz pro Kasus mit „meine Schwester“. Dann Übung; im Chat den ganzen Satz schreiben lassen (die Optionen werden gemischt).</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>Präposition, Possessivartikel und Nomen bleiben zusammen. Das Verb steht auf Position 2.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Sie</td><td class="d">ist</td><td>mit ihrem Job</td><td class="d">zufrieden.</td></tr>
+<tr><td>Er</td><td class="d">ist</td><td>nach seinem Praktikum nach Indien</td><td class="d">gereist.</td></tr>
+<tr><td>Nach seinem Praktikum</td><td class="d">ist</td><td>er nach Indien</td><td class="d">gereist.</td></tr>
+<tr><td>Im Sommer</td><td class="d">fahrt</td><td>ihr mit euren Freunden</td><td class="d">nach Berlin.</td></tr></table>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Zeigen: „Nach seinem Praktikum“ ist ein Block – er kann zusammen auf Position 1 stehen, dann kommt das Verb. Fehlerübung: richtigen Satz im Chat schreiben, dann überprüfen. Bei Fehlern fragen: „Welches Genus? Welche Präposition?“</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle den richtigen Possessivartikel</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze den Possessivartikel im Dativ</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze die Dialoge</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz mit der Präposition und dem Wort in Klammern.</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Minuten.</b> A und B gemeinsam (je 2 Minuten). C und D in Breakout-Räumen zu zweit. E für schnelle Gruppen oder als Hausaufgabe; „Lösungen anzeigen“ zeigt die Musterlösungen. Bei Fehlern immer zuerst das Genus des Nomens fragen.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Mit wem wohnst du zusammen?</b><div class="rv">Ich wohne mit meiner Frau und meinen Kindern zusammen.</div></div>
+<div class="card"><b>2. Mit wem telefonierst du oft?</b><div class="rv">Ich telefoniere oft mit meiner Schwester.</div></div>
+<div class="card"><b>3. Bist du zufrieden mit deinem Job?</b><div class="rv">Ja, ich bin sehr zufrieden mit meinem Job.</div></div>
+<div class="card"><b>4. Was machst du nach deinem Deutschkurs?</b><div class="rv">Nach meinem Deutschkurs möchte ich in Deutschland arbeiten.</div></div>
+<div class="card"><b>5. Was kann man in deiner Stadt machen?</b><div class="rv">In meiner Stadt kann man gut einkaufen und ins Museum gehen.</div></div>
+<div class="card"><b>6. Was machst du am Wochenende mit deinen Freunden?</b><div class="rv">Mit meinen Freunden gehe ich oft ins Café.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Ich wohne bei / mit …</li><li>Ich bin zufrieden mit meinem / meiner …</li><li>Am Wochenende treffe ich mich mit meinen …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Minuten.</b> Breakout-Räume zu zweit (5 Minuten): Fragen 1–6 abwechselnd, Beispiele erst danach aufdecken. Wichtig: In der Frage steht „deinem/deiner“, in der Antwort „meinem/meiner“ – darauf achten. Plenum: Gesprächskarten, jede Person beantwortet eine Karte und gibt die Frage weiter.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Minuten.</b> Einzelarbeit, danach Punkte im Chat. Häufige Fehler gemeinsam besprechen. Unter 7 Punkten: Folie 3 und 7 zu Hause wiederholen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">maskulin / neutral: -em → mit meinem Job, nach meinem Praktikum</div><div class="card mu">feminin: -er → in meiner Schule, mit ihrer Mutter</div><div class="card w">Plural: -en + Nomen -n → mit meinen Freunden</div></div>
+<p class="big"><b>Nach mit, bei, nach, von, zu, aus, seit steht immer der Dativ.</b></p>
+<ul class="big"><li class="hl">Sie ist zufrieden mit ihrem Job.</li><li class="hl">Wir helfen unserer Nachbarin.</li><li class="hl">Ich wohne bei meinen Eltern.</li></ul>
+<h3>Mit wem verbringst du deine Zeit?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>3 Minuten.</b> Jede Person schreibt drei Sätze in den Chat: einmal -em, einmal -er, einmal -en. Hausaufgabe: 6 Sätze „Meine Familie und ich“ mit mindestens drei Präpositionen + Dativ.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← → · © Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+
+const MV=["meinem","meiner","meinen","deinem","deiner","deinen","seinem","seiner","seinen","ihrem","ihrer","ihren","unserem","unserer","unseren","eurem","eurer","euren"];
+const names=["Einstieg und Lernziele","Wann Dativ?","Formen","maskulin und neutral: -em","feminin: -er","Plural: -en","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["maskulin","neutral","feminin","Plural"];
+const PX={"ich – mein":["Ich spreche oft mit meinem Chef.","Ich erzähle von meinem Praktikum.","Ich wohne bei meiner Schwester.","Ich telefoniere jeden Tag mit meinen Eltern."],
+"du – dein":["Bist du zufrieden mit deinem Job?","Was machst du nach deinem Studium?","Wie geht es deiner Mutter?","Wohnst du noch bei deinen Eltern?"],
+"er – sein":["Er arbeitet bei seinem Onkel.","Er ist nach seinem Praktikum nach Indien gereist.","Er wohnt bei seiner Freundin.","Er spielt mit seinen Kindern."],
+"sie – ihr":["Sie spricht mit ihrem Vater.","Sie ist mit ihrem Job zufrieden.","Sie hilft ihrer Mutter.","Sie wohnt bei ihren Großeltern."],
+"wir – unser":["Wir sprechen mit unserem Lehrer.","Wir fahren mit unserem Auto.","Wir sind zufrieden mit unserer Wohnung.","Wir danken unseren Nachbarn."],
+"ihr – euer":["Wie geht es eurem Vater?","Fahrt ihr mit eurem Auto?","Seid ihr zufrieden mit eurer Firma?","Im Sommer fahrt ihr mit euren Freunden nach Berlin."],
+"Sie – Ihr":["Sind Sie zufrieden mit Ihrem Job?","Wie geht es Ihrem Kind?","Arbeiten Sie gern mit Ihrer Kollegin?","Wie geht es Ihren Eltern?"]};
+const GK=["Mit wem telefonierst du am längsten?","Wie kommst du zu deiner Arbeit oder zu deiner Schule?","Was machst du mit deinem Handy am meisten?","Wem hilfst du oft?","Bist du zufrieden mit deiner Wohnung?","Was machst du nach deinem Deutschkurs?","Mit wem fährst du gern in den Urlaub?","Was gibt es in deiner Straße?","Was schenkst du deiner Mutter zum Geburtstag?","Was hast du von deinen Eltern gelernt?","Wie oft telefonierst du mit deinen Großeltern?","Was machst du mit deinen Freunden am Wochenende?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Ich spreche oft mit ___ Bruder.",["meinem","meinen","meiner"],"meinem","der Bruder, mit + Dativ → meinem."),
+  C("Sie wohnt bei ___ Tante.",["ihrer","ihrem","ihre"],"ihrer","die Tante, bei + Dativ → ihrer."),
+  T("Wir telefonieren mit ___ Eltern. (unser)","unseren","Plural, mit + Dativ → unseren."),
+  T("Bist du zufrieden mit ___ Handy? (dein)","deinem","das Handy, mit + Dativ → deinem."),
+  C("Fahrt ihr mit ___ Auto?",["eurem","euren","eurer"],"eurem","das Auto → eurem (euer verliert das e)."),
+  T("Er geht mit ___ Kindern in den Park. (sein)","seinen","Plural → seinen; das Nomen hat -n: Kindern.")],
+ S1:[T("Ich bin zufrieden mit ___ Job. (mein)","meinem","der Job, mit + Dativ → meinem."),
+  C("Er spricht mit ___ Vater.",["seinem","seinen","seiner"],"seinem","der Vater → seinem."),
+  T("Nach ___ Studium möchte Lea in Wien arbeiten. (ihr)","ihrem","das Studium, nach + Dativ → ihrem."),
+  C("Wir fahren mit ___ Auto nach Köln.",["unserem","unseren","unserer"],"unserem","das Auto → unserem."),
+  T("Wie geht es ___ Kind, Frau Schmidt? (Ihr)","Ihrem","das Kind, „Wie geht es …?“ + Dativ → Ihrem."),
+  C("Seit ___ Unfall fährt Herr Lang nicht mehr Auto.",["seinem","seiner","seinen"],"seinem","der Unfall, seit + Dativ → seinem.")],
+ S2:[C("Ich telefoniere jeden Tag mit ___ Mutter.",["meiner","meinem","meine"],"meiner","die Mutter, mit + Dativ → meiner."),
+  T("Wohnst du noch bei ___ Tante? (dein)","deiner","die Tante → deiner."),
+  T("Kann man in ___ Schule Deutsch lernen? (euer)","eurer","die Schule, Wo? in + Dativ → eurer."),
+  C("Herr Klein hilft ___ Tochter bei den Hausaufgaben.",["seiner","seinem","seine"],"seiner","helfen + Dativ, die Tochter → seiner."),
+  T("Sind Sie zufrieden mit ___ Wohnung? (Ihr)","Ihrer","die Wohnung → Ihrer."),
+  C("Ich komme gerade aus ___ Schule.",["meiner","meine","meinem"],"meiner","die Schule, aus + Dativ → meiner.")],
+ S3:[T("Ich treffe mich oft mit ___ Freunden. (mein)","meinen","Plural → meinen."),
+  C("Wir fahren mit ___ Kindern ans Meer.",["unseren","unserem","unsere"],"unseren","Plural → unseren."),
+  T("Er hilft seinen ___. (die Brüder)","Brüdern","Dativ Plural: Das Nomen bekommt -n → Brüdern."),
+  C("Im Sommer fahrt ihr mit euren ___ nach Berlin.",["Freunden","Freunde","Freund"],"Freunden","Dativ Plural: Freunde + n."),
+  T("Wie geht es ___ Eltern, Herr Ali? (Ihr)","Ihren","Plural → Ihren. Eltern hat schon -n."),
+  C("Die Kinder spielen mit ___ Handys.",["ihren","ihrem","ihre"],"ihren","Plural → ihren. Plural auf -s: kein -n.")],
+ V:[C("mit + Dativ",["Ich fahre mit meinem Bruder.","Ich fahre mit meinen Bruder.","Ich fahre mit mein Bruder."],"Ich fahre mit meinem Bruder.","mit + Dativ, der Bruder → meinem."),
+  C("besuchen + Akkusativ",["Ich besuche meinen Vater.","Ich besuche meinem Vater.","Ich besuche meiner Vater."],"Ich besuche meinen Vater.","Wen? → Akkusativ maskulin: meinen."),
+  C("bei + Dativ",["Ich wohne bei meiner Oma.","Ich wohne bei meine Oma.","Ich wohne bei meinem Oma."],"Ich wohne bei meiner Oma.","die Oma → meiner."),
+  C("Wer ist das?",["Das ist unser Lehrer.","Das ist unserem Lehrer.","Das ist unseren Lehrer."],"Das ist unser Lehrer.","Wer? → Nominativ: unser."),
+  C("danken + Dativ",["Ich danke meinen Eltern.","Ich danke meine Eltern.","Ich danke meinem Eltern."],"Ich danke meinen Eltern.","Plural Dativ → meinen.")],
+ F:[T("Ich wohne bei meine Eltern.","Ich wohne bei meinen Eltern","bei + Dativ Plural → meinen."),
+  T("Sie spricht mit ihrem Schwester.","Sie spricht mit ihrer Schwester","die Schwester → ihrer."),
+  T("Wir fahren mit unseren Auto.","Wir fahren mit unserem Auto","das Auto → unserem."),
+  T("Er ist nach seiner Praktikum nach Indien gereist.","Er ist nach seinem Praktikum nach Indien gereist|Nach seinem Praktikum ist er nach Indien gereist","das Praktikum → seinem."),
+  T("Ich spiele mit meinen Freunde Fußball.","Ich spiele mit meinen Freunden Fußball|Ich spiele Fußball mit meinen Freunden","Dativ Plural: Nomen + n → Freunden."),
+  T("Wie geht es eurer Vater?","Wie geht es eurem Vater","der Vater → eurem.")],
+ A:[C("Ich gehe mit ___ Hund spazieren.",["meinem","meiner","meinen"],"meinem","der Hund → meinem."),
+  C("Ich bekomme oft Briefe von ___ Großeltern.",["meinen","meinem","meine"],"meinen","von + Dativ Plural → meinen."),
+  C("Die Kinder spielen mit ___ Katze.",["ihrer","ihrem","ihre"],"ihrer","die Katze → ihrer."),
+  C("Zu ___ Geburtstag bekommst du ein Geschenk.",["deinem","deiner","deinen"],"deinem","der Geburtstag, zu + Dativ → deinem."),
+  C("Wir sprechen mit ___ Lehrerin.",["unserer","unserem","unsere"],"unserer","die Lehrerin → unserer."),
+  C("Was macht ihr mit ___ Geld?",["eurem","euren","eurer"],"eurem","das Geld → eurem.")],
+ B:[T("Ich arbeite bei ___ Vater in der Firma. (mein)","meinem","der Vater → meinem."),
+  T("Sie kommt aus ___ Zimmer. (ihr)","ihrem","das Zimmer, aus + Dativ → ihrem."),
+  T("Was macht ihr nach ___ Ausbildung? (euer)","eurer","die Ausbildung → eurer."),
+  T("Er fährt mit ___ Freunden ins Kino. (sein)","seinen","Plural → seinen."),
+  T("Wir danken ___ Lehrern. (unser)","unseren","danken + Dativ Plural → unseren."),
+  T("Kommen Sie mit ___ Frau zur Party? (Ihr)","Ihrer","die Frau → Ihrer.")],
+ C:[T("ich / wohne / bei / meinen Eltern / noch","Ich wohne noch bei meinen Eltern","Verb auf Position 2, „bei meinen Eltern“ bleibt zusammen."),
+  T("mit ihrem Job / sie / ist / zufrieden","Sie ist mit ihrem Job zufrieden|Sie ist zufrieden mit ihrem Job","Verb auf Position 2."),
+  T("nach seinem Praktikum / ist / gereist / er / nach Indien","Nach seinem Praktikum ist er nach Indien gereist|Er ist nach seinem Praktikum nach Indien gereist","Perfekt: ist auf Position 2, gereist am Ende."),
+  T("im Sommer / fahrt / mit euren Freunden / ihr / nach Berlin","Im Sommer fahrt ihr mit euren Freunden nach Berlin|Ihr fahrt im Sommer mit euren Freunden nach Berlin","Verb auf Position 2."),
+  T("kann / man / in deiner Schule / Abitur / machen / ?","Kann man in deiner Schule Abitur machen","Ja/Nein-Frage: Modalverb auf Position 1, Infinitiv am Ende."),
+  T("wir / unserer Nachbarin / helfen / oft","Wir helfen oft unserer Nachbarin|Wir helfen unserer Nachbarin oft|Oft helfen wir unserer Nachbarin","helfen + Dativ.")],
+ D:[T("A: Wo wohnst du? – B: Noch bei ___ Eltern. (mein)","meinen","bei + Dativ Plural → meinen."),
+  T("A: Wie geht es ___ Mutter? – B: Danke, gut. (dein)","deiner","die Mutter → deiner."),
+  T("A: Mit wem fährt Tim in den Urlaub? – B: Mit ___ Freundin. (sein)","seiner","die Freundin → seiner."),
+  T("A: Was macht Anna nach ___ Abitur? – B: Sie möchte studieren. (ihr)","ihrem","das Abitur → ihrem."),
+  T("A: Was machen Sie am Wochenende, Frau Neumann? – B: Ich fahre zu ___ Sohn. (mein)","meinem","der Sohn, zu + Dativ → meinem."),
+  T("A: Wem gehört das Auto? – B: ___ Nachbarn. (unser, Plural)","Unseren","gehören + Dativ Plural → unseren.")],
+ E:[T("Ich spiele Tennis. (mit + mein Bruder)","Ich spiele mit meinem Bruder Tennis|Ich spiele Tennis mit meinem Bruder","mit + der Bruder → mit meinem Bruder."),
+  T("Ich wohne in Kairo. (bei + meine Tante)","Ich wohne bei meiner Tante in Kairo|Ich wohne in Kairo bei meiner Tante","bei + die Tante → bei meiner Tante."),
+  T("Er fährt nach Hamburg. (mit + seine Kinder)","Er fährt mit seinen Kindern nach Hamburg|Er fährt nach Hamburg mit seinen Kindern","Plural → mit seinen Kindern."),
+  T("Wir sprechen. (mit + unser Chef)","Wir sprechen mit unserem Chef","der Chef → mit unserem Chef."),
+  T("Sie hat ein Geschenk bekommen. (von + ihre Freundin)","Sie hat von ihrer Freundin ein Geschenk bekommen|Sie hat ein Geschenk von ihrer Freundin bekommen","die Freundin → von ihrer Freundin."),
+  T("Was macht ihr? (nach + euer Kurs)","Was macht ihr nach eurem Kurs","der Kurs → nach eurem Kurs.")],
+ T:[C("Ich gehe mit ___ Kollegin in die Kantine.",["meiner","meinem","meine"],"meiner","die Kollegin → meiner."),
+  T("Er wohnt bei ___ Bruder. (sein)","seinem","der Bruder → seinem."),
+  C("Wir sprechen mit ___ Kindern über die Schule.",["unseren","unserem","unsere"],"unseren","Plural → unseren."),
+  T("Seid ihr zufrieden mit ___ Hotel? (euer)","eurem","das Hotel → eurem."),
+  C("Sie bekommt eine E-Mail von ___ Chef.",["ihrem","ihrer","ihren"],"ihrem","der Chef, von + Dativ → ihrem."),
+  T("Wie geht es ___ Frau, Herr Braun? (Ihr)","Ihrer","die Frau → Ihrer."),
+  C("Ich fahre mit ___ Fahrrad zur Arbeit.",["meinem","meinen","mein"],"meinem","das Fahrrad → meinem."),
+  T("Korrigiere: Wir helfen unsere Oma.","Wir helfen unserer Oma","helfen + Dativ, die Oma → unserer."),
+  T("Satzbau: mit / spielst / du / deinen Freunden / Fußball / ?","Spielst du mit deinen Freunden Fußball|Spielst du Fußball mit deinen Freunden","Ja/Nein-Frage: Verb auf Position 1."),
+  C("Das Buch gehört ___ Schwester.",["meiner","meinem","meine"],"meiner","gehören + Dativ, die Schwester → meiner.")]
+};
+const TEST_FEEDBACK="Du kannst Possessivartikel im Dativ sicher benutzen."; // wird bei 9–10 Punkten gezeigt
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>

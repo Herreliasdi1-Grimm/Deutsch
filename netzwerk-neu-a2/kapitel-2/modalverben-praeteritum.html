@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modalverben im Präteritum – A2 | Herr Elias</title>
+<style>
+
+:root{--navy:#0b2447;--blue:#1f6feb;--sky:#e6f0ff;--sun:#ffc83d;--ink:#14213d;--ok:#12805c;--no:#c0262d}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:"Segoe UI",system-ui,sans-serif;color:var(--ink);background:#fff;font-size:clamp(16px,1.35vw+8px,24px);line-height:1.45;display:flex;flex-direction:column}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--navy);margin:.2em 0 .4em;line-height:1.15}
+h1{font-size:2.3em}h2{font-size:1.7em}h3{font-size:1.15em}
+header,footer{background:var(--navy);color:#fff;display:flex;gap:.6em;align-items:center;padding:.5em 1em;flex-wrap:wrap}
+header b{margin-right:auto}footer{justify-content:space-between}
+#prog{height:6px;background:#dbe6fa}#bar{height:100%;width:0;background:var(--sun);transition:width .3s}
+button,select{font:inherit;cursor:pointer}
+.b,header button,header select,footer button{background:var(--sun);color:var(--navy);border:0;border-radius:8px;padding:.35em .9em;font-weight:700}
+.b.alt{background:var(--sky);border:2px solid var(--blue)}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+.s{display:none;position:absolute;inset:0;overflow-y:auto;padding:1em clamp(1em,5vw,4em) 2em}
+.s.on{display:block;animation:in .35s}@keyframes in{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.s.on{animation:none}}
+.g{display:grid;gap:1em;grid-template-columns:repeat(auto-fit,minmax(15em,1fr))}
+.card{border:2px solid #cfdcf5;border-radius:14px;padding:.8em 1em;background:#fff}
+.k{border-top:8px solid var(--blue)}.mu{border-top:8px solid var(--navy)}.w{border-top:8px solid var(--sun)}
+.m{background:var(--sun);color:var(--navy);padding:0 .25em;border-radius:5px;font-weight:700}
+.v{color:var(--blue);font-weight:700;text-decoration:underline}
+.bad{color:var(--no);text-decoration:line-through}.good{color:var(--ok);font-weight:700}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #bcd0f2;padding:.4em .7em;text-align:left}
+th{background:var(--navy);color:#fff}tr:nth-child(even) td{background:var(--sky)}td.d{background:#fff3c4!important;font-weight:700}
+ul{padding-left:1.2em}li{margin:.2em 0}
+.rv{cursor:pointer;background:var(--sky);border-radius:8px;padding:.3em .7em;margin:.25em 0;filter:blur(7px);transition:filter .2s;user-select:none}
+.rv.on{filter:none}.hint{font-size:.8em;color:#4a5a7a}
+.tn-box{display:none;margin:1em 0;border:2px dashed var(--blue);border-radius:10px;background:#f4f8ff}body.tn .tn-box{display:block}
+.tn-box summary{cursor:pointer;font-weight:700;padding:.5em .8em;color:var(--blue)}.tn-box div{padding:0 1em .6em;font-size:.88em}
+.q{border-bottom:1px solid #dbe6fa;padding:.5em 0}.q p{margin:.2em 0}
+.opts{display:flex;gap:.5em;flex-wrap:wrap}.opts label span{display:inline-block;border:2px solid #bcd0f2;border-radius:8px;padding:.2em .7em;cursor:pointer}
+.opts input{position:absolute;opacity:0}.opts input:checked+span{background:var(--blue);color:#fff;border-color:var(--blue)}
+.opts input:focus-visible+span{outline:3px solid var(--sun)}
+.tx{font:inherit;padding:.25em .6em;border:2px solid #bcd0f2;border-radius:8px;width:min(100%,26em)}
+.fb{font-size:.88em;margin-top:.2em}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.bar2{display:flex;gap:.6em;align-items:center;flex-wrap:wrap;margin:.7em 0}.sc{font-weight:700;color:var(--navy)}
+.res{background:var(--navy);color:#fff;border-radius:12px;padding:.1em 1em;margin-top:.5em}.res:empty{display:none}
+.tabs{display:flex;gap:.5em;flex-wrap:wrap;margin:.5em 0}.tabs .on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.big{font-size:1.4em}.ph{display:flex;justify-content:space-between;gap:.5em;align-items:center}
+</style></head>
+<body>
+<header><b>🎓 Modalverben im Präteritum</b><span id="cnt"></span>
+<select id="sel" aria-label="Unterrichtsphase wählen"></select>
+<button id="tnb">Lehrerhinweise</button><button id="fs">Vollbild</button></header>
+<div id="prog"><div id="bar"></div></div>
+<main>
+
+<section class="s"><h1>Modalverben im Präteritum</h1>
+<p class="big"><i>„Was konntest du als Kind gut? Was musstest du machen?“</i></p>
+<div class="g">
+<div class="card k"><h3>🔹 konnte</h3>Fähigkeit oder Möglichkeit – früher</div>
+<div class="card mu"><h3>🔹 musste</h3>Pflicht, keine Wahl – früher</div>
+<div class="card w"><h3>🔹 wollte</h3>Wunsch oder Plan – früher</div></div>
+<h3>Lernziele</h3><p>Am Ende der Stunde können die Lernenden:</p>
+<ul><li>die Modalverben im Präteritum richtig bilden (konnte, musste, durfte …).</li><li>über ihre Kindheit, Schule und Ausbildung erzählen.</li><li>Sätze mit Modalverb auf Position 2 und Infinitiv am Ende bauen.</li></ul>
+<h2>Einstiegsfrage: Was durftest du als Kind nicht machen?</h2><p class="hint">Klicke auf eine Antwort.</p>
+<div class="g"><div class="rv">Ich durfte nicht lange fernsehen.</div><div class="rv">Ich durfte abends nicht allein ausgehen.</div><div class="rv">Ich durfte keine Cola trinken.</div><div class="rv">Ich durfte nicht bei Freunden übernachten.</div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Bildschirm teilen. Leitfrage vorlesen und zuerst frei antworten lassen (Chat oder Mikrofon). Viele Lernende sagen „Ich kann …“ oder „Ich habe … gekonnt“ – nicht korrigieren, nur notieren. Dann die vier Antworten einzeln aufdecken und fragen: „Und du? Was durftest du nicht?“ Jede Person schreibt einen Satz in den Chat. Übergang: „Wann benutzen wir diese Formen? Das sehen wir jetzt.“</div></details></section>
+
+<section class="s"><h2>Was ist das Präteritum der Modalverben?</h2>
+<p>Über die Vergangenheit sprechen wir meistens im Perfekt. Aber bei den Modalverben benutzen wir fast immer das Präteritum – auch beim Sprechen.</p>
+<div class="g">
+<div class="card">Heute muss ich arbeiten.<br><small>Präsens: jetzt</small></div>
+<div class="card k">Gestern <span class="m">musste</span> ich lange <span class="v">arbeiten</span>.<br><small>Präteritum: Modalverb auf Position 2, Infinitiv am Ende</small></div>
+<div class="card mu">Als Kind <span class="m">konnte</span> ich gut <span class="v">schwimmen</span>.<br><small>Fähigkeit früher</small></div>
+<div class="card w">Früher <span class="m">wollte</span> ich Pilot <span class="v">werden</span>.<br><small>Wunsch früher</small></div></div>
+<h3>Die Satzstruktur</h3>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr><tr><td>Gestern</td><td class="d">musste</td><td>ich lange</td><td class="d">arbeiten.</td></tr></table>
+<h3>Typischer Fehler</h3>
+<p><span class="bad">Ich könnte als Kind nicht schwimmen.</span> → <span class="good">Ich konnte als Kind nicht schwimmen.</span><br>Im Präteritum gibt es keinen Umlaut: können → konnte. „könnte“ ist eine andere Form (z. B. höflich: „Könnten Sie mir helfen?“).</p>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Erst den Satz im Präsens lesen, dann „Gestern …“ – Gruppe fragen: „Was ändert sich?“ (Verbform + Zeitangabe). Kurz erklären: Perfekt für die meisten Verben im Gespräch, aber Modalverben fast immer im Präteritum. Den Umlaut-Fehler laut kontrastieren: k<b>o</b>nnte – k<b>ö</b>nnte. Typischer Fehler auch: „Ich habe arbeiten gemusst.“ Übergang: „Jetzt alle Formen.“</div></details></section>
+
+<section class="s"><h2>Die Formen im Überblick</h2>
+<table><tr><th>Person</th><th>können</th><th>müssen</th><th>dürfen</th><th>wollen</th><th>sollen</th><th>mögen</th></tr>
+<tr><td>ich</td><td class="d">konnte</td><td class="d">musste</td><td class="d">durfte</td><td class="d">wollte</td><td class="d">sollte</td><td class="d">mochte</td></tr>
+<tr><td>du</td><td>konntest</td><td>musstest</td><td>durftest</td><td>wolltest</td><td>solltest</td><td>mochtest</td></tr>
+<tr><td>er / sie / es</td><td class="d">konnte</td><td class="d">musste</td><td class="d">durfte</td><td class="d">wollte</td><td class="d">sollte</td><td class="d">mochte</td></tr>
+<tr><td>wir</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td><td>mochten</td></tr>
+<tr><td>ihr</td><td>konntet</td><td>musstet</td><td>durftet</td><td>wolltet</td><td>solltet</td><td>mochtet</td></tr>
+<tr><td>sie / Sie</td><td>konnten</td><td>mussten</td><td>durften</td><td>wollten</td><td>sollten</td><td>mochten</td></tr></table>
+<ul><li>Stamm <b>ohne Umlaut</b> + <b>-t-</b> + Endung: -e, -est, -e, -en, -et, -en.</li><li><b>ich</b> und <b>er / sie / es</b> haben die gleiche Form: ich konnte – er konnte.</li><li>mögen → mo<b>ch</b>te (g wird ch). möchten hat kein Präteritum → <b>wollte</b>.</li></ul>
+<h3>Wähle ein Modalverb</h3><div class="tabs" id="pro"></div><div class="g" id="pex"></div>
+<h3>Kleine Übung</h3><div id="exK"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>12 Minuten.</b> Tabelle spaltenweise lesen lassen (jede Person eine Spalte). Gelbe Zeilen zeigen: ich = er/sie/es. Frage: „Wo ist der Umlaut?“ – weg! Dann die Tabs durchklicken; Lernende lesen die Sätze laut und tauschen die Person (Ich konnte … → Wir konnten …). Die kleine Übung gemeinsam lösen, Antworten zuerst im Chat. Typischer Fehler: „er konntet“, „ich mögte“.</div></details></section>
+
+<section class="s"><h2>können, müssen, dürfen – früher</h2>
+<div class="g"><div class="card k"><ul><li class="hl">In der Grundschule konnte ich schon gut lesen.</li><li class="hl">Meine Schwester musste immer ihr Zimmer aufräumen.</li><li class="hl">Wir durften nach dem Unterricht Fußball spielen.</li><li class="hl">Am Samstag musste mein Vater arbeiten.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>konnte</b> = ich hatte die Fähigkeit oder die Möglichkeit.<br><b>musste</b> = Pflicht, ich hatte keine Wahl.<br><b>durfte</b> = Erlaubnis. <b>durfte nicht</b> = Verbot.</p></div></div>
+<h3>Sprechen: Was konntest, musstest, durftest du als Kind?</h3><p>Als Kind konnte ich … | In der Schule musste ich … | Am Wochenende durfte ich …</p>
+<h3>Übung</h3><div id="exS1"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Sätze vorlesen, gelbes Modalverb und blauen Infinitiv zeigen: „Das ist die Satzklammer.“ Dann Breakout-Räume zu zweit (3 Minuten): jede Person sagt drei Sätze mit den Satzanfängen. Zurück im Plenum: zwei Lernende erzählen über den Partner („Ahmed konnte als Kind …“ – gute Übung für er/sie). Übung gemeinsam. Typischer Fehler: „durfte nicht“ und „musste nicht“ verwechseln.</div></details></section>
+
+<section class="s"><h2>wollen, sollen und möchten → wollte</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Als Kind wollte ich Astronaut werden.</li><li class="hl">Ich sollte für meine Mutter Brot kaufen.</li><li class="hl">Wir wollten im Sommer nach Spanien fahren.</li><li class="hl">Gestern wollte ich einen Kaffee trinken.</li></ul></div>
+<div class="card"><h3>Merke</h3><p><b>wollte</b> = ich selbst hatte den Wunsch oder Plan.<br><b>sollte</b> = eine andere Person hat es gesagt (Auftrag).<br><b>möchten</b> hat kein Präteritum: Heute möchte ich … → Gestern <b>wollte</b> ich …</p></div></div>
+<h3>Sprechen: Was wolltest du als Kind werden?</h3><p>Als Kind wollte ich … werden. | Meine Eltern haben gesagt, ich sollte … | Letztes Jahr wollte ich …, aber …</p>
+<h3>Übung</h3><div id="exS2"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>8 Minuten.</b> Kontrast zeigen: „Ich will …“ (mein Plan) vs. „Ich soll …“ (die Mutter sagt es). Frage an die Gruppe: „Wie heißt ‚Ich möchte‘ gestern?“ – viele sagen „möchtete“: an die Tafel schreiben und durchstreichen. Runde: Jede Person sagt „Als Kind wollte ich … werden, aber jetzt bin ich …“. Übung im Chat lösen.</div></details></section>
+
+<section class="s"><h2>Präteritum oder Perfekt?</h2>
+<div class="g"><div class="card k"><ul><li class="hl">Ich war gestern krank und konnte nicht arbeiten.</li><li class="hl">Wir hatten keine Zeit und mussten schnell essen.</li><li class="hl">Ich habe meine Freundin angerufen, aber sie wollte nicht kommen.</li><li class="hl">Er ist nach Berlin gefahren, denn er sollte dort arbeiten.</li></ul></div>
+<div class="card"><h3>Merke</h3><p>Im Gespräch benutzen wir meistens das <b>Perfekt</b>: Ich habe gelernt.<br>Aber <b>sein</b>, <b>haben</b> und die <b>Modalverben</b> benutzen wir im <b>Präteritum</b>: ich war, ich hatte, ich musste.</p><p class="hint">Perfekt mit Modalverb (Ich habe arbeiten müssen.) – musst du noch nicht lernen.</p></div></div>
+<h3>Sprechen: Was hast du am Wochenende gemacht?</h3><p>Am Samstag war ich … | Ich hatte keine Zeit, ich musste … | Ich wollte …, aber ich konnte nicht …</p>
+<h3>Übung</h3><div id="exS3"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> In jedem Satz fragen: „Welches Verb ist Perfekt, welches Präteritum?“ So sehen die Lernenden die Mischung im echten Gespräch. Dann Kettenübung: Lernende 1 sagt einen Satz über das Wochenende, Lernende 2 wiederholt ihn mit „er/sie“ und sagt einen eigenen. Typischer Fehler: „Ich bin krank gewesen“ ist richtig, klingt aber im Alltag seltener als „Ich war krank“.</div></details></section>
+
+<section class="s"><h2>Die Modalverben im Vergleich</h2>
+<table><tr><th>Modalverb</th><th>Bedeutung</th><th>Beispielsatz (Präteritum)</th></tr>
+<tr><td>können → konnte</td><td>Fähigkeit, Möglichkeit</td><td>Ich konnte gut tanzen.</td></tr>
+<tr><td>müssen → musste</td><td>Pflicht, keine Wahl</td><td>Ich musste eine Uniform tragen.</td></tr>
+<tr><td>dürfen → durfte</td><td>Erlaubnis (nicht dürfen = Verbot)</td><td>Wir durften im Unterricht nicht essen.</td></tr>
+<tr><td>wollen → wollte</td><td>eigener Wunsch, Plan</td><td>Ich wollte Arzt werden.</td></tr>
+<tr><td>sollen → sollte</td><td>Auftrag von einer anderen Person</td><td>Ich sollte die Tür schließen.</td></tr>
+<tr><td>mögen → mochte</td><td>gern haben</td><td>Ich mochte Mathe.</td></tr>
+<tr><td>möchten → wollte</td><td>Wunsch</td><td>Gestern wollte ich Pizza essen.</td></tr></table>
+<div class="g" style="margin-top:1em"><div class="card k">Ich durfte nicht ausgehen.<br><small>Meine Eltern haben es verboten.</small></div><div class="card mu">Ich konnte nicht ausgehen.<br><small>Ich war krank oder hatte keine Zeit.</small></div><div class="card w">Ich wollte nicht ausgehen.<br><small>Ich hatte keine Lust.</small></div></div>
+<h3>Welcher Satz passt?</h3><div id="exV"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Die drei Karten unten sind der Kern: gleiche Situation, andere Bedeutung. Frage: „Warum bist du gestern nicht ausgegangen?“ – Lernende wählen eine Karte und begründen. Dann Zuordnungsübung, Antworten per Chat (A/B/C ist nicht möglich, weil die Optionen gemischt werden – den Satz schreiben lassen).</div></details></section>
+
+<section class="s"><h2>Wie bildet man Sätze?</h2>
+<p><b>Das Modalverb im Präteritum steht auf Position 2, der Infinitiv steht am Ende.</b></p>
+<table><tr><th>Position 1</th><th>Position 2</th><th>Mittelfeld</th><th>Ende</th></tr>
+<tr><td>Die Kinder</td><td class="d">durften</td><td>gestern mit Freunden ins Kino</td><td class="d">gehen.</td></tr>
+<tr><td>Peter</td><td class="d">wollte</td><td>als Kind nie zur Schule</td><td class="d">gehen.</td></tr>
+<tr><td>Viele Schüler</td><td class="d">wollten</td><td>bei dem schönen Wetter keine Hausaufgaben</td><td class="d">machen.</td></tr>
+<tr><td>Gestern</td><td class="d">musste</td><td>ich lange</td><td class="d">arbeiten.</td></tr></table>
+<p>Ja/Nein-Frage: Das Modalverb steht auf Position 1: <b>Konntest</b> du gestern nicht <b>kommen</b>?</p>
+<h3>Finde den Fehler! Schreibe den Satz richtig.</h3><div id="exF"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>6 Minuten.</b> Tabelle zeigen: gelbe Spalten = Satzklammer. Besonders die Zeile „Gestern musste ich …“: nach einer Zeitangabe auf Position 1 kommt das Subjekt nach dem Verb. Fehlerübung: Lernende schreiben den richtigen Satz in den Chat, dann „Antwort überprüfen“. Typischer Fehler: „Gestern ich musste …“ (Arabisch- und Englischsprechende).</div></details></section>
+
+<section class="s"><h2>Interaktive Übungen</h2>
+<div class="tabs" id="etabs"></div>
+<div class="ep" data-t="A"><h3>Übung A: Wähle die richtige Form</h3><div id="exA"></div></div>
+<div class="ep" data-t="B"><h3>Übung B: Ergänze das Modalverb im Präteritum</h3><div id="exB"></div></div>
+<div class="ep" data-t="C"><h3>Übung C: Satzbau</h3><p>Schreibe die Wörter als Satz in der richtigen Reihenfolge.</p><div id="exC"></div></div>
+<div class="ep" data-t="D"><h3>Übung D: Ergänze die Dialoge</h3><div id="exD"></div></div>
+<div class="ep" data-t="E"><h3>Übung E: Schreibe den Satz im Präteritum. Benutze das Wort in Klammern.</h3><div id="exE"></div></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Minuten.</b> A und B gemeinsam (schnell, je 2 Minuten). C und D in Breakout-Räumen zu zweit: eine Person teilt den Bildschirm, beide lösen zusammen. E als Hausaufgabe oder für schnelle Gruppen. Bei E zeigt „Lösungen anzeigen“ die Musterlösungen. Typischer Fehler bei E: „Gestern ich musste …“ und „möchtete“.</div></details></section>
+
+<section class="s"><h2>Sprich mit deinem Partner!</h2><p class="hint">Klicke auf ein Beispiel, um es zu zeigen.</p>
+<div class="g">
+<div class="card"><b>1. Was konntest du als Kind gut?</b><div class="rv">Als Kind konnte ich gut Fußball spielen.</div></div>
+<div class="card"><b>2. Was musstest du zu Hause machen?</b><div class="rv">Ich musste mein Zimmer aufräumen und meiner Mutter helfen.</div></div>
+<div class="card"><b>3. Was durftest du als Kind nicht machen?</b><div class="rv">Ich durfte nicht allein in die Stadt fahren.</div></div>
+<div class="card"><b>4. Was wolltest du als Kind werden?</b><div class="rv">Ich wollte Lehrer werden, aber dann habe ich Informatik studiert.</div></div>
+<div class="card"><b>5. Welches Fach mochtest du in der Schule?</b><div class="rv">Ich mochte Englisch, aber Mathe mochte ich nicht.</div></div>
+<div class="card"><b>6. Was wolltest du letztes Wochenende machen?</b><div class="rv">Ich wollte ans Meer fahren, aber ich musste arbeiten.</div></div></div>
+<h3>Drei Sätze über mich</h3><ul><li>Als Kind konnte ich …</li><li>In der Schule musste ich …</li><li>Früher wollte ich …</li></ul>
+<h3>Gesprächskarten</h3><div class="card" style="text-align:center"><p class="big" id="gk">Klicke auf „Neue Karte“.</p><button class="b" id="gb">Neue Karte</button></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>10 Minuten.</b> Breakout-Räume zu zweit (5 Minuten): Fragen 1–6 abwechselnd stellen, Beispielantworten erst nach dem eigenen Versuch aufdecken. Zurück im Plenum: Gesprächskarten – Lehrkraft klickt, eine Person antwortet und stellt die Frage an die nächste Person weiter. Ruhige Lernende zuerst mit den „Drei Sätzen über mich“ im Chat aktivieren. Korrektur nur bei Verbform und Satzklammer.</div></details></section>
+
+<section class="s"><h2>Abschlusstest</h2><p>Zehn Fragen. Die Lösungen siehst du nach dem Überprüfen.</p><div id="exT"></div>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>7 Minuten.</b> Alle arbeiten allein (Kamera an, Mikrofon aus). Danach Punkte im Chat posten. Fragen mit vielen Fehlern gemeinsam besprechen. Unter 7 Punkten: Folie 3 und 8 zu Hause wiederholen.</div></details></section>
+
+<section class="s"><h2>Zusammenfassung</h2>
+<div class="g"><div class="card k">Stamm ohne Umlaut + t + Endung: können → konnte, müssen → musste, dürfen → durfte.</div><div class="card mu">ich = er / sie / es: ich konnte, er konnte. mögen → mochte, möchten → wollte.</div><div class="card w">Im Gespräch: Perfekt – aber war, hatte und die Modalverben im Präteritum.</div></div>
+<p class="big"><b>Das Modalverb steht auf Position 2, der Infinitiv steht am Ende.</b></p>
+<ul class="big"><li class="hl">Als Kind konnte ich gut schwimmen.</li><li class="hl">In der Schule mussten wir eine Uniform tragen.</li><li class="hl">Gestern wollte ich Pizza essen.</li></ul>
+<h3>Wie war deine Kindheit?</h3><p>Formuliere drei eigene Sätze.</p>
+<button class="b" id="again">Zurück zum Anfang</button>
+<details class="tn-box"><summary>Hinweise für die Lehrkraft</summary><div><b>3 Minuten.</b> Jede Person schreibt drei Sätze über ihre Kindheit in den Chat (je ein anderes Modalverb). Hausaufgabe: einen kurzen Text „Meine Schulzeit“ (6–8 Sätze) mit mindestens vier Modalverben im Präteritum schreiben.</div></details></section>
+</main>
+<footer><button id="pv">← Zurück</button><span class="hint" style="color:#fff">Pfeiltasten ← → · © Herr Elias</span><button id="nx">Weiter →</button></footer>
+
+<script>
+
+const MV=["konnte","konntest","konnten","konntet","musste","musstest","mussten","musstet","durfte","durftest","durften","durftet","wollte","wolltest","wollten","wolltet","sollte","solltest","sollten","solltet","mochte","mochtest","mochten","mochtet","war","hatte","hatten"];
+const names=["Einstieg und Lernziele","Was ist das Präteritum?","Formen","können, müssen, dürfen","wollen, sollen, möchten","Präteritum oder Perfekt?","Vergleich","Satzstellung","Übungen","Sprechtraining","Abschlusstest","Zusammenfassung"];
+const LB=["ich / er / sie / es","du","wir / sie / Sie","ihr"];
+const PX={"können":["Als Kind konnte ich gut klettern.","Konntest du gestern nicht kommen?","Wir konnten im Urlaub jeden Tag schwimmen.","Konntet ihr das Spiel sehen?"],
+"müssen":["Ich musste jeden Tag früh aufstehen.","Musstest du in der Schule eine Uniform tragen?","Wir mussten viele Hausaufgaben machen.","Musstet ihr lange warten?"],
+"dürfen":["Mit 16 durfte ich allein ausgehen.","Durftest du am Wochenende lange schlafen?","Wir durften in der Schule kein Handy benutzen.","Durftet ihr im Unterricht Musik hören?"],
+"wollen":["Früher wollte ich Ärztin werden.","Was wolltest du als Kind werden?","Wir wollten ein Praktikum in Berlin machen.","Wolltet ihr nicht zusammen lernen?"],
+"sollen":["Gestern sollte ich den Müll runterbringen.","Solltest du nicht deine Oma anrufen?","Wir sollten den Text bis Montag lesen.","Solltet ihr nicht um acht Uhr da sein?"],
+"mögen":["Als Kind mochte ich keinen Fisch.","Mochtest du deine Lehrerin?","Wir mochten die Ferien am Meer.","Mochtet ihr das Essen?"]};
+const GK=["Was konntest du mit zehn Jahren schon machen?","Was musstest du in der Schule jeden Tag machen?","Was durftest du am Wochenende machen?","Welches Essen mochtest du als Kind nicht?","Was wolltest du als Teenager werden?","Was solltest du für deine Eltern oft machen?","Was wolltest du letztes Jahr lernen?","Konntest du als Kind schwimmen?","Musstest du in der Schule eine Uniform tragen?","Durftest du als Kind ein Handy haben?","Was wolltest du gestern machen, aber du konntest nicht?","Wann musstest du als Kind morgens aufstehen?"];
+const C=(q,o,a,e)=>({q,o,a,e}),T=(q,a,e)=>({q,a,e});
+const EX={
+ K:[C("Gestern ___ ich lange arbeiten. (müssen)",["muss","musste","müsste"],"musste","„Gestern“ = Vergangenheit. Präteritum ohne Umlaut: musste."),
+  T("Als Kind ___ du gut malen. (können)","konntest","du → Endung -test: konntest."),
+  C("Früher ___ wir am Sonntag nicht laut Musik hören. (dürfen)",["durften","dürften","durftet"],"durften","wir → -ten, ohne Umlaut: durften."),
+  T("Lisa ___ früher Lehrerin werden. (wollen)","wollte","er/sie/es = wie ich: wollte."),
+  T("___ ihr gestern nicht zum Arzt gehen? (sollen)","Solltet","ihr → -tet: solltet. Ja/Nein-Frage: Modalverb auf Position 1."),
+  C("Als Kind ___ ich keine Tomaten. (mögen)",["mochte","mögte","möchte"],"mochte","mögen → mochte: g wird ch, kein Umlaut.")],
+ S1:[C("Ich hatte keine Zeit. Ich ___ für die Prüfung lernen.",["musste","durfte","konnte"],"musste","Keine Wahl = Pflicht → musste."),
+  C("Das war verboten: Wir ___ im Klassenzimmer nicht essen.",["durften","mussten","konnten"],"durften","Verbot = nicht dürfen → durften nicht."),
+  T("Mit fünf Jahren ___ meine Tochter schon schwimmen. (können)","konnte","Fähigkeit früher → konnte."),
+  T("Wir ___ jeden Morgen um sechs Uhr aufstehen. (müssen)","mussten","wir → mussten. Pflicht früher."),
+  T("___ du als Kind allein in den Park gehen? (dürfen)","Durftest","Erlaubnis, du → durftest. Ja/Nein-Frage: Modalverb auf Position 1."),
+  C("Das Handy war kaputt. Ich ___ dich nicht anrufen.",["konnte","durfte","sollte"],"konnte","Keine Möglichkeit → konnte nicht.")],
+ S2:[T("Heute möchte ich ins Kino gehen. Gestern ___ ich auch ins Kino gehen. (möchten)","wollte","möchten hat kein Präteritum → wollte."),
+  C("Der Lehrer hat gesagt: „Lest den Text!“ Wir ___ den Text lesen.",["sollten","wollten","durften"],"sollten","Eine andere Person sagt es (Auftrag) → sollten."),
+  C("Ich hatte einen Plan: Ich ___ ein Praktikum in Wien machen.",["wollte","sollte","musste"],"wollte","Eigener Plan → wollte."),
+  T("Was ___ du als Kind werden? (wollen)","wolltest","du → wolltest. W-Frage: Modalverb auf Position 2."),
+  T("Mein Chef hat gesagt: „Schreiben Sie den Bericht!“ Ich ___ den Bericht schreiben. (sollen)","sollte","Auftrag vom Chef → sollte."),
+  C("Gestern ___ Anna einen Tee trinken. (möchten)",["wollte","möchtete","mochte"],"wollte","möchten → wollte. „möchtete“ gibt es nicht.")],
+ S3:[C("Wie war dein Wochenende? – Ich ___ leider krank.",["war","habe","hatte"],"war","sein im Präteritum: ich war."),
+  C("Gestern ___ ich keine Zeit.",["hatte","war","habe"],"hatte","haben im Präteritum: ich hatte."),
+  T("Ich ___ am Montag zum Arzt gehen. (müssen, Präteritum)","musste","Modalverben im Gespräch: Präteritum → musste."),
+  T("Am Samstag ___ ich mit Freunden Fußball gespielt. (haben)","habe","„gespielt“ = Perfekt: habe + Partizip II."),
+  T("Wir wollten ins Kino gehen, aber wir ___ keine Karten. (haben, Präteritum)","hatten","wir → hatten."),
+  C("Warum bist du nicht gekommen? – Ich ___ nicht, ich musste arbeiten.",["konnte","könnte","kann"],"konnte","Vergangenheit, ohne Umlaut: konnte.")],
+ V:[C("Mein Vater hat es nicht erlaubt.",["Ich durfte nicht in die Disco gehen.","Ich wollte nicht in die Disco gehen.","Ich konnte nicht in die Disco gehen."],"Ich durfte nicht in die Disco gehen.","Nicht erlaubt = Verbot → durfte nicht."),
+  C("Ich hatte einen Traum.",["Ich wollte Sängerin werden.","Ich sollte Sängerin werden.","Ich musste Sängerin werden."],"Ich wollte Sängerin werden.","Eigener Wunsch → wollte."),
+  C("Die Lehrerin hat gesagt: „Macht die Übung!“",["Wir sollten die Übung machen.","Wir wollten die Übung machen.","Wir durften die Übung machen."],"Wir sollten die Übung machen.","Auftrag von einer anderen Person → sollten."),
+  C("Mit drei Jahren hat Tom schon gelesen.",["Tom konnte schon früh lesen.","Tom sollte schon früh lesen.","Tom durfte schon früh lesen."],"Tom konnte schon früh lesen.","Fähigkeit → konnte."),
+  C("Ich hatte keine Wahl. Der Bus ist nicht gekommen.",["Ich musste zu Fuß gehen.","Ich durfte zu Fuß gehen.","Ich wollte zu Fuß gehen."],"Ich musste zu Fuß gehen.","Keine Wahl = Pflicht → musste.")],
+ F:[T("Gestern ich musste lange arbeiten.","Gestern musste ich lange arbeiten|Ich musste gestern lange arbeiten","Das Modalverb steht auf Position 2, auch nach „gestern“."),
+  T("Als Kind konnte ich schwimmen gut.","Als Kind konnte ich gut schwimmen|Ich konnte als Kind gut schwimmen","Der Infinitiv steht am Ende."),
+  T("Wir wollten machen ein Praktikum.","Wir wollten ein Praktikum machen","Infinitiv am Ende: … ein Praktikum machen."),
+  T("Ich könnte gestern nicht kommen.","Ich konnte gestern nicht kommen|Gestern konnte ich nicht kommen","Präteritum ohne Umlaut: konnte."),
+  T("Er musstet am Sonntag arbeiten.","Er musste am Sonntag arbeiten|Am Sonntag musste er arbeiten","er = wie ich: musste."),
+  T("Wann du wolltest nach Hause gehen?","Wann wolltest du nach Hause gehen","W-Frage: Fragewort, dann das Modalverb auf Position 2."),
+  T("Gestern ich möchte Pizza essen.","Gestern wollte ich Pizza essen|Ich wollte gestern Pizza essen","möchten → wollte; Verb auf Position 2.")],
+ A:[C("Früher ___ meine Oma sehr gut kochen.",["konnte","konnten","kann"],"konnte","„Früher“ + er/sie → konnte."),
+  C("Ihr ___ gestern nicht kommen. Warum?",["konntet","konntest","könntet"],"konntet","ihr → -tet, ohne Umlaut: konntet."),
+  C("Früher ___ meine Eltern immer viel arbeiten.",["mussten","musste","müssten"],"mussten","sie (Plural) → mussten."),
+  C("___ du als Kind Gemüse?",["Mochtest","Möchtest","Mochtet"],"Mochtest","mögen, du → mochtest."),
+  C("Im Urlaub ___ wir jeden Tag schwimmen.",["konnten","konnte","könnten"],"konnten","wir → konnten."),
+  C("Mein Kollege war krank. Er ___ früh nach Hause gehen.",["durfte","durften","dürfte"],"durfte","er → durfte, ohne Umlaut.")],
+ B:[T("Ich ___ gestern nicht schlafen. (können)","konnte","ich → konnte."),
+  T("Maria ___ ein Praktikum in Indien machen. (wollen)","wollte","sie → wollte."),
+  T("Wir ___ in der Schule eine Uniform tragen. (müssen)","mussten","wir → mussten."),
+  T("___ ihr als Kinder allein Bus fahren? (dürfen)","Durftet","ihr → durftet."),
+  T("Du ___ doch Brot kaufen! Wo ist es? (sollen)","solltest","du → solltest."),
+  T("Meine Kinder ___ früher keinen Käse. (mögen)","mochten","sie (Plural) → mochten.")],
+ C:[T("ich / musste / gestern / lange / arbeiten","Ich musste gestern lange arbeiten|Gestern musste ich lange arbeiten","Modalverb Position 2, Infinitiv am Ende."),
+  T("als Kind / konnte / er / gut / malen","Als Kind konnte er gut malen|Er konnte als Kind gut malen","„Als Kind“ auf Position 1 → Verb, dann Subjekt."),
+  T("wir / wollten / nach Berlin / fahren / im Sommer","Im Sommer wollten wir nach Berlin fahren|Wir wollten im Sommer nach Berlin fahren","Zeit vor Ort; Infinitiv am Ende."),
+  T("du / durftest / am Wochenende / lange / schlafen / ?","Durftest du am Wochenende lange schlafen","Ja/Nein-Frage: Modalverb auf Position 1."),
+  T("was / wolltest / werden / du / als Kind / ?","Was wolltest du als Kind werden","W-Frage: Fragewort, Modalverb, Subjekt … Infinitiv."),
+  T("ihr / solltet / die Hausaufgaben / machen / nach dem Essen","Ihr solltet nach dem Essen die Hausaufgaben machen|Nach dem Essen solltet ihr die Hausaufgaben machen|Ihr solltet die Hausaufgaben nach dem Essen machen","Infinitiv am Ende.")],
+ D:[T("A: Warum warst du nicht auf der Party? – B: Ich ___ für die Prüfung lernen. (müssen)","musste","Pflicht früher, ich → musste."),
+  T("A: ___ du gestern den Film sehen? – B: Nein, mein Fernseher war kaputt. (können)","Konntest","Ja/Nein-Frage, du → konntest."),
+  T("A: Was hat die Lehrerin gesagt? – B: Wir ___ die Seite 20 lesen. (sollen)","sollten","Auftrag → sollten."),
+  T("A: Wie war deine Kindheit? – B: Schön! Wir ___ viel draußen spielen. (dürfen)","durften","Erlaubnis, wir → durften."),
+  T("A: Warum bist du so früh gegangen? – B: Ich ___ nicht so spät nach Hause kommen. (wollen)","wollte","Eigener Wunsch → wollte."),
+  T("A: Hattest du Hunger? – B: Ja, ich ___ eine Pizza essen. (möchten)","wollte","möchten → wollte.")],
+ E:[T("Ich muss arbeiten. (gestern)","Gestern musste ich arbeiten|Ich musste gestern arbeiten","muss → musste."),
+  T("Kannst du gut tanzen? (als Kind)","Konntest du als Kind gut tanzen","kannst → konntest; Frage: Verb auf Position 1."),
+  T("Wir dürfen nicht fernsehen. (früher)","Früher durften wir nicht fernsehen|Wir durften früher nicht fernsehen","dürfen → durften."),
+  T("Er will Pilot werden. (als Kind)","Als Kind wollte er Pilot werden|Er wollte als Kind Pilot werden","will → wollte."),
+  T("Ihr sollt um acht Uhr da sein. (gestern)","Gestern solltet ihr um acht Uhr da sein|Ihr solltet gestern um acht Uhr da sein","sollt → solltet."),
+  T("Ich möchte einen Kaffee trinken. (gestern)","Gestern wollte ich einen Kaffee trinken|Ich wollte gestern einen Kaffee trinken","möchte → wollte.")],
+ T:[C("Letzte Woche ___ ich zum Zahnarzt gehen.",["musste","muss","müsste"],"musste","Vergangenheit, Pflicht → musste."),
+  T("Als Kind ___ Ali sehr gut singen. (können)","konnte","er → konnte."),
+  C("Gestern ___ wir eine Pizza bestellen. (möchten)",["wollten","möchten","mochten"],"wollten","möchten → wollten."),
+  T("___ ihr in der Schule Französisch lernen? (müssen)","Musstet","ihr → musstet."),
+  C("Der Lehrer hat gesagt: „Bringt eure Bücher mit!“ Wir ___ unsere Bücher mitbringen.",["sollten","wollten","konnten"],"sollten","Auftrag → sollten."),
+  T("Du ___ als Kind keinen Fisch. (mögen)","mochtest","du → mochtest."),
+  C("Meine Eltern waren streng. Ich ___ keine Süßigkeiten essen.",["durfte","konnte","mochte"],"durfte","Streng = nicht erlaubt → durfte nicht / keine."),
+  T("Satzbau: gestern / konnte / nicht / kommen / ich","Gestern konnte ich nicht kommen|Ich konnte gestern nicht kommen","Modalverb Position 2, Infinitiv am Ende."),
+  T("Korrigiere: Früher ich wollte Polizist werden.","Früher wollte ich Polizist werden|Ich wollte früher Polizist werden","Nach „Früher“ kommt sofort das Verb."),
+  C("Wie war das Wochenende? – Ich ___ krank und musste im Bett bleiben.",["war","bin","hatte"],"war","sein im Präteritum: war.")]
+};
+const TEST_FEEDBACK="Du kannst die Modalverben im Präteritum sicher benutzen."; // wird bei 9–10 Punkten gezeigt
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function hl(t){const w=t.replace(/[.?]$/,"").split(" "),p=/\?$/.test(t)?"?":".";const i=w.map(x=>MV.includes(x.toLowerCase())).lastIndexOf(true);
+ if(i<0)return t;const L=w.length-1;return w.map((x,j)=>j==i?`<span class="m">${x}</span>`:(j==L?`<span class="v">${x}</span>`:x)).join(" ")+p}
+$$(".hl").forEach(e=>e.innerHTML=hl(e.textContent));
+$$(".rv").forEach(e=>{e.tabIndex=0;e.onclick=()=>e.classList.toggle("on");e.onkeydown=k=>{if(k.key=="Enter"||k.key==" "){k.preventDefault();e.click()}}});
+const S=$$(".s");let cur=0;
+names.forEach((n,i)=>$("#sel").insertAdjacentHTML("beforeend",`<option value="${i}">${i+1}. ${n}</option>`));
+function go(n){cur=Math.max(0,Math.min(S.length-1,n));S.forEach((s,i)=>s.classList.toggle("on",i==cur));
+ $("#cnt").textContent=`Folie ${cur+1} / ${S.length}`;$("#bar").style.width=(cur+1)/S.length*100+"%";$("#sel").value=cur;S[cur].scrollTop=0}
+$("#pv").onclick=()=>go(cur-1);$("#nx").onclick=()=>go(cur+1);$("#sel").onchange=e=>go(+e.target.value);$("#again").onclick=()=>go(0);
+document.onkeydown=e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;if(e.key=="ArrowRight")go(cur+1);if(e.key=="ArrowLeft")go(cur-1)};
+$("#tnb").onclick=()=>document.body.classList.toggle("tn");
+$("#fs").onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+Object.keys(PX).forEach((k,i)=>{const b=document.createElement("button");b.className="b alt";b.textContent=k;b.onclick=()=>{$$("#pro button").forEach(x=>x.classList.remove("on"));b.classList.add("on");
+ $("#pex").innerHTML=PX[k].map((s,j)=>`<div class="card ${["k","mu","w","k"][j]}"><small>${LB[j]}</small><br>${hl(s)}</div>`).join("")};$("#pro").append(b);if(!i)b.click()});
+$("#gb").onclick=()=>$("#gk").textContent=GK[Math.floor(Math.random()*GK.length)];
+const nm=s=>s.toLowerCase().replace(/[.!?]+$/,"").replace(/\s+/g," ").trim();
+function mk(id,items,o={}){const el=$("#"+id),n=items.length;
+ const draw=()=>{el.innerHTML=items.map((it,i)=>`<div class="q"><p>${i+1}. ${it.q}</p>`+(it.o?`<div class="opts">${it.o.map(x=>`<label><input type="radio" name="${id}_${i}" value="${x}"><span>${x}</span></label>`).join("")}</div>`:`<input class="tx" type="text" placeholder="Deine Antwort" autocomplete="off" aria-label="Antwort ${i+1}">`)+`<div class="fb"></div></div>`).join("")+
+ `<div class="bar2"><button class="b chk">Antwort überprüfen</button><button class="b alt re">Noch einmal versuchen</button>${o.sol?'<button class="b alt so">Lösungen anzeigen</button>':""}<span class="sc"></span></div><div class="res"></div>`;
+ const qs=[...el.querySelectorAll(".q")];
+ el.querySelector(".chk").onclick=()=>{let pts=0;qs.forEach((d,i)=>{const it=items[i],v=it.o?(d.querySelector("input:checked")||{}).value:d.querySelector(".tx").value.trim(),fb=d.querySelector(".fb"),A=it.a.split("|");
+  const ok=!!v&&A.some(x=>nm(x)==nm(v));if(ok)pts++;fb.className="fb "+(ok?"ok":"no");
+  fb.innerHTML=ok?"✔ Richtig. "+it.e:(v?"✘ Nicht richtig. ":"✘ Keine Antwort. ")+"Richtig ist: <b>"+A[0]+"</b>. "+it.e});
+  el.querySelector(".sc").textContent=`Punkte: ${pts} / ${n}`;
+  if(o.test){const p=Math.round(pts/n*100),m=pts>=9?"Sehr gut! "+TEST_FEEDBACK:pts>=7?"Gut gemacht! Wiederhole noch die Aufgaben, die schwierig waren.":pts>=5?"Du bist auf einem guten Weg. Übe noch einmal.":"Wiederhole die Erklärungen und versuche es erneut.";
+   el.querySelector(".res").innerHTML=`<h3 style="color:#fff">Ergebnis: ${pts} von ${n} Punkten (${p} %)</h3><p>Richtig: ${pts} – Falsch: ${n-pts}</p><p><b>${m}</b></p>`}};
+ el.querySelector(".re").onclick=draw;
+ const so=el.querySelector(".so");if(so)so.onclick=()=>qs.forEach((d,i)=>{const f=d.querySelector(".fb");f.className="fb";f.innerHTML="Musterlösung: <b>"+items[i].a.split("|").join(" / ")+"</b>"})};
+ draw()}
+["K","S1","S2","S3","V","F"].forEach(k=>mk("ex"+k,EX[k]));
+["A","B","C","D","E"].forEach((k,i)=>{mk("ex"+k,EX[k],k=="E"?{sol:1}:{});const b=document.createElement("button");b.className="b alt";b.textContent="Übung "+k;
+ b.onclick=()=>{$$("#etabs button").forEach(x=>x.classList.remove("on"));b.classList.add("on");$$(".ep").forEach(p=>p.style.display=p.dataset.t==k?"":"none")};$("#etabs").append(b);if(!i)b.click()});
+mk("exT",EX.T,{test:1});
+go(0);
+</script></body></html>
