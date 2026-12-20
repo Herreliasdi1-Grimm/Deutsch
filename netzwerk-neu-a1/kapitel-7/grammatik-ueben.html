@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grammatik üben · Kapitel 7 · Arbeitsalltag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F2A44;--tq:#2BB3B1;--coral:#F26B5B;--bg:#F4F7F9;--ok:#1E9E6A;--bad:#D9473A;--line:#DDE3EA}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Open Sans',Arial,sans-serif;background:var(--bg);color:var(--navy);font-size:17px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:22px 20px 18px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header .brand{color:var(--tq);font-weight:700;font-size:14px;letter-spacing:.5px}
+header h1{margin:4px 0 2px;font-size:26px}
+header .sub{opacity:.8;font-size:15px}
+.bar{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:10px 0}
+.bar .wrap{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bar a{font-size:13px;text-decoration:none;color:var(--navy);border:1px solid var(--line);border-radius:20px;padding:3px 10px;white-space:nowrap}
+.bar a:hover{border-color:var(--tq)}
+.score{margin-left:auto;font-weight:700;font-size:14px;white-space:nowrap}
+.score b{color:var(--tq)}
+section.gram{margin:26px 0 8px}
+section.gram>h2{font-size:22px;margin:0 0 10px;padding-left:12px;border-left:6px solid var(--tq)}
+.merke{background:#E7F6F6;border:1px solid #BFE6E5;border-radius:10px;padding:10px 14px;margin:0 0 14px;font-size:15.5px}
+.merke strong{color:var(--navy)}
+.merke .lbl{font-weight:700;color:var(--tq);margin-right:6px}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+.ex h3{margin:0 0 2px;font-size:18px}
+.ex h3 .n{display:inline-block;background:var(--coral);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;font-size:15px}
+.ex .instr{margin:0 0 10px;color:#4B5670;font-size:15px}
+.ex .bsp{font-size:14.5px;color:#4B5670;background:#F7F9FB;border-radius:8px;padding:5px 10px;margin:-2px 0 10px}
+.item{padding:8px 0;border-top:1px dashed var(--line)}
+.item:first-of-type{border-top:0}
+.num{display:inline-block;min-width:24px;color:var(--coral);font-weight:700}
+input.gap{font:inherit;font-size:16px;border:0;border-bottom:2px solid #9AA7B8;background:#F7F9FB;padding:1px 6px;margin:0 3px;border-radius:4px 4px 0 0;color:var(--navy);text-align:center}
+input.gap:focus{outline:none;border-color:var(--tq);background:#EEF9F9}
+.ok input.gap,input.gap.ok{border-color:var(--ok);background:#E8F6EF}
+input.gap.bad{border-color:var(--bad);background:#FDECEA}
+.hint{color:#7A869A;font-size:14.5px}
+.mark{background:#FFE3DE;border-radius:4px;padding:0 4px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.opt{font:inherit;font-size:15.5px;border:1.5px solid var(--line);background:#fff;border-radius:8px;padding:5px 12px;cursor:pointer;color:var(--navy)}
+.opt:hover{border-color:var(--tq)}
+.opt.sel{border-color:var(--navy);background:#EEF1F6}
+.opt.ok{border-color:var(--ok);background:#E8F6EF}
+.opt.bad{border-color:var(--bad);background:#FDECEA}
+.line{min-height:42px;border:1.5px dashed #B8C3D1;border-radius:8px;padding:5px;display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;background:#FAFBFC}
+.pool{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:15.5px;border:1.5px solid var(--tq);background:#fff;border-radius:7px;padding:3px 10px;cursor:pointer;color:var(--navy)}
+.line .chip{background:#EEF9F9}
+.line.ok{border-color:var(--ok);border-style:solid;background:#E8F6EF}
+.line.bad{border-color:var(--bad);border-style:solid;background:#FDECEA}
+select{font:inherit;font-size:15.5px;border:1.5px solid var(--line);border-radius:8px;padding:4px 6px;max-width:100%;color:var(--navy);background:#fff}
+select.ok{border-color:var(--ok);background:#E8F6EF}
+select.bad{border-color:var(--bad);background:#FDECEA}
+.mrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}
+.sol{display:none;color:var(--ok);font-size:14.5px;margin-top:3px}
+.show .sol{display:block}
+.tf .sent{font-weight:600}
+.acts{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.btn{font:inherit;font-size:15px;font-weight:700;border:0;border-radius:8px;padding:7px 16px;cursor:pointer}
+.btn.check{background:var(--tq);color:#fff}
+.btn.solve{background:#fff;color:var(--navy);border:1.5px solid var(--line)}
+.btn.reset{background:#fff;color:#7A869A;border:1.5px solid var(--line)}
+.res{font-weight:700;margin-left:6px}
+.res.good{color:var(--ok)} .res.mid{color:#C88A00} .res.low{color:var(--bad)}
+footer{color:#7A869A;font-size:13px;text-align:center;padding:24px 0 40px}
+@media (max-width:600px){.mrow{grid-template-columns:1fr} header h1{font-size:22px} body{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="brand">HERR ELIAS · DEUTSCH LERNEN</div><h1>Grammatik üben · Kapitel 7</h1><div class="sub">Netzwerk neu A1 · Arbeitsalltag</div></div></header>
+<div class="bar"><div class="wrap" id="nav"></div></div>
+<main class="wrap" id="main"></main>
+<footer>Netzwerk neu A1 · Kapitel 7 · Arbeitsalltag · Herr Elias</footer>
+<script>
+const DATA = {"kap": 7, "ui": {"pruefen": "Prüfen", "loesung": "Lösung", "nochmal": "Noch einmal", "total": "Punkte", "super": "Super!", "gut": "Gut!", "weiter": "Noch einmal üben!", "richtig": "richtig", "falsch": "falsch", "istRichtig": "Der Satz ist richtig.", "richtigIst": "Richtig ist:", "waehle": "– Was passt? –"}, "sections": [{"title": "Alles zusammen", "short": "Alles zusammen", "merke": "Das übst du hier: und, oder, aber · Artikel im Dativ · mit + Dativ · Ortsangaben: bei, zu, nach, aus, von · ja – nein – doch · zuerst – dann", "exercises": [{"type": "mc", "title": "Was passt?", "instr": "Klick die richtige Antwort an.", "items": [{"q": "Ich fahre mit ___ Bus.", "o": ["dem", "den", "der"]}, {"q": "Ich fahre mit ___ U-Bahn.", "o": ["der", "die", "dem"]}, {"q": "Ich gehe ___ Arzt.", "o": ["zum", "zur", "nach"]}, {"q": "Ich gehe ___ Post.", "o": ["zur", "zum", "nach"]}, {"q": "Wir fahren ___ Berlin.", "o": ["nach", "zu", "bei"]}, {"q": "Ich arbeite ___ Siemens.", "o": ["bei", "zu", "nach"]}, {"q": "Kommst du nicht? – ___, ich komme!", "o": ["Doch", "Ja", "Nein"]}, {"q": "Hast du Hunger? – ___, ich möchte gern etwas essen.", "o": ["Ja", "Doch", "Nein"]}]}, {"type": "gap", "title": "Ergänze", "instr": "Schreib das richtige Wort.", "items": [{"t": "Ich trinke Kaffee ___ ich esse ein Brot.", "a": ["und"]}, {"t": "Möchtest du Tee ___ Kaffee?", "a": ["oder"]}, {"t": "Ich möchte gern kommen, ___ ich habe keine Zeit.", "a": ["aber"]}, {"t": "Ich wohne noch bei ___ Eltern.", "a": ["meinen"], "h": "meine"}, {"t": "Er kommt aus ___ Schweiz.", "a": ["der"]}, {"t": "Wir fahren mit ___ Auto.", "a": ["dem"], "h": "das"}, {"t": "___ fahre ich den Computer hoch, ___ öffne ich die Datei.", "a": ["Zuerst", "dann"]}]}, {"type": "tf", "title": "Richtig oder falsch?", "instr": "Ist der Satz richtig? Klick an.", "items": [{"s": "Ich fahre mit den Zug.", "ok": false, "fix": "Ich fahre mit dem Zug."}, {"s": "Ich gehe zum Bäcker.", "ok": true}, {"s": "Ich bin müde, aber ich arbeite noch.", "ok": true}, {"s": "Zuerst ich lese die E-Mails.", "ok": false, "fix": "Zuerst lese ich die E-Mails."}]}, {"type": "order", "title": "Sätze bauen", "instr": "Bring die Wörter in die richtige Reihenfolge.", "items": [{"w": ["Zuerst", "trinke", "ich", "einen Kaffee", "."]}, {"w": ["Ich", "fahre", "mit dem Fahrrad", "zur Arbeit", "."]}, {"w": ["Ich habe Zeit,", "aber", "ich", "habe", "keine Lust", "."]}]}]}]};
+const UI = DATA.ui;
+let seed = DATA.kap * 97 + 13;
+function rnd(){ seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
+function shuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function shuffleNot(a){ if(a.length<2) return a.slice(); let s; let k=0; do { s = shuffle(a); k++; } while(k<20 && s.join('\u0001')===a.join('\u0001')); return s; }
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const fmt = s => esc(s).replace(/\[([^\]]+)\]/g,'<span class="mark">$1</span>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
+const norm = s => String(s).replace(/[’`´]/g,"'").replace(/\s+/g,' ').trim();
+const joinW = ws => norm(ws.join(' ')).replace(/ ([.,?!])/g,'$1');
+const el = (tag, cls, html) => { const e = document.createElement(tag); if(cls) e.className = cls; if(html!==undefined) e.innerHTML = html; return e; };
+const scores = {};
+function updateTotal(){ let p=0,t=0; Object.values(scores).forEach(([a,b])=>{p+=a;t+=b;}); document.getElementById('total').innerHTML = UI.total + ': <b>' + p + '</b> / ' + DATA.max; }
+
+let exNo = 0;
+const nav = document.getElementById('nav'), main = document.getElementById('main');
+DATA.sections.forEach((sec, si) => {
+  const s = el('section','gram'); s.id = 's'+(si+1);
+  s.appendChild(el('h2','', esc(sec.title)));
+  if(sec.merke) s.appendChild(el('div','merke','<span class="lbl">Merke</span>' + fmt(sec.merke)));
+  const a = el('a','', esc(sec.short || sec.title)); a.href = '#s'+(si+1); nav.appendChild(a);
+  sec.exercises.forEach(ex => s.appendChild(build(ex, ++exNo)));
+  main.appendChild(s);
+});
+const sc = el('div','score'); sc.id='total'; nav.appendChild(sc);
+DATA.max = 0; document.querySelectorAll('.ex').forEach(e => DATA.max += +e.dataset.n);
+updateTotal();
+
+function build(ex, n){
+  const box = el('div','ex'); box.id = 'u'+n;
+  box.appendChild(el('h3','', '<span class="n">Übung '+n+'</span>' + esc(ex.title)));
+  if(ex.instr) box.appendChild(el('p','instr', fmt(ex.instr)));
+  if(ex.bsp) box.appendChild(el('div','bsp', '<b>Beispiel:</b> ' + fmt(ex.bsp)));
+  const body = el('div'); box.appendChild(body);
+  const checks = [];   // each returns true/false and marks
+  const sols = [];     // each shows the solution
+  const resets = [];
+  ex.items.forEach((it, i) => {
+    const row = el('div','item'); body.appendChild(row);
+    const nr = '<span class="num">' + (i+1) + '</span>';
+    if(ex.type === 'gap' || ex.type === 'text'){
+      const parts = String(it.t).split('___');
+      let html = nr;
+      parts.forEach((p, k) => { html += fmt(p); if(k < parts.length-1){ const ans = it.a[k].split('|')[0]; const w = Math.max(3, ans.length + 1); html += '<input class="gap" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:' + (w*0.68+1.2) + 'em">'; } });
+      if(it.h) html += ' <span class="hint">(' + esc(it.h) + ')</span>';
+      html += '<div class="sol">✓ ' + fmt(it.full || fill(it.t, it.a)) + '</div>';
+      row.innerHTML = html;
+      const ins = [...row.querySelectorAll('input')];
+      ins.forEach(inp => inp.addEventListener('keydown', e => { if(e.key==='Enter') box.querySelector('.check').click(); }));
+      checks.push(() => { let all = true; ins.forEach((inp, k) => { const good = it.a[k].split('|').map(norm).includes(norm(inp.value)); inp.classList.toggle('ok', good); inp.classList.toggle('bad', !good); if(!good) all = false; }); return all; });
+      sols.push(() => ins.forEach((inp, k) => { inp.value = it.a[k].split('|')[0]; inp.classList.remove('bad'); inp.classList.add('ok'); }));
+      resets.push(() => ins.forEach(inp => { inp.value=''; inp.className='gap'; }));
+    }
+    else if(ex.type === 'mc'){
+      row.innerHTML = nr + fmt(it.q);
+      const wrap = el('div','opts'); row.appendChild(wrap);
+      let chosen = null;
+      const btns = shuffle(it.o).map(o => { const b = el('button','opt', fmt(o)); b.type='button'; b.onclick = () => { btns.forEach(x=>x.classList.remove('sel','ok','bad')); b.classList.add('sel'); chosen = o; }; wrap.appendChild(b); b.dataset.v = o; return b; });
+      checks.push(() => { btns.forEach(x=>x.classList.remove('ok','bad')); if(chosen===null) return false; const b = btns.find(x=>x.dataset.v===chosen); const good = chosen === it.o[0]; b.classList.add(good?'ok':'bad'); return good; });
+      sols.push(() => { btns.forEach(x=>x.classList.remove('sel','bad','ok')); btns.find(x=>x.dataset.v===it.o[0]).classList.add('ok'); chosen = it.o[0]; });
+      resets.push(() => { btns.forEach(x=>x.classList.remove('sel','ok','bad')); chosen = null; });
+    }
+    else if(ex.type === 'order'){
+      row.innerHTML = nr + (it.q ? fmt(it.q) : '');
+      const line = el('div','line'), pool = el('div','pool'); row.appendChild(line); row.appendChild(pool);
+      const answers = [joinW(it.w)].concat((it.alt||[]).map(norm));
+      row.appendChild(el('div','sol','✓ ' + fmt(answers[0])));
+      const order = shuffleNot(it.w);
+      const make = () => { line.innerHTML=''; pool.innerHTML=''; line.className='line'; order.forEach(w => { const c = el('button','chip', esc(w)); c.type='button'; c.dataset.w = w; c.onclick = () => { (c.parentNode===pool ? line : pool).appendChild(c); line.className='line'; }; pool.appendChild(c); }); };
+      make();
+      checks.push(() => { const ws = [...line.children].map(c=>c.dataset.w); const good = pool.children.length===0 && answers.includes(joinW(ws)); line.className = 'line ' + (good?'ok':'bad'); return good; });
+      sols.push(() => { line.innerHTML=''; pool.innerHTML=''; it.w.forEach(w => { const c = el('button','chip', esc(w)); c.dataset.w=w; line.appendChild(c); }); line.className='line ok'; });
+      resets.push(make);
+    }
+    else if(ex.type === 'tf'){
+      row.classList.add('tf');
+      row.innerHTML = nr + '<span class="sent">' + fmt(it.s) + '</span>';
+      const wrap = el('div','opts'); row.appendChild(wrap);
+      let chosen = null;
+      const labels = [[true, UI.richtig], [false, UI.falsch]];
+      const btns = labels.map(([v, l]) => { const b = el('button','opt', l); b.type='button'; b.onclick = () => { btns.forEach(x=>x.classList.remove('sel','ok','bad')); b.classList.add('sel'); chosen = v; }; wrap.appendChild(b); b.v = v; return b; });
+      row.appendChild(el('div','sol', it.ok ? '✓ ' + UI.istRichtig : '✓ ' + UI.richtigIst + ' ' + fmt(it.fix)));
+      checks.push(() => { btns.forEach(x=>x.classList.remove('ok','bad')); if(chosen===null) return false; const good = chosen === it.ok; btns.find(x=>x.v===chosen).classList.add(good?'ok':'bad'); if(!it.ok && good) row.classList.add('show'); return good; });
+      sols.push(() => { btns.forEach(x=>x.classList.remove('sel','ok','bad')); btns.find(x=>x.v===it.ok).classList.add('ok'); chosen = it.ok; });
+      resets.push(() => { btns.forEach(x=>x.classList.remove('sel','ok','bad')); chosen=null; });
+    }
+  });
+  if(ex.type === 'match'){
+    body.innerHTML = '';
+    const rights = shuffle(ex.items.map(x=>x.r));
+    const sels = [];
+    ex.items.forEach((it, i) => {
+      const row = el('div','item mrow');
+      row.appendChild(el('div','', '<span class="num">'+(i+1)+'</span>' + fmt(it.l)));
+      const s = el('select'); s.innerHTML = '<option value="">' + UI.waehle + '</option>' + rights.map(r => '<option>' + esc(r) + '</option>').join('');
+      row.appendChild(s); body.appendChild(row); sels.push(s);
+      checks.push(() => { const good = s.value === it.r; s.className = good ? 'ok' : 'bad'; return good; });
+      sols.push(() => { s.value = it.r; s.className = 'ok'; });
+      resets.push(() => { s.value=''; s.className=''; });
+    });
+  }
+  const total = checks.length; box.dataset.n = total;
+  const acts = el('div','acts');
+  const bC = el('button','btn check', UI.pruefen), bS = el('button','btn solve', UI.loesung), bR = el('button','btn reset', UI.nochmal), res = el('span','res');
+  [bC,bS,bR].forEach(b=>b.type='button');
+  acts.append(bC, bS, bR, res); box.appendChild(acts);
+  bC.onclick = () => { box.classList.remove('show'); let p = 0; checks.forEach(c => { if(c()) p++; }); scores[n] = [p, total]; res.textContent = p + ' / ' + total + '  ' + (p===total ? UI.super : p >= total*0.6 ? UI.gut : UI.weiter); res.className = 'res ' + (p===total?'good':p>=total*0.6?'mid':'low'); updateTotal(); };
+  bS.onclick = () => { sols.forEach(f=>f()); box.classList.add('show'); res.textContent=''; };
+  bR.onclick = () => { resets.forEach(f=>f()); box.classList.remove('show'); box.querySelectorAll('.item').forEach(r=>r.classList.remove('show')); res.textContent=''; delete scores[n]; updateTotal(); };
+  return box;
+}
+function fill(t, a){ const parts = t.split('___'); let out=''; parts.forEach((p,k)=>{ out += p; if(k<parts.length-1) out += '**' + a[k].split('|')[0] + '**'; }); return out.replace(/\s*\[[^\]]*\]\s*→/, ' →'); }
+</script>
+</body>
+</html>
